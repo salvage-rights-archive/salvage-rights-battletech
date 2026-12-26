@@ -329,7 +329,7 @@ describe("the Classic map board page", () => {
     const share = within(container).getByRole("region", { name: "Share this table" });
     const note = within(share).getByRole("note", { name: "About the free table server" });
     expect(note.textContent).toContain("extremely limited");
-    expect(within(note).getByRole("link", { name: "How to host your own table" }).getAttribute("href")).toBe("/about/host-a-table");
+    expect(within(note).getByRole("link", { name: "How to host your own table" }).getAttribute("href")).toBe("/battletech/about/host-a-table");
     expect(within(note).getByRole("link", { name: /contact the team/ }).getAttribute("href")).toContain("/discussions/new");
   });
 

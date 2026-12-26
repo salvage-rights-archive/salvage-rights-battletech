@@ -4,7 +4,7 @@ import { DEV, expect, putAsTableForce, test } from "./fixtures";
 
 async function expectNoViolations(page: Page, paths: string[]) {
   for (const theme of ["Light", "Dark"]) {
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     for (const path of paths) {
       await page.goto(`${DEV}${path}`);

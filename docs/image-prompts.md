@@ -1,4 +1,6 @@
-# Pictures to make, with prompts
+# BattleTech pictures to make, with prompts
+
+The pictures for the site and for the other games are listed in the main repository.
 
 Paste a prompt as it stands into DreamUp or another image tool. Make it 4:3, 1152x864 or larger, and save it under
 the file name given. The square icon is cropped from the same picture. Designs by named fan creators get no

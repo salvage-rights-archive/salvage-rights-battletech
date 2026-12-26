@@ -1,10 +1,8 @@
-import { useState } from "react";
-import type { ChangeEvent } from "react";
 import { Link } from "react-router";
-import { STORED_PATH, TableServerBox, hasSharedTable, keepsFanArchive, openableFamilies } from "@salvage-rights/shared";
-import type { FamilyManifest, ModuleDescription, Settings, Theme } from "@salvage-rights/shared";
-import { BackupEverything } from "../components/BackupEverything";
-import { InstallApp } from "../components/InstallApp";
+import { STORED_PATH, TableServerBox, hasSharedTable, keepsFanArchive } from "@salvage-rights/shared";
+import type { FamilyManifest, Settings, Theme } from "@salvage-rights/shared";
+import { SITE_SETTINGS } from "../address";
+import { OnThisDevice } from "../components/OnThisDevice";
 import { useSettings } from "../settings-context";
 
 const THEMES: { value: Theme; label: string }[] = [
@@ -13,67 +11,16 @@ const THEMES: { value: Theme; label: string }[] = [
   { value: "dark", label: "Dark" },
 ];
 
-const MAX_IMPORT_BYTES = 1024 * 1024;
-
-function without(ids: string[], id: string): string[] {
-  return ids.filter((item) => item !== id);
-}
-
 function toggled(ids: string[], id: string, hidden: boolean): string[] {
-  return hidden ? [...without(ids, id), id] : without(ids, id);
+  const others = ids.filter((item) => item !== id);
+  return hidden ? [...others, id] : others;
 }
 
-export function SettingsPage({ families, modules }: { families: FamilyManifest[]; modules?: ModuleDescription[] }) {
-  const { settings, update, persistent, saveFailed, loaded, exportSettings, importSettings } = useSettings();
-  const [problems, setProblems] = useState<string[]>([]);
-  const [imported, setImported] = useState(false);
-  const openable = openableFamilies(families);
-
+export function SettingsPage({ families }: { families: FamilyManifest[] }) {
+  const { settings, update, persistent, saveFailed, loaded } = useSettings();
+  const choices = families.map((family) => ({ family, games: family.games.filter((game) => game.ready) })).filter(({ games }) => games.length > 1);
   const change = (patch: Partial<Settings>) => {
     update({ ...settings, ...patch });
-  };
-
-  const download = async () => {
-    setProblems([]);
-    setImported(false);
-    try {
-      const file = await exportSettings();
-      const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "salvage-rights-settings.json";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-      }, 1000);
-    } catch {
-      setProblems(["We could not make the export file."]);
-    }
-  };
-
-  const upload = async (event: ChangeEvent<HTMLInputElement>) => {
-    const input = event.target;
-    const chosen = input.files?.[0];
-    if (!chosen) return;
-    setProblems([]);
-    setImported(false);
-    let found: string[];
-    if (chosen.size > MAX_IMPORT_BYTES) {
-      found = ["That file is too large to be a settings file."];
-    } else {
-      const text = await chosen.text();
-      try {
-        found = importSettings(JSON.parse(text));
-      } catch (error) {
-        if (!(error instanceof SyntaxError)) throw error;
-        found = ["That file is not a Salvage Rights settings file."];
-      }
-    }
-    setProblems(found);
-    setImported(found.length === 0);
-    input.value = "";
   };
 
   return (
@@ -91,6 +38,7 @@ export function SettingsPage({ families, modules }: { families: FamilyManifest[]
       </div>
       {loaded && (
         <>
+          <OnThisDevice />
 
           <fieldset className="sr-settings__group">
             <legend>Theme</legend>
@@ -107,60 +55,30 @@ export function SettingsPage({ families, modules }: { families: FamilyManifest[]
                 {theme.label}
               </label>
             ))}
+            <p className="sr-settings__hint">Every Salvage Rights game follows this choice.</p>
           </fieldset>
 
-          {openable.length === 0 ? (
-            <p>There are no games to choose from yet.</p>
-          ) : (
-            <fieldset className="sr-settings__group">
-              <legend>Show these games</legend>
-              {openable.map((family) => {
-                const familyHidden = settings.hiddenFamilies.includes(family.id);
-                const readyGames = family.games.filter((game) => game.ready);
+          {choices.map(({ family, games }) => (
+            <fieldset key={family.id} className="sr-settings__group">
+              <legend>{`Show these ${family.name} games`}</legend>
+              {games.map((game) => {
+                const id = `${family.id}/${game.id}`;
                 return (
-                  <fieldset key={family.id} className="sr-settings__family">
-                    <legend>{family.name}</legend>
-                    <label className="sr-settings__choice">
-                      <input
-                        type="checkbox"
-                        checked={!familyHidden}
-                        onChange={(event) => {
-                          change({ hiddenFamilies: toggled(settings.hiddenFamilies, family.id, !event.target.checked) });
-                        }}
-                      />
-                      {`Show ${family.name}`}
-                    </label>
-                    {readyGames.length > 1 && familyHidden && (
-                      <p id={`hint-${family.id}`} className="sr-settings__hint">
-                        {`Show ${family.name} to choose its games.`}
-                      </p>
-                    )}
-                    {readyGames.length > 1 &&
-                      readyGames.map((game) => {
-                        const id = `${family.id}/${game.id}`;
-                        return (
-                          <label key={id} className="sr-settings__choice sr-settings__choice--game">
-                            <input
-                              type="checkbox"
-                              disabled={familyHidden}
-                              aria-describedby={familyHidden ? `hint-${family.id}` : undefined}
-                              checked={!familyHidden && !settings.hiddenGames.includes(id)}
-                              onChange={(event) => {
-                                change({ hiddenGames: toggled(settings.hiddenGames, id, !event.target.checked) });
-                              }}
-                            />
-                            {game.shortName}
-                          </label>
-                        );
-                      })}
-                  </fieldset>
+                  <label key={id} className="sr-settings__choice">
+                    <input
+                      type="checkbox"
+                      checked={!settings.hiddenGames.includes(id)}
+                      onChange={(event) => {
+                        change({ hiddenGames: toggled(settings.hiddenGames, id, !event.target.checked) });
+                      }}
+                    />
+                    {game.shortName}
+                  </label>
                 );
               })}
-              <p className="sr-settings__hint">
-                Hiding a game hides its tile and its menus. Nothing you built is deleted.
-              </p>
+              <p className="sr-settings__hint">Hiding a game takes it off the front page. Nothing you built is deleted.</p>
             </fieldset>
-          )}
+          ))}
 
           {/* Only a build with a shared table has a table server to choose. */}
           {hasSharedTable(families) && <TableServerBox />}
@@ -176,37 +94,12 @@ export function SettingsPage({ families, modules }: { families: FamilyManifest[]
             </fieldset>
           )}
 
-          <InstallApp />
-
-          <BackupEverything families={families} modules={modules} />
-
           <fieldset className="sr-settings__group">
-            <legend>Back up your settings</legend>
-            <button
-              type="button"
-              className="sr-settings__button"
-              onClick={() => {
-                void download();
-              }}
-            >
-              Export settings
-            </button>
-            <label className="sr-settings__choice sr-settings__file">
-              Import settings
-              <input
-                type="file"
-                accept="application/json,.json"
-                onChange={(event) => {
-                  void upload(event);
-                }}
-              />
-            </label>
-            <div role="status" aria-label="Import result">{imported && "Settings imported."}</div>
-            <div role="alert">
-              {problems.map((problem) => (
-                <p key={problem}>{problem}</p>
-              ))}
-            </div>
+            <legend>Backups</legend>
+            <p>
+              One backup holds your work from every game, BattleTech included. It is in the{" "}
+              <a href={SITE_SETTINGS}>Salvage Rights settings</a>.
+            </p>
           </fieldset>
         </>
       )}

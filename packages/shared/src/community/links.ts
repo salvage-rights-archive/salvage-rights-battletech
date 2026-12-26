@@ -1,3 +1,5 @@
+import { ABOUT_PATH } from "../app-path";
+
 /**
  * Every address that points a player at the project's GitHub pages, defined once. The About page, the footer, the
  * table notice and the "Host your own table" page all read from here, so a repository that moves, or a category that is
@@ -6,29 +8,32 @@
  * Nothing here asks for money: these are places to report a problem, suggest something or ask a question.
  */
 
-/** The public repository. Issues and Discussions are both switched on there. */
+/** The project's main repository. Issues and Discussions for every game are there, so a player has one place to go. */
 export const REPO_URL = "https://github.com/salvage-rights-archive/salvage-rights";
 
+/** This app's own repository: its source and its written guides. */
+export const APP_REPO_URL = "https://github.com/salvage-rights-archive/salvage-rights-battletech";
+
 /**
- * Where the "Host your own table" page lives inside the app. It is a route of the host (`/about/host-a-table`), so a
+ * Where the "Host your own table" page lives inside the app. It is a route of the host, so a
  * link to it is an in-app link, not an address on another site.
  */
-export const HOST_A_TABLE_PATH = "/about/host-a-table";
+export const HOST_A_TABLE_PATH = `${ABOUT_PATH}/host-a-table`;
 
 /** "Names, privacy and copyright", a route of the host like the one above. Only a build that keeps old fan sites has it (see `keepsFanArchive`). */
-export const RIGHTS_PATH = "/about/rights";
+export const RIGHTS_PATH = `${ABOUT_PATH}/rights`;
 
 /** The form for someone whose name, words or pictures are in the archive. It is public, and says so. */
 export const RIGHTS_REQUEST_URL = `${REPO_URL}/issues/new?template=rights.yml`;
 
 /** The full written steps for running a table server, kept in the repository. */
-export const HOSTING_DOC_URL = `${REPO_URL}/blob/main/docs/host-your-own-table.md`;
+export const HOSTING_DOC_URL = `${APP_REPO_URL}/blob/main/docs/host-your-own-table.md`;
 
 /** How the app and the table server are published on FreeBuff Sites. */
-export const FREEBUFF_DOC_URL = `${REPO_URL}/blob/main/deploy/sites/README.md`;
+export const FREEBUFF_DOC_URL = `${APP_REPO_URL}/blob/main/deploy/sites/README.md`;
 
 /** The table server's source: one file, a Cloudflare Worker. */
-export const SERVER_SOURCE_URL = `${REPO_URL}/blob/main/deploy/sites/worker.js`;
+export const SERVER_SOURCE_URL = `${APP_REPO_URL}/blob/main/deploy/sites/worker.js`;
 
 export type CommunityLinkId = "bug" | "enhancement" | "comment" | "host";
 

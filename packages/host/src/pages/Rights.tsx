@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ExternalLink, RIGHTS_REQUEST_URL, TABLE_TTL_MS } from "@salvage-rights/shared";
+import { ABOUT_PATH, ExternalLink, RIGHTS_REQUEST_URL, TABLE_TTL_MS } from "@salvage-rights/shared";
 
 /**
  * "Names, privacy and copyright": what we keep from old fan sites, what their people can ask us to change, and, in plain words, what
@@ -44,7 +44,7 @@ export function Rights() {
   return (
     <div className="sr-page sr-host">
       <p>
-        <Link className="sr-action" to="/about">
+        <Link className="sr-action" to={ABOUT_PATH}>
           Back to About
         </Link>
       </p>

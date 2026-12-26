@@ -5,7 +5,7 @@ import { clippedSelects, DEV, expect, expectPage, openTab, test } from "./fixtur
 const HOME = `${DEV}/battletech/classic/home?type=infantry`;
 
 async function chooseTheme(page: Page, theme: "Light" | "Dark") {
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("radio", { name: theme }).check();
   await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
 }

@@ -74,7 +74,7 @@ describe("the major-change rule", () => {
       "tests/setup.ts",
       "tests/setup-user-event.ts",
       "scripts/test-lock.sh",
-      ".github/workflows/pages.yml",
+      ".github/workflows/check.yml",
       "editions/edition.free.json",
       "packages/host/vite/csp-plugin.ts",
       "packages/host/e2e/fixtures.ts",

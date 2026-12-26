@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router";
-import type { FamilyManifest, ModuleDescription } from "@salvage-rights/shared";
+import type { FamilyManifest } from "@salvage-rights/shared";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { DigestBar } from "./components/DigestBar";
 import { Footer } from "./components/Footer";
@@ -22,11 +22,9 @@ function focusHeading(container: HTMLElement | null) {
 interface AppProps {
   families: FamilyManifest[];
   editionId: string;
-  /** The games that are apps of their own, beside this one. */
-  modules?: ModuleDescription[];
 }
 
-function Frame({ families, editionId, modules }: AppProps) {
+function Frame({ families, editionId }: AppProps) {
   const { settings } = useSettings();
   const { pathname, key } = useLocation();
   const how = useNavigationType();
@@ -83,7 +81,7 @@ function Frame({ families, editionId, modules }: AppProps) {
       <PwaBar />
       <DigestBar />
       <main ref={main} id="sr-content" className="sr-content">
-        <AppRoutes families={families} editionId={editionId} modules={modules} />
+        <AppRoutes families={families} editionId={editionId} />
       </main>
       <Footer families={families} />
     </div>
@@ -91,11 +89,11 @@ function Frame({ families, editionId, modules }: AppProps) {
 }
 
 /** The app frame. The caller supplies the router, so tests can use a memory router. */
-export function App({ families, editionId, modules }: AppProps) {
+export function App({ families, editionId }: AppProps) {
   return (
     <AppErrorBoundary>
       <SettingsProvider>
-        <Frame families={families} editionId={editionId} modules={modules} />
+        <Frame families={families} editionId={editionId} />
       </SettingsProvider>
     </AppErrorBoundary>
   );

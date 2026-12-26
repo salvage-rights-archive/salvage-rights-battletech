@@ -1,12 +1,12 @@
 import "fake-indexeddb/auto";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { useEffect } from "react";
+import { MemoryRouter } from "react-router";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_SETTINGS, loadSettings, openStore, saveSettings } from "@salvage-rights/shared";
 import type { FamilyManifest, Settings } from "@salvage-rights/shared";
-import { SettingsProvider, useSettings } from "../settings-context";
+import { SettingsProvider } from "../settings-context";
 import { fixtureFamily, fixtureGame } from "../test-fixtures";
 import { SettingsPage } from "./Settings";
 
@@ -25,9 +25,11 @@ async function renderSettings(families: FamilyManifest[], settings: Partial<Sett
   const store = await openStore("host");
   await saveSettings(store, { ...DEFAULT_SETTINGS, ...settings });
   render(
-    <SettingsProvider>
-      <SettingsPage families={families} />
-    </SettingsProvider>,
+    <MemoryRouter>
+      <SettingsProvider>
+        <SettingsPage families={families} />
+      </SettingsProvider>
+    </MemoryRouter>,
   );
   await screen.findByRole("group", { name: "Theme" });
 }
@@ -67,47 +69,24 @@ describe("settings page", () => {
     });
   });
 
-  it("lists a checkbox per family with a ready game, and per ready game when a family has several", async () => {
-    const waiting = fixtureFamily("waiting", { games: [fixtureGame("main", "Main", { ready: false })] });
-    await renderSettings([alpha, beta, waiting], { hiddenFamilies: ["alpha"], hiddenGames: ["alpha/two"] });
-    const games = screen.getByRole("group", { name: "Show these games" });
-    expect(within(games).getAllByRole("checkbox").map((box) => box.parentElement?.textContent)).toEqual([
-      "Show Family alpha",
-      "Alpha One",
-      "Alpha Two",
-      "Show Family beta",
-    ]);
-    // Games of a hidden family are unticked and disabled, and their stored state is kept.
-    for (const name of ["Alpha One", "Alpha Two"]) {
-      const box = within(games).getByRole("checkbox", { name }) as HTMLInputElement;
-      expect(box.disabled).toBe(true);
-      expect(box.checked).toBe(false);
-    }
-    expect((await storedSettings()).hiddenGames).toEqual(["alpha/two"]);
+  it("lists a checkbox for each ready game of a family with several, and none for the family", async () => {
+    await renderSettings([alpha, beta], { hiddenFamilies: ["alpha"], hiddenGames: ["alpha/two"] });
+    const games = within(screen.getByRole("group", { name: "Show these Family alpha games" })).getAllByRole("checkbox") as HTMLInputElement[];
+    expect(games.map((box) => [box.parentElement?.textContent, box.checked])).toEqual([["Alpha One", true], ["Alpha Two", false]]);
+    expect(screen.queryByRole("group", { name: "Show these Family beta games" })).toBeNull();
   });
 
-  it("hides and shows families and games, leaving ids it does not know alone", async () => {
-    await renderSettings([alpha, beta], { hiddenFamilies: ["gone"], hiddenGames: ["gone/game"] });
-    const games = screen.getByRole("group", { name: "Show these games" });
-    await userEvent.click(within(games).getByRole("checkbox", { name: "Show Family beta" }));
-    await userEvent.click(within(games).getByRole("checkbox", { name: "Alpha Two" }));
+  it("hides and shows games, leaving what it does not know alone", async () => {
+    await renderSettings([alpha], { hiddenFamilies: ["gone"], hiddenGames: ["gone/game"] });
+    const box = screen.getByRole("checkbox", { name: "Alpha Two" });
+    await userEvent.click(box);
     await waitFor(async () => {
-      expect(await storedSettings()).toMatchObject({
-        hiddenFamilies: ["gone", "beta"],
-        hiddenGames: ["gone/game", "alpha/two"],
-      });
+      expect(await storedSettings()).toMatchObject({ hiddenFamilies: ["gone"], hiddenGames: ["gone/game", "alpha/two"] });
     });
-    await userEvent.click(within(games).getByRole("checkbox", { name: "Show Family beta" }));
-    await userEvent.click(within(games).getByRole("checkbox", { name: "Alpha Two" }));
+    await userEvent.click(box);
     await waitFor(async () => {
       expect(await storedSettings()).toMatchObject({ hiddenFamilies: ["gone"], hiddenGames: ["gone/game"] });
     });
-  });
-
-  it("replaces the choices with a line when no family has a ready game", async () => {
-    await renderSettings([fixtureFamily("waiting", { games: [fixtureGame("main", "Main", { ready: false })] })]);
-    expect(screen.getByText("There are no games to choose from yet.")).toBeTruthy();
-    expect(screen.queryByRole("group", { name: "Show these games" })).toBeNull();
   });
 
   it("says so when the browser is not letting us save", async () => {
@@ -127,65 +106,9 @@ describe("settings page", () => {
     expect((screen.getByRole("radio", { name: "Light" }) as HTMLInputElement).checked).toBe(true);
   });
 
-  it("explains that hiding deletes nothing", async () => {
-    await renderSettings([beta]);
-    expect(screen.getByText("Hiding a game hides its tile and its menus. Nothing you built is deleted.")).toBeTruthy();
-  });
-
-  it("imports only the settings of a host file and shows them", async () => {
-    await renderSettings([alpha, beta]);
-    const file = {
-      app: "salvage-rights",
-      version: 1,
-      namespace: "host",
-      exportedAt: "",
-      entries: { settings: { theme: "dark", hiddenFamilies: ["beta"], hiddenGames: [] }, other: 1 },
-    };
-    await userEvent.upload(
-      screen.getByLabelText("Import settings"),
-      new File([JSON.stringify(file)], "settings.json", { type: "application/json" }),
-    );
-    expect((await screen.findByRole("status", { name: "Import result" })).textContent).toBe("Settings imported.");
-    expect((screen.getByRole("radio", { name: "Dark" }) as HTMLInputElement).checked).toBe(true);
-    expect((screen.getByRole("checkbox", { name: "Show Family beta" }) as HTMLInputElement).checked).toBe(false);
-    await waitFor(async () => {
-      expect(await storedSettings()).toMatchObject({ theme: "dark", hiddenFamilies: ["beta"] });
-    });
-  });
-
-  it("exports stored settings that were never touched in this session, even when asked at once", async () => {
-    await saveSettings(await openStore("host"), { ...DEFAULT_SETTINGS, theme: "dark" });
-    let exported: unknown;
-    function Probe() {
-      const { exportSettings } = useSettings();
-      useEffect(() => {
-        // Asked on the first render, before the stored settings have been read.
-        void exportSettings().then((file) => {
-          exported ??= file; // only the first answer counts
-        });
-      }, [exportSettings]);
-      return null;
-    }
-    render(
-      <SettingsProvider>
-        <Probe />
-      </SettingsProvider>,
-    );
-    await waitFor(() => {
-      expect(exported).toMatchObject({ namespace: "host", entries: { settings: { theme: "dark" } } });
-    });
-  });
-
-  it("refuses a file for another namespace and changes nothing", async () => {
-    await renderSettings([beta], { theme: "light" });
-    const other = { app: "salvage-rights", version: 1, namespace: "elsewhere", exportedAt: "", entries: {} };
-    await userEvent.upload(
-      screen.getByLabelText("Import settings"),
-      new File([JSON.stringify(other)], "other.json", { type: "application/json" }),
-    );
-    expect((await screen.findByRole("alert")).textContent).toContain("different namespace");
-    expect(screen.getByRole("status", { name: "Import result" }).textContent).toBe("");
-    expect((screen.getByRole("radio", { name: "Light" }) as HTMLInputElement).checked).toBe(true);
-    expect(await storedSettings()).toMatchObject({ theme: "light" });
+  it("explains that hiding deletes nothing, and says where backups are", async () => {
+    await renderSettings([alpha]);
+    expect(screen.getByText("Hiding a game takes it off the front page. Nothing you built is deleted.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Salvage Rights settings" }).getAttribute("href")).toBe("/settings");
   });
 });

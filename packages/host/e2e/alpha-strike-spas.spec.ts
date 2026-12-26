@@ -7,7 +7,7 @@ const ALPHA = "/battletech/alpha-strike";
 test("pilot abilities change the Target Number in the calculator and show in the table, in both themes without axe violations", async ({ page }) => {
   test.setTimeout(120_000);
   for (const theme of ["Light", "Dark"] as const) {
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await page.goto(`${DEV}${ALPHA}/aids`);
     await openTab(page, "Pilot abilities");

@@ -11,7 +11,7 @@ const show = (family: FamilyManifest, at: string) =>
   render(
     <MemoryRouter initialEntries={[at]}>
       <Routes>
-        <Route path="/:family/*" element={<FamilyRoutePage families={[family]} />} />
+        <Route path="/alpha/*" element={<FamilyRoutePage family={family} />} />
       </Routes>
     </MemoryRouter>,
   );

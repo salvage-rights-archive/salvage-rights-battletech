@@ -243,7 +243,7 @@ test("the campaign pages at 320 px, in both themes, without axe violations", asy
   await page.emulateMedia({ media: "screen" });
   const printUrl = page.url();
 
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("radio", { name: "Dark" }).check();
   await page.goto(url);
   for (const name of ["Overview", "Roster", "Named Pilots"]) {

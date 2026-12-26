@@ -1,12 +1,13 @@
 import { Component, Suspense, createElement, lazy } from "react";
 import type { ComponentType, ErrorInfo, ReactNode } from "react";
 import { Link, useLocation, useParams } from "react-router";
+import { HOME_PATH } from "@salvage-rights/shared";
 import type { FamilyManifest, FamilyRoute } from "@salvage-rights/shared";
 import { NotFound } from "./NotFound";
 
 const lazyPages = new WeakMap<FamilyRoute, ComponentType>();
 
-const RELOADED_KEY = "sr-reloaded-for-update";
+const RELOADED_KEY = "sr-battletech-reloaded-for-update";
 
 /**
  * Loads a page's code. A page's file is fetched when the page is first opened, and its name changes with every
@@ -51,7 +52,7 @@ function pageOf(route: FamilyRoute): ComponentType {
   return page;
 }
 
-/** Finds the route for `<family>/<rest>`: a family-wide route, or `<game>/<path>` of a ready game. */
+/** Finds the route for `rest`, the address after the family: a family-wide route, or `<game>/<path>` of a ready game. */
 function findRoute(family: FamilyManifest, rest: string): FamilyRoute | undefined {
   const familyRoute = family.routes.find((route) => route.path === rest);
   if (familyRoute) return familyRoute;
@@ -94,19 +95,20 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, BoundaryState
           >
             Reload
           </button>{" "}
-          <Link className="sr-action" to="/">Back to the landing page</Link>
+          <Link className="sr-action" to={HOME_PATH}>
+            Back to the BattleTech front page
+          </Link>
         </p>
       </div>
     );
   }
 }
 
-export function FamilyRoutePage({ families }: { families: FamilyManifest[] }) {
-  const { family: familyId, "*": rest = "" } = useParams();
+export function FamilyRoutePage({ family }: { family: FamilyManifest }) {
+  const { "*": rest = "" } = useParams();
   const { pathname } = useLocation();
-  const family = families.find((candidate) => candidate.id === familyId);
-  const route = family ? findRoute(family, rest) : undefined;
-  if (!family || !route) return <NotFound />;
+  const route = findRoute(family, rest);
+  if (!route) return <NotFound />;
   const page = (
     <PageErrorBoundary key={pathname}>
       <Suspense fallback={<p role="status" className="sr-page">Loading…</p>}>{createElement(pageOf(route))}</Suspense>

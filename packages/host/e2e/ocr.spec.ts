@@ -1,13 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { DEV, FREE, LAZY_PAGE_MS, expect, expectPage, test } from "./fixtures";
+import { DEV, FREE, addApp, expect, expectPage, test } from "./fixtures";
 
 // The card reader runs in Chromium here; the worker and offline cache are checked in that browser only.
 test.beforeEach(({ browserName }) => {
   test.skip(browserName !== "chromium", "the card reader is checked in Chromium");
 });
 
-const PAGE = `${DEV}/example/scan-test`;
+const PAGE = `${DEV}/battletech/example/scan-test`;
 
 function watchReaderFiles(page: Page): string[] {
   const seen: string[] = [];
@@ -49,7 +49,7 @@ test("the reader read page passes the axe scan in both themes", async ({ page })
   await page.goto(PAGE);
   await readTestCard(page);
   for (const theme of ["Dark", "Light"]) {
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await page.goto(PAGE);
     await expectPage(page.getByRole("button", { name: "Keep the card reader on this device" })).toBeVisible();
@@ -62,8 +62,7 @@ test("the reader read page passes the axe scan in both themes", async ({ page })
 });
 
 test("a kept card reader works with no connection", async ({ page, context }) => {
-  await page.goto(`${DEV}/`);
-  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null), { timeout: LAZY_PAGE_MS }).toBe(true);
+  await addApp(page, DEV);
   await page.goto(PAGE);
   await page.getByRole("button", { name: "Keep the card reader on this device" }).click();
   await expect(page.getByRole("button", { name: "Card reader kept on this device" })).toBeVisible({ timeout: 90_000 });
@@ -76,5 +75,5 @@ test("a kept card reader works with no connection", async ({ page, context }) =>
 });
 
 test("the free edition has no card reader files", async ({ request }) => {
-  expect((await request.get(`${FREE}/ocr.json`)).status()).toBe(404);
+  expect((await request.get(`${FREE}/battletech/ocr.json`)).status()).toBe(404);
 });

@@ -1,3 +1,4 @@
+export * from "./app-path";
 export * from "./family";
 export * from "./module";
 export * from "./image-credits";

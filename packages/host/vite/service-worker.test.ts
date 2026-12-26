@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { CACHE_PREFIX, cacheVersion, gameCachePrefix, manifestJson, precacheFiles, serviceWorkerSource } from "./pwa-plugin";
+import { OCR_CACHE_PREFIX } from "./ocr-plugin";
+import { APP_CACHE_PREFIX, CACHE_PREFIX, cacheVersion, precacheFiles, serviceWorkerSource } from "./service-worker";
 
 describe("precacheFiles", () => {
-  it("keeps the app's files, in order with forward slashes, and leaves out the worker, maps and the 404 page", () => {
+  it("keeps the app's files, in order with forward slashes, and leaves out the worker, maps and the description", () => {
     const files = precacheFiles([
       "sw.js",
-      "404.html",
+      "module.json",
       "index.html",
       "assets\\app-1.js",
       "assets/app-1.js.map",
@@ -13,10 +14,6 @@ describe("precacheFiles", () => {
       "icon-512.png",
     ]);
     expect(files).toEqual(["assets/app-1.js", "assets/font.woff2", "icon-512.png", "index.html"]);
-  });
-
-  it("leaves out the games in folders of their own, and only those", () => {
-    expect(precacheFiles(["index.html", "mek/index.html", "mek/assets/a.js", "mek.png", "mek-two/index.html"], ["mek"])).toEqual(["index.html", "mek-two/index.html", "mek.png"]);
   });
 });
 
@@ -39,41 +36,19 @@ describe("serviceWorkerSource", () => {
       "/salvage-rights/assets/x.js",
     ]);
     expect(() => new Function(source)).not.toThrow();
-    expect(source).toContain('"sr-shell-abc123"');
+    expect(source).toContain('"sr-app:battletech:shell-abc123"');
     expect(source).toContain('"/salvage-rights/assets/x.js"');
     // mordel.net is another origin and is never answered by the worker.
     expect(source).toContain("url.origin !== self.location.origin");
   });
 });
 
-describe("two apps on one site", () => {
-  it("no app's cache prefix covers another's", () => {
-    const prefixes = [CACHE_PREFIX, gameCachePrefix("mek"), gameCachePrefix("mek-two")];
-    for (const a of prefixes) for (const b of prefixes) expect(`${b}abc123`.startsWith(a)).toBe(a === b);
-  });
-
-  it("the wrapper's worker leaves a game's addresses alone, and answers its own", () => {
-    type FetchEvent = { request: { method: string; url: string; mode: string }; respondWith: (answer: Promise<Response>) => void };
-    const listeners = new Map<string, (event: FetchEvent) => void>();
-    const worker = {
-      addEventListener: (type: string, listener: (event: FetchEvent) => void) => listeners.set(type, listener),
-      location: { origin: "https://example.test" },
-    };
-    const caches = { open: () => Promise.resolve({ match: () => Promise.resolve(new Response("shell")) }) };
-    const build = new Function("self", "caches", "fetch", "Response", serviceWorkerSource("abc123", "/salvage-rights/", [], { games: ["mek"] }));
-    build(worker, caches, () => Promise.reject(new Error("no network")), Response);
-    const answers = (path: string) => {
-      let answered = false;
-      listeners.get("fetch")?.({
-        request: { method: "GET", url: `https://example.test${path}`, mode: "navigate" },
-        respondWith: () => {
-          answered = true;
-        },
-      });
-      return answered;
-    };
-    for (const path of ["/salvage-rights/mek", "/salvage-rights/mek/", "/salvage-rights/mek/a/deep/link?x=1"]) expect(answers(path), path).toBe(false);
-    for (const path of ["/salvage-rights/", "/salvage-rights/battletech/home", "/salvage-rights/mek-two/"]) expect(answers(path), path).toBe(true);
+describe("beside the other apps of the site", () => {
+  it("every cache name starts as the contract asks, and an update of the app's files cannot delete the card reader's", () => {
+    for (const prefix of [CACHE_PREFIX, OCR_CACHE_PREFIX]) expect(prefix.startsWith(APP_CACHE_PREFIX)).toBe(true);
+    expect(`${OCR_CACHE_PREFIX}abc`.startsWith(CACHE_PREFIX)).toBe(false);
+    // Salvage Rights places no game whose worker names its own caches.
+    expect(serviceWorkerSource("abc123", "/salvage-rights/battletech/", [])).not.toContain("sr-shell-");
   });
 });
 
@@ -103,24 +78,5 @@ describe("the worker's fetch handler", () => {
     });
     expect(answer).toBeDefined();
     expect((await answer)?.type).toBe("error");
-  });
-});
-
-describe("manifestJson", () => {
-  it("puts the start page, scope and icons under the base path and has a maskable icon", () => {
-    const manifest = JSON.parse(
-      manifestJson({
-        name: "Salvage Rights",
-        shortName: "Salvage Rights",
-        base: "/salvage-rights/",
-        themeColor: "#171a19",
-        backgroundColor: "#1c1f1e",
-      }),
-    ) as { start_url: string; scope: string; display: string; icons: { src: string; purpose: string }[] };
-    expect(manifest.start_url).toBe("/salvage-rights/");
-    expect(manifest.scope).toBe("/salvage-rights/");
-    expect(manifest.display).toBe("standalone");
-    expect(manifest.icons.every((icon) => icon.src.startsWith("/salvage-rights/"))).toBe(true);
-    expect(manifest.icons.map((icon) => icon.purpose)).toContain("maskable");
   });
 });

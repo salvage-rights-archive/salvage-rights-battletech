@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { CommunityButtons, HOST_A_TABLE_PATH, RIGHTS_PATH, communityLinksFor, hasSharedTable, keepsFanArchive } from "@salvage-rights/shared";
+import { ABOUT_PATH, APP_REPO_URL, CommunityButtons, HOST_A_TABLE_PATH, RIGHTS_PATH, communityLinksFor, hasSharedTable, keepsFanArchive } from "@salvage-rights/shared";
 import type { FamilyManifest } from "@salvage-rights/shared";
 import { LinkedText } from "../components/LinkedText";
+import { APP_BASE } from "../address";
 import { resetAppCache, workerVersion } from "../pwa";
 
 const FONTS = [
@@ -20,7 +21,6 @@ const FONTS = [
   },
 ];
 
-const SOURCE_URL = "https://github.com/salvage-rights-archive/salvage-rights";
 /** The same name as NOTICES_FILE in vite/families-plugin.ts, which writes the file. */
 const NOTICES_FILE = "third-party-notices.txt";
 
@@ -44,12 +44,12 @@ function AppCache() {
     <section aria-labelledby="cache-heading">
       <h2 id="cache-heading">Offline copy</h2>
       <p>
-        This site keeps a copy of itself on your device so it opens without a connection.{" "}
-        {version === undefined ? "" : version === null ? "No offline copy is installed in this browser." : `Offline copy version: ${version}.`}
+        Once you add BattleTech, a copy of the app stays on your device and opens without a connection.{" "}
+        {version === undefined ? "" : version === null ? "There is no copy in this browser yet." : `Offline copy version: ${version}.`}
       </p>
       <p>
-        If the app looks broken or stuck on an old version, reset it. This removes only the saved copy of the app and
-        reloads the page. Your saved 'Mechs and settings are kept.
+        If the app looks broken or stuck on an old version, reset it. This removes the saved copy of BattleTech and downloads it
+        again. Your saved 'Mechs and settings are kept, and so are your other games.
       </p>
       <p>
         <button
@@ -70,7 +70,7 @@ export function About({ families, editionId }: { families: FamilyManifest[]; edi
   const gplFamilies = families.filter((family) => family.credits.license.startsWith("GPL"));
   return (
     <div className="sr-page">
-      <h1>About Salvage Rights</h1>
+      <h1>About BattleTech at Salvage Rights</h1>
       <p>
         Salvage Rights is a fan project, not affiliated with or endorsed by the owners of the games it covers.
       </p>
@@ -131,7 +131,7 @@ export function About({ families, editionId }: { families: FamilyManifest[]; edi
         <h2 id="images-heading">Images</h2>
         <p>
           Some of the pictures in this app were generated with image tools.{" "}
-          <Link to="/about/images">See each image, the tool it was made with and its prompt</Link>.
+          <Link to={`${ABOUT_PATH}/images`}>See each image, the tool it was made with and its prompt</Link>.
         </p>
       </section>
 
@@ -147,7 +147,7 @@ export function About({ families, editionId }: { families: FamilyManifest[]; edi
       <section aria-labelledby="source-heading">
         <h2 id="source-heading">Source code and licenses</h2>
         <p>
-          The complete source code of this site is public: <a href={SOURCE_URL}>{SOURCE_URL}</a>. Each part carries its
+          The complete source code of this app is public: <a href={APP_REPO_URL}>{APP_REPO_URL}</a>. Each part carries its
           own license there.
         </p>
         {gplFamilies.length > 0 && (
@@ -159,7 +159,7 @@ export function About({ families, editionId }: { families: FamilyManifest[]; edi
         )}
         <p>
           {/* Written by the build (see the families plugin); the dev server has no such file. */}
-          <a href={`${import.meta.env.BASE_URL}${NOTICES_FILE}`}>Third-party notices</a>: the software and fonts made
+          <a href={`${APP_BASE}${NOTICES_FILE}`}>Third-party notices</a>: the software and fonts made
           by others that this build contains, with their licenses.
         </p>
       </section>

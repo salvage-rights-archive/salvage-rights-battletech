@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { Plugin } from "vite";
 
 /** Every cache the card reader makes starts with this. The service worker serves the reader's files from it. */
-export const OCR_CACHE_PREFIX = "sr-ocr-";
+export const OCR_CACHE_PREFIX = "sr-app:battletech:ocr-";
 /** The reader's files are served under `<base>ocr/<hash>/`; the hash changes whenever any file does. */
 export const OCR_DIR = "ocr";
 export const OCR_MANIFEST_FILE = "ocr.json";

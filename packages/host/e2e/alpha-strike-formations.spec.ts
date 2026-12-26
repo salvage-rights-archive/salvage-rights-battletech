@@ -5,7 +5,7 @@ import { DEV, expect, expectPage, putAsCompositionForce, putAsFormationForce, te
 const FORCE = `${DEV}/battletech/alpha-strike/force?id=formation-force`;
 
 async function chooseTheme(page: Page, theme: "Light" | "Dark") {
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("radio", { name: theme }).check();
   await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
 }

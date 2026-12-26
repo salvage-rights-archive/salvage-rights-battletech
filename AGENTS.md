@@ -1,10 +1,11 @@
-# Salvage Rights: rules for every AI
+# Salvage Rights BattleTech: rules for every AI
 
 Claude, Freebuff, Copilot and any other agent follow this file. `CLAUDE.md` only imports it, so change rules here and
 nowhere else. When the owner makes a new standing rule, add it here in the same turn (or in the private rules file, if it is
 not for the public), because the other agents cannot read your own memory.
 
-This repository is public. It holds the Salvage Rights app: a wrapper and one package for each game family.
+This repository holds the BattleTech app. It is one of the game apps on the Salvage Rights site; the main repository, `salvage-rights`, holds the app
+around them. Read `docs/game-app.md` before you touch offline files, addresses, storage names or `module.json`. Write everything here as public text.
 
 ## Before you start
 
@@ -22,7 +23,7 @@ This repository is public. It holds the Salvage Rights app: a wrapper and one pa
 
 ## Working with the owner
 
-- Ship finished work without asking for each batch: commit, push and let it deploy once its checks pass (skill `ship`).
+- Ship finished work without asking for each batch: commit and push once its checks pass, then release it (skill `ship`).
 - No sub-agents unless the owner asks for them.
 - Never suggest contacting GitHub Support, for anything.
 - Use they/them for anyone whose pronouns are not stated.
@@ -42,11 +43,11 @@ Stage files by name, never with `git add -A`.
 
 ## Where the work goes
 
-- **Both hosts, same turn.** GitHub `main` (`git push origin HEAD:main`) and the GitLab mirror's `public-main`
-  (`git push gitlab HEAD:public-main`). Do not push to `main` on GitLab.
-- **GitHub Pages** deploys by itself after a push to `main`. Watch the run and check the live page.
-- **FreeBuff Sites** is the second site and the only one that runs the shared-table server. Deploying it is the owner's step:
-  do it only when they ask (`deploy/sites/README.md`), and remind them when it is behind.
+- GitHub `main` (`git push origin HEAD:main`), and the GitLab mirror if the clone has one.
+- A push publishes nothing. A release does, once the main repository's `site.config.json` names it (`README.md`, "Releases"). The main
+  repository's push to `main` deploys GitHub Pages.
+- **FreeBuff Sites** is the second site and the only one that runs the shared-table server, which is in this repository. Deploying it is the
+  owner's step: do it only when they ask (`deploy/sites/README.md`), and remind them when it is behind.
 - Say in the final message which hosts and sites got the work, and which did not.
 
 ## Heavy commands: one at a time on this machine
@@ -77,7 +78,7 @@ something major might have broken everything else. Every command below already t
   edition. It measures from `BASE_REF` (a sha or ref; CI passes the push's `before`), else from the merge-base with
   `origin/main`. It runs the whole unit suite instead when `package.json`, the lockfile, a `tsconfig`, a vite, vitest
   or playwright config or the test setup changed, when more than 150 files changed, and when there is no base.
-  A push to `main` runs it in `.github/workflows/pages.yml` before the deploy.
+  A push to `main` runs it in `.github/workflows/check.yml`.
 - **Browser specs (Playwright) are not run per commit or push.** They run once a day in `.github/workflows/nightly.yml`
   (the whole unit suite, then each app's specs on Chromium: `free`; skipped when `main` has no
   commit in 24 hours; a failure opens or updates one issue labelled `bug`). To run them yourself: `npm run e2e:changed`
@@ -169,16 +170,15 @@ something major might have broken everything else. Every command below already t
 
 ## Each game is its own app (25 December 2026)
 
-- Every game family will be split out into an app of its own, and the apps sit together under the wrapper.
-- `docs/game-apps.md` is what such an app must have and what it must leave alone. Read it before you touch offline files, `404.html`,
-  storage names or backups.
-- Ten Thousand Fleets is not in this repository and shares no code with it. Do not copy or import any of it here.
+- BattleTech shares the site with other games and no code with them. Never copy code between this repository and another game's.
+- Ten Thousand Fleets is private. Nothing of it belongs here.
+- Raise `version` in `packages/family-battletech/package.json` for each release. A released version is never packed again.
 
 ## License guardrails
 
-- The repository wrapper is Apache-2.0; each component keeps its own licence. `family-battletech` is
+- The app frame (`packages/host`, `packages/shared`) is Apache-2.0; each component keeps its own licence. `family-battletech` is
   GPL-3.0-or-later.
 - Third-party CC/GPL material keeps its own licence and must be recorded in `THIRD_PARTY.md`.
 - Code is copyright of the Salvage Rights Archive Team. Notices name no private person.
 - Microsoft's Game Content Usage Rules bind the BattleTech family only: free, no sale or paid access, with the required notice.
-  Keep them out of the wrapper and the other games.
+  Keep them out of the app frame.

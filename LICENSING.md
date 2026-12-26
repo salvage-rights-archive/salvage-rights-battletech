@@ -1,6 +1,6 @@
 # Licensing map
 
-Salvage Rights is a wrapper repository with separately licensed components. The wrapper is Apache-2.0;
+This is the BattleTech app of Salvage Rights, with separately licensed components. The repository wrapper is Apache-2.0;
 each package, game, ruleset, and content collection keeps its own license. This file is the map. It is a
 project policy, not legal advice.
 
@@ -43,7 +43,8 @@ Rules ask for.
 
 A build must not mix licenses in a way that removes a component's protections.
 
-- The public `free` edition carries the GPL BattleTech family.
+- The public `free` edition carries the GPL BattleTech family, so the app as a whole is under the GPL. The other apps on the
+  site are separate programs in folders of their own, share no code with this one at run time and keep their own licenses.
 - The `dev` edition adds the example family, for development only; it is not published.
 
 If a new component is added, put its license in its own `package.json` and `LICENSE`, and add it to the

@@ -5,20 +5,22 @@ Preview: https://salvage-rights-08xnrt-preview.freebuff.site
 
 ## The build
 
-FreeBuff Sites serves the site from the root, not from `/salvage-rights/`, so the build must be made with
-`SITE_BASE=/`. GitHub Pages keeps the subfolder from `site.config.json`.
+FreeBuff Sites serves the whole site: Salvage Rights at the root, and each game in its folder. This repository deploys it, because the table server is
+here. Sites has no `/salvage-rights/` folder, so the builds are made with `SITE_BASE=/`. With `salvage-rights` cloned beside this repository:
 
 ```
-SITE_BASE=/ npm run build:free
-rm -f dist/free/.nojekyll          # a hidden file; Sites refuses to upload it
+npm run build:free                                            # writes the server's rules (table-rules.js)
+(cd ../salvage-rights && npm run games -- root && SITE_BASE=/ npm run build)
+rm -rf dist/site && cp -r ../salvage-rights/dist/site dist/site
+rm -f dist/site/.nojekyll                                     # a hidden file; Sites refuses to upload it
 ```
 
-In Git Bash on Windows, add `MSYS2_ENV_CONV_EXCL=SITE_BASE` to that line. Without it, Git Bash turns
-`SITE_BASE=/` into the Git install path, and the built page asks for its scripts at `/Users/...`. Check
-that `dist/free/index.html` starts its script with `/assets/` before you deploy.
+In Git Bash on Windows, add `MSYS2_ENV_CONV_EXCL=SITE_BASE` to the second line. Without it, Git Bash turns `SITE_BASE=/` into the Git install
+path. Check that `dist/site/index.html` starts its script with `/assets/`, and `dist/site/battletech/index.html` with `/battletech/assets/`,
+before you deploy.
 
-Then deploy `deploy/sites/manifest.json` (the Worker is `deploy/sites/worker.js`; it answers a deep link with
-the app shell). Do not put the realtime helper in `freebuff-realtime/` in this manifest: it is for local tests only.
+Then deploy `deploy/sites/manifest.json` (the Worker is `deploy/sites/worker.js`; it answers a deep link with the front page of the app it belongs
+to). Do not put the realtime helper in `freebuff-realtime/` in this manifest: it is for local tests only.
 
 ## The shared tables
 

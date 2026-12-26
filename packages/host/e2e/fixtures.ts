@@ -244,10 +244,9 @@ export async function showDesign(page: Page, words: string): Promise<void> {
   await expect(add).toBeVisible();
 }
 
-/** From the landing page: opens Classic BattleTech, saves the key, imports the made-up unit and waits for the editor. */
+/** From the front page: opens Classic BattleTech, saves the key, imports the made-up unit and waits for the editor. */
 export async function importMech(page: Page, base: string): Promise<void> {
-  await page.goto(`${base}/`);
-  await page.locator("a[data-testid='family-tile']").first().click();
+  await page.goto(`${base}/battletech/`);
   await page.getByRole("link", { name: /^Classic BattleTech/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Classic BattleTech");
   await openTab(page, "Import");
@@ -564,4 +563,11 @@ export async function clippedSelects(page: Page): Promise<string[]> {
       return need > select.clientWidth ? [`${select.id}: "${text}" needs ${String(Math.round(need))}, has ${String(select.clientWidth)}`] : [];
     });
   });
+}
+
+/** Adds the app to this device as a player does, from the strip under the header, and waits until all of it is there. */
+export async function addApp(page: Page, base: string, path = "/battletech/home"): Promise<void> {
+  await page.goto(`${base}${path}`);
+  await page.getByRole("button", { name: "Add BattleTech" }).first().click();
+  await expectPage(page.getByText("Offline ready: BattleTech is saved on this device")).toBeVisible();
 }

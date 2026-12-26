@@ -33,7 +33,7 @@ describe("Names, privacy and copyright", () => {
   });
 
   it("is linked from About and from the footer", async () => {
-    renderAt("/about", [keeper]);
+    renderAt("/battletech/about", [keeper]);
     const links = await screen.findAllByRole("link", { name: "Names, privacy and copyright" });
     expect(links.map((link) => link.getAttribute("href"))).toEqual([RIGHTS_PATH, RIGHTS_PATH]);
   });

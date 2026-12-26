@@ -61,7 +61,6 @@ export const MAJOR_AREAS = [
     area: "host core (shell, router, app entry)",
     patterns: [
       /^packages\/host\/index\.html$/,
-      /^packages\/host\/public\/404\.html$/,
       /^packages\/host\/src\/[^/]+\.(ts|tsx)$/, // main, App, routes, startup, settings, pwa: the files directly in src
       /^packages\/host\/src\/pages\/FamilyRoutePage\.tsx$/,
       /^packages\/host\/src\/components\/(Header|Footer|AppErrorBoundary)\.tsx$/,
@@ -115,7 +114,7 @@ export const E2E_MAP = [
   ["*/e2e/*.spec.ts", null], // the spec itself, named by the path
   ["packages/host/vite/ocr-plugin*|*/scan/*|*/ocr*|*/Ocr*", "ocr"],
   ["packages/shared/src/pages/*|*/ui/fan-tro/*", "archaeology-tro digests page-heights"],
-  ["packages/host/*|packages/shared/*", "accessibility pwa game-apps page-heights"],
+  ["packages/host/*|packages/shared/*", "accessibility pwa page-heights"],
   ["*/lam*|*/Lam*", "classic-lam-modes"],
   ["*co-spas*|*PilotSpas*", "classic-pilot-spas"],
   ["*level-three*|*LevelThree*", "master-rules-level-three"],

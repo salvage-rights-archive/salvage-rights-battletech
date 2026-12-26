@@ -2,22 +2,21 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider, createBrowserRouter } from "react-router";
 import { App } from "./App";
+import { APP_BASE, SITE_BASE } from "./address";
 import { startPwa } from "./pwa";
 import { restoredPath } from "./restore-path";
 import { startupProblems } from "./startup";
 import "./styles/tokens.scss";
 import "./styles/shell.scss";
-import "./styles/landing.scss";
 import "./styles/pages.scss";
 import { editionId, families } from "virtual:families";
-import { modules } from "virtual:modules";
 
-// public/404.html leaves the address the visitor asked for here before sending them to the base path.
+// The 404.html at the root of the site leaves the address the visitor asked for here before sending them to this app.
 const REDIRECT_KEY = "sr-redirect";
 try {
   const stored = sessionStorage.getItem(REDIRECT_KEY);
   sessionStorage.removeItem(REDIRECT_KEY);
-  const wanted = restoredPath(stored, import.meta.env.BASE_URL);
+  const wanted = restoredPath(stored, APP_BASE);
   if (wanted !== null) history.replaceState(null, "", wanted);
 } catch {
   // Session storage is unavailable: the visitor lands on the start page.
@@ -43,8 +42,8 @@ if (problems.length > 0) {
   );
 } else {
   // A data router, so a page can ask to hold a navigation (the editor does, while it has unsaved changes).
-  const router = createBrowserRouter([{ path: "*", element: <App families={families} editionId={editionId} modules={modules} /> }], {
-    basename: import.meta.env.BASE_URL,
+  const router = createBrowserRouter([{ path: "*", element: <App families={families} editionId={editionId} /> }], {
+    basename: SITE_BASE,
   });
   createRoot(container).render(
     <StrictMode>
@@ -52,5 +51,5 @@ if (problems.length > 0) {
     </StrictMode>,
   );
   // The offline worker belongs to built sites only; the dev server runs without one.
-  if (import.meta.env.PROD) startPwa(import.meta.env.BASE_URL);
+  if (import.meta.env.PROD) startPwa();
 }

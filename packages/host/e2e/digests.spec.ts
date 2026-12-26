@@ -48,7 +48,7 @@ test("an armory is fetched when opened, kept on a yes, read without a connection
   await expect(page.getByText(/^Loading /)).toHaveCount(0);
   expect(fetched).toEqual([]);
 
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("link", { name: "See what is stored and free up space" }).click();
   const copy = page.getByRole("checkbox", { name: new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\(`) });
   await expect(copy).toBeChecked();

@@ -1,7 +1,7 @@
 name: Nightly checks
 
 # The slow checks, once a day instead of on every push: the full unit suite and the Playwright browser specs (Chromium)
-# for each app. A push to main runs only the quick check (pages.yml). The run is skipped when main has no commit in the
+# for each app. A push to main runs only the quick check (check.yml). The run is skipped when main has no commit in the
 # last 24 hours, unless started by hand with "force". A failure opens, or adds a comment to, one issue labelled bug.
 # See AGENTS.md, "Tests".
 on:

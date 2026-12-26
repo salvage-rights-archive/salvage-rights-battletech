@@ -5,6 +5,6 @@
     { "name": "worker.js", "type": "esm", "path": "worker.js" },
     { "name": "table-rules.js", "type": "esm", "path": "table-rules.js" }
   ],
-  "assetsDirectory": "../../dist/free",
+  "assetsDirectory": "../../dist/site",
   "spa": true
 }

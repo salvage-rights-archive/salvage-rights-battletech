@@ -1,5 +1,5 @@
 {
-  "name": "salvage-rights",
+  "name": "salvage-rights-battletech",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -14,6 +14,7 @@
     "build:dev": "bash scripts/test-lock.sh vite build packages/host --mode dev",
     "test:e2e": "bash scripts/test-lock.sh npm run build:dev && npm run build:free && playwright test -c packages/host/playwright.config.ts --project=chromium",
     "test:e2e:all": "bash scripts/test-lock.sh npm run build:dev && npm run build:free && playwright test -c packages/host/playwright.config.ts --project=chromium && playwright test -c packages/host/playwright.config.ts --project=firefox && playwright test -c packages/host/playwright.config.ts --project=webkit",
+    "release:pack": "bash scripts/test-lock.sh node scripts/pack-release.mjs",
     "typecheck": "node node_modules/typescript-7/bin/tsc -b",
     "lint": "eslint .",
     "test": "bash scripts/test-lock.sh node scripts/vitest.mjs run",

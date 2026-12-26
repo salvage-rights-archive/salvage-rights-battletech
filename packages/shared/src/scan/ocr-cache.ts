@@ -1,7 +1,7 @@
 import type { OcrPaths } from "./tesseract";
 
 /** Same value as OCR_CACHE_PREFIX in the host's vite/ocr-plugin.ts, which names the cache the worker reads from. */
-export const OCR_CACHE_PREFIX = "sr-ocr-";
+export const OCR_CACHE_PREFIX = "sr-app:battletech:ocr-";
 
 /** The build writes this beside the app (`ocr.json`): which reader files this build holds and where. */
 export interface OcrManifest {

@@ -86,8 +86,8 @@ describe("licence notices", () => {
       ["About credits notes", battletech.credits.notes.join(" ")],
       ["NOTICE", read("packages/family-battletech/NOTICE")],
       ["README", read("packages/family-battletech/README.md")],
-      ["wrapper NOTICE", read("NOTICE")],
-      ["wrapper README", read("README.md")],
+      ["repository NOTICE", read("NOTICE")],
+      ["repository README", read("README.md")],
       ["host CREDITS", read("packages/host/CREDITS.md")],
     ] as const) {
       const text = raw.replace(/\s+/g, " ");

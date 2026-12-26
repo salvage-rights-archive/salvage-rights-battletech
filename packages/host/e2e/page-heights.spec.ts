@@ -1,4 +1,4 @@
-import { DEV, expect, test } from "./fixtures";
+import { addApp, DEV, expect, test } from "./fixtures";
 
 // How long the pages are, in screens, on a phone and a laptop. A launcher page is held to one and a half screens and a list page to two. A page without
 // a limit is only reported, until its own layout is done (docs: the tile layout design of 2026-12-23).
@@ -31,10 +31,9 @@ const PAGES: Readonly<Record<string, number | typeof GAME | undefined>> = {
   [`${FAN}/creators/creator?id=pleiades`]: LIST,
   [`${FAN}/units/mordel`]: undefined,
   [`${FAN}/archaeology/solaris7`]: undefined,
-  "/": undefined,
-  "/about": undefined,
-  "/about/images": undefined,
-  "/settings": undefined,
+  "/battletech/about": undefined,
+  "/battletech/about/images": undefined,
+  "/battletech/settings": undefined,
   "/battletech/role-playing/gear": LAUNCHER,
   "/battletech/classic/home": GAME,
   "/battletech/classic/home?tab=new": undefined,
@@ -57,6 +56,8 @@ const PAGES: Readonly<Record<string, number | typeof GAME | undefined>> = {
 for (const [device, width, height] of [["phone", 390, 844], ["laptop", 1366, 768]] as const) {
   test(`pages keep to their height on a ${device}, with no sideways scroll`, async ({ page }, info) => {
     test.setTimeout(120_000);
+    // The strip that offers to add the app is for a first visit, so it is not in the measure.
+    await addApp(page, DEV);
     await page.setViewportSize({ width, height });
     const report: string[] = [];
     for (const [path, held] of Object.entries(PAGES)) {

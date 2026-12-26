@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import {
+  ABOUT_PATH,
   CREATE_LIMIT,
   CommunityButtons,
   ExternalLink,
@@ -46,7 +47,7 @@ export function HostATable() {
   return (
     <div className="sr-page sr-host">
       <p>
-        <Link className="sr-action" to="/about">
+        <Link className="sr-action" to={ABOUT_PATH}>
           Back to About
         </Link>
       </p>
@@ -112,7 +113,7 @@ export function HostATable() {
 
       <section aria-labelledby="host-steps">
         <h2 id="host-steps">Steps for Cloudflare Workers</h2>
-        <p>You need a free Cloudflare account, Node.js 20 or newer, and a copy of the Salvage Rights repository.</p>
+        <p>You need a free Cloudflare account, Node.js 20 or newer, and a copy of the BattleTech app&rsquo;s repository.</p>
         <ol>
           <li>
             Sign in to Cloudflare from a terminal opened in the repository:

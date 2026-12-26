@@ -97,7 +97,7 @@ for (const theme of ["Light", "Dark"]) {
   for (const [part, pages] of Object.entries(PAGES)) {
     test(`the Fan TROs ${part} are clean in the ${theme.toLowerCase()} theme and at 320 px`, async ({ page }, info) => {
       test.setTimeout(120_000);
-      await page.goto(`${DEV}/settings`);
+      await page.goto(`${DEV}/battletech/settings`);
       await page.getByRole("radio", { name: theme }).check();
       for (const [name, path] of Object.entries(pages)) {
         await page.setViewportSize({ width: 1280, height: 900 });
@@ -131,7 +131,7 @@ for (const theme of ["Light", "Dark"]) {
 test("the Solaris7 authors list and an armory on its owner's page are clean in both themes and at 320 px, with 44 px controls", async ({ page }, info) => {
   test.setTimeout(120_000);
   for (const theme of ["Light", "Dark"]) {
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`${DEV}/battletech/fan-tros/archaeology/solaris7`);
@@ -183,7 +183,7 @@ test("a Sampson design opens from the Alpha Strike home, saves, and joins the pl
   test.setTimeout(120_000);
   for (const theme of ["Light", "Dark"]) {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await page.goto(`${DEV}/battletech/alpha-strike/home`);
     await openTab(page, "Ready-made");
@@ -216,7 +216,7 @@ test("the Pleiades Mechworks fluff reads on its pages, clean in both themes and 
   };
   for (const theme of ["Light", "Dark"]) {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await openUnit(page, "bumblebee pleiades", "Bumblebee BBB-1");
     await openTab(page, "Story");

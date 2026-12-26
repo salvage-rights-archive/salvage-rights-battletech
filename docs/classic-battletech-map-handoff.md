@@ -1,7 +1,7 @@
 # Classic BattleTech map board — handoff
 
 Date: 2026-12-12. Branch in this clone: `freebuff/publishing-salvage-rights-and-multiplayer-servers`.
-Repo: `salvage-rights-archive/salvage-rights`, pushed to `main`.
+Repo: `salvage-rights-archive/salvage-rights-battletech` (until 26 December 2026, `salvage-rights-archive/salvage-rights`), pushed to `main`.
 
 This file is the pickup point for the Classic BattleTech map board. It sits beside
 the Ten Thousand Fleets handoff, which is kept elsewhere. **The two games never mix.**

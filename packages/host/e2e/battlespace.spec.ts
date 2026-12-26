@@ -92,7 +92,7 @@ test("a BattleSpace fighter is built from scratch, saved, its sheet opened and s
   const path = new URL(page.url()).pathname.replace(/^\/salvage-rights/, "") + new URL(page.url()).search;
 
   for (const theme of ["Light", "Dark"] as const) {
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
     await page.goto(`${DEV}${path}`);

@@ -110,7 +110,7 @@ test("set up sortie 1 with invented units at 320 px, in both themes without axe 
   await fitsPhone(page, "sortie, light");
   await noViolations(page, "sortie, light");
 
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("radio", { name: "Dark" }).check();
   await page.goto(url);
   await expectPage(page.getByRole("heading", { level: 1 })).toBeVisible();

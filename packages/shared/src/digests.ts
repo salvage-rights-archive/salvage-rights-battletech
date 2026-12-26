@@ -2,6 +2,7 @@
 // repository of its own, salvage-rights-dig-digests, and one digest is fetched when somebody opens it. It stays in memory while a page that shows it is
 // open. When its reader has left, the app asks whether to keep a copy (the host's DigestBar): yes stores it on the device, no lets it go.
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { SETTINGS_PATH } from "./app-path";
 import { openStore } from "./store";
 import type { Store } from "./store";
 
@@ -9,7 +10,7 @@ import type { Store } from "./store";
 export const DIGESTS_URL = "https://salvage-rights-archive.github.io/salvage-rights-dig-digests/";
 export const DIGESTS_REPOSITORY = "https://github.com/salvage-rights-archive/salvage-rights-dig-digests";
 /** The page that lists the kept copies. */
-export const STORED_PATH = "/settings/stored";
+export const STORED_PATH = `${SETTINGS_PATH}/stored`;
 /** The shape of a digest file this app reads. */
 const FORMAT = 1;
 const FETCH_TIMEOUT_MS = 30_000;

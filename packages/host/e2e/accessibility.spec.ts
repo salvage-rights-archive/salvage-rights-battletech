@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import { ACES, answerQuestions, buildGothicForce, CLASSIC, DEV, expect, expectPage, FAKE_KEY, FREE, GOTHIC, importMech, openTab, putAsUnits, saveAcesCard, saveAcesCommand, saveAsUnit, startGothicBox, test } from "./fixtures";
 
 async function chooseTheme(page: Page, base: string, theme: "Light" | "Dark") {
-  await page.goto(`${base}/settings`);
+  await page.goto(`${base}/battletech/settings`);
   await page.getByRole("radio", { name: theme }).check();
   await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
 }
@@ -43,7 +43,7 @@ test("dev edition has no axe violations in either theme", async ({ page }) => {
   test.setTimeout(150_000);
   const editorPath = await importForScan(page);
   const sheetPath = editorPath.replace("/editor", "/sheet");
-  await expectNoViolations(page, DEV, ["/", "/about", "/about/images", "/about/rights", "/settings", `${CLASSIC}/home`, `${CLASSIC}/home?type=vehicle`, `${CLASSIC}/home?type=infantry`, `${CLASSIC}/home?type=building`, `${CLASSIC}/import`, `${CLASSIC}/import?type=vehicle`, `${CLASSIC}/import?type=battle-armor`, editorPath, sheetPath]);
+  await expectNoViolations(page, DEV, ["/battletech/home", "/battletech/about", "/battletech/about/images", "/battletech/about/rights", "/battletech/settings", `${CLASSIC}/home`, `${CLASSIC}/home?type=vehicle`, `${CLASSIC}/home?type=infantry`, `${CLASSIC}/home?type=building`, `${CLASSIC}/import`, `${CLASSIC}/import?type=vehicle`, `${CLASSIC}/import?type=battle-armor`, editorPath, sheetPath]);
 });
 
 
@@ -141,19 +141,19 @@ test("the Manual DropShip sheets have no axe violations in either theme", async 
 test("the 404 page has no axe violations in either theme", async ({ page }) => {
   // An unknown path is answered with the app's own "Nothing here" page (status 404 from the static host; the fixture expects that one console line).
   test.setTimeout(60_000);
-  await expectNoViolations(page, DEV, ["/nope"]);
+  await expectNoViolations(page, DEV, ["/battletech/nope"]);
   await expectPage(page.getByRole("heading", { level: 1, name: "Nothing here" })).toBeVisible();
 });
 
 test("free edition has no axe violations in either theme", async ({ page }) => {
-  await expectNoViolations(page, FREE, ["/", "/about", "/about/images", "/settings"]);
+  await expectNoViolations(page, FREE, ["/battletech/home", "/battletech/about", "/battletech/about/images", "/battletech/settings"]);
 });
 
 test("the feedback buttons, the Host your own table page and the table notice are clean in both themes and fit 320 px", async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 320, height: 700 });
   // The Table server box is on the table page, on the host page and in Settings.
-  const paths = ["/about", "/about/host-a-table", `${CLASSIC}/shared-table`, "/settings"];
+  const paths = ["/battletech/about", "/battletech/about/host-a-table", `${CLASSIC}/shared-table`, "/battletech/settings"];
   await expectNoViolations(page, DEV, paths);
   for (const path of paths) {
     await page.goto(`${DEV}${path}`);

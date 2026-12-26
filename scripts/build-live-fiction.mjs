@@ -2,12 +2,14 @@
 // that are still online. The app links each work on its live site and keeps none of its text (owner ruling 2026-12-20); private copies are kept in the
 // text archive and the library. Only the title, the credit as printed, the kind and the live address are written here.
 //
-//   node scripts/build-live-fiction.mjs
+//   node scripts/build-live-fiction.mjs [folder of the archive]
+//
+// The archive is not in this repository: it is the `archive/` folder of salvage-rights, looked for in a clone beside this one.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
-const data = join(root, "archive/dead-sites/data");
+const data = join(process.argv[2] ?? join(root, "../salvage-rights/archive"), "dead-sites/data");
 const out = join(root, "packages/family-battletech/src/data/live-fiction.ts");
 
 /** A CSV file as rows of fields (quoted fields may hold commas, quotes and line breaks). */

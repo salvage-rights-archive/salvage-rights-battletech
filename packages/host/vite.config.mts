@@ -1,17 +1,18 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import type { Dispatch } from "@salvage-rights/shared";
 import { cspPlugin, familyKeepsTables } from "./vite/csp-plugin.ts";
 import { familiesPlugin, familyNoticeFiles, readEdition } from "./vite/families-plugin.ts";
-import { findModules, modulesPlugin, readModuleEntries } from "./vite/modules-plugin.ts";
+import { GAME_ID, appVersion, gameFolderPlugin } from "./vite/game-folder.ts";
 import { ocrNotice, ocrPlugin } from "./vite/ocr-plugin.ts";
-import { pwaPlugin } from "./vite/pwa-plugin.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../..");
 
-// The mode names the edition: dev or free.
-export default defineConfig(({ mode }) => {
+// The mode names the edition: free (what players get) or dev (with the small test family and the card reader's test page).
+export default defineConfig(async ({ mode }) => {
   const editionPath = join(repoRoot, "editions", `edition.${mode}.json`);
   const edition = readEdition(editionPath);
   // The card reader's files ship only in the dev edition for now (its scan test page); the Alpha Strike scan page widens this.
@@ -21,20 +22,21 @@ export default defineConfig(({ mode }) => {
     familyKeepsTables(JSON.parse(readFileSync(join(repoRoot, "packages", `family-${id}`, "package.json"), "utf8"))),
   );
   const nodeModules = join(repoRoot, "node_modules");
-  const site = JSON.parse(readFileSync(join(repoRoot, "site.config.json"), "utf8")) as { basePath: string; modules?: unknown };
-  // GitHub Pages serves the site from a subfolder (site.config.json). A host that serves it from the root,
-  // such as FreeBuff Sites, sets SITE_BASE=/ instead of changing the published Pages path.
-  const base = process.env.SITE_BASE ?? site.basePath;
-  // The games that are apps of their own: their finished builds are copied into folders beside the wrapper (docs/game-apps.md).
-  const modules = findModules(readModuleEntries(site), { root: repoRoot, base, taken: [...edition.families, "about", "settings", "api"] });
-  const games = modules.map(({ description }) => description.id);
+  const { basePath } = JSON.parse(readFileSync(join(repoRoot, "site.config.json"), "utf8")) as { basePath: string };
+  // GitHub Pages serves the site from a subfolder (site.config.json). A host that serves it from the root, such as FreeBuff Sites, sets SITE_BASE=/
+  // instead. BattleTech has a folder of its own on either.
+  const siteBase = process.env.SITE_BASE ?? basePath;
+  const base = `${siteBase}${GAME_ID}/`;
+  // Loaded by its address: an import would make the family part of this package, and packages stay apart.
+  const news = (await import(pathToFileURL(join(repoRoot, "packages/family-battletech/src/dispatches.ts")).href)) as { BATTLETECH_DISPATCHES: Dispatch[] };
   return {
     base,
+    define: { "import.meta.env.SITE_BASE": JSON.stringify(siteBase) },
     plugins: [
       react(),
-      // The host's own credits (fonts and pictures) and the two font licenses go into the build's notices file:
+      // The app frame's own credits (fonts and pictures) and the two font licenses go into the build's notices file:
       // the Open Font License for Stardos Stencil, the Apache License for Special Elite. Each family of the edition adds
-      // its own notices (salvageRights.noticeFiles in its package.json), so the file names no family the build lacks.
+      // its own notices (salvageRights.noticeFiles in its package.json).
       familiesPlugin(
         editionPath,
         [
@@ -46,22 +48,18 @@ export default defineConfig(({ mode }) => {
         ocr ? [ocrNotice(nodeModules)] : [],
       ),
       ...(ocr ? [ocrPlugin(nodeModules, base)] : []),
-      // The security policy of the built pages; it also fills the base path into 404.html.
-      cspPlugin({ ocr, tables, base, games }),
-      modulesPlugin(modules),
-      // The free edition is the published one and has the plain name; the others say which edition they are. Colours
-      // come from the site look: the header's dark steel and the dark theme's page colour (tokens.scss).
-      pwaPlugin(
-        {
-          name: edition.id === "free" ? "Salvage Rights" : `Salvage Rights (${edition.id})`,
-          shortName: edition.id === "free" ? "Salvage Rights" : `SR ${edition.id}`.slice(0, 12),
-          base,
-          themeColor: "#171a19",
-          backgroundColor: "#1c1f1e",
+      cspPlugin({ ocr, tables }),
+      gameFolderPlugin({
+        base,
+        version: appVersion(repoRoot),
+        dispatches: news.BATTLETECH_DISPATCHES,
+        picture: {
+          file: "flatbed-salvage-tile.jpg",
+          alt: "A huge battered walking war machine riding a flatbed trailer through red desert dust, a crew member beside it and a truck behind. (AI-generated)",
+          credit: "Salvage Rights Archive Team (DeviantArt DreamUp)",
         },
-        games,
-      ),
+      }),
     ],
-    build: { outDir: join(repoRoot, "dist", edition.id), emptyOutDir: true },
+    build: { outDir: join(repoRoot, "dist", edition.id, GAME_ID), emptyOutDir: true },
   };
 });

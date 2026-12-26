@@ -51,11 +51,11 @@ const show = () =>
       <Link to="/armory?id=one">armory</Link>
       <Link to="/sheet?id=a">its sheet</Link>
       <Link to="/other">other</Link>
-      <Link to="/settings/stored">stored</Link>
+      <Link to="/battletech/settings/stored">stored</Link>
       <Routes>
         <Route path="/armory" element={<Reader id="armory/one" />} />
         <Route path="/sheet" element={<Reader id="armory/one" />} />
-        <Route path="/settings/stored" element={<Stored />} />
+        <Route path="/battletech/settings/stored" element={<Stored />} />
         <Route path="*" element={<p>elsewhere</p>} />
       </Routes>
     </BrowserRouter>,

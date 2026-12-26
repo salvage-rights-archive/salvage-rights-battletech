@@ -24,7 +24,7 @@ test("the Falconhurst in BattleSpace: list, sheet and editor at 320 px in both t
   const editHref = (await group.getByRole("link", { name: /^Open .*Falconhurst/ }).getAttribute("href")) ?? "";
   const local = (href: string): string => `${DEV}${href.replace(/^\/salvage-rights/, "")}`;
   for (const theme of ["Light", "Dark"] as const) {
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
     for (const [name, url] of [["home", HOME], ["sheet", local(sheetHref)], ["editor", local(editHref)]] as const) {

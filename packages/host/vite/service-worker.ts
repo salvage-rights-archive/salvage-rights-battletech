@@ -1,0 +1,143 @@
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+
+/** The worker, at the root of the build. */
+export const SERVICE_WORKER_FILE = "sw.js";
+/**
+ * Every cache of this app starts with this: `sr-app:`, the game's id and a colon, as the contract for a game's app asks (docs/game-app.md). Salvage
+ * Rights removes the game by deleting them, and the caches of the other apps on the site start differently. src/pwa.ts has the same value.
+ */
+export const APP_CACHE_PREFIX = "sr-app:battletech:";
+/** The caches of the app's own files. An update deletes the older ones, so the card reader's cache needs a prefix of its own. */
+export const CACHE_PREFIX = `${APP_CACHE_PREFIX}shell-`;
+
+/** Files that are never precached: the worker itself and the description that Salvage Rights reads. */
+const NOT_PRECACHED = [SERVICE_WORKER_FILE, "module.json"];
+/** The card reader's files (several megabytes) are kept only when a player asks, in a cache of their own (vite/ocr-plugin.ts). */
+const OCR_FOLDER = "ocr/";
+const OCR_CACHE_PREFIX = `${APP_CACHE_PREFIX}ocr-`;
+
+/** Build files to precache: everything except the worker, the description, maps and the card reader. Sorted, with `/` separators. */
+export function precacheFiles(files: string[]): string[] {
+  return files
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => !file.endsWith(".map") && !NOT_PRECACHED.includes(file) && !file.startsWith(OCR_FOLDER))
+    .sort();
+}
+
+/** The cache's version: the same files with the same bytes always give the same one; any change gives a new one. */
+export function cacheVersion(entries: { file: string; content: Uint8Array | string }[]): string {
+  const hash = createHash("sha256");
+  for (const { file, content } of [...entries].sort((a, b) => a.file.localeCompare(b.file))) {
+    hash.update(`${file}\0`).update(content).update("\0");
+  }
+  return hash.digest("hex").slice(0, 12);
+}
+
+/**
+ * The service worker, written out by hand (no library). The page URLs are absolute paths under the base. Behaviour:
+ * install fetches every file fresh into a cache named for the version; the new worker then waits until the page asks
+ * it to take over; activation deletes the older caches; same-origin GETs come from the cache; a page navigation is
+ * answered with the app shell (the SPA decides what to show), so deep links work offline. Everything else, including
+ * every request to mordel.net and to the rest of the site, is left to the network untouched.
+ */
+export function serviceWorkerSource(version: string, base: string, urls: string[]): string {
+  const cacheName = `${CACHE_PREFIX}${version}`;
+  return `// The BattleTech app's service worker, written by the build (vite/service-worker.ts). Do not edit.
+const VERSION = ${JSON.stringify(version)};
+const CACHE = ${JSON.stringify(cacheName)};
+const PREFIX = ${JSON.stringify(CACHE_PREFIX)};
+const BASE = ${JSON.stringify(base)};
+const SHELL = BASE + "index.html";
+const URLS = ${JSON.stringify(urls)};
+const OCR_PREFIX = ${JSON.stringify(OCR_CACHE_PREFIX)};
+const OCR_FOLDER = BASE + ${JSON.stringify(OCR_FOLDER)};
+
+// A page that navigates away cancels its own loads, and the browser then rejects the fetch this handler answers. Firefox reports the
+// rejection as the worker's own error ("A ServiceWorker intercepted the request and encountered an unexpected error", its run of the
+// Fourth Edition spec). A network error says what the rejection said, without turning a cancelled image into a worker failure.
+function networkError() {
+  return Response.error();
+}
+
+// The card reader's files: from the reader's own cache when the player has kept it, else from the network (never stored here).
+async function fromReaderCache(request) {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(OCR_PREFIX)) continue;
+    const hit = await (await caches.open(name)).match(request);
+    if (hit) return hit;
+  }
+  return fetch(request);
+}
+
+// "reload" skips the browser's own HTTP cache, so a half-finished deploy cannot fill the cache with old files.
+async function keepFiles() {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(URLS.map((url) => new Request(url, { cache: "reload" })));
+  // Some hosts redirect index.html to its folder, and a browser refuses a redirected answer when it opens a page. A copy has no such mark.
+  const shell = await cache.match(SHELL);
+  if (shell?.redirected) await cache.put(SHELL, new Response(await shell.blob(), { headers: shell.headers }));
+}
+
+self.addEventListener("install", (event) => {
+  // If any file fails, the install fails and the old worker stays in charge.
+  event.waitUntil(keepFiles());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE).map((name) => caches.delete(name))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") void self.skipWaiting();
+  if (event.data === "GET_VERSION" && event.ports[0]) event.ports[0].postMessage(VERSION);
+  // An app that is removed and added again while one of its pages is open gets this same worker back, without its files.
+  if (event.data === "KEEP_FILES" && event.ports[0]) {
+    const answer = (kept) => event.ports[0].postMessage(kept);
+    event.waitUntil(keepFiles().then(() => answer(true), () => answer(false)));
+  }
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  if (url.pathname.startsWith(OCR_FOLDER)) {
+    event.respondWith(fromReaderCache(request).catch(networkError));
+    return;
+  }
+  event.respondWith(
+    caches
+      .open(CACHE)
+      .then(async (cache) => {
+        const exact = await cache.match(url.pathname === BASE ? SHELL : url.pathname);
+        if (exact) return exact;
+        if (request.mode === "navigate") return (await cache.match(SHELL)) || fetch(request);
+        return fetch(request);
+      })
+      .catch(networkError),
+  );
+});
+`;
+}
+
+/** The files of the finished build in `dir` that a player downloads. */
+export function builtFiles(dir: string): string[] {
+  const files = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
+  return precacheFiles(files.map((entry) => relative(dir, join(entry.parentPath, entry.name))));
+}
+
+/** Writes the worker of the finished build in `dir`, served at `base`. */
+export function writeServiceWorker(dir: string, base: string): void {
+  const files = builtFiles(dir);
+  const version = cacheVersion(files.map((file) => ({ file, content: readFileSync(join(dir, file)) })));
+  const urls = files.map((file) => `${base}${file}`);
+  writeFileSync(join(dir, SERVICE_WORKER_FILE), serviceWorkerSource(version, base, urls));
+}

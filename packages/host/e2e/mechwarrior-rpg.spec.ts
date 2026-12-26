@@ -17,7 +17,7 @@ const BOOKS = [
 const PAGES = [{ where: "the tile page", url: `${BASE}/home`, heading: "MechWarrior RPG" }, ...BOOKS.map((b) => ({ where: `the ${b.title} page`, url: `${BASE}/${b.id}`, heading: b.title }))];
 
 async function chooseTheme(page: Page, theme: "Light" | "Dark") {
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("radio", { name: theme }).check();
   await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
 }

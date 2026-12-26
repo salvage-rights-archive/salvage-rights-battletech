@@ -97,21 +97,21 @@ afterEach(() => {
 });
 
 describe("host frame", () => {
-  it("shows the site name as a link back to the games, and the three navigation links in the header", () => {
-    renderAt("/about");
+  it("shows the site name as a link to all the games, and the three navigation links in the header", () => {
+    renderAt("/battletech/about");
     const header = screen.getByRole("banner");
-    const name = within(header).getByRole("link", { name: "Salvage Rights, back to Games" });
+    const name = within(header).getByRole("link", { name: "Salvage Rights, back to all games" });
     expect(name.textContent).toBe("SALVAGE RIGHTS");
     expect(name.getAttribute("href")).toBe("/");
     const nav = within(header).getByRole("navigation", { name: "Site" });
-    for (const name of ["Games", "About", "Settings"]) {
+    for (const name of ["All games", "About", "Settings"]) {
       expect(within(nav).getByRole("link", { name })).toBeTruthy();
     }
   });
 
   it("lists one credits block per family on the About page", () => {
-    renderAt("/about");
-    expect(screen.getByRole("heading", { name: "About Salvage Rights" })).toBeTruthy();
+    renderAt("/battletech/about");
+    expect(screen.getByRole("heading", { name: "About BattleTech at Salvage Rights" })).toBeTruthy();
     const block = screen.getByRole("region", { name: "Testbed Family" });
     expect(within(block).getByText(/Fixture Owner Ltd/)).toBeTruthy();
     const credits = screen.getByRole("region", { name: "Credits" });
@@ -120,74 +120,55 @@ describe("host frame", () => {
   });
 
   it("shows the edition id on the About page", () => {
-    renderAt("/about");
+    renderAt("/battletech/about");
     expect(screen.getByText("Edition: testbed-edition")).toBeTruthy();
     const source = screen.getByRole("region", { name: "Source code and licenses" });
-    expect(within(source).getByRole("link", { name: /github\.com\/salvage-rights-archive\/salvage-rights/ })).toBeTruthy();
+    expect(within(source).getByRole("link", { name: /github\.com\/salvage-rights-archive\/salvage-rights-battletech/ })).toBeTruthy();
     expect(within(source).getByRole("link", { name: "Third-party notices" }).getAttribute("href")).toMatch(
       /third-party-notices\.txt$/,
     );
   });
 
   it("links to the Images page from the About page, and the page opens with its own title and a way back", async () => {
-    renderAt("/about");
+    renderAt("/battletech/about");
     const section = screen.getByRole("region", { name: "Images" });
     const link = within(section).getByRole("link", { name: /each image, the tool it was made with and its prompt/ });
-    expect(link.getAttribute("href")).toBe("/about/images");
+    expect(link.getAttribute("href")).toBe("/battletech/about/images");
     await userEvent.click(link);
     const heading = await screen.findByRole("heading", { level: 1, name: "Images" });
     await waitFor(() => {
       expect(document.title).toBe("Images · Salvage Rights");
     });
     expect(heading).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Back to About" }).getAttribute("href")).toBe("/about");
+    expect(screen.getByRole("link", { name: "Back to About" }).getAttribute("href")).toBe("/battletech/about");
     // About stays marked in the site navigation, being the page this one belongs to.
     expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "About" }).getAttribute("aria-current")).toBe("page");
   });
 
-  it("lists a family's pictures on the Images page only while Settings shows the family, as it does its tile", async () => {
-    renderAt("/settings");
-    // The Settings page lists the family once the saved settings are read.
-    await screen.findByRole("checkbox", { name: "Show Testbed Family" });
-    const openImages = async () => {
-      await userEvent.click(screen.getByRole("link", { name: "About" }));
-      await userEvent.click(await screen.findByRole("link", { name: /each image, the tool it was made with and its prompt/ }));
-      await screen.findByRole("heading", { level: 1, name: "Images" });
-      await screen.findByRole("heading", { level: 2, name: "The site" });
-    };
-    await openImages();
-    expect(screen.getByRole("heading", { level: 3, name: "Testbed picture" })).toBeTruthy();
-    // Hide the family in Settings: its picture and its entry go from the list.
-    await userEvent.click(screen.getByRole("link", { name: "Settings" }));
-    await userEvent.click(await screen.findByRole("checkbox", { name: "Show Testbed Family" }));
-    await openImages();
-    expect(screen.queryByRole("heading", { level: 3, name: "Testbed picture" })).toBeNull();
-    expect(screen.queryByRole("region", { name: "Testbed Family" })).toBeNull();
-    // Show it again: the entry is back.
-    await userEvent.click(screen.getByRole("link", { name: "Settings" }));
-    await userEvent.click(await screen.findByRole("checkbox", { name: "Show Testbed Family" }));
-    await openImages();
-    expect(screen.getByRole("heading", { level: 3, name: "Testbed picture" })).toBeTruthy();
+  it("lists the pictures on the Images page, also when Salvage Rights hides the family", async () => {
+    await saveSettings(await openStore("host"), { ...DEFAULT_SETTINGS, hiddenFamilies: ["testbed"] });
+    renderAt("/battletech/about/images");
+    expect(await screen.findByRole("heading", { level: 3, name: "Testbed picture" })).toBeTruthy();
   });
 
-  it("shows the not-found page with a link to the landing page for an unknown path", () => {
+  it("shows the not-found page with a link to the front page for an unknown path", () => {
     renderAt("/no/such/page");
     expect(screen.getByRole("heading", { name: "Nothing here" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Back to the landing page" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: "Back to the BattleTech front page" }).getAttribute("href")).toBe("/battletech/home");
   });
 
   it("renders the page of a ready game's route", async () => {
-    renderAt("/testbed/ready/play");
+    renderAt("/battletech/testbed/ready/play");
     expect(await screen.findByRole("heading", { name: "Fixture page" })).toBeTruthy();
   });
 
   it("shows the not-found page for a game that is not ready", () => {
-    renderAt("/testbed/pending/play");
+    renderAt("/battletech/testbed/pending/play");
     expect(screen.getByRole("heading", { name: "Nothing here" })).toBeTruthy();
   });
 
   it("shows the not-found page for a family that is not in the edition", () => {
-    renderAt("/elsewhere/ready/play");
+    renderAt("/battletech/elsewhere/ready/play");
     expect(screen.getByRole("heading", { name: "Nothing here" })).toBeTruthy();
   });
 
@@ -212,29 +193,29 @@ describe("host frame", () => {
 
   it("shows a way back when a family page throws", async () => {
     const quiet = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    renderAt("/testbed/ready/broken");
+    renderAt("/battletech/testbed/ready/broken");
     expect(await screen.findByRole("heading", { name: "Something went wrong" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Back to the landing page" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: "Back to the BattleTech front page" }).getAttribute("href")).toBe("/battletech/home");
     quiet.mockRestore();
   });
 
   it("announces a page that is still loading as a status", () => {
-    renderAt("/testbed/ready/slow");
+    renderAt("/battletech/testbed/ready/slow");
     expect(screen.getByRole("status").textContent).toBe("Loading…");
   });
 
   it("moves focus to the heading and sets the title when navigating", async () => {
-    renderAt("/");
+    renderAt("/battletech/nowhere");
     await userEvent.click(screen.getByRole("link", { name: "About" }));
-    const heading = await screen.findByRole("heading", { name: "About Salvage Rights" });
+    const heading = await screen.findByRole("heading", { name: "About BattleTech at Salvage Rights" });
     await waitFor(() => {
       expect(document.activeElement).toBe(heading);
     });
-    expect(document.title).toBe("About Salvage Rights · Salvage Rights");
+    expect(document.title).toBe("About BattleTech at Salvage Rights · Salvage Rights");
   });
 
   it("leaves the focus alone when a page only rewrites its own address", async () => {
-    renderAt("/testbed/ready/address");
+    renderAt("/battletech/testbed/ready/address");
     await userEvent.type(await screen.findByRole("searchbox"), "laser");
     expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("laser");
     expect(document.activeElement).toBe(screen.getByRole("searchbox"));
@@ -243,8 +224,8 @@ describe("host frame", () => {
   it("puts the chosen theme on the body", async () => {
     const store = await openStore("host");
     await saveSettings(store, { ...DEFAULT_SETTINGS, theme: "dark" });
-    renderAt("/");
-    await screen.findByRole("heading", { name: "Battlefield recovery and salvage for mecha tabletop games." });
+    renderAt("/battletech/nowhere");
+    await screen.findByRole("heading", { name: "Nothing here" });
     await waitFor(() => {
       expect(document.body.classList.contains("dark")).toBe(true);
     });

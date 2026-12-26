@@ -10,7 +10,7 @@ const EDITION = "master-rules-1998";
 const NAME = "Master Rules (1998)";
 
 async function chooseTheme(page: Page, theme: "Light" | "Dark") {
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("radio", { name: theme }).check();
   await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
 }

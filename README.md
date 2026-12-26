@@ -1,6 +1,9 @@
-# Salvage Rights
+# Salvage Rights: BattleTech
 
-Battlefield recovery and salvage for mecha tabletop games. We recover and salvage the units, equipment and rules of mecha games, edition by edition, so they are not lost. Then we give you the tools to build with them and play them, on whatever you have in your hand.
+The BattleTech app of [Salvage Rights](https://github.com/salvage-rights-archive/salvage-rights): unofficial tools for the BattleTech tabletop games.
+Build Classic and Alpha Strike units, print record sheets, run AeroTech, Gothic, Aces and Succession Wars at the table, and read what fans made.
+
+It is one of several game apps on the same site, and players add the ones they want. [`docs/game-app.md`](docs/game-app.md) says how it fits in.
 
 ## Running it
 
@@ -13,6 +16,8 @@ npm ci
 npm run dev
 npm run check
 ```
+
+`npm run dev` opens at `http://localhost:5173/salvage-rights/battletech/`.
 
 The type check runs on TypeScript 7 (the `typescript-7` package). TypeScript 6 is also installed, because the lint
 tooling does not support version 7 yet; it can go when that changes.
@@ -27,7 +32,7 @@ the tests read it, so the app never needs it to run.
 
 ## The games
 
-Five BattleTech games work today, in the `free` and `dev` editions:
+These games work today:
 
 - **Classic BattleTech**: build, check and print 'Mechs (BattleMechs, IndustrialMechs, OmniMechs and the other 'Mech
   layouts), combat and support vehicles, ProtoMechs, battle armor and conventional infantry, with Battle Value and
@@ -40,9 +45,7 @@ Five BattleTech games work today, in the `free` and `dev` editions:
 - **Gothic**: 'Mechs, Abomination units, forces, a tracker for play and a rules reference.
 - **Succession Wars**: a war-room game over eighteen Inner Sphere worlds, with resource points and two players.
 
-More games are listed on the BattleTech tile as coming soon.
-
-Everything you make is saved on your device (the app works offline once installed, apart from the Dig Digests you have not kept) and can be exported to a file and
+Everything you make is saved on your device (the app works offline once you add it, apart from the Dig Digests you have not kept) and can be exported to a file and
 imported back.
 
 Classic BattleTech, Alpha Strike, the MechWarrior RPG and Succession Wars each have a **shared table**: one player
@@ -63,7 +66,7 @@ editor and in saved files, to the mordel.net member who made it.
 (`free`). It does not run the browser tests.
 
 `npm run check:quick` is the check for a single change: the type check, lint on the changed files, the unit tests that
-import a changed file, the edition checks and the build. A push to `main` runs it (`.github/workflows/pages.yml`)
+import a changed file, the edition checks and the build. A push to `main` runs it (`.github/workflows/check.yml`)
 against the commit `main` was at before the push. The whole unit suite and the browser tests run once a day in
 `.github/workflows/nightly.yml`, and by hand when a change is major (`npm run major-change` says so; `npm run
 check:ship` picks the right check). See `AGENTS.md`, "Tests".
@@ -80,14 +83,25 @@ fix is to open it as `C:\...`.
 
 ## Editions
 
-An edition is a list of families built into one site (`editions/edition.<id>.json`), written to `dist/<id>/`.
+An edition is a list of families built into the app (`editions/edition.<id>.json`), written to `dist/<id>/battletech/`.
 
 | Edition | Contains | Used for |
 | --- | --- | --- |
-| `free` | The BattleTech family | The public site |
-| `dev` | The BattleTech family and the example family | Development and the browser tests; not published |
+| `free` | BattleTech | What players get |
+| `dev` | BattleTech, a small test family and the card reader's test page | Development and the browser tests; not published |
 
 Build one with `npm run build:free` or `npm run build:dev`.
+
+## Releases
+
+A push here publishes nothing. Players get a version once the main app places it:
+
+1. Raise `version` in `packages/family-battletech/package.json` and commit it.
+2. `npm run release:pack` builds the app for GitHub Pages and for FreeBuff Sites, and packs both.
+3. Make a GitHub release named `v<version>` with the two files.
+4. Put the line that step 2 printed into `site.config.json` of `salvage-rights`, and push that.
+
+Going back a version is the same line with the older version.
 
 ## Security and privacy
 
@@ -101,7 +115,7 @@ will arrange a private way to send them.
 
 ## Packages and licenses
 
-The repository wrapper is Apache-2.0, copyright © 2026 **Salvage Rights Archive Team**. Each package keeps its own license; the wrapper does not relicense any component. See [`LICENSING.md`](LICENSING.md) for the component map and the third-party rules.
+The app frame around the games is Apache-2.0, copyright © 2026 **Salvage Rights Archive Team**. Each package keeps its own license. See [`LICENSING.md`](LICENSING.md) for the component map and the third-party rules.
 
 | Package | License |
 | --- | --- |
@@ -111,11 +125,11 @@ The repository wrapper is Apache-2.0, copyright © 2026 **Salvage Rights Archive
 | `packages/family-battletech` | GPL-3.0-or-later |
 | Third-party material | Its own license, recorded in [`THIRD_PARTY.md`](THIRD_PARTY.md) |
 
-A build that includes `packages/family-battletech` carries the GNU General Public License, version 3 or later, for that family.
+Every build includes `packages/family-battletech`, so the app as a whole is under the GNU General Public License, version 3 or later.
 
 ## Credits
 
-The repository wrapper is © 2026 **Salvage Rights Archive Team**, under Apache-2.0.
+The app frame is © 2026 **Salvage Rights Archive Team**, under Apache-2.0.
 
 These tools are built with AI assistance.
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { DIGESTS_REPOSITORY, keepChoice, removeStored, setKeepChoice, sizeText, storedDigests, useDigestChanges } from "@salvage-rights/shared";
+import { DIGESTS_REPOSITORY, SETTINGS_PATH, keepChoice, removeStored, setKeepChoice, sizeText, storedDigests, useDigestChanges } from "@salvage-rights/shared";
 import type { KeepChoice, StoredDigest } from "@salvage-rights/shared";
 
 const CHOICES: { value: KeepChoice; label: string }[] = [
@@ -127,7 +127,7 @@ export function Stored() {
         </fieldset>
       )}
       <p>
-        <Link to="/settings">Back to Settings</Link>
+        <Link to={SETTINGS_PATH}>Back to Settings</Link>
       </p>
     </div>
   );

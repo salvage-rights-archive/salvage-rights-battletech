@@ -89,7 +89,7 @@ test("two AeroTech editions list their printed designs; one fighter of each is t
   await expect(editorLink).toBeVisible();
   const editorHref = (await editorLink.getAttribute("href")) ?? "";
   for (const theme of ["Light", "Dark"] as const) {
-    await page.goto(`${DEV}/settings`);
+    await page.goto(`${DEV}/battletech/settings`);
     await page.getByRole("radio", { name: theme }).check();
     await expect(page.locator("body")).toHaveClass(theme.toLowerCase());
     for (const path of [HOME, `${DEV}${editorHref.replace(/^\/salvage-rights/, "")}`]) {

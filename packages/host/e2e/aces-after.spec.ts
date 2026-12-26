@@ -140,7 +140,7 @@ test("run the after-sortie steps for an invented sortie at 320 px, in both theme
   await page.reload();
   await expectPage(page.getByText("Sortie 1 is recorded.").first()).toBeVisible();
 
-  await page.goto(`${DEV}/settings`);
+  await page.goto(`${DEV}/battletech/settings`);
   await page.getByRole("radio", { name: "Dark" }).check();
   await page.goto(url);
   await expectPage(page.getByRole("heading", { level: 1 })).toBeVisible();

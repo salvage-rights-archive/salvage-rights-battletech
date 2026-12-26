@@ -1,8 +1,6 @@
 import { Link } from "react-router";
-import { imageAlt, visibleFamilies } from "@salvage-rights/shared";
+import { ABOUT_PATH, imageAlt } from "@salvage-rights/shared";
 import type { FamilyManifest, ImageCredit } from "@salvage-rights/shared";
-import { siteImages } from "../image-credits";
-import { useSettings } from "../settings-context";
 
 function Prompt({ image }: { image: ImageCredit }) {
   if (image.prompt === undefined) return <>Not recorded.</>;
@@ -54,21 +52,9 @@ function ImageEntry({ image }: { image: ImageCredit }) {
   );
 }
 
-/**
- * Every picture in the app, grouped by the site and by family: where it appears, the tool it was made with and its prompt.
- * A family's pictures are listed only while its tile shows: the setting that shows or hides the family's tile and games
- * (Settings, Show these games) shows or hides what is said about its art here.
- */
+/** Every picture in the app: where it appears, the tool it was made with and its prompt. */
 export function Images({ families }: { families: FamilyManifest[] }) {
-  const { settings, loaded } = useSettings();
-  const visible = visibleFamilies(families, settings);
-  const leftOut = families.some((family) => (family.images?.length ?? 0) > 0 && !visible.includes(family));
-  const groups = [
-    { id: "site", name: "The site", images: siteImages(import.meta.env.BASE_URL) },
-    ...visible.flatMap((family) =>
-      family.images !== undefined && family.images.length > 0 ? [{ id: family.id, name: family.name, images: family.images }] : [],
-    ),
-  ];
+  const groups = families.flatMap(({ id, name, images }) => (images !== undefined && images.length > 0 ? [{ id, name, images }] : []));
   return (
     <div className="sr-page">
       <h1>Images</h1>
@@ -77,11 +63,9 @@ export function Images({ families }: { families: FamilyManifest[] }) {
         was generated with and, when we have it, the prompt. Where a prompt shows only its start, the rest was not kept.
       </p>
       <p>
-        <Link to="/about">Back to About</Link>
+        <Link to={ABOUT_PATH}>Back to About</Link>
       </p>
-      {loaded && leftOut && <p>Games you have hidden in Settings are left out of this list.</p>}
-      {loaded &&
-        groups.map((group) => (
+      {groups.map((group) => (
           <section key={group.id} aria-labelledby={`images-${group.id}`}>
             <h2 id={`images-${group.id}`}>{group.name}</h2>
             <ul className="sr-images">
@@ -90,7 +74,7 @@ export function Images({ families }: { families: FamilyManifest[] }) {
               ))}
             </ul>
           </section>
-        ))}
+      ))}
     </div>
   );
 }

@@ -31,7 +31,7 @@ afterEach(() => {
 
 describe("the About page's feedback section", () => {
   it("has a button for a bug, an enhancement, a comment and a community server, each to the right address", () => {
-    renderAt("/about");
+    renderAt("/battletech/about");
     const section = screen.getByRole("region", { name: "Feedback and community" });
     for (const link of COMMUNITY_LINKS) {
       const button = within(section).getByRole("link", { name: `${link.label} (opens in a new tab)` });
@@ -42,15 +42,15 @@ describe("the About page's feedback section", () => {
   });
 
   it("points to the page on hosting a table", () => {
-    renderAt("/about");
+    renderAt("/battletech/about");
     const section = screen.getByRole("region", { name: "Feedback and community" });
-    expect(within(section).getByRole("link", { name: "host your own table" }).getAttribute("href")).toBe("/about/host-a-table");
+    expect(within(section).getByRole("link", { name: "host your own table" }).getAttribute("href")).toBe("/battletech/about/host-a-table");
   });
 });
 
 describe("the footer on every page", () => {
   it("offers the same four links", () => {
-    renderAt("/");
+    renderAt("/battletech/nowhere");
     const footer = screen.getByRole("contentinfo");
     const list = within(footer).getByRole("list", { name: "Feedback and community" });
     for (const link of COMMUNITY_LINKS) {
@@ -63,16 +63,16 @@ describe("the footer on every page", () => {
 
 describe("the Host your own table page", () => {
   it("is a page of the site, under About, with its own heading and a way back", () => {
-    renderAt("/about/host-a-table");
+    renderAt("/battletech/about/host-a-table");
     expect(screen.getByRole("heading", { level: 1, name: "Host your own table" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Back to About" }).getAttribute("href")).toBe("/about");
+    expect(screen.getByRole("link", { name: "Back to About" }).getAttribute("href")).toBe("/battletech/about");
     // The About link in the header stays marked as the place the reader is.
     const nav = within(screen.getByRole("banner")).getByRole("navigation", { name: "Site" });
     expect(within(nav).getByRole("link", { name: "About" }).className).toContain("active");
   });
 
   it("explains what the server is, where it can run and the steps", () => {
-    renderAt("/about/host-a-table");
+    renderAt("/battletech/about/host-a-table");
     for (const name of [
       "What the table server is",
       "Our free server is extremely limited",
@@ -95,7 +95,7 @@ describe("the Host your own table page", () => {
   });
 
   it("says how to point the game at a server, with ?server= and how to forget it", () => {
-    renderAt("/about/host-a-table");
+    renderAt("/battletech/about/host-a-table");
     const point = screen.getByRole("region", { name: "Point your game at your server" });
     expect(point.textContent).toContain("?server=");
     expect(point.textContent).toContain("?server=none");
@@ -103,7 +103,7 @@ describe("the Host your own table page", () => {
   });
 
   it("links to the full written instructions and offers a button to host for the community", () => {
-    renderAt("/about/host-a-table");
+    renderAt("/battletech/about/host-a-table");
     const full = screen.getByRole("link", { name: "The full instructions (opens in a new tab)" });
     expect(full.getAttribute("href")).toBe(HOSTING_DOC_URL);
     const community = screen.getByRole("region", { name: "Host a server for the community" });
@@ -113,7 +113,7 @@ describe("the Host your own table page", () => {
   });
 
   it("carries no email address", () => {
-    renderAt("/about/host-a-table");
+    renderAt("/battletech/about/host-a-table");
     const main = screen.getByRole("main");
     expect(main.textContent).not.toMatch(/\S+@\S+\.\S+/);
     expect(main.querySelector('a[href^="mailto:"]')).toBeNull();
@@ -124,7 +124,7 @@ describe("a build with no shared table", () => {
   const without = [withoutTables];
 
   it("keeps the bug, enhancement and comment buttons on About, and leaves out the community server button and the hosting link", () => {
-    renderAt("/about", without);
+    renderAt("/battletech/about", without);
     const section = screen.getByRole("region", { name: "Feedback and community" });
     for (const id of ["bug", "enhancement", "comment"] as const) {
       const link = communityLink(id);
@@ -136,7 +136,7 @@ describe("a build with no shared table", () => {
   });
 
   it("keeps the three links in the footer and leaves out the community server link", () => {
-    renderAt("/", without);
+    renderAt("/battletech/nowhere", without);
     const list = within(screen.getByRole("contentinfo")).getByRole("list", { name: "Feedback and community" });
     expect(within(list).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(
       ["bug", "enhancement", "comment"].map((id) => communityLink(id as "bug").href),
@@ -144,7 +144,7 @@ describe("a build with no shared table", () => {
   });
 
   it("has no Host your own table page: the address is the not-found page", () => {
-    renderAt("/about/host-a-table", without);
+    renderAt("/battletech/about/host-a-table", without);
     expect(screen.getByRole("heading", { level: 1, name: "Nothing here" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Host your own table" })).toBeNull();
   });
@@ -152,25 +152,25 @@ describe("a build with no shared table", () => {
 
 describe("a build with a shared table", () => {
   it("offers the community server button and the hosting link everywhere", () => {
-    renderAt("/about");
+    renderAt("/battletech/about");
     const section = screen.getByRole("region", { name: "Feedback and community" });
     expect(within(section).getByRole("link", { name: /Host a community server/ })).toBeTruthy();
     cleanup();
-    renderAt("/", [withTables]);
+    renderAt("/battletech/nowhere", [withTables]);
     const list = within(screen.getByRole("contentinfo")).getByRole("list", { name: "Feedback and community" });
     expect(within(list).getAllByRole("link")).toHaveLength(4);
   });
 
   it("does not count a game that is not ready, because its table page is not served", () => {
     const waiting = fixtureFamily("waiting", { games: [fixtureGame("main", "Main", { ready: false, routes: [{ ...fixtureRoute, path: "shared-table" }] })] });
-    renderAt("/about", [waiting]);
+    renderAt("/battletech/about", [waiting]);
     expect(screen.queryByRole("link", { name: /Host a community server/ })).toBeNull();
   });
 });
 
 describe("the Table server box", () => {
   it("is in Settings in a build with a shared table, with its field and three buttons", async () => {
-    renderAt("/settings");
+    renderAt("/battletech/settings");
     const box = await screen.findByRole("group", { name: "Table server" });
     expect(within(box).getByLabelText("Your table server address")).toBeTruthy();
     for (const name of ["Save", "Use our free server", "Test the server"]) {
@@ -179,14 +179,14 @@ describe("the Table server box", () => {
   });
 
   it("is not in Settings in a build with no shared table", async () => {
-    renderAt("/settings", [withoutTables]);
+    renderAt("/battletech/settings", [withoutTables]);
     await screen.findByRole("group", { name: "Theme" });
     expect(screen.queryByRole("group", { name: "Table server" })).toBeNull();
     expect(screen.queryByLabelText("Your table server address")).toBeNull();
   });
 
   it("is on the Host your own table page, where the way to point the game at a server is explained", () => {
-    renderAt("/about/host-a-table");
+    renderAt("/battletech/about/host-a-table");
     const point = screen.getByRole("region", { name: "Point your game at your server" });
     expect(within(point).getByRole("group", { name: "Table server" })).toBeTruthy();
     expect(point.textContent).toContain("Test the server");
@@ -198,7 +198,7 @@ describe("the Table server box", () => {
   });
 
   it("is not anywhere in a build with no shared table, including the About page and the footer", () => {
-    renderAt("/about", [withoutTables]);
+    renderAt("/battletech/about", [withoutTables]);
     expect(screen.queryByRole("group", { name: "Table server" })).toBeNull();
   });
 });

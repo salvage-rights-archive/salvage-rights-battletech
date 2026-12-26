@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Use when work in salvage-rights is ready to commit, push or deploy, or when asked whether something is live. Covers the checks, the privacy scan, digests first, both git hosts and the deploy check.
+description: Use when work in salvage-rights-battletech is ready to commit, push or deploy, or when asked whether something is live. Covers the checks, the privacy scan, digests first, both git hosts and the release.
 ---
 
 # Ship a change
@@ -19,7 +19,8 @@ The owner wants finished work shipped as it becomes ready, without asking for ea
 6. Commit as the team, with no trailer. Check `git log -1 --format='%an <%ae>%n%B'`.
 7. `git fetch`. If `main` moved, rebase your own commits onto it and check again.
 8. `git push origin HEAD:main`, then `git push gitlab HEAD:public-main`. Never force a push.
-9. Watch the deploy (`gh run watch`) and look at the live page.
+9. To put it live, make a release (`README.md`, "Releases"), name it in `site.config.json` of `salvage-rights` and ship that repository. Then look at
+   the live page.
 10. Report the commit, which hosts and sites have it, and that FreeBuff Sites waits for the owner. Update the handoff.
 
 A failed or unrun check holds the ship. Say so with its output.

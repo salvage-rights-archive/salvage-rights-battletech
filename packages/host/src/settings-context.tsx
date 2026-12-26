@@ -2,14 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import {
   DEFAULT_SETTINGS,
-  exportStore,
   loadSettings,
-  readExportFile,
   readSettings,
   openStore,
   saveSettings,
 } from "@salvage-rights/shared";
-import type { ExportFile, Settings, Store } from "@salvage-rights/shared";
+import type { Settings, Store } from "@salvage-rights/shared";
 import { clearPending, readPending, writePending } from "./pending-settings";
 
 export interface SettingsValue {
@@ -21,12 +19,9 @@ export interface SettingsValue {
   /** True once the stored settings have been read (or could not be), so a first paint can wait for them. */
   loaded: boolean;
   saveFailed: boolean;
-  /** Everything in the host store, ready to save as a file. */
-  exportSettings(): Promise<ExportFile>;
-  /** Applies the settings entry of a parsed export file, as `update` does. Returns the problems; nothing changes if any. */
-  importSettings(file: unknown): string[];
 }
 
+// The settings are in the database of Salvage Rights, `salvage-rights:host`: every game follows its theme, and it keeps which BattleTech games are hidden.
 const SettingsContext = createContext<SettingsValue | null>(null);
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
@@ -47,7 +42,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     return { storePromise: opened, readPromise: read };
   });
   const changedThisSession = useRef(false);
-  const current = useRef<Settings>(DEFAULT_SETTINGS);
 
   // Saves to the store; the pending note (written at `at`) goes once that has worked in a persistent store,
   // and stays if it fails or the store is only memory.
@@ -82,12 +76,10 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         const note = readPending();
         if (note) {
           const noted = readSettings(note.settings);
-          changedThisSession.current = true; // so an export carries what is shown, not the older stored value
-          current.current = noted;
+          changedThisSession.current = true;
           setSettings(noted);
           save(noted, note.at);
         } else if (stored) {
-          current.current = stored;
           setSettings(stored);
         }
       }
@@ -101,36 +93,15 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const update = useCallback(
     (next: Settings) => {
       changedThisSession.current = true;
-      current.current = next;
       setSettings(next);
       save(next, writePending(next));
     },
     [save],
   );
 
-  // Settings never changed are not in the store yet, and a file without them could not be imported again.
-  // The export waits for the stored settings to be read, so defaults never stand in for stored values.
-  const exportSettings = useCallback(async () => {
-    const stored = await readPromise;
-    const file = await exportStore(await storePromise);
-    const mine = changedThisSession.current ? current.current : (stored ?? DEFAULT_SETTINGS);
-    return { ...file, entries: { ...file.entries, settings: mine } };
-  }, [storePromise, readPromise]);
-
-  const importSettings = useCallback(
-    (file: unknown): string[] => {
-      const read = readExportFile(file, "host");
-      if (!read.entries) return read.problems;
-      if (!("settings" in read.entries)) return ["That file has no settings in it."];
-      update(readSettings(read.entries.settings));
-      return [];
-    },
-    [update],
-  );
-
   const value = useMemo(
-    () => ({ settings, update, persistent, loaded, saveFailed, exportSettings, importSettings }),
-    [settings, update, persistent, loaded, saveFailed, exportSettings, importSettings],
+    () => ({ settings, update, persistent, loaded, saveFailed }),
+    [settings, update, persistent, loaded, saveFailed],
   );
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }

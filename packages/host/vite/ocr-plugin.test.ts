@@ -1,7 +1,7 @@
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { OCR_ASSETS, filesMissingFromNotice, ocrBundle, ocrNotice } from "./ocr-plugin";
-import { precacheFiles, serviceWorkerSource } from "./pwa-plugin";
+import { precacheFiles, serviceWorkerSource } from "./service-worker";
 
 const NODE_MODULES = join(resolve(import.meta.dirname, "../../.."), "node_modules");
 
@@ -21,7 +21,7 @@ describe("the card reader's build files", () => {
     expect(precacheFiles(["index.html", "ocr.json", `ocr/${bundle.hash}/worker.min.js`])).toEqual(["index.html", "ocr.json"]);
     const source = serviceWorkerSource("v1", "/salvage-rights/", ["/salvage-rights/index.html"]);
     expect(() => new Function(source)).not.toThrow();
-    expect(source).toContain('"sr-ocr-"');
+    expect(source).toContain('"sr-app:battletech:ocr-"');
     expect(source).toContain('BASE + "ocr/"');
   });
 });
