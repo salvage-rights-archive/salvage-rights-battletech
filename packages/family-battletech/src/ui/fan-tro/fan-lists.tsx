@@ -33,7 +33,7 @@ import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
 import { SOLARIS7_HOME, creatorHref, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteState, unitHref } from "./archaeology";
 import { equipmentLine } from "./ArchaeologyEntries";
-import type { BrowseRow } from "./BrowsePage";
+import type { BrowseRow } from "./browse";
 import type { ChassisGroup } from "./chassis-groups";
 import { matchesUnit } from "./ChassisList";
 import { kindOfChassis } from "./unit-homes";
@@ -92,10 +92,12 @@ export const UNIT_ROWS: readonly UnitRow[] = groupFanUnits(FAN_UNITS)
     };
   });
 
-/** A chassis opens on the model the words ask for, and on an Omni's base only when nothing else fits. */
-export function unitRowTo(row: ListRow, words: readonly string[]): string | undefined {
+/** A chassis opens on the model the words and the filters ask for, and on an Omni's base only when nothing else fits. */
+export function unitRowTo(row: ListRow, words: readonly string[], wanted?: (unit: FanUnit) => boolean): string | undefined {
   if (!("group" in row)) return undefined;
-  const { models } = (row as UnitRow).group;
+  const every = (row as UnitRow).group.models;
+  const [first, ...rest] = wanted === undefined ? every : every.filter(wanted);
+  const models = first === undefined ? every : ([first, ...rest] as const);
   const asked = models.filter((unit) => matchesUnit(unit, words));
   return unitHref((asked.find((unit) => unit.base !== true) ?? asked[0] ?? models.find((unit) => unit.base !== true) ?? models[0]).id);
 }

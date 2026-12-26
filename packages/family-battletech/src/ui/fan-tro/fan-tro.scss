@@ -1095,6 +1095,90 @@
   }
 }
 
+.ft-narrow {
+  margin-bottom: var(--sr-space-2);
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 700;
+
+    &::before {
+      content: "+";
+      width: 1.25rem;
+    }
+  }
+
+  &[open] > summary::before {
+    content: "\2212";
+  }
+
+  &__pickers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--sr-space-2);
+  }
+}
+
+.ft-boxes {
+  position: relative;
+  font-size: .9rem;
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 0 12px;
+    background: var(--sr-surface);
+    border: var(--sr-border) solid var(--sr-line-strong);
+    border-radius: var(--sr-radius);
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+
+    &::before {
+      content: none;
+    }
+
+    &::after {
+      content: "\25BE";
+    }
+  }
+
+  [role="group"] {
+    position: absolute;
+    left: 0;
+    z-index: 2;
+    display: grid;
+    width: max-content;
+    max-width: 80vw;
+    max-height: 20rem;
+    overflow-y: auto;
+    padding: var(--sr-space-1) 12px;
+    background: var(--sr-surface);
+    border: var(--sr-border) solid var(--sr-line-strong);
+    border-radius: var(--sr-radius);
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  input {
+    width: 20px;
+    min-height: 20px;
+    margin: 0;
+  }
+}
+
 @media (max-width: 47.99rem) {
   // One picker beside the search box, on the same line.
   .ft-browse__controls:has(> :nth-child(2):last-child) {
@@ -1116,6 +1200,21 @@
 
     .sr-list__filter {
       flex: 1 1 0;
+    }
+  }
+
+  .ft-browse .ft-browse__controls--many {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    row-gap: 4px;
+
+    .sr-list__search {
+      grid-column: span 2;
+    }
+
+    .ft-boxes [role="group"] {
+      right: 0;
+      left: auto;
     }
   }
 

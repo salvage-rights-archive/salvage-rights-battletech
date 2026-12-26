@@ -9,7 +9,7 @@ import { rpgBookHref } from "../rpg/routes";
 import { citeText, priceText } from "../rpg/steps/common";
 import { PERSONNEL_PAGE, gearHref } from "./archaeology";
 import { Fields } from "./ArchaeologyEntries";
-import type { BrowseRow } from "./BrowsePage";
+import type { BrowseRow } from "./browse";
 import { kindOfGear } from "./gear-homes";
 
 const personnelHref = (id: string): string => `${PERSONNEL_PAGE}/item?id=${encodeURIComponent(id)}`;

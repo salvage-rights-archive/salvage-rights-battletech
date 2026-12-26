@@ -21,7 +21,7 @@ export default function GearPage() {
       groups={GEAR_GROUPS}
       noun={["item", "items"]}
       searchLabel="Search by name, kind or maker"
-      filter={{ param: "state", label: "In the games", all: "Built or not", options: STATES, of: (row) => row.values?.["state"]?.[0] ?? "" }}
+      filters={[{ param: "state", label: "In the games", all: "Built or not", options: STATES, of: (row) => [row.values?.["state"] ?? []] }]}
       loading={data === undefined ? <DigestStatus what="the old Solaris7 site's weapons" problem={problem} retry={retry} /> : undefined}
       about={
         <>

@@ -16,7 +16,7 @@ export default function PersonnelGearPage() {
       groups={GROUPS}
       noun={["item", "items"]}
       searchLabel="Search by name or what it does"
-      filter={{ param: "from", label: "Made by", all: "Fans or a magazine", options: STANDINGS, of: (row) => row.values?.["standing"]?.[0] ?? "" }}
+      filters={[{ param: "from", label: "Made by", all: "Fans or a magazine", options: STANDINGS, of: (row) => [row.values?.["standing"] ?? []] }]}
       modes={["type", "source"]}
       about={<p>What infantry, pilots and crews carry and wear. The fan-made items are on the Fan equipment page too, and both lists open the same page. The gear each role-playing book prints itself is in that book&apos;s character builder.</p>}
     />

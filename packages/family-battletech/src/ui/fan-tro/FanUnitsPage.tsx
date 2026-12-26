@@ -4,20 +4,16 @@ import { FAN_UNITS_PAGE, MORDEL_UNITS_PAGE } from "./archaeology";
 import BrowsePage from "./BrowsePage";
 import { UNIT_ROWS, unitRowTo } from "./fan-lists";
 import type { UnitRow } from "./fan-lists";
+import { MECH_SORTS, layoutsOfRow, mechFilters } from "./mech-facts";
 import { UNIT_GROUPS } from "./unit-homes";
 import { MarkKey } from "./WiringMark";
 
-/** The weight classes a list of BattleMechs is narrowed by, with the most tons of each. */
-const WEIGHTS = [
-  { value: "light", name: "Light, to 35 t", most: 35 },
-  { value: "medium", name: "Medium, 36 to 55 t", most: 55 },
-  { value: "heavy", name: "Heavy, 56 to 75 t", most: 75 },
-  { value: "assault", name: "Assault, 76 to 100 t", most: 100 },
-  { value: "superheavy", name: "Superheavy, over 100 t", most: Infinity },
-] as const;
-const weightOf = (row: UnitRow): string => {
-  const tons = Number(row.figure.replace(/ t$/, "").replaceAll(",", ""));
-  return WEIGHTS.find(({ most }) => tons <= most)?.value ?? "";
+const FILTERS = mechFilters(UNIT_ROWS.filter((row) => row.kind === "BattleMechs"));
+/** A chassis opens on a model that has what the filters ask for. */
+const rowTo = (row: UnitRow, words: readonly string[], fits: (layout: number) => boolean): string | undefined => {
+  if (row.kind !== "BattleMechs") return unitRowTo(row, words);
+  const wanted = new Set(layoutsOfRow(row).filter((_, layout) => fits(layout)).map(({ id }) => id));
+  return unitRowTo(row, words, ({ id }) => wanted.has(id));
 };
 
 export default function FanUnitsPage() {
@@ -29,8 +25,10 @@ export default function FanUnitsPage() {
       groups={UNIT_GROUPS}
       noun={["chassis", "chassis"]}
       searchLabel="Search by chassis, model, tonnage or maker"
-      filter={{ param: "weight", label: "Weight", all: "All weights", options: WEIGHTS, of: weightOf, kind: "BattleMechs" }}
-      toOf={unitRowTo}
+      filters={FILTERS}
+      sorts={MECH_SORTS}
+      filtersOf="BattleMechs"
+      toOf={rowTo}
       about={
         <>
           <p>
@@ -40,6 +38,11 @@ export default function FanUnitsPage() {
           <p>
             Vehicles are sorted by how they move. mordel.net does not tell us how its vehicles move, so those wait under Not sorted yet.{" "}
             <Link to={MORDEL_UNITS_PAGE}>Search mordel.net</Link>
+          </p>
+          <p>
+            BattleMechs can be narrowed and ordered by figures the app worked out from each design. The era is that of its year. The rules level is the
+            lowest one its parts can be built at: every design here is itself Fan-made or Unlimited. The role is the one its Alpha Strike figures suggest.
+            The quirks are those its designer gave it, and few designers gave any.
           </p>
           <MarkKey />
         </>

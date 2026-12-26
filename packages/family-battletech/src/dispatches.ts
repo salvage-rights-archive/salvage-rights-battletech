@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-26",
     kind: "added",
+    title: "Find the fan 'Mech you are after",
+    text: "The list of fan BattleMechs can now be narrowed by weight class or exact tonnage, tech base, era, rules level, role, Battle Value, speed, jumping and design quirks, in any mix. It can be put in order by weight, year or Battle Value too. A chassis opens on the model that fits what you asked for. The rules level is the lowest one a design's parts can be built at, so you can look for fan 'Mechs that suit an Introductory or a Standard game. Few designers gave their 'Mechs quirks, so that choice finds little for now.",
+  },
+  {
+    date: "2026-12-26",
+    kind: "added",
     title: "We tidied the hangar",
     text: "BattleTech has a new front page with five doors: Games, Workshop, Role-playing, Fan TROs and Rules. Fan units are sorted by type, by source or by creator, from Ground to Black Navy, and fan equipment has groups of its own. Gear that a trooper, a pilot or a crew carries has one page for the board game and the role-playing game together. A unit now links to the rules it uses, which live under Rules. The long pages are cut into tabs, so there is far less scrolling, and the map board keeps its map beside the controls. Your saved units are where you left them, and old links still work.",
   },

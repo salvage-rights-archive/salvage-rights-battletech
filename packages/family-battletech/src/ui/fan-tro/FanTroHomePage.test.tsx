@@ -33,6 +33,8 @@ import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, creatorHref, gear
 import CreatorPage from "./CreatorPage";
 import FanTroHomePage from "./FanTroHomePage";
 import { AMMO_WEAPONS, CREATOR_ROWS, EQUIPMENT_ROWS, FICTION_ROWS, GEAR_COUNT, GEAR_ROWS, PILOT_SUIT, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, UNIT_TYPES, storyRows, unitRowTo, weaponRow } from "./fan-lists";
+import { factsOf, layoutsOfRow } from "./mech-facts";
+import { RULES_LEVELS } from "../../data/chassis";
 import { FAN_UNITS, choiceWord, entryName } from "./fan-units";
 import FanUnitsPage from "./FanUnitsPage";
 import GearItemPage from "./GearItemPage";
@@ -156,6 +158,37 @@ describe("Fan units", () => {
     cleanup();
     show(FanUnitsPage, "/?kind=Infantry");
     expect(screen.queryByRole("combobox", { name: "Weight" })).toBeNull();
+  });
+
+  it("narrows the BattleMechs by every figure, all of them on one model, and opens that model", () => {
+    const fits = UNIT_ROWS.filter((row) => row.kind === "BattleMechs" && layoutsOfRow(row).some((one) => one.tech === "clan" && one.level === "experimental" && (one.jump ?? 0) >= 5 && one.role === "Skirmisher"));
+    show(FanUnitsPage, "/?kind=BattleMechs&tech=clan&level=experimental&jump=5&role=Skirmisher");
+    expect(fits.length).toBeGreaterThan(0);
+    expect(screen.getByRole("status").textContent).toMatch(new RegExp(`^${String(fits.length)} chassis\\.`));
+    const [first] = within(screen.getByRole("list", { name: "Fan units" })).getAllByRole("link");
+    const id = new URLSearchParams(first?.getAttribute("href")?.split("?")[1]).get("id") ?? "";
+    expect(factsOf(id).some((one) => one.tech === "clan" && one.level === "experimental" && (one.jump ?? 0) >= 5 && one.role === "Skirmisher")).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Clear the choices" }));
+    expect(screen.getByRole("status").textContent).toMatch(new RegExp(`^${UNIT_ROWS.filter((row) => row.kind === "BattleMechs").length.toLocaleString("en-US")} chassis\\.`));
+  });
+
+  it("offers every rules level, and keeps to the quirks that are ticked", () => {
+    show(FanUnitsPage, "/?kind=BattleMechs");
+    const levels = within(screen.getByRole("combobox", { name: "Rules level" })).getAllByRole("option").map((one) => one.textContent.replace(/ \([\d,]+\)$/, ""));
+    expect(levels).toEqual(["All rules levels", ...RULES_LEVELS.map((level) => level.label), "Not known"]);
+    const quirks = within(screen.getByRole("group", { name: "Design quirks" }));
+    fireEvent.click(quirks.getByRole("checkbox", { name: /^Searchlight/ }));
+    fireEvent.click(quirks.getByRole("checkbox", { name: /^Improved Communications/ }));
+    expect(names()).toEqual(["Cazador CAZ-1L"]);
+  });
+
+  it("orders the BattleMechs by weight, year and Battle Value, those without a figure last", () => {
+    show(FanUnitsPage, "/?kind=BattleMechs&sort=bv-down");
+    const values = within(screen.getByRole("list", { name: "Fan units" })).getAllByRole("link").map((link) => Number(/BV ([\d,]+)/.exec(link.textContent)?.[1]?.replaceAll(",", "")));
+    expect(values).toHaveLength(10);
+    expect(values).toEqual([...values].sort((a, b) => b - a));
+    fireEvent.change(screen.getByRole("combobox", { name: "Order" }), { target: { value: "year" } });
+    expect(within(screen.getByRole("list", { name: "Fan units" })).getAllByRole("link")[0]?.textContent).toMatch(/, 2\d{3}/);
   });
 
   it("goes from a source or a creator to its units, and an old maker link still works", () => {

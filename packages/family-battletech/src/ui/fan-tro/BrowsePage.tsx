@@ -4,8 +4,9 @@ import { useId, useMemo } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { clampPage, filterRows, searchWords, useAddressSearch } from "@salvage-rights/shared";
-import type { ListRow } from "@salvage-rights/shared";
 import { useWide } from "../frame/useWide";
+import { NOT_KNOWN } from "./browse";
+import type { BrowseFilter, BrowseGroup, BrowseRow, BrowseSort } from "./browse";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -13,42 +14,21 @@ const ROWS_SHOWN = 10;
 const NAMES_SHOWN = 24;
 const number = (n: number): string => n.toLocaleString("en-US");
 
-/** A thing of the list, with what the three ways to browse sort it by. */
-export interface BrowseRow extends ListRow {
-  /** Its one home among the groups. */
-  readonly kind: string;
-  readonly makers: readonly string[];
-  readonly designers: readonly string[];
-  /** The middle column: its mass, or what it takes to carry. */
-  readonly figure: string;
-  /** The last column, left out on a phone. */
-  readonly by: string;
-}
-export interface BrowseGroup {
-  readonly name: string;
-  readonly kinds: readonly string[];
-}
-/** One more picker beside the search box. */
-export interface BrowseFilter<Row extends BrowseRow> {
-  readonly param: string;
-  readonly label: string;
-  readonly all: string;
-  readonly options: readonly { readonly value: string; readonly name: string }[];
-  readonly of: (row: Row) => string;
-  /** The one kind that has it. Absent: every kind. */
-  readonly kind?: string;
-}
 interface Props<Row extends BrowseRow> {
   readonly title: string;
   readonly rows: readonly Row[];
   readonly groups: readonly BrowseGroup[];
   readonly noun: readonly [one: string, many: string];
   readonly searchLabel: string;
-  readonly filter: BrowseFilter<Row>;
+  readonly filters: readonly BrowseFilter<Row>[];
+  readonly sorts?: readonly BrowseSort<Row>[];
+  /** The one kind that has the filters and the orders. Absent: every kind. */
+  readonly filtersOf?: string;
   readonly page: string;
   /** The browse modes it has. Absent: all three. */
   readonly modes?: readonly Mode[];
-  readonly toOf?: (row: Row, words: readonly string[]) => string | undefined;
+  /** Where a row leads. `fits` tells whether the layout with this place in the filters' order is what the filters ask for. */
+  readonly toOf?: (row: Row, words: readonly string[], fits: (layout: number) => boolean) => string | undefined;
   /** Under the search box: that more rows are on their way, or why they are not. */
   readonly loading?: ReactNode;
   readonly about: ReactNode;
@@ -76,6 +56,7 @@ interface Choice {
   readonly value: string;
   readonly name: string;
   readonly count?: number;
+  readonly group?: string;
 }
 /** One choice of a few: a row of buttons where there is room for it, else a picker. */
 function Choices({ label, choices, chosen, onChoose, buttons, minor = false, all }: { label: string; choices: readonly Choice[]; chosen: string; onChoose: (value: string) => void; buttons: boolean; minor?: boolean; all?: string }) {
@@ -93,20 +74,55 @@ function Choices({ label, choices, chosen, onChoose, buttons, minor = false, all
 }
 function Picker({ label, choices, chosen, onChoose, all }: { label: string; choices: readonly Choice[]; chosen: string; onChoose: (value: string) => void; all?: string | undefined }) {
   const id = useId();
+  const options = (group: string | undefined) =>
+    choices.filter((one) => one.group === group).map(({ value, name, count }) => (
+      <option key={value} value={value}>
+        {count === undefined ? name : `${name} (${number(count)})`}
+      </option>
+    ));
   return (
     <div className="sr-list__filter">
       <label htmlFor={id}>{label}</label>
       <select id={id} value={chosen} onChange={(event) => { onChoose(event.target.value); }}>
         {(all !== undefined || chosen === "") && <option value="">{all ?? "All"}</option>}
-        {choices.map(({ value, name, count }) => (
-          <option key={value} value={value}>
-            {count === undefined ? name : `${name} (${number(count)})`}
-          </option>
+        {options(undefined)}
+        {[...new Set(choices.flatMap((one) => one.group ?? []))].map((group) => (
+          <optgroup key={group} label={group}>
+            {options(group)}
+          </optgroup>
         ))}
       </select>
     </div>
   );
 }
+
+/** Boxes to tick, folded under a field that looks like a picker. What is ticked is one word of the address, its values apart by "+". */
+function Boxes({ label, choices, chosen, onChoose }: { label: string; choices: readonly Choice[]; chosen: readonly string[]; onChoose: (value: string) => void }) {
+  return (
+    <div className="sr-list__filter ft-boxes">
+      <span aria-hidden="true">{label}</span>
+      <details>
+        <summary aria-label={`${label}: ${chosen.length === 0 ? "any" : `${String(chosen.length)} ticked`}`}>{chosen.length === 0 ? "Any" : `${String(chosen.length)} ticked`}</summary>
+        <div role="group" aria-label={label}>
+          {choices.map(({ value, name, count = 0 }) => (
+            <label key={value}>
+              <input type="checkbox" checked={chosen.includes(value)} onChange={(event) => { onChoose((event.target.checked ? [...chosen, value] : chosen.filter((one) => one !== value)).join("+")); }} />
+              {`${name} (${number(count)})`}
+            </label>
+          ))}
+        </div>
+      </details>
+    </div>
+  );
+}
+
+/** Which of a row's layouts have everything asked for. */
+type Asked<Row extends BrowseRow> = readonly { readonly filter: BrowseFilter<Row>; readonly values: readonly string[] }[];
+const fitting = <Row extends BrowseRow>(row: Row, asked: Asked<Row>): ((layout: number) => boolean) => {
+  const held = asked.map(({ filter, values }) => ({ values, of: filter.of(row) }));
+  return (layout) => held.every(({ values, of }) => values.every((value) => (of.length === 1 ? of[0] : of[layout])?.includes(value) ?? false));
+};
+const layoutsOf = <Row extends BrowseRow>(row: Row, filters: readonly BrowseFilter<Row>[]): number[] => [...Array(Math.max(1, ...filters.map((one) => one.of(row).length))).keys()];
 
 function Pager({ page, pages, turn }: { page: number; pages: number; turn: (to: number) => void }) {
   if (pages < 2) return null;
@@ -122,11 +138,12 @@ function Pager({ page, pages, turn }: { page: number; pages: number; turn: (to: 
   );
 }
 
-export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups, noun, searchLabel, filter, page: home, modes = ["type", "source", "creator"], toOf, loading, about }: Props<Row>) {
+export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups, noun, searchLabel, filters, sorts = [], filtersOf, page: home, modes = ["type", "source", "creator"], toOf, loading, about }: Props<Row>) {
   const id = useId();
   const { pathname, search } = useLocation();
   const { params, text, set } = useAddressSearch();
   const wide = useWide();
+  const unasked = Object.fromEntries([...filters.map(({ param }) => [param, ""]), ["sort", ""]]) as Readonly<Record<string, string>>;
 
   const nameCounts = useMemo(
     () => ({
@@ -160,11 +177,40 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
   const start = mode === "type" && words.length === 0 && type === "" ? there[0] : undefined;
   const group = askedGroup ?? start;
   const kind = askedKind ?? (words.length === 0 && mode === "type" ? group?.kinds[0] : undefined);
-  const filtering = !picking && (filter.kind === undefined || filter.kind === kind);
-  const only = filtering ? (filter.options.find((one) => one.value === params.get(filter.param))?.value ?? "") : "";
+  const filtering = !picking && (filtersOf === undefined || filtersOf === kind);
+  const asked = (filtering ? filters : []).map((filter) => {
+    const given = params.get(filter.param) ?? "";
+    return { filter, values: (filter.many ? given.split("+") : [given]).filter((value) => filter.options.some((one) => one.value === value)) };
+  });
+  const active = asked.filter(({ values }) => values.length > 0);
+  const sort = filtering ? sorts.find((one) => one.value === params.get("sort")) : undefined;
 
   const inGroup = matching.filter((row) => (kind === undefined ? group === undefined || group.kinds.includes(row.kind) : row.kind === kind));
-  const found = only === "" ? inGroup : inGroup.filter((row) => filter.of(row) === only);
+  const meets = (row: Row, by: Asked<Row>): boolean => by.length === 0 || layoutsOf(row, filters).some(fitting(row, by));
+  /** How many rows each choice of a filter would leave, beside what the others ask. */
+  const countsOf = ({ filter, values }: (typeof asked)[number]): readonly Choice[] => {
+    const others = active.filter((one) => one.filter !== filter || filter.many === true);
+    const counts = new Map<string, number>();
+    for (const row of inGroup) {
+      const fits = fitting(row, others);
+      const of = filter.of(row);
+      const has = new Set(layoutsOf(row, filters).filter(fits).flatMap((layout) => (of.length === 1 ? of[0] : of[layout]) ?? []));
+      for (const value of has) counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
+    return filter.options.filter(({ value, name }) => name !== NOT_KNOWN || counts.has(value) || values.includes(value)).map((one) => ({ ...one, count: counts.get(one.value) ?? 0 }));
+  };
+  const kept = inGroup.filter((row) => meets(row, active));
+  /** The figure a row is ordered by: of the layouts asked for, the one that comes first. */
+  const figureOf = (row: Row): number | undefined => {
+    if (sort === undefined) return undefined;
+    const fits = fitting(row, active);
+    const figures = sort.of(row);
+    const own = (figures.length === 1 ? figures : figures.filter((_, layout) => fits(layout))).filter((one) => one !== undefined);
+    return own.length === 0 ? undefined : sort.down === true ? Math.max(...own) : Math.min(...own);
+  };
+  const last = sort?.down === true ? -Infinity : Infinity;
+  const ordered = sort === undefined ? [] : kept.map((row) => ({ row, figure: figureOf(row) })).sort((a, b) => ((a.figure ?? last) === (b.figure ?? last) ? 0 : ((a.figure ?? last) - (b.figure ?? last)) * (sort.down === true ? -1 : 1)));
+  const found: readonly { readonly row: Row; readonly figure?: number | undefined }[] = sort === undefined ? kept.map((row) => ({ row })) : ordered;
   const names = picking ? nameCounts[mode].filter(([name]) => words.every((word) => name.toLowerCase().includes(word))) : [];
 
   const [size, total] = picking ? [wide ? NAMES_SHOWN : ROWS_SHOWN, names.length] : [ROWS_SHOWN, found.length];
@@ -196,15 +242,16 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
   } else if (total > 0) {
     list = (
       <ul className="ft-listing" aria-label={title}>
-        {found.slice(from, from + size).map((row) => (
+        {found.slice(from, from + size).map(({ row, figure }) => (
           <li key={row.id}>
-            <Link className="ft-listed" to={toOf?.(row, words) ?? row.to ?? home} state={{ from: `${pathname}${search}`, label: title }}>
+            <Link className="ft-listed" to={toOf?.(row, words, fitting(row, active)) ?? row.to ?? home} state={{ from: `${pathname}${search}`, label: title }}>
               <span className="ft-listed__name">
                 <span className="sr-row__name">{row.name}</span>
                 {row.mark}
               </span>{" "}
               <span className="ft-listed__mass">
                 {row.figure}
+                {figure !== undefined && sort?.told !== undefined && `, ${sort.told(figure)}`}
                 {kind === undefined && <span className="ft-listed__kind">, {row.kind}</span>}
               </span>{" "}
               <span className="ft-listed__by">{row.by}</span>
@@ -215,6 +262,21 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
     );
   }
 
+  const pickers = asked.map((one) => {
+    const { filter, values } = one;
+    const choose = (to: string) => { set({ [filter.param]: to, p: "" }); };
+    return filter.many === true ? (
+      <Boxes key={filter.param} label={filter.label} choices={countsOf(one)} chosen={values} onChoose={choose} />
+    ) : (
+      <Picker key={filter.param} label={filter.label} all={filter.all} choices={filters.length === 1 ? filter.options : countsOf(one)} chosen={values[0] ?? ""} onChoose={choose} />
+    );
+  });
+  const clear = filters.length > 1 && active.length > 0 && (
+    <button type="button" className="sr-button sr-button--secondary ft-clear" onClick={() => { set({ ...unasked, sort: sort?.value ?? "", p: "" }); }}>
+      Clear the choices
+    </button>
+  );
+
   return (
     <div className="sr-page sr-listpage ft-browse">
       <div className="ft-browse__top">
@@ -224,7 +286,7 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
           buttons
           choices={MODES.filter((one) => modes.includes(one.id)).map((one) => ({ value: one.id, name: one.name }))}
           chosen={mode}
-          onChoose={(to) => { set({ by: to === "type" ? "" : to, maker: "", creator: "", type: "", group: "", kind: "", [filter.param]: "", q: "", p: "" }); }}
+          onChoose={(to) => { set({ by: to === "type" ? "" : to, maker: "", creator: "", type: "", group: "", kind: "", ...unasked, q: "", p: "" }); }}
         />
       </div>
       {mode === "type" && (
@@ -236,7 +298,7 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
               choices={there.map(({ name, kinds: own }) => ({ value: name, name, count: countOf(own) }))}
               chosen={group?.name ?? ""}
               {...(words.length > 0 ? { all: "All groups" } : {})}
-              onChoose={(to) => { set({ group: to, kind: "", [filter.param]: "", p: "" }); }}
+              onChoose={(to) => { set({ group: to, kind: "", ...unasked, p: "" }); }}
             />
           )}
           {group !== undefined && (
@@ -247,26 +309,37 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
               choices={kindChoices}
               chosen={kind ?? ""}
               {...(words.length > 0 ? { all: "All kinds" } : {})}
-              onChoose={(to) => { set({ group: group.name, kind: to, [filter.param]: "", p: "" }); }}
+              onChoose={(to) => { set({ group: group.name, kind: to, ...unasked, p: "" }); }}
             />
           )}
         </div>
       )}
       <div className="ft-browse__panel">
-        <div className="sr-list__controls ft-browse__controls">
+        <div className={filters.length > 1 && filtering ? "sr-list__controls ft-browse__controls ft-browse__controls--many" : "sr-list__controls ft-browse__controls"}>
           <div className="sr-list__search">
             <label htmlFor={id}>{picking ? `Search the ${NAMES[mode].many}` : searchLabel}</label>
             {/* Words are looked for in every group: a choice made before is let go. */}
-            <input id={id} type="search" autoComplete="off" value={text} onChange={(event) => { set({ q: event.target.value, p: "", ...(mode === "type" ? { group: "", kind: "", [filter.param]: "" } : {}) }); }} />
+            <input id={id} type="search" autoComplete="off" value={text} onChange={(event) => { set({ q: event.target.value, p: "", ...(mode === "type" ? { group: "", kind: "", ...unasked } : {}) }); }} />
           </div>
           {mode !== "type" && !picking && (
             <>
-              <Picker label={mode === "source" ? "Source" : "Creator"} all={`All ${NAMES[mode].many}`} choices={nameCounts[mode].map(([name, count]) => ({ value: name, name, count }))} chosen={who} onChoose={(to) => { set({ [NAMES[mode].param]: to, by: mode, type: "", kind: "", [filter.param]: "", q: "", p: "" }); }} />
-              <Picker label="Kind" all="All kinds" choices={kindChoices} chosen={kind ?? ""} onChoose={(to) => { set({ kind: to, [filter.param]: "", p: "" }); }} />
+              <Picker label={mode === "source" ? "Source" : "Creator"} all={`All ${NAMES[mode].many}`} choices={nameCounts[mode].map(([name, count]) => ({ value: name, name, count }))} chosen={who} onChoose={(to) => { set({ [NAMES[mode].param]: to, by: mode, type: "", kind: "", ...unasked, q: "", p: "" }); }} />
+              <Picker label="Kind" all="All kinds" choices={kindChoices} chosen={kind ?? ""} onChoose={(to) => { set({ kind: to, ...unasked, p: "" }); }} />
             </>
           )}
-          {filtering && <Picker label={filter.label} all={filter.all} choices={filter.options} chosen={only} onChoose={(to) => { set({ [filter.param]: to, p: "" }); }} />}
+          {filtering && sorts.length > 0 && <Picker label="Order" all="By name" choices={sorts} chosen={sort?.value ?? ""} onChoose={(to) => { set({ sort: to, p: "" }); }} />}
+          {(wide || filters.length === 1) && pickers}
+          {wide && clear}
         </div>
+        {!wide && filters.length > 1 && filtering && (
+          <details className="ft-narrow">
+            <summary>{active.length === 0 ? "Narrow the list" : `Narrow the list (${String(active.length)} chosen)`}</summary>
+            <div className="ft-narrow__pickers">
+              {pickers}
+              {clear}
+            </div>
+          </details>
+        )}
         {loading}
         {list}
         <div className="ft-browse__foot">
