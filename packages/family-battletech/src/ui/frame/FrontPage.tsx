@@ -33,7 +33,7 @@ const AREAS: readonly Area[] = [
   {
     name: "Workshop",
     line: "Build a unit, or bring one in from another tool.",
-    picture: "do-build",
+    picture: "battletech-workshop",
     games: ["classic", "aerotech"],
     links: [
       { name: "'Mechs", to: homeHref("mech") },

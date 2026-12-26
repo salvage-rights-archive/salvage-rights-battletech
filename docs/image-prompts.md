@@ -123,7 +123,7 @@ Fast wedge-shaped anti-gravity tanks skimming over wheat fields in formation, fi
 
 ## C. Shared action tiles
 
-### do-build: Build (made 2026-12-26)
+### do-build: Build (made 2026-12-26, not in the app yet)
 
 ```text
 Engineers lowering a massive arm onto an unfinished walking war machine with a gantry crane, welding sparks, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark

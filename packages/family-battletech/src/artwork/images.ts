@@ -37,7 +37,7 @@ import solaris7Bays from "./solaris7-bays.jpg";
 import fanFanzines from "./fan-fanzines.jpg";
 import fanPlanets from "./fan-planets.jpg";
 import doAids from "./do-aids.jpg";
-import doBuild from "./do-build.jpg";
+import workshop from "./battletech-workshop.jpg";
 import doSharedTable from "./do-shared-table.jpg";
 
 // Every picture in this folder has one entry here, and the test beside this file checks that none is missing. The
@@ -442,13 +442,12 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "A row of strange planets seen from a survey ship's bridge window, an explorer sketching them in a logbook, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3b({
-    id: "do-build",
-    title: "Build picture",
-    file: "do-build.jpg",
-    src: doBuild,
-    alt: "Engineers on scaffolds welding the arms onto an unfinished walking war machine that hangs from gantry cranes in a large workshop.",
+    id: "battletech-workshop",
+    title: "Workshop picture",
+    file: "battletech-workshop.jpg",
+    src: workshop,
+    alt: "A rust-coloured walking war machine with twin guns for arms in a large workshop, one arm hanging from a crane while welders work on the shoulder.",
     appears: "The Workshop panel on the front page.",
-    prompt: "Engineers lowering a massive arm onto an unfinished walking war machine with a gantry crane, welding sparks, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3b({
     id: "do-aids",
