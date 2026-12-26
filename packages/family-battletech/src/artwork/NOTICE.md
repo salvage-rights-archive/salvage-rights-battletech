@@ -181,6 +181,10 @@ complete.
   cluttered garage, a small metal robot miniature standing on top of the stack, cinematic retro sci-fi book
   cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear
   subject in the centre, uncluttered background, no text, no logo, no watermark"
+- `fan-planets.jpg`: "A row of strange planets seen from a survey ship's bridge window, an explorer
+  sketching them in a logbook, cinematic retro sci-fi book cover art, oil painting texture, rust orange and
+  verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no
+  text, no logo, no watermark"
 - `do-build.jpg`: "Engineers lowering a massive arm onto an unfinished walking war machine with a gantry crane,
   welding sparks, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green
   palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no

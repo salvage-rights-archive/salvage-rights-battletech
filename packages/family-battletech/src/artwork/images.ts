@@ -35,6 +35,7 @@ import fanMaps from "./fan-maps.jpg";
 import fanSites from "./fan-sites.jpg";
 import solaris7Bays from "./solaris7-bays.jpg";
 import fanFanzines from "./fan-fanzines.jpg";
+import fanPlanets from "./fan-planets.jpg";
 import doAids from "./do-aids.jpg";
 import doBuild from "./do-build.jpg";
 import doSharedTable from "./do-shared-table.jpg";
@@ -401,7 +402,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "fan-maps.jpg",
     src: fanMaps,
     alt: "A hand-drawn map of hills, rivers and ruins spread over crates, with a compass, brass dividers and small metal markers.",
-    appears: "The Planets tile on the Fan TROs page, until it has a picture of its own.",
+    appears: NOT_SHOWN,
     prompt: "A large hand-drawn terrain map of hills, rivers and ruins spread on crates, compass and brass dividers on top, no lettering, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3({
@@ -430,6 +431,15 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     alt: "A stack of stapled fan magazines on a paint-stained workbench, a small metal war machine standing on top, with an old photocopier behind.",
     appears: "The Fanzines tile on the Fan TROs page.",
     prompt: "A stack of hand-stapled fan magazines with blank covers beside an old photocopier in a cluttered garage, a small metal robot miniature standing on top of the stack, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
+  }),
+  nanoBanana3b({
+    id: "fan-planets",
+    title: "Fan planets picture",
+    file: "fan-planets.jpg",
+    src: fanPlanets,
+    alt: "An explorer writing in a logbook at the desk of a ship's bridge, with a row of planets, one of them ringed, outside the window.",
+    appears: "The Planets tile on the Fan TROs page.",
+    prompt: "A row of strange planets seen from a survey ship's bridge window, an explorer sketching them in a logbook, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3b({
     id: "do-build",

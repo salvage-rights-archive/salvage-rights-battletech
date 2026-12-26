@@ -65,6 +65,12 @@ A stack of hand-stapled fan magazines with blank covers beside an old photocopie
 A large hand-drawn terrain map of hills, rivers and ruins spread on crates, compass and brass dividers on top, no lettering, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
+### fan-planets: Planets (made 2026-12-26)
+
+```text
+A row of strange planets seen from a survey ship's bridge window, an explorer sketching them in a logbook, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
+```
+
 ### fan-sites: Recovered sites (made 2026-12-23)
 
 ```text
