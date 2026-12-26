@@ -34,3 +34,5 @@ jobs:
       - run: npm run check:quick
         env:
           BASE_REF: ${{ github.event.before }}
+          # One test file needs more than the 2 GB that Node takes on a small runner.
+          NODE_OPTIONS: --max-old-space-size=4096
