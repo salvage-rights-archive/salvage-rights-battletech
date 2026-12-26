@@ -18,11 +18,14 @@ const NOT_PRECACHED = [SERVICE_WORKER_FILE, "module.json"];
 const OCR_FOLDER = "ocr/";
 const OCR_CACHE_PREFIX = `${APP_CACHE_PREFIX}ocr-`;
 
-/** Build files to precache: everything except the worker, the description, maps and the card reader. Sorted, with `/` separators. */
+/** A hidden file, or one in a hidden folder. GitHub Pages is not given these (its upload step leaves them out), and one missing file stops the whole download. */
+const isHidden = (file: string): boolean => /(^|\/)\./.test(file);
+
+/** Build files to precache: everything except the worker, the description, hidden files, maps and the card reader. Sorted, with `/` separators. */
 export function precacheFiles(files: string[]): string[] {
   return files
     .map((file) => file.replaceAll("\\", "/"))
-    .filter((file) => !file.endsWith(".map") && !NOT_PRECACHED.includes(file) && !file.startsWith(OCR_FOLDER))
+    .filter((file) => !isHidden(file) && !file.endsWith(".map") && !NOT_PRECACHED.includes(file) && !file.startsWith(OCR_FOLDER))
     .sort();
 }
 

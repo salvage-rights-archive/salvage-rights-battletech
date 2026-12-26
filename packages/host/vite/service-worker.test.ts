@@ -15,6 +15,10 @@ describe("precacheFiles", () => {
     ]);
     expect(files).toEqual(["assets/app-1.js", "assets/font.woff2", "icon-512.png", "index.html"]);
   });
+
+  it("leaves out hidden files, which GitHub Pages does not publish", () => {
+    expect(precacheFiles([".nojekyll", "assets/.keep", ".well-known/a.txt", "assets/a.b.js"])).toEqual(["assets/a.b.js"]);
+  });
 });
 
 describe("cacheVersion", () => {
