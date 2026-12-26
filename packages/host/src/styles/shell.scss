@@ -1,0 +1,642 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sr-bg);
+  color: var(--sr-ink);
+  font-family: var(--sr-font-body);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--sr-accent);
+
+  &:hover {
+    color: var(--sr-accent-hover);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--sr-focus);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word; // a unit may have a very long word in its name
+  font-family: var(--sr-font-stencil);
+  line-height: 1.2;
+}
+
+.sr-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1:focus {
+  outline: none;
+}
+
+// Out of sight until the keyboard reaches it, then over the header's corner in the header's own colours.
+.sr-skip {
+  position: absolute;
+  left: var(--sr-space-2);
+  top: var(--sr-space-2);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sr-space-3);
+  background: var(--sr-header-bg);
+  color: var(--sr-header-ink);
+  border-radius: var(--sr-radius);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+    outline-color: var(--sr-header-focus);
+  }
+}
+
+.sr-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sr-space-2) var(--sr-space-4);
+  padding: var(--sr-space-2) var(--sr-space-3);
+  background: var(--sr-header-bg);
+  color: var(--sr-header-ink);
+  border-bottom: 4px solid var(--sr-header-line);
+
+  :focus-visible {
+    outline-color: var(--sr-header-focus);
+  }
+
+  &__name {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-family: var(--sr-font-stencil);
+    font-size: 1.5rem;
+    letter-spacing: .08em;
+    text-decoration: none;
+    border-radius: var(--sr-radius);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sr-space-2);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--sr-space-3);
+      color: var(--sr-header-link);
+      text-decoration: none;
+      border-radius: var(--sr-radius);
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &.active {
+        color: var(--sr-header-ink);
+        box-shadow: inset 0 -3px 0 var(--sr-header-line);
+      }
+    }
+  }
+}
+
+.sr-content {
+  flex: 1;
+}
+
+// The page grows with the window up to a wide desktop, so text fields and choices use the room there is.
+.sr-page {
+  display: block;
+  max-width: min(100%, 84rem);
+  margin: 0 auto;
+  padding: var(--sr-space-4) var(--sr-space-3);
+}
+
+// A link or button that stands alone on its line, so it gets a full-size touch target.
+.sr-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+
+  // A button takes the page's own ink and font. Left to the platform it paints its own face, and WebKit on this machine paints a
+  // silver one with white text in the dark theme (1.81:1, its axe scan of the Fourth Edition's ready-made list). A link, which this
+  // class also fits, keeps its link colour.
+  &:where(button) {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+// A link drawn as a button, for the chrome and for parts shared by every game (the families have their own bt-button). The same two
+// faces as everywhere else: rust for the main action, verdigris for the rest, both with the theme's text colour on them.
+.sr-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--sr-space-2) var(--sr-space-3);
+  background: var(--sr-accent-bg);
+  color: var(--sr-on-accent);
+  border: 0;
+  border-radius: var(--sr-radius);
+  font: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  // The site's a:hover link colour must not reach a link drawn as a button.
+  &:hover {
+    background: var(--sr-accent-bg-hover);
+    color: var(--sr-on-accent);
+  }
+
+  &--secondary {
+    background: var(--sr-secondary-bg);
+    color: var(--sr-on-secondary);
+
+    &:hover {
+      background: var(--sr-secondary-bg-hover);
+      color: var(--sr-on-secondary);
+    }
+  }
+}
+
+// A short note on a page, set apart by the hazard stripe: the same look as a settings warning. Not a modal, and nothing to dismiss.
+.sr-notice {
+  margin: var(--sr-space-3) 0;
+  padding: var(--sr-space-1) var(--sr-space-3);
+  background: var(--sr-surface);
+  border: var(--sr-border) solid var(--sr-line-strong);
+  border-left: 6px solid var(--sr-hazard);
+  border-radius: var(--sr-radius);
+  overflow-wrap: anywhere;
+
+  p {
+    margin: var(--sr-space-2) 0;
+  }
+}
+
+// The feedback and community links (shared/community): a card with a button for each on a page, one plain row in the footer.
+.sr-community {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &--buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--sr-space-3);
+    margin-bottom: var(--sr-space-3);
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sr-space-2);
+    min-width: 0;
+    padding: var(--sr-space-3);
+    background: var(--sr-surface);
+    border: var(--sr-border) solid var(--sr-line);
+    border-radius: var(--sr-radius);
+  }
+
+  &__hint {
+    color: var(--sr-ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  &__browse,
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  &--links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--sr-space-4);
+    margin-top: var(--sr-space-2);
+  }
+}
+
+// The Table server box (shared/community): one address field and three buttons, on the table pages, in Settings and on the
+// Host your own table page. The field is paper, as every field is; the buttons wrap, so each stays full size at 320 px.
+.sr-server {
+  min-width: 0;
+  margin: var(--sr-space-3) 0;
+  padding: var(--sr-space-2) var(--sr-space-3) var(--sr-space-3);
+  background: var(--sr-surface);
+  border: var(--sr-border) solid var(--sr-line);
+  border-radius: var(--sr-radius);
+
+  legend {
+    padding: 0 var(--sr-space-2);
+    font-family: var(--sr-font-stencil);
+    font-size: 1.2rem;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: var(--sr-space-1);
+  }
+
+  &__input {
+    display: block;
+    width: 100%;
+    max-width: 32rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 var(--sr-space-2);
+    background: var(--sr-field-bg);
+    color: var(--sr-field-ink);
+    border: var(--sr-border) solid var(--sr-field-line);
+    border-radius: var(--sr-radius);
+    font: inherit;
+
+    &:focus {
+      background: var(--sr-field-bg-focus);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--sr-danger);
+      border-width: 2px;
+    }
+  }
+
+  &__hint {
+    color: var(--sr-ink-muted);
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sr-space-2);
+  }
+
+  &__status,
+  &__problem {
+    margin: var(--sr-space-2) 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__problem {
+    color: var(--sr-danger);
+  }
+
+  &__status:empty,
+  &__problem:empty {
+    margin: 0;
+  }
+}
+
+// "Host your own table": commands to copy, in a box that scrolls rather than widening the page on a narrow screen.
+.sr-code {
+  max-width: 100%;
+  margin: var(--sr-space-2) 0;
+  padding: var(--sr-space-2) var(--sr-space-3);
+  overflow-x: auto;
+  background: var(--sr-surface-sunk);
+  color: var(--sr-ink);
+  border: var(--sr-border) solid var(--sr-line);
+  border-radius: var(--sr-radius);
+  font-family: var(--sr-font-mono);
+  font-size: .9rem;
+}
+
+.sr-host {
+  .sr-table-scroll {
+    overflow-x: auto;
+  }
+
+  .sr-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: var(--sr-space-2);
+      border: var(--sr-border) solid var(--sr-line);
+      text-align: left;
+      vertical-align: top;
+    }
+  }
+
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  &__hint {
+    display: block;
+    color: var(--sr-ink-muted);
+  }
+
+  li:not(.sr-community__item) {
+    margin-bottom: var(--sr-space-2);
+  }
+}
+
+.sr-credits {
+  margin-bottom: var(--sr-space-3);
+  padding: var(--sr-space-2) var(--sr-space-3);
+  background: var(--sr-surface);
+  border: var(--sr-border) solid var(--sr-line);
+  border-radius: var(--sr-radius);
+  // Credit notes carry web addresses, which must wrap on a narrow screen.
+  overflow-wrap: anywhere;
+}
+
+// The Images page: one card for each picture, its thumbnail beside a list of where it appears, what made it and its prompt.
+.sr-images {
+  display: grid;
+  gap: var(--sr-space-3);
+  margin: 0 0 var(--sr-space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.sr-image {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sr-space-3);
+  padding: var(--sr-space-2) var(--sr-space-3);
+  background: var(--sr-surface);
+  border: var(--sr-border) solid var(--sr-line);
+  border-radius: var(--sr-radius);
+  // Prompts are long and some words in them are not.
+  overflow-wrap: anywhere;
+
+  &__thumb {
+    flex: none;
+    width: 8rem;
+    height: 6rem;
+    object-fit: contain;
+    background: var(--sr-surface-sunk);
+    border: var(--sr-border) solid var(--sr-line);
+    border-radius: var(--sr-radius);
+  }
+
+  &__text {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    h3 {
+      margin: 0 0 var(--sr-space-1);
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: var(--sr-space-1) var(--sr-space-3);
+      margin: 0;
+    }
+
+    dt {
+      font-weight: bold;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    flex-direction: column;
+
+    &__text dl {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    &__text dd {
+      margin-bottom: var(--sr-space-1);
+    }
+  }
+}
+
+.sr-footer {
+  padding: var(--sr-space-3);
+  background: var(--sr-surface-sunk);
+  color: var(--sr-ink-muted);
+  font-family: var(--sr-font-tag);
+  font-size: .9rem;
+  text-align: center;
+
+  p {
+    margin: 0 auto;
+    max-width: 60rem;
+  }
+}
+
+// On a phone every page carries the footer's height: two links to a row and smaller print.
+@media (max-width: 47.99rem) {
+  .sr-footer {
+    padding: var(--sr-space-2);
+    font-size: .8rem;
+
+    .sr-community--links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 var(--sr-space-2);
+      justify-items: center;
+      margin-top: 0;
+    }
+  }
+}
+
+.sr-settings {
+  &__warning {
+    padding: var(--sr-space-2) var(--sr-space-3);
+    background: var(--sr-surface);
+    border: var(--sr-border) solid var(--sr-line-strong);
+    border-left: 6px solid var(--sr-hazard);
+    border-radius: var(--sr-radius);
+  }
+
+  &__group {
+    min-width: 0;
+    margin: 0 0 var(--sr-space-4);
+    padding: var(--sr-space-2) var(--sr-space-3) var(--sr-space-3);
+    background: var(--sr-surface);
+    border: var(--sr-border) solid var(--sr-line);
+    border-radius: var(--sr-radius);
+
+    legend {
+      padding: 0 var(--sr-space-2);
+      font-family: var(--sr-font-stencil);
+      font-size: 1.2rem;
+    }
+  }
+
+  &__family {
+    margin: 0 0 var(--sr-space-2);
+    padding: 0 var(--sr-space-2);
+    border: var(--sr-border) solid var(--sr-line);
+    border-radius: var(--sr-radius);
+
+    legend {
+      font-size: 1rem;
+    }
+  }
+
+  &__choice {
+    display: flex;
+    align-items: center;
+    gap: var(--sr-space-2);
+    min-height: 44px;
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      flex: none;
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: 0;
+      accent-color: var(--sr-accent);
+    }
+
+    &--game {
+      padding-left: var(--sr-space-5);
+    }
+  }
+
+  &__file {
+    flex-wrap: wrap;
+  }
+
+  &__file input {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: var(--sr-space-2) 0;
+  }
+
+  &__hint {
+    color: var(--sr-ink-muted);
+  }
+
+  &__button {
+    min-height: 44px;
+    margin-bottom: var(--sr-space-2);
+    padding: 0 var(--sr-space-4);
+    background: var(--sr-accent-bg);
+    color: var(--sr-on-accent);
+    border: 0;
+    border-radius: var(--sr-radius);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--sr-accent-bg-hover);
+    }
+  }
+}
+
+// Text for a screen reader that takes no room on the screen.
+.sr-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Printing a page prints its content alone: no header, navigation or footer, and no page padding. A page marks what it
+// does not want printed in its own styles.
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .sr-skip,
+  .sr-header,
+  .sr-pwa-bar,
+  .sr-footer {
+    display: none;
+  }
+
+  .sr-frame {
+    display: block;
+    min-height: 0;
+  }
+
+  .sr-content {
+    flex: none;
+  }
+
+  .sr-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+// The strip under the header: offline, offline ready, new version. Empty, it takes no room but stays in the page, so a screen reader hears what appears in it.
+.sr-pwa-bar {
+  background: var(--sr-surface-sunk);
+  color: var(--sr-ink);
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sr-space-2);
+    margin: 0;
+    padding: var(--sr-space-1) var(--sr-space-3);
+    border-bottom: var(--sr-border) solid var(--sr-line-strong);
+    border-left: 6px solid var(--sr-hazard);
+  }
+
+  &__button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--sr-space-3);
+    background: var(--sr-accent-bg);
+    color: var(--sr-on-accent);
+    border: 0;
+    border-radius: var(--sr-radius);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--sr-accent-bg-hover);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: .7;
+    }
+  }
+}

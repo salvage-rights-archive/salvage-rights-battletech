@@ -1,0 +1,61 @@
+{
+  "name": "salvage-rights",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vite packages/host --mode dev",
+    "build:free": "bash scripts/test-lock.sh vite build packages/host --mode free && node scripts/check-edition.mjs free --require-dist && node scripts/build-table-rules.mjs",
+    "build:dev": "bash scripts/test-lock.sh vite build packages/host --mode dev",
+    "test:e2e": "bash scripts/test-lock.sh npm run build:dev && npm run build:free && playwright test -c packages/host/playwright.config.ts --project=chromium",
+    "test:e2e:all": "bash scripts/test-lock.sh npm run build:dev && npm run build:free && playwright test -c packages/host/playwright.config.ts --project=chromium && playwright test -c packages/host/playwright.config.ts --project=firefox && playwright test -c packages/host/playwright.config.ts --project=webkit",
+    "typecheck": "node node_modules/typescript-7/bin/tsc -b",
+    "lint": "eslint .",
+    "test": "bash scripts/test-lock.sh node scripts/vitest.mjs run",
+    "test:watch": "bash scripts/test-lock.sh node scripts/vitest.mjs",
+    "mordel:smoke": "bash scripts/test-lock.sh node scripts/vitest.mjs run --config vitest.live.config.mts",
+    "check:editions": "node scripts/check-edition.mjs free && node scripts/check-edition.mjs dev",
+    "check": "bash scripts/test-lock.sh npm run typecheck && npm run lint && npm test && npm run check:editions && npm run build:free",
+    "check:quick": "bash scripts/test-lock.sh node scripts/check-quick.mjs",
+    "check:ship": "bash scripts/test-lock.sh node scripts/check-ship.mjs",
+    "major-change": "node scripts/major-change.mjs",
+    "e2e:changed": "bash scripts/test-lock.sh node scripts/e2e-run.mjs --changed"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
+    "sass": "^1.109.0",
+    "typescript": "~6.0.3",
+    "typescript-7": "npm:typescript@^7.0.2",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.64.1"
+  },
+  "volta": {
+    "node": "26.15.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false
+  }
+}

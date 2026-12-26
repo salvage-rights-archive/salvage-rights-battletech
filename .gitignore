@@ -1,0 +1,16 @@
+.superpowers/
+node_modules/
+dist/
+# Built from the rules modules by scripts/build-table-rules.mjs.
+deploy/sites/table-rules.js
+.wrangler/
+test-results/
+playwright-report/
+
+# Local secrets (API keys for testing). Never commit.
+.env
+.env.*
+!.env.example
+
+# Designs and plans are kept in the private archive, not here.
+docs/superpowers/
