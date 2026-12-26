@@ -235,6 +235,7 @@ export const TRO42_MECHS: readonly LiveMechRow[] = [
   row("l2is-chariot1", "Chariot", "CRT-12", 50, "TRO/l2is/Chariot1.html", "Snow Cheetah"),
   row("l2is-chiron1", "Chiron", "CHR-1SW", 40, "TRO/l2is/Chiron1.html", "Perrin42", { value: [1032, 1123, true] }),
   row("l2is-gremlin1", "Gremlin", "GR1-2", 30, "TRO/l2is/Gremlin1.html", "BeerRunner", { note: "Its page calls it GR1. Another design has that name, so ours has the next number." }),
+  row("l2is-gremlin1-a", "Gremlin", "GR1a", 30, "TRO/l2is/Gremlin1.html", "BeerRunner", { note: "Its page describes this variant in a sentence and prints no sheet for it: the targeting computer gives way to a Beagle Active Probe and half a ton more armor. Where the probe and the armor go is our choice." }),
   row("l2is-gremlin1-b", "Gremlin", "GRb", 30, "TRO/l2is/Gremlin1.html", "BeerRunner", { note: "Its page describes this variant in a sentence and prints no sheet for it: no ECM suite or targeting computer, an ER PPC in the right torso and 1.5 tons more armor. That fits 30 tons only without the ER Large Laser, so it has none here. Where the armor goes is our choice; every location but the rear is at its most." }),
   row("l2is-hopper1", "Hopper", "HPR-1SW", 30, "TRO/l2is/Hopper1.html", "Perrin42"),
   row("l2is-outlander1", "Outlander", "ADLa_OL_3065a", 30, "TRO/l2is/Outlander1.html", "BeerRunner", { value: [906, 870] }),

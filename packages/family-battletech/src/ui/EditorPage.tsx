@@ -67,6 +67,7 @@ import { standardCompliance } from "../rules/official";
 import { printCorrectionsOf } from "../rules/ready-made-print-corrections";
 import SlotsPanel from "./editor/SlotsPanel";
 import { mordelPicture, readPicture } from "./picture";
+import { withDrawing } from "./fan-tro/unit-drawings";
 import RecordBoundary from "./RecordBoundary";
 import LayoutAdvicePanel from "./editor/LayoutAdvicePanel";
 import { listedDesigns } from "./editor/layoutListing";
@@ -484,7 +485,8 @@ function EditorLoader() {
               setLoaded({ state: "ready", storage, catalog, doc: withLevel(record, catalog), unsaved: true });
             } else {
               const omniMech = await fanOmniMechOf(id, catalog, loadDigest);
-              const armory = omniMech === undefined ? await fanMechOf(id, catalog, loadDigest) : undefined;
+              const built = omniMech === undefined ? await fanMechOf(id, catalog, loadDigest) : undefined;
+              const armory = built && (await withDrawing(id, built));
               if (!live) return;
               if (omniMech !== undefined) setLoaded({ state: "ready", storage, catalog, doc: omniMech.chassis, unsaved: true, startAt: omniMech.configurationId });
               else setLoaded(armory === undefined ? { state: "missing" } : { state: "ready", storage, catalog, doc: withLevel(armory, catalog), unsaved: true });

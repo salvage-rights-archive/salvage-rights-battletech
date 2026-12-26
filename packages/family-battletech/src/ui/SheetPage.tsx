@@ -17,6 +17,7 @@ import { homebrewDesignOf } from "../rules/homebrew-designs";
 import { teamSampleSpecOf } from "../data/team-samples";
 import { teamSampleRecordOf } from "../rules/team-samples";
 import { fanMechOf, fanOmniMechOf } from "../rules/fan-mechs";
+import { withDrawing } from "./fan-tro/unit-drawings";
 import RecordBoundary from "./RecordBoundary";
 import RecordSheet from "./sheet/RecordSheet";
 import { printHint, QuirksInPlayBox } from "./sheet/QuirkPage";
@@ -77,7 +78,8 @@ function SheetLoader() {
           else if (team?.family === "mech" && team.recordSheet === true) setLoaded({ state: "ready", catalog, record: teamSampleRecordOf(id, DEFAULT_EDITION, catalog) as MechRecord });
           else {
             const omniMech = await fanOmniMechOf(id, catalog, loadDigest);
-            const record = omniMech === undefined ? await fanMechOf(id, catalog, loadDigest) : undefined;
+            const built = omniMech === undefined ? await fanMechOf(id, catalog, loadDigest) : undefined;
+            const record = built && (await withDrawing(id, built));
             if (!live) return;
             if (omniMech !== undefined) showOmni(omniMech.chassis, omniMech.configurationId);
             else setLoaded(record === undefined ? { state: "missing" } : { state: "ready", catalog, record });

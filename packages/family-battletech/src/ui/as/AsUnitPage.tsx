@@ -36,6 +36,7 @@ import { LEVEL_ORDER } from "../../rules/levels";
 import { usePlaySettings } from "./playSettings";
 import LeaveConfirm from "../editor/LeaveConfirm";
 import { readPicture } from "../picture";
+import { withDrawing } from "../fan-tro/unit-drawings";
 import { STORAGE_READ_FAILED, STORAGE_WRITE_FAILED } from "../storage";
 import { isUnofficialUnit, printArcs } from "../../rules/as-print";
 import { AS_CONVERSION_GENERAL, isConversionCard } from "../../data/as-conversion";
@@ -326,9 +327,10 @@ export default function AsUnitPage() {
           } else if (isFanMech(id)) {
             const catalog = await loadCatalog();
             const record = await fanMechOf(id, catalog, loadDigest);
+            const unit = record && (await withDrawing(id, conversionDraft(record, convertClassicMech(record, catalog), id, new Date().toISOString())));
             if (!live) return;
-            if (record === undefined) setLoaded({ state: "missing" });
-            else setLoaded({ state: "ready", storage, unit: conversionDraft(record, convertClassicMech(record, catalog), id, new Date().toISOString()), isNew: true, review: true });
+            if (unit === undefined) setLoaded({ state: "missing" });
+            else setLoaded({ state: "ready", storage, unit, isNew: true, review: true });
           } else setLoaded({ state: "missing" });
         } else if (!entry.unit) setLoaded({ state: "unreadable", message: entry.unreadable ?? "" });
         else setLoaded({ state: "ready", storage, unit: entry.unit, isNew: false });
