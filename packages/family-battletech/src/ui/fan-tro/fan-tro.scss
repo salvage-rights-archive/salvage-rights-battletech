@@ -1261,3 +1261,33 @@
     color: var(--sr-ink-muted);
   }
 }
+
+// Our drawing of a unit. The ink is black on white, so it keeps white paper in the dark theme too.
+.ft-drawing {
+  width: min(100%, 22rem);
+  margin: var(--sr-space-3) 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: var(--sr-border) solid var(--sr-line);
+    border-radius: var(--sr-radius);
+  }
+
+  figcaption {
+    margin-top: var(--sr-space-1);
+    color: var(--sr-ink-muted);
+    font-size: 0.875rem;
+
+    p {
+      margin: 0;
+    }
+
+    summary {
+      padding: var(--sr-space-3) 0;
+      cursor: pointer;
+    }
+  }
+}

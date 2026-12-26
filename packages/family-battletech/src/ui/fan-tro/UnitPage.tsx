@@ -1,5 +1,5 @@
 // One chassis: its model to choose, the ways to open it, what its maker told of it, and where it came from.
-import { DigestStatus, EntryPage, useDigest } from "@salvage-rights/shared";
+import { DigestStatus, EntryPage, imageAlt, useDigest } from "@salvage-rights/shared";
 import type { ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { DRAGONS_TEETH, DRAGONS_TEETH_DIGEST } from "../../data/dragons-teeth-ships";
@@ -20,6 +20,7 @@ import { PleiadesDesign, PleiadesSource, WithPosts, pleiadesLine } from "./Pleia
 import RulesUsed, { rulesOfUnit } from "./RulesUsed";
 import { TeamUnit } from "./TeamParts";
 import { wiringWords } from "./WiringMark";
+import { unitDrawing } from "./unit-drawings";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -145,6 +146,7 @@ export default function UnitPage() {
   if (group === undefined || unit === undefined) return <NotFound back={BACK} what="unit" />;
   const designer = designerOf(unit);
   const name = entryName(group);
+  const drawing = unitDrawing(unit.id);
   const { line = `${group.type}, ${group.mass}`, content, source } = told(unit, group.models, name);
   return (
     <EntryPage
@@ -183,6 +185,23 @@ export default function UnitPage() {
       source={source}
     >
       <p className="ft-entry__meta">{wiringWords(unit.wiring)}</p>
+      {drawing !== undefined && (
+        <figure className="ft-drawing">
+          <img src={drawing.src} alt={imageAlt(drawing)} width={1024} height={1024} />
+          <figcaption>
+            <p>
+              {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
+              {`New drawing: ${drawing.madeBy}, based on the original picture. Made with ${drawing.tool ?? "no AI tool"}.`}
+            </p>
+            {drawing.prompt !== undefined && (
+              <details>
+                <summary>Prompt used</summary>
+                <p>{drawing.prompt}</p>
+              </details>
+            )}
+          </figcaption>
+        </figure>
+      )}
       {content}
       <RulesUsed rules={rulesOfUnit(unit)} />
     </EntryPage>

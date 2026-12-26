@@ -24,6 +24,23 @@ const GROUPS = groupFanUnits(FAN_UNITS);
 const MAKERS = groupFanUnits(FAN_UNITS.filter((one) => one.maker !== SOLARIS7_MAKER));
 const unit = (over: Partial<FanUnit>): FanUnit => ({ chassis: "Atlas", type: "'Mech", mass: "100 t", id: "a", name: "Atlas A", model: "A", maker: "One", about: "/", editor: "/", wiring: [], ...over });
 
+describe("our drawings", () => {
+  const page = (id: string) => render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
+
+  it("shows each Gremlin its own drawing, with the designer named, and none on a unit we have not drawn", () => {
+    page("tro42-l2is-gremlin1");
+    expect(screen.getByRole("img", { name: /large ringed laser/ })).toBeTruthy();
+    expect(screen.getByText("Idea and original design: BeerRunner. New drawing: Salvage Rights Archive Team, based on the original picture. Made with FLUX.2 klein 4B.")).toBeTruthy();
+    expect(screen.getByText(/^Turn this picture into a black ink line drawing.* domed glass lens/)).toBeTruthy();
+    cleanup();
+    page("tro42-l2is-gremlin1-b");
+    expect(screen.getByRole("img", { name: /long particle cannon/ })).toBeTruthy();
+    cleanup();
+    page("tro42-l2is-hopper1");
+    expect(document.querySelector("figure")).toBeNull();
+  });
+});
+
 describe("the chassis rule", () => {
   it("puts models under one chassis only where name, type and tonnage agree", () => {
     const items = [
