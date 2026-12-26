@@ -201,7 +201,7 @@ complete, where they were kept.
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Gremlin1.html). New drawings: Salvage Rights Archive
   Team, 2026-12-26, based on the picture on that page. The team built its own 3D model in new poses, and an AI image
   tool (FLUX.2 klein 4B, Apache-2.0) turned a view of each into ink. The sensor pod on the GR1a is
-  the team's idea. The prompts are complete.
+  the team's idea. The cockpit windows of the GR1-2 and the GR1a were corrected afterwards. The prompts are complete.
 - Prompt (GR1-2): "Turn this picture into a black ink line drawing on plain white paper, in the style of a
   1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same
   head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel
