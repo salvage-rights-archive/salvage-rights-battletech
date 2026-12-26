@@ -92,16 +92,15 @@ An edition is a list of families built into the app (`editions/edition.<id>.json
 
 Build one with `npm run build:free` or `npm run build:dev`.
 
-## Releases
+## Putting a version live
 
-A push here publishes nothing. Players get a version once the main app places it:
+A push here publishes nothing. Players get a version once the main app names it:
 
-1. Raise `version` in `packages/family-battletech/package.json` and commit it.
-2. `npm run release:pack` builds the app for GitHub Pages and for FreeBuff Sites, and packs both.
-3. Make a GitHub release named `v<version>` with the two files.
-4. Put the line that step 2 printed into `site.config.json` of `salvage-rights`, and push that.
+1. Raise `version` in `packages/family-battletech/package.json`, commit it, push it and wait for the check.
+2. Put that version and the full id of the commit in the BattleTech entry of `site.config.json` in `salvage-rights`, and push that. Its deploy builds
+   this app from that commit with `npm run build:free`.
 
-Going back a version is the same line with the older version.
+Going back a version is the same entry with the older version and commit.
 
 ## Security and privacy
 

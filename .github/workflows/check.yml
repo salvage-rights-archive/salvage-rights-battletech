@@ -1,8 +1,8 @@
 name: Check a change
 
 # Runs the quick check on every push to main: it tests what the push changed (typecheck, lint and unit tests for the changed files, the edition checks
-# and the build). The full unit suite and the browser tests run once a day in nightly.yml (AGENTS.md, "Tests"). Nothing is published from here: a
-# release is placed on the site by the main app's repository (README.md, "Releases").
+# and the build). The full unit suite and the browser tests run once a day in nightly.yml (AGENTS.md, "Tests"). Nothing is published from here: the
+# main app's repository puts a version live (README.md, "Putting a version live").
 on:
   push:
     branches: [main]

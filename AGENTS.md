@@ -23,7 +23,7 @@ around them. Read `docs/game-app.md` before you touch offline files, addresses, 
 
 ## Working with the owner
 
-- Ship finished work without asking for each batch: commit and push once its checks pass, then release it (skill `ship`).
+- Ship finished work without asking for each batch: commit and push once its checks pass, then put it live (skill `ship`).
 - No sub-agents unless the owner asks for them.
 - Never suggest contacting GitHub Support, for anything.
 - Use they/them for anyone whose pronouns are not stated.
@@ -44,7 +44,7 @@ Stage files by name, never with `git add -A`.
 ## Where the work goes
 
 - GitHub `main` (`git push origin HEAD:main`), and the GitLab mirror if the clone has one.
-- A push publishes nothing. A release does, once the main repository's `site.config.json` names it (`README.md`, "Releases"). The main
+- A push publishes nothing. A version goes live once the main repository's `site.config.json` names its commit (`README.md`, "Putting a version live"). The main
   repository's push to `main` deploys GitHub Pages.
 - **FreeBuff Sites** is the second site and the only one that runs the shared-table server, which is in this repository. Deploying it is the
   owner's step: do it only when they ask (`deploy/sites/README.md`), and remind them when it is behind.
@@ -172,7 +172,7 @@ something major might have broken everything else. Every command below already t
 
 - BattleTech shares the site with other games and no code with them. Never copy code between this repository and another game's.
 - Ten Thousand Fleets is private. Nothing of it belongs here.
-- Raise `version` in `packages/family-battletech/package.json` for each release. A released version is never packed again.
+- Raise `version` in `packages/family-battletech/package.json` for each version that goes live.
 
 ## License guardrails
 

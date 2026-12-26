@@ -19,7 +19,7 @@ The owner wants finished work shipped as it becomes ready, without asking for ea
 6. Commit as the team, with no trailer. Check `git log -1 --format='%an <%ae>%n%B'`.
 7. `git fetch`. If `main` moved, rebase your own commits onto it and check again.
 8. `git push origin HEAD:main`, then `git push gitlab HEAD:public-main`. Never force a push.
-9. To put it live, make a release (`README.md`, "Releases"), name it in `site.config.json` of `salvage-rights` and ship that repository. Then look at
+9. To put it live, name the version and commit in `site.config.json` of `salvage-rights` (`README.md`, "Putting a version live") and ship that repository. Then look at
    the live page.
 10. Report the commit, which hosts and sites have it, and that FreeBuff Sites waits for the owner. Update the handoff.
 
