@@ -1,9 +1,12 @@
 import { useState } from "react";
-import { addToDevice, removeFromDevice, usePwa } from "../pwa";
+import { addToDevice, removeFromDevice, useAppSize, usePwa } from "../pwa";
+import { addProblem, spaceWords, useFreeSpace } from "../space";
 
 /** The part of Settings that keeps BattleTech on this device for use without a connection, or takes it off again. */
 export function OnThisDevice() {
-  const { copy } = usePwa();
+  const { copy, online } = usePwa();
+  const size = useAppSize(copy);
+  const free = useFreeSpace(copy);
   const [failed, setFailed] = useState<"add" | "remove">();
 
   const run = (what: "add" | "remove") => {
@@ -18,7 +21,7 @@ export function OnThisDevice() {
       <legend>BattleTech on this device</legend>
       <div role="status" aria-label="BattleTech on this device">
         {copy === "unavailable" && <p>This browser cannot keep the app, so BattleTech needs a connection here.</p>}
-        {copy === "none" && <p>BattleTech is not on this device yet. It opens from the site, and needs a connection.</p>}
+        {copy === "none" && <p>BattleTech is not on this device yet. It opens from the site, and needs a connection.{size !== undefined && ` ${spaceWords(size, free)}`}</p>}
         {copy === "adding" && <p>Adding BattleTech to this device…</p>}
         {copy === "kept" && <p>BattleTech is on this device and works without a connection.</p>}
       </div>
@@ -32,7 +35,7 @@ export function OnThisDevice() {
           Remove BattleTech
         </button>
       )}
-      {failed === "add" && <p role="alert">We could not add BattleTech. Check your connection and the space on this device, then try again.</p>}
+      {failed === "add" && <p role="alert">{addProblem("BattleTech", size, free, online)}</p>}
       {failed === "remove" && <p role="alert">This browser did not let us remove BattleTech.</p>}
       <p className="sr-settings__hint">
         Removing BattleTech deletes the downloaded app only. Your saved &rsquo;Mechs and other work stay in this browser, and are here again when you

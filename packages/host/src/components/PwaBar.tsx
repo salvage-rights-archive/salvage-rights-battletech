@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { addToDevice, applyUpdate, usePwa } from "../pwa";
+import { addToDevice, applyUpdate, useAppSize, usePwa } from "../pwa";
+import { addProblem, spaceWords, useFreeSpace } from "../space";
 
 /**
  * The strip under the header that tells about the app itself: not on this device, offline, ready for offline use, or a new version.
@@ -7,6 +8,8 @@ import { addToDevice, applyUpdate, usePwa } from "../pwa";
  */
 export function PwaBar() {
   const pwa = usePwa();
+  const size = useAppSize(pwa.copy);
+  const free = useFreeSpace(pwa.copy);
   const [applying, setApplying] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -31,7 +34,7 @@ export function PwaBar() {
     ),
     pwa.online && (pwa.copy === "none" || pwa.copy === "adding") && (
       <p key="add" className="sr-pwa-bar__item">
-        {failed ? "We could not add BattleTech. Check your connection and the space on this device." : "BattleTech is not on this device yet."}{" "}
+        {failed ? addProblem("BattleTech", size, free, pwa.online) : `BattleTech is not on this device yet.${size === undefined ? "" : ` ${spaceWords(size, free)}`}`}{" "}
         <button type="button" className="sr-pwa-bar__button" disabled={pwa.copy === "adding"} onClick={add}>
           {pwa.copy === "adding" ? "Adding…" : "Add BattleTech"}
         </button>

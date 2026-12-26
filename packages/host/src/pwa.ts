@@ -2,7 +2,7 @@
 // downloads the app for use without a connection. A link still opens BattleTech from the site when it was never added.
 //
 // Salvage Rights runs a worker of its own above this folder, so everything here asks whether a registration, a worker or a cache is this app's.
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { loadSettings, openStore } from "@salvage-rights/shared";
 import { APP_BASE } from "./address";
 
@@ -174,6 +174,26 @@ export async function removeFromDevice(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** What the app takes on the device, in bytes, from the description the build wrote. Undefined when it cannot be read. */
+export async function appSize(): Promise<number | undefined> {
+  try {
+    const { bytes } = (await (await fetch(`${APP_BASE}module.json`)).json()) as { bytes?: unknown };
+    return typeof bytes === "number" ? bytes : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The size, asked for only while the app is not on this device. */
+export function useAppSize(copy: PwaState["copy"]): number | undefined {
+  const [size, setSize] = useState<number>();
+  const wanted = copy === "none" && size === undefined;
+  useEffect(() => {
+    if (wanted) void appSize().then(setSize);
+  }, [wanted]);
+  return size;
 }
 
 /** Asks the waiting worker to take over, then reloads once it has. Does nothing while there are unsaved changes. */

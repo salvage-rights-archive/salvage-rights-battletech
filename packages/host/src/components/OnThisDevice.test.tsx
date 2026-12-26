@@ -5,7 +5,7 @@ import type { PwaState } from "../pwa";
 import { OnThisDevice } from "./OnThisDevice";
 
 const pwa = vi.hoisted(() => ({ copy: "none" as PwaState["copy"], add: vi.fn(), remove: vi.fn() }));
-vi.mock("../pwa", () => ({ usePwa: () => ({ copy: pwa.copy }), addToDevice: pwa.add, removeFromDevice: pwa.remove }));
+vi.mock("../pwa", () => ({ usePwa: () => ({ copy: pwa.copy, online: true }), useAppSize: () => 11_000_000, addToDevice: pwa.add, removeFromDevice: pwa.remove }));
 
 afterEach(cleanup);
 
@@ -13,6 +13,7 @@ it("offers Add while the app is not on the device, and says when adding fails", 
   pwa.copy = "none";
   pwa.add.mockResolvedValueOnce(false);
   render(<OnThisDevice />);
+  expect(screen.getByRole("status").textContent).toContain("It needs 11 MB of space.");
   expect(screen.queryByRole("button", { name: "Remove BattleTech" })).toBeNull();
   await userEvent.click(screen.getByRole("button", { name: "Add BattleTech" }));
   expect((await screen.findByRole("alert")).textContent).toContain("could not add BattleTech");

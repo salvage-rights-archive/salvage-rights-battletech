@@ -18,7 +18,7 @@ const checkForUpdate = (page: Page) =>
 
 test("opening the app downloads nothing for offline use until the player adds it", async ({ page }) => {
   await page.goto(`${FREE}/battletech/home`);
-  await expect(page.getByText("BattleTech is not on this device yet.")).toBeVisible();
+  await expect(page.getByText(/BattleTech is not on this device yet\. It needs \d+ MB of space\./)).toBeVisible();
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
   expect(await caches(page, "")).toEqual([]);
 });
@@ -45,7 +45,7 @@ test("a download that fails leaves nothing behind and says so", async ({ page, c
   await page.goto(`${FREE}/battletech/home`);
   await context.route("**/sw.js", (route) => route.fulfill({ contentType: "text/javascript", body: "self.addEventListener('install', (e) => e.waitUntil(Promise.reject(new Error('no space'))));" }));
   await page.getByRole("button", { name: "Add BattleTech" }).click();
-  await expect(page.getByText("We could not add BattleTech.")).toBeVisible();
+  await expect(page.getByText("We could not add BattleTech: part of the download did not arrive.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Add BattleTech" })).toBeEnabled();
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
 });
