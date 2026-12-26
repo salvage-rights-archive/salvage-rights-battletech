@@ -14,7 +14,9 @@ interface UsedRule {
   readonly line: string;
 }
 const houseRule = (id: (typeof HOUSE_RULES)[number]["id"]): readonly UsedRule[] => HOUSE_RULES.filter((one) => one.id === id);
-export const siteRulesUsed = (site: string | undefined): readonly UsedRule[] => SITE_RULES.filter((one) => one.id === site).map((one) => ({ id: rulePageOf(one), name: one.name, line: one.line }));
+/** The rules of a site; one written for certain units counts only for those. */
+export const siteRulesUsed = (site: string | undefined, unitId?: string): readonly UsedRule[] =>
+  SITE_RULES.filter((one) => one.id === site && (one.units === undefined || (unitId !== undefined && one.units.includes(unitId)))).map((one) => ({ id: rulePageOf(one), name: one.name, line: one.line }));
 
 /** A team unit's class, the house rules some Solaris7 designs need, or the table rules of the unit's own site. */
 export function rulesOfUnit(unit: FanUnit): readonly UsedRule[] {
@@ -23,7 +25,7 @@ export function rulesOfUnit(unit: FanUnit): readonly UsedRule[] {
   const type = SALVAGE_RIGHTS_PUBLISHER.classes.find((one) => one.id === classId);
   if (type !== undefined) return [{ id: type.id, name: `${type.name}: fluff and rules`, line: "The rules of its class, with who fields them." }];
   if (unit.maker === SOLARIS7_MAKER) return unit.type === "'Mech" ? houseRule("solaris7-mechs") : unit.type === "Vehicle" ? houseRule("solaris7-vehicles") : [];
-  return SITE_RULES.filter((one) => siteHref(one.id) === unit.about).flatMap((one) => siteRulesUsed(one.id)).filter((one, i, all) => all.findIndex((other) => other.id === one.id) === i);
+  return SITE_RULES.filter((one) => siteHref(one.id) === unit.about).flatMap((one) => siteRulesUsed(one.id, unit.id)).filter((one, i, all) => all.findIndex((other) => other.id === one.id) === i);
 }
 
 export default function RulesUsed({ rules }: { rules: readonly UsedRule[] }) {

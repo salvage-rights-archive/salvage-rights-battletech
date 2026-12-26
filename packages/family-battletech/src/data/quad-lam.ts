@@ -68,6 +68,7 @@ export const quadLamTables = (tables: readonly EditionLamTable[]): readonly Edit
 const PAGES = "http://www.tro42.com/PUB/";
 export const QUAD_LAM_SITE_RULES: SiteRules = {
   id: "tro42",
+  units: ["tro42-pub-uberurbie", "tro42-pub-rac-of-lam1"],
   maker: "PaleRider's UberUrbie Brigade",
   name: "The four-legged Land-Air 'Mech",
   line: "A quad that flies, from the UberUrbies of PaleRider's Brigade.",

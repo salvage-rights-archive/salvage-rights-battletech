@@ -5,7 +5,7 @@ import { ruleHref, unitHref } from "./archaeology";
 import { HOUSE_RULES } from "./house-rules";
 import { RULE_ROWS } from "./fan-lists";
 import { FAN_UNITS, SOLARIS7_MAKER } from "./fan-units";
-import { rulesOfUnit } from "./RulesUsed";
+import { rulesOfUnit, siteRulesUsed } from "./RulesUsed";
 import UnitPage from "./UnitPage";
 
 afterEach(cleanup);
@@ -16,6 +16,12 @@ describe("the rules a unit uses", () => {
     const used = new Set(FAN_UNITS.flatMap((unit) => rulesOfUnit(unit).map((rule) => rule.id)));
     expect(used.size).toBeGreaterThan(8);
     expect([...used].filter((id) => !pages.has(id))).toEqual([]);
+  });
+  it("leave a rule written for certain units off the site's others", () => {
+    const withRule = FAN_UNITS.filter((unit) => rulesOfUnit(unit).some((rule) => rule.id === "tro42")).map((unit) => unit.id);
+    expect(withRule.sort()).toEqual(["tro42-pub-rac-of-lam1", "tro42-pub-uberurbie"]);
+    expect(siteRulesUsed("tro42")).toEqual([]);
+    expect(siteRulesUsed("dragonshobbies")).toHaveLength(1);
   });
   it("are linked on the unit's page, not written there again", () => {
     const unit = FAN_UNITS.find((one) => one.maker === SOLARIS7_MAKER && one.type === "'Mech");
