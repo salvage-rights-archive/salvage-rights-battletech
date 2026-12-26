@@ -308,10 +308,22 @@ body:has(.bt-frame) {
   }
 
   &__section {
+    position: relative;
+    overflow: hidden;
     padding: var(--sr-space-2) var(--sr-space-3) var(--sr-space-3);
     background: var(--sr-surface);
     border: var(--sr-border) solid var(--sr-line);
     border-radius: var(--sr-radius);
+
+    // Out of the flow, so a picture never makes its panel taller.
+    > img {
+      display: none;
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 104px;
+      height: 100%;
+      object-fit: cover;
+    }
 
     h2 {
       margin: 0;
@@ -418,6 +430,7 @@ body:has(.bt-frame) {
       display: none;
       flex: none;
       width: 104px;
+      height: auto;
       object-fit: cover;
     }
 
@@ -458,6 +471,14 @@ body:has(.bt-frame) {
 @media (min-width: 48rem) {
   .bt-hub__sections {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bt-hub__section--picture {
+    padding-left: calc(104px + var(--sr-space-3));
+
+    > img {
+      display: block;
+    }
   }
 
   .bt-front {

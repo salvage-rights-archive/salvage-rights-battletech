@@ -17,7 +17,7 @@ const TILES: readonly LauncherTile[] = [
   tile("scenarios", SCENARIOS_PAGE, "Scenarios", "fan-scenarios", SCENARIO_ROWS.length, "battles"),
   tile("planets", PLANETS_PAGE, "Planets", "fan-maps", FAN_SYSTEM_COUNT, "star systems"),
   tile("fiction", LIVE_FICTION_PAGE, "Fiction", "fan-fiction", FICTION_ROWS.length, "works and more"),
-  tile("fanzines", FANZINES_PAGE, "Fanzines", "fan-art-comics", FANZINE_ROWS.length, "magazines"),
+  tile("fanzines", FANZINES_PAGE, "Fanzines", "fan-fanzines", FANZINE_ROWS.length, "magazines"),
   tile("sites", SITES_PAGE, "Recovered sites", "fan-sites", SITE_ROWS.length, "sites"),
   tile("creators", CREATORS_PAGE, "By creator", "fan-lore", CREATOR_ROWS.length, "makers"),
 ];

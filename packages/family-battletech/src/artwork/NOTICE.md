@@ -19,11 +19,20 @@ picture and shares its prompt.
   on or before 2026-11-25, cropped and resized.
 - Prompt: "1980s retro sci fi oil painting set in the battletech universe of a heavily combat damaged light ba..."
 
-## classic-canyon-salvage.jpg and classic-icon.jpg
+## classic-field-repair.jpg and classic-icon.jpg
 
-- The Classic BattleTech home page, its tile entry and its icon. Made by the Salvage Rights team with an AI image
-  tool (DeviantArt DreamUp) on or before 2026-11-25, cropped and resized.
-- Prompt: "cinematic sci fi book cover art battle worn mercenary war mech in a desert canyon heavy salvage to..."
+- The Classic BattleTech tile on the front page, and its icon. Made by the Salvage Rights team with an AI image
+  tool (Nano Banana 3) on 2026-12-26, cropped and resized. The prompt is complete.
+- Prompt: "A heavily combat-damaged BattleMech still standing on the battlefield post-battle, with torn-open
+  armor, a severed lower left arm, and smoking internals being repaired by a crew on scaffolding and on the
+  ground. In the lower right corner, a technician welds a detached armor plate lying on the dirt. In the
+  background on the left, a heavy-duty tracked Mech Recovery vehicle with a crane arm and a flatbed carries
+  another damaged BattleMech lying on its back. Scattered around the perimeter, infantry guards wearing classic
+  BattleTech Federated Suns (House Davion) style combat armor and full-coverage flared-brim helmets with tinted
+  visors keep watch—including a crouched soldier in the lower left foreground aiming a bulky, shoulder-fired
+  dual-tube infantry SRM launcher and others carrying futuristic 3025-era laser rifles. Cinematic retro sci-fi
+  book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear
+  subject in the centre, uncluttered background, no text, no logo, no watermark."
 
 ## alpha-strike-combined-arms.jpg and alpha-strike-icon.jpg
 
@@ -162,6 +171,28 @@ complete.
   war machine in each, arena lights at the far end, cinematic retro sci-fi book cover art, oil painting texture,
   rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered
   background, no text, no logo, no watermark"
+
+## Front page, Role-playing and Fanzines pictures
+
+Made by the Salvage Rights team with an AI image tool (Nano Banana 3) on 2026-12-26, and resized. The prompts are
+complete.
+
+- `fan-fanzines.jpg`: "A stack of hand-stapled fan magazines with blank covers beside an old photocopier in a
+  cluttered garage, a small metal robot miniature standing on top of the stack, cinematic retro sci-fi book
+  cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear
+  subject in the centre, uncluttered background, no text, no logo, no watermark"
+- `do-build.jpg`: "Engineers lowering a massive arm onto an unfinished walking war machine with a gantry crane,
+  welding sparks, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green
+  palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no
+  watermark"
+- `do-aids.jpg`: "A field technician's kit: clipboard with blank forms, gauges, dice and a folding ruler on a
+  steel crate, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green
+  palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no
+  watermark"
+- `do-shared-table.jpg`: "Four players' hands around a gaming table seen from above, miniatures, dice and
+  tablets, warm lamp light, cinematic retro sci-fi book cover art, oil painting texture, rust orange and
+  verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no
+  text, no logo, no watermark"
 
 ## All files
 

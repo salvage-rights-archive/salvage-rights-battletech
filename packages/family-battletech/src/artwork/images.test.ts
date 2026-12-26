@@ -35,7 +35,7 @@ describe("the BattleTech image list", () => {
     const shown = [FAMILY_ART, ...Object.values(GAME_ART).map((game) => game.artwork), ...Object.values(AERO_EDITION_ART).map((game) => game.artwork)];
     for (const art of shown) expect(art.alt.endsWith(" (AI-generated)"), art.alt).toBe(true);
     expect(GAME_ART["classic"]?.artwork.alt).toBe(
-      "Two soldiers cutting up a squat walking war machine with a torch in a rocky canyon, tools scattered on the ground. (AI-generated)",
+      "A battle-scarred walking war machine, one arm shot away and smoking, under repair on a battlefield by welders on a scaffold, with soldiers on guard and a tracked recovery vehicle behind. (AI-generated)",
     );
     for (const image of BATTLETECH_IMAGES.filter((entry) => entry.id.endsWith("-icon"))) expect(image.alt, image.id).toBe("");
     expect(battletechImage("empty-bay").alt).not.toBe("");

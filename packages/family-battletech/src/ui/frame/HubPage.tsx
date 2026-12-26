@@ -1,27 +1,33 @@
 // An area's own page: a heading, one line, and a panel for each group of links.
 import { useId } from "react";
 import { Link } from "react-router";
+import { battletechImage } from "../../artwork/images";
 import type { NavItem } from "./areas";
 
 export interface HubSection {
   readonly name: string;
   readonly line?: string;
+  /** The id of a picture beside the links on a wide screen. It is decoration: the heading says what the panel is. */
+  readonly picture?: string;
   readonly links: readonly NavItem[];
 }
 
-function Section({ name, line, links }: HubSection) {
+function Section({ name, line, picture, links }: HubSection) {
   const id = useId();
   return (
-    <section className="bt-hub__section" aria-labelledby={id}>
-      <h2 id={id}>{name}</h2>
-      {line !== undefined && <p>{line}</p>}
-      <ul>
-        {links.map((link) => (
-          <li key={link.name}>
-            <Link to={link.to}>{link.name}</Link>
-          </li>
-        ))}
-      </ul>
+    <section className={picture === undefined ? "bt-hub__section" : "bt-hub__section bt-hub__section--picture"} aria-labelledby={id}>
+      {picture !== undefined && <img src={battletechImage(picture).src} alt="" width={104} height={104} />}
+      <div>
+        <h2 id={id}>{name}</h2>
+        {line !== undefined && <p>{line}</p>}
+        <ul>
+          {links.map((link) => (
+            <li key={link.name}>
+              <Link to={link.to}>{link.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

@@ -11,18 +11,20 @@ const SECTIONS: readonly HubSection[] = [
   {
     name: "The books",
     line: "Turn a character of any of the six books into a pilot for the board games.",
+    picture: "mechwarrior-rpg",
     links: [...RPG_EDITIONS.map((edition) => ({ name: edition.title, to: rpgBookHref(edition.id) })), { name: "What each book has here", to: RPG_HOME }],
   },
   {
     name: "Campaigns",
     line: "One battle leads to the next: repairs, salvage and replacements.",
+    picture: "campaign-play",
     links: [
       { name: "Alpha Strike campaigns", to: AS_CAMPAIGNS },
       { name: "Aces campaigns", to: ACES_CAMPAIGNS },
     ],
   },
-  { name: "Personnel gear", line: "What infantry, pilots and crews carry, from fans and from magazines.", links: [{ name: "Weapons, armor and gear", to: PERSONNEL_PAGE }] },
-  { name: "Play together", line: "One table for the game master and the players.", links: [{ name: "Shared table", to: `${RPG_BASE}/shared-table` }] },
+  { name: "Personnel gear", line: "What infantry, pilots and crews carry, from fans and from magazines.", picture: "aces-quartermaster", links: [{ name: "Weapons, armor and gear", to: PERSONNEL_PAGE }] },
+  { name: "Play together", line: "One table for the game master and the players.", picture: "do-shared-table", links: [{ name: "Shared table", to: `${RPG_BASE}/shared-table` }] },
 ];
 
 export default function RolePlayingPage() {

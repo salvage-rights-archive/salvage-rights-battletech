@@ -1,6 +1,6 @@
 import type { ImageCredit } from "@salvage-rights/shared";
 import tile from "./flatbed-salvage-tile.jpg";
-import classic from "./classic-canyon-salvage.jpg";
+import classic from "./classic-field-repair.jpg";
 import classicIcon from "./classic-icon.jpg";
 import alphaStrike from "./alpha-strike-combined-arms.jpg";
 import alphaStrikeIcon from "./alpha-strike-icon.jpg";
@@ -34,6 +34,10 @@ import fanArtComics from "./fan-art-comics.jpg";
 import fanMaps from "./fan-maps.jpg";
 import fanSites from "./fan-sites.jpg";
 import solaris7Bays from "./solaris7-bays.jpg";
+import fanFanzines from "./fan-fanzines.jpg";
+import doAids from "./do-aids.jpg";
+import doBuild from "./do-build.jpg";
+import doSharedTable from "./do-shared-table.jpg";
 
 // Every picture in this folder has one entry here, and the test beside this file checks that none is missing. The
 // Images page (About) lists the entries; the alt text and the manifest's artwork are made from them. The notice that
@@ -53,10 +57,11 @@ const creen = madeWith("creen.ai", "2026-11-26");
 const freegen = madeWith("freegen.app", "2026-11-26");
 const nanoBanana = madeWith("Nano Banana 2", "2026-11-24");
 const nanoBanana3 = madeWith("Nano Banana 3", "2026-12-23");
+const nanoBanana3b = madeWith("Nano Banana 3", "2026-12-26");
 const freebuff = madeWith("Freebuff image generator", "2026-12-15");
 
 const TILE_ICON = "Beside the game's name in the BattleTech tile on the landing page.";
-const NOT_SHOWN = "Not shown on a page yet; kept for the game's own page.";
+const NOT_SHOWN = "Not shown on a page yet.";
 
 /** A DreamUp prompt, as DeviantArt saved it in the file name, which cuts it off after about 100 characters. */
 const START_ONLY = { promptPartial: true } as const;
@@ -68,29 +73,27 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "flatbed-salvage-tile.jpg",
     src: tile,
     alt: "A huge battered walking war machine riding a flatbed trailer through red desert dust, a crew member beside it and a truck behind.",
-    appears: "The BattleTech tile on the landing page.",
+    appears: "The BattleTech tile on the main app's page.",
     prompt: "1980s retro sci fi oil painting set in the battletech universe of a heavily combat damaged light ba",
     ...START_ONLY,
   }),
-  dreamUp({
+  nanoBanana3b({
     id: "classic",
     title: "Classic BattleTech picture",
-    file: "classic-canyon-salvage.jpg",
+    file: "classic-field-repair.jpg",
     src: classic,
-    alt: "Two soldiers cutting up a squat walking war machine with a torch in a rocky canyon, tools scattered on the ground.",
-    appears: "The top of the Classic BattleTech home page.",
-    prompt: "cinematic sci fi book cover art battle worn mercenary war mech in a desert canyon heavy salvage to",
-    ...START_ONLY,
+    alt: "A battle-scarred walking war machine, one arm shot away and smoking, under repair on a battlefield by welders on a scaffold, with soldiers on guard and a tracked recovery vehicle behind.",
+    appears: "The Classic BattleTech tile on the front page.",
+    prompt: "A heavily combat-damaged BattleMech still standing on the battlefield post-battle, with torn-open armor, a severed lower left arm, and smoking internals being repaired by a crew on scaffolding and on the ground. In the lower right corner, a technician welds a detached armor plate lying on the dirt. In the background on the left, a heavy-duty tracked Mech Recovery vehicle with a crane arm and a flatbed carries another damaged BattleMech lying on its back. Scattered around the perimeter, infantry guards wearing classic BattleTech Federated Suns (House Davion) style combat armor and full-coverage flared-brim helmets with tinted visors keep watch—including a crouched soldier in the lower left foreground aiming a bulky, shoulder-fired dual-tube infantry SRM launcher and others carrying futuristic 3025-era laser rifles. Cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark.",
   }),
-  dreamUp({
+  nanoBanana3b({
     id: "classic-icon",
     title: "Classic BattleTech icon",
     file: "classic-icon.jpg",
     src: classicIcon,
     alt: "",
     appears: TILE_ICON,
-    prompt: "cinematic sci fi book cover art battle worn mercenary war mech in a desert canyon heavy salvage to",
-    ...START_ONLY,
+    prompt: "A heavily combat-damaged BattleMech still standing on the battlefield post-battle, with torn-open armor, a severed lower left arm, and smoking internals being repaired by a crew on scaffolding and on the ground. In the lower right corner, a technician welds a detached armor plate lying on the dirt. In the background on the left, a heavy-duty tracked Mech Recovery vehicle with a crane arm and a flatbed carries another damaged BattleMech lying on its back. Scattered around the perimeter, infantry guards wearing classic BattleTech Federated Suns (House Davion) style combat armor and full-coverage flared-brim helmets with tinted visors keep watch—including a crouched soldier in the lower left foreground aiming a bulky, shoulder-fired dual-tube infantry SRM launcher and others carrying futuristic 3025-era laser rifles. Cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark.",
     note: "Cut from the same original as the Classic BattleTech picture.",
   }),
   dreamUp({
@@ -99,7 +102,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "alpha-strike-combined-arms.jpg",
     src: alphaStrike,
     alt: "Two tall walking war machines, a tank, a truck and foot soldiers advancing through smoke across a ruined plain.",
-    appears: "The top of the Alpha Strike home page, and its card on the Campaign play page.",
+    appears: "The Alpha Strike tile on the front page, and its card on the Campaign play page.",
     prompt: "military sci fi concept art wide battlefield aftermath set in battletech but at large scale sleek",
     ...START_ONLY,
     note: "The same prompt as the Aces picture; a different result.",
@@ -121,7 +124,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "aces-dust-battle.jpg",
     src: aces,
     alt: "A walking war machine and tanks in a dust storm, with soldiers on foot, under a heavy plume of smoke.",
-    appears: "The top of the Aces home page, and its card on the Campaign play page.",
+    appears: "The Aces tile on the front page, and its card on the Campaign play page.",
     prompt: "military sci fi concept art wide battlefield aftermath set in battletech but at large scale sleek",
     ...START_ONLY,
     note: "The same prompt as the Alpha Strike picture; a different result. A third-party watermark in the original's corner was cropped off.",
@@ -143,7 +146,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "aerotech-fighter-dropship.jpg",
     src: aerotech,
     alt: "A winged fighter craft flying beside a round, armoured spacecraft high above a cloudy planet.",
-    appears: "The top of the AeroTech home page.",
+    appears: "The AeroTech tile on the front page.",
     prompt: "hard sci fi space art upper atmosphere above a planet curve bulky industrial tug spacecraft using",
     ...START_ONLY,
   }),
@@ -185,7 +188,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "gothic-skull-mech.jpg",
     src: gothic,
     alt: "A spiked, skull-faced walking war machine standing over a fanged beast under a blood-red sky.",
-    appears: "The top of the Gothic pages.",
+    appears: "The Gothic tile on the front page.",
     prompt: "dark grimdark gothic sci fi art set in battletech gothic with a menacing war mech with ornate cathe",
     ...START_ONLY,
   }),
@@ -251,7 +254,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "mechwarrior-rpg-bench-repair.jpg",
     src: rpg,
     alt: "A grease-stained technician in a leather jacket, magnifier lenses down, soldering a circuit board while another mechanic passes him a wrench, the legs of a giant war machine behind them.",
-    appears: "The top of the MechWarrior RPG home page.",
+    appears: "The Role-playing panel on the front page, and the books on the Role-playing and campaigns page.",
     prompt:
       "Tight over-the-shoulder close-up of a rugged sci-fi salvage technician in a worn leather vest over a sweat-stained jumpsuit, squinting through flipped-down magnifying lenses while soldering",
     ...START_ONLY,
@@ -275,7 +278,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "campaign-play-salvage-crew.jpg",
     src: campaign,
     alt: "A salvage crew with cranes and flatbed haulers stripping a fallen, one-armed walking war machine at sunset on a smoking battlefield, a command tent with glowing maps and a grounded drop ship behind.",
-    appears: "The top of the Campaign play page.",
+    appears: "The Campaigns panel on the Role-playing and campaigns page.",
     prompt: "Classic 1980s sci-fi painted book cover art, retro-futuristic military logistics and battlefield salvage scene",
     ...START_ONLY,
   }),
@@ -296,7 +299,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "succession-wars-war-room.jpg",
     src: succession,
     alt: "An overhead view of a war-room table with a glowing star map split into red, blue, green, purple and yellow territories, small walking war machine figures, hex counters and red arrows on the contested borders, with ledgers, brass dividers, dice and a mug of coffee around it under a desk lamp.",
-    appears: NOT_SHOWN,
+    appears: "The Succession Wars tile on the front page.",
     prompt: "Overhead angled perspective of a grand-strategy sci-fi war room table during an interstellar galactic campaign",
     ...START_ONLY,
   }),
@@ -325,7 +328,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "aces-empty-quartermaster.jpg",
     src: acesQuartermaster,
     alt: "A weary quartermaster in grease-stained coveralls checking a lit clipboard beside a workbench of tagged salvaged parts, while mechanics with torches strip a battered walking war machine next to a round dropship in a dusty hangar.",
-    appears: "The Aces home page, while no Aces card and no campaign is saved.",
+    appears: "The Aces home page, while no Aces card and no campaign is saved, and the Personnel gear panel on the Role-playing and campaigns page.",
     prompt: "Classic 1980s sci-fi painted book cover art, retro-futuristic military logistics and salvage depot scene",
     ...START_ONLY,
   }),
@@ -335,7 +338,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "fan-units.jpg",
     src: fanUnits,
     alt: "Five walking war machines of different sizes and colours lined up in a salvage yard at dusk, under gantry cranes.",
-    appears: "The Units tile on the Fan TROs page.",
+    appears: "The Units tile on the Fan TROs page, and the Fan TROs panel on the front page.",
     prompt: "A row of five mismatched walking war machines of different sizes parked in a salvage yard at dusk, each painted by a different owner, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3({
@@ -344,7 +347,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "fan-gear.jpg",
     src: fanGear,
     alt: "Big gun barrels and clusters of missile tubes, each with a paper tag, on a riveted steel workbench in a repair shed.",
-    appears: "The Gear tile on the Fan TROs page.",
+    appears: "The Equipment tile on the Fan TROs page.",
     prompt: "A workshop bench covered with oversized cannon barrels, missile tubes and ammunition drums, tagged and laid out for inspection, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3({
@@ -353,7 +356,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "fan-rules.jpg",
     src: fanRules,
     alt: "An open spiral notebook of hexagon sketches on a scratched steel table, with dice, a mechanical pencil and a small metal war machine.",
-    appears: "The Rules tile on the Fan TROs page.",
+    appears: NOT_SHOWN,
     prompt: "A worn open notebook with hexagon sketches, dice and a mechanical pencil on a scratched steel table, small metal robot miniature beside it, unreadable scribbles, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3({
@@ -362,7 +365,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "fan-scenarios.jpg",
     src: fanScenarios,
     alt: "Officers in a field tent leaning over a round table where a glowing map of hills shows small walking war machines.",
-    appears: NOT_SHOWN,
+    appears: "The Scenarios tile on the Fan TROs page.",
     prompt: "Commanders leaning over a glowing tabletop terrain map with small machine markers in a dark field tent, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3({
@@ -389,7 +392,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "fan-art-comics.jpg",
     src: fanArtComics,
     alt: "A drawing desk under a lamp, with inked comic pages of a walking war machine, brushes, ink and pinned sketches.",
-    appears: "The Fanzines tile on the Fan TROs page, until it has a picture of its own.",
+    appears: NOT_SHOWN,
     prompt: "An artist's drawing desk with blank comic panels and ink sketches of a giant robot, brushes and a warm desk lamp, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
   nanoBanana3({
@@ -416,8 +419,44 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     file: "solaris7-bays.jpg",
     src: solaris7Bays,
     alt: "A long repair hangar with a different war machine in each bay on both sides, and floodlights at the far end.",
-    appears: "The Solaris7 tile on the Fan TROs page.",
+    appears: NOT_SHOWN,
     prompt: "Long underground hangar with numbered-style repair bays on both sides, a different custom war machine in each, arena lights at the far end, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
+  }),
+  nanoBanana3b({
+    id: "fan-fanzines",
+    title: "Fanzines picture",
+    file: "fan-fanzines.jpg",
+    src: fanFanzines,
+    alt: "A stack of stapled fan magazines on a paint-stained workbench, a small metal war machine standing on top, with an old photocopier behind.",
+    appears: "The Fanzines tile on the Fan TROs page.",
+    prompt: "A stack of hand-stapled fan magazines with blank covers beside an old photocopier in a cluttered garage, a small metal robot miniature standing on top of the stack, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
+  }),
+  nanoBanana3b({
+    id: "do-build",
+    title: "Build picture",
+    file: "do-build.jpg",
+    src: doBuild,
+    alt: "Engineers on scaffolds welding the arms onto an unfinished walking war machine that hangs from gantry cranes in a large workshop.",
+    appears: "The Workshop panel on the front page.",
+    prompt: "Engineers lowering a massive arm onto an unfinished walking war machine with a gantry crane, welding sparks, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
+  }),
+  nanoBanana3b({
+    id: "do-aids",
+    title: "Rules and aids picture",
+    file: "do-aids.jpg",
+    src: doAids,
+    alt: "A clipboard with a blank form, pressure gauges, dice and a folding ruler on a scratched green steel crate.",
+    appears: "The Rules panel on the front page.",
+    prompt: "A field technician's kit: clipboard with blank forms, gauges, dice and a folding ruler on a steel crate, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
+  }),
+  nanoBanana3b({
+    id: "do-shared-table",
+    title: "Shared table picture",
+    file: "do-shared-table.jpg",
+    src: doSharedTable,
+    alt: "Players' hands moving miniature war machines on a hexagon map, with dice, tablets and an open rulebook around it.",
+    appears: "The Play together panel on the Role-playing and campaigns page.",
+    prompt: "Four players' hands around a gaming table seen from above, miniatures, dice and tablets, warm lamp light, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
 ];
 

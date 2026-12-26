@@ -53,7 +53,7 @@ A dusty archive hall with faded banners, a cracked war machine helmet in a glass
 An artist's drawing desk with blank comic panels and ink sketches of a giant robot, brushes and a warm desk lamp, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
-### fan-fanzines: Fanzines (still to make)
+### fan-fanzines: Fanzines (made 2026-12-26)
 
 ```text
 A stack of hand-stapled fan magazines with blank covers beside an old photocopier in a cluttered garage, a small metal robot miniature standing on top of the stack, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
@@ -117,43 +117,43 @@ Fast wedge-shaped anti-gravity tanks skimming over wheat fields in formation, fi
 
 ## C. Shared action tiles
 
-### do-build: Build
+### do-build: Build (made 2026-12-26)
 
 ```text
 Engineers lowering a massive arm onto an unfinished walking war machine with a gantry crane, welding sparks, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
-### do-saved: Your units
+### do-saved: Your units (made 2026-12-26, not in the app yet)
 
 ```text
 A clean, well-lit hangar with three finished war machines standing in marked bays, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
-### do-ready-made: Ready-made
+### do-ready-made: Ready-made (made 2026-12-26, not in the app yet)
 
 ```text
 Factory line of identical new war machines under cold overhead lights, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
-### do-import: Import
+### do-import: Import (made 2026-12-26, not in the app yet)
 
 ```text
 A cargo hauler unloading a tarp-covered war machine through a huge hangar door, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
-### do-map-board: Map board
+### do-map-board: Map board (made 2026-12-26, not in the app yet)
 
 ```text
 Miniature war machines and tanks on a hexagon-tiled tabletop landscape with hills and trees, shallow depth of field, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
-### do-shared-table: Shared table
+### do-shared-table: Shared table (made 2026-12-26)
 
 ```text
 Four players' hands around a gaming table seen from above, miniatures, dice and tablets, warm lamp light, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
 ```
 
-### do-aids: Rules and aids
+### do-aids: Rules and aids (made 2026-12-26)
 
 ```text
 A field technician's kit: clipboard with blank forms, gauges, dice and a folding ruler on a steel crate, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark
