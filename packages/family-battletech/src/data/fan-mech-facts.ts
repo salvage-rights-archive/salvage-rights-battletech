@@ -591,6 +591,7 @@ tro42-l2is-cetan1,i,3058,1,7,0,1259,5
 tro42-l2is-chariot1,i,3058,1,4,4,1340,5
 tro42-l2is-chiron1,i,3058,1,7,0,1172,6
 tro42-l2is-gremlin1,i,3062,1,10,0,981,6
+tro42-l2is-gremlin1-b,i,3062,1,10,0,1038,6
 tro42-l2is-hopper1,i,3058,1,8,8,785,4
 tro42-l2is-outlander1,i,3065,1,6,6,922,1
 tro42-l2is-pulsar1,i,3067,1,7,0,1225,5
