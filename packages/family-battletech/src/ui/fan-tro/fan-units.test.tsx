@@ -1,4 +1,6 @@
 // One entry for each chassis wherever fan units are listed (chassis-groups.ts), and the page that lists every maker's.
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
@@ -38,6 +40,16 @@ describe("our drawings", () => {
     cleanup();
     page("tro42-l2is-hopper1");
     expect(document.querySelector("figure")).toBeNull();
+    expect(screen.queryByText("Print it in 3D")).toBeNull();
+  });
+});
+
+describe("our printable models", () => {
+  it.each([["tro42-l2is-gremlin1", "gr1"], ["tro42-l2is-gremlin1-a", "gr1a"], ["tro42-l2is-gremlin1-b", "grb"]])("offers both sizes of %s, and the files are there", (id, code) => {
+    render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
+    const links = within(screen.getByRole("region", { name: "Print it in 3D" })).getAllByRole("link").map((link) => link.getAttribute("href") ?? "");
+    expect(links.map((href) => href.slice(href.lastIndexOf("/") + 1))).toEqual([`gremlin-${code}-mini.stl`, `gremlin-${code}-display.stl`]);
+    for (const href of links) expect(existsSync(resolve(process.cwd(), "digests/model", href.slice(href.lastIndexOf("/") + 1)))).toBe(true);
   });
 });
 

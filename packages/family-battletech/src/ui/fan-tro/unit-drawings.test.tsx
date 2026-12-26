@@ -11,6 +11,7 @@ describe("a drawn unit's picture", () => {
   it("goes on a unit we have drawn, as an address a saved record can carry", async () => {
     vi.stubGlobal("fetch", () => Promise.resolve(png()));
     expect((await withDrawing("tro42-l2is-gremlin1", {})) as unknown).toEqual({ picture: { dataUrl: `data:image/png;base64,${btoa("ink")}` } });
+    expect(unitDrawing("tro42-l2is-gremlin1-a")?.file).toBe("gremlin-gr1a.png");
     expect(unitDrawing("tro42-l2is-gremlin1-b")?.file).toBe("gremlin-grb.png");
   });
 

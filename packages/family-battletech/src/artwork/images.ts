@@ -40,6 +40,7 @@ import doAids from "./do-aids.jpg";
 import workshop from "./battletech-workshop.jpg";
 import doSharedTable from "./do-shared-table.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
+import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
 
 // Every picture in this folder has one entry here, and the test beside this file checks that none is missing. The
@@ -479,6 +480,16 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The page of the Gremlin GR1-2 among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. The gun on top is a laser: a domed glass lens with a bright glint, set back inside a round riveted hood, not a hollow barrel. Ringed coils behind it. Hands have three solid fingers and a thumb, palms facing the body, fingers curling toward the thumb. Fingertips are solid. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Gremlin's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "gremlin-gr1a",
+    title: "Gremlin GR1a drawing",
+    file: "gremlin-gr1a.png",
+    src: gremlinGr1a,
+    alt: "An ink drawing of the Gremlin halted with one hand raised: a hunched walking machine with legs that bend backward, a large ringed laser on its back and a round radar dish on a mast behind it.",
+    appears: "The page of the Gremlin GR1a among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. The gun on top is a laser: a domed glass lens with a bright glint, set back inside a round riveted hood, not a hollow barrel. Behind it on a mast stands one round radar dish with a short feed horn in its middle. No other gun. Both hands have three solid fingers and a thumb curling toward each other. Legs bend backward like a bird's, rounded toe caps. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the Gremlin's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. The dish, for the variant's probe, is the team's idea.",
   }),
   flux2Klein({
     id: "gremlin-grb",

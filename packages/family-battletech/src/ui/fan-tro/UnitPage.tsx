@@ -20,7 +20,7 @@ import { PleiadesDesign, PleiadesSource, WithPosts, pleiadesLine } from "./Pleia
 import RulesUsed, { rulesOfUnit } from "./RulesUsed";
 import { TeamUnit } from "./TeamParts";
 import { wiringWords } from "./WiringMark";
-import { unitDrawing } from "./unit-drawings";
+import { unitDrawing, unitModels } from "./unit-drawings";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -147,6 +147,7 @@ export default function UnitPage() {
   const designer = designerOf(unit);
   const name = entryName(group);
   const drawing = unitDrawing(unit.id);
+  const models = unitModels(unit.id);
   const { line = `${group.type}, ${group.mass}`, content, source } = told(unit, group.models, name);
   return (
     <EntryPage
@@ -201,6 +202,22 @@ export default function UnitPage() {
             )}
           </figcaption>
         </figure>
+      )}
+      {models.length > 0 && (
+        <section aria-label="Print it in 3D">
+          <h2>Print it in 3D</h2>
+          <p className="ft-links">
+            {models.map(({ size, url }) => (
+              <a key={url} className="bt-button bt-button--secondary" href={url} download>
+                {`${size} (STL)`}
+              </a>
+            ))}
+          </p>
+          <p className="ft-entry__meta">
+            {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
+            New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms and the gun.
+          </p>
+        </section>
       )}
       {content}
       <RulesUsed rules={rulesOfUnit(unit)} />

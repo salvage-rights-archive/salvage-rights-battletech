@@ -195,13 +195,13 @@ complete, where they were kept.
   verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no
   text, no logo, no watermark"
 
-## gremlin-gr1.png and gremlin-grb.png
+## gremlin-gr1.png, gremlin-gr1a.png and gremlin-grb.png
 
-- The drawings on the pages of the Gremlin GR1-2 and GRb among the fan units. Idea and original design: BeerRunner, in
+- The drawings on the pages of the Gremlin GR1-2, GR1a and GRb among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Gremlin1.html). New drawings: Salvage Rights Archive
   Team, 2026-12-26, based on the picture on that page. The team built its own 3D model in new poses, and an AI image
-  tool (FLUX.2 klein 4B, Apache-2.0) turned a view of each into ink. The shoulder's edge and the muzzle of the second
-  were corrected afterwards. The prompts are complete.
+  tool (FLUX.2 klein 4B, Apache-2.0) turned a view of each into ink. The shoulder's edge and the muzzle of the GRb
+  were corrected afterwards. The dish on the GR1a is the team's idea. The prompts are complete.
 - Prompt (GR1-2): "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s
   military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms,
   legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching,
@@ -210,6 +210,15 @@ complete, where they were kept.
   Hands have three solid fingers and a thumb, palms facing the body, fingers curling toward the thumb.
   Fingertips are solid. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
+- Prompt (GR1a): "Turn this picture into a black ink line drawing on plain white paper, in the style of a
+  1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same
+  head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel
+  hatching, panel lines. Pure black and white, no color, no background, no text. The gun on top is a laser: a
+  domed glass lens with a bright glint, set back inside a round riveted hood, not a hollow barrel. Behind it
+  on a mast stands one round radar dish with a short feed horn in its middle. No other gun. Both hands have
+  three solid fingers and a thumb curling toward each other. Legs bend backward like a bird's, rounded toe
+  caps. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
+  ground."
 - Prompt (GRb): "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s
   military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms,
   legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching,

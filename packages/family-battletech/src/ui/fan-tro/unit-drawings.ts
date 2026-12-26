@@ -1,8 +1,10 @@
 // Our own drawings of fan units, by unit id. A drawing belongs to its design: never give one unit the picture of another.
+import { DIGESTS_URL } from "@salvage-rights/shared";
 import { battletechImage } from "../../artwork/images";
 
 const DRAWINGS: ReadonlyMap<string, string> = new Map([
   ["tro42-l2is-gremlin1", "gremlin-gr1"],
+  ["tro42-l2is-gremlin1-a", "gremlin-gr1a"],
   ["tro42-l2is-gremlin1-b", "gremlin-grb"],
 ]);
 
@@ -10,6 +12,23 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
 export function unitDrawing(id: string): ReturnType<typeof battletechImage> | undefined {
   const image = DRAWINGS.get(id);
   return image === undefined ? undefined : battletechImage(image);
+}
+
+/** The fan units we have a printable model of, by unit id. The files are in the digests repository (`model/`), two sizes of each: too large to go offline with the app. */
+const MODELS: ReadonlyMap<string, string> = new Map([
+  ["tro42-l2is-gremlin1", "gremlin-gr1"],
+  ["tro42-l2is-gremlin1-a", "gremlin-gr1a"],
+  ["tro42-l2is-gremlin1-b", "gremlin-grb"],
+]);
+
+/** The STL files of a fan unit, small first; empty when we have no model of it. */
+export function unitModels(id: string): readonly { size: string; url: string }[] {
+  const file = MODELS.get(id);
+  if (file === undefined) return [];
+  return [
+    { size: "Mini, 40 mm tall", url: `${DIGESTS_URL}model/${file}-mini.stl` },
+    { size: "Display, 150 mm tall", url: `${DIGESTS_URL}model/${file}-display.stl` },
+  ];
 }
 
 /** The picture as a data address, which a saved record can carry; undefined when it cannot be read. */
