@@ -119,11 +119,11 @@ describe("The sites found but not built yet", () => {
     const units = "/battletech/fan-tros/units";
     const maker = "maker=DropShipCommand%20Tech%20Readout";
     const hrefOf = (name: string): string | null => screen.getByRole("link", { name }).getAttribute("href");
-    expect(hrefOf("139 of its 'Mechs, in 258 layouts")).toBe(`${units}?${maker}&type='Mech`);
+    expect(hrefOf("141 of its 'Mechs, in 260 layouts")).toBe(`${units}?${maker}&type='Mech`);
     expect(hrefOf("4 of its aerospace fighters")).toBe(`${units}?${maker}&type=Aerospace%20fighter`);
     expect(hrefOf("2 of its DropShips")).toBe(`${units}?${maker}&type=DropShip`);
     expect(hrefOf("4 of its WarShips")).toBe(`${units}?${maker}&type=WarShip`);
-    expect(hrefOf("48 of its vehicles")).toBe(`${units}?${maker}&type=Vehicle`);
+    expect(hrefOf("49 of its vehicles")).toBe(`${units}?${maker}&type=Vehicle`);
     expect(hrefOf("Whiplash, from Solaris7 armories")).toBe(`${units}/unit?id=solaris7-file-whiplash3317-omni`);
     cleanup();
     show(ArchaeologySitePage, "/?id=btbooks_ru");

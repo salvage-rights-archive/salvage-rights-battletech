@@ -42,6 +42,7 @@ export const TRO42_VEHICLES: readonly LiveVehicleRow[] = [
   row("vehicles-otb-2swoutback", "Outback", "OTB-2SW", 30, "TRO/vehicles/OTB-1SWOutback.html", "Brian/Perrin42", { guess: true, note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the police model, with half a ton more armor in place of the cargo space. Where the 8 points more go is our choice." }),
   row("vehicles-olympian1", "Olympian", "OL-5TC", 50, "TRO/vehicles/Olympian1.html", "Akula", { guess: true, unused: 0.5 }),
   row("vehicles-onager1", "Onager", "ONG-1B", 50, "TRO/vehicles/Onager1.html", "Akula", { guess: true, unused: 0.4 }),
+  row("vehicles-onager1-a", "Onager", "ONG-1A", 50, "TRO/vehicles/Onager1.html", "Akula", { guess: true, unused: 0.4, note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the first prototype, with a medium laser in the turret and an SRM 2 in front. The laser needs a third heat sink." }),
   row("vehicles-stn-1swsustinere1", "Sustinere", "STN-1SW", 45, "TRO/vehicles/STN-1SWSustinere1.html", "Brian/Perrin42", { guess: true, unused: 0.5 }),
   row("vehicles-sabre1", "Sabre", "T2-A1", 35, "TRO/vehicles/Sabre1.html", "Akula", { guess: true }),
   row("vehicles-sturmklinge1", "Sturmklinge", "", 40, "TRO/vehicles/Sturmklinge1.html", "Shrike", { guess: true }),

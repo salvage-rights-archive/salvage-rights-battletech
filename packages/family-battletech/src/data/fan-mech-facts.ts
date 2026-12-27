@@ -623,6 +623,7 @@ tro42-l2c-nova-wolf1-charlie,c,3058,1,3,3,3541,6
 tro42-l2c-nova-wolf1-delta,c,3058,1,3,3,3365,3
 tro42-l2c-nova-wolf1-epsilon,c,3058,1,3,0,3058,2
 tro42-l3-clydesdale1,i,3067,3,3,0,2361,6
+tro42-l3-clydesdale1-a,i,3067,3,3,0,2474,6
 tro42-l3-cockroach1,c,3067,3,6,6,687
 tro42-l3-cockroach1-heavy-laser,c,3067,3,6,6,770,4
 tro42-l3-cockroach1-er-laser,c,3067,3,6,6,828,4
@@ -631,6 +632,7 @@ tro42-l3-fly-swatter1-fs2,i,3067,3,5,0,1609,5
 tro42-l3-omen1,i,3067,3,5,4,1479,5
 tro42-l3-omen1-b,i,3067,3,5,4,1387,5
 tro42-l3-thunder-chief1,i,3058,3,3,0,2808,6
+tro42-l3-thunder-chief1-a,i,3058,3,3,0,2603,6
 tro42-l2is-serpent1-prime,i,3067,1,5,5,1692,6
 tro42-l2is-serpent1-a,i,3067,1,5,0,1375,5
 tro42-l2is-serpent1-b,i,3067,1,5,0,1443,3

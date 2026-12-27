@@ -38,8 +38,8 @@ describe("our drawings", () => {
     page("tro42-l2is-gremlin1-b");
     expect(screen.getByRole("img", { name: /long particle cannon/ })).toBeTruthy();
     cleanup();
-    page("tro42-l2is-kestrel1");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Kestrel");
+    page("tro42-l2is-camelot1");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Camelot");
     expect(document.querySelector("figure")).toBeNull();
     expect(screen.queryByText("Print it in 3D")).toBeNull();
   });
@@ -175,9 +175,11 @@ describe("the chassis rule", () => {
       ["Outlander", "'Mech", 4],
       ["IS-Loki", "'Mech", 6],
       ["Nova Wolf", "'Mech", 7],
+      ["Clydesdale", "'Mech", 2],
       ["Cockroach", "'Mech", 3],
       ["Fly Swatter", "'Mech", 2],
       ["Omen", "'Mech", 2],
+      ["Thunder Chief", "'Mech", 2],
       ["Serpent", "'Mech", 8],
       ["UberUrbie", "'Mech", 2],
       ["UrbanMech II", "'Mech", 6],
@@ -191,6 +193,7 @@ describe("the chassis rule", () => {
       ["Armadillo Siege Tank", "Vehicle", 3],
       ["Hades", "Vehicle", 2],
       ["Outback", "Vehicle", 2],
+      ["Onager", "Vehicle", 2],
       ["Switch Blade", "Vehicle", 2],
       ["Sabre", "Vehicle", 5],
       ["Zebu", "Support vehicle", 2],
