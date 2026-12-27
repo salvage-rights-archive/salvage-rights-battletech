@@ -33,11 +33,13 @@ describe("a unit's printable models", () => {
     const listed = new Set(UNIT_ROWS.flatMap((row) => row.group.models.map((unit) => unit.id)));
     for (const id of MODEL_IDS) {
       expect(listed, id).toContain(id);
-      const models = unitModels(id);
-      expect(models).toHaveLength(2);
-      for (const { url } of models) expect(existsSync(`digests/model/${url.split("/").at(-1) ?? ""}`), url).toBe(true);
+      const [listedFirst, ...variants] = unitModels(id);
+      expect(listedFirst?.variant, id).toBeUndefined();
+      for (const model of variants) expect(model.variant, id).toBeTruthy();
+      for (const { url } of unitModels(id).flatMap((model) => model.files)) expect(existsSync(`digests/model/${url.split("/").at(-1) ?? ""}`), url).toBe(true);
     }
-    expect(unitModels("tro42-l2is-hopper1").map((model) => model.size)).toEqual(["Mini, 34 mm tall", "Display, 123 mm tall"]);
+    expect(unitModels("tro42-l2is-hopper1").map((model) => model.files.map((file) => file.size))).toEqual([["Mini, 34 mm tall", "Display, 123 mm tall"]]);
+    expect(unitModels("tro42-l2c-roadrunner1")).toHaveLength(3);
     expect(unitModels("no-such-unit")).toEqual([]);
   });
 });

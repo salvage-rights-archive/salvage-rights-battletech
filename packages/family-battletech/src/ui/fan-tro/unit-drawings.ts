@@ -14,30 +14,61 @@ export function unitDrawing(id: string): ReturnType<typeof battletechImage> | un
   return image === undefined ? undefined : battletechImage(image);
 }
 
-/** The fan units we have a printable model of, by unit id: the file's name, and how tall the two sizes stand in millimetres, base included. The files are in the digests repository (`model/`): too large to go offline with the app. */
-const MODELS: ReadonlyMap<string, readonly [file: string, mini: number, display: number]> = new Map([
-  ["tro42-l2is-gremlin1", ["gremlin-gr1", 40, 150]],
-  ["tro42-l2is-gremlin1-a", ["gremlin-gr1a", 40, 150]],
-  ["tro42-l2is-gremlin1-b", ["gremlin-grb", 40, 150]],
-  ["tro42-l2is-hopper1", ["hopper", 34, 123]],
-  ["tro42-l2is-cricket1", ["cricket", 34, 126]],
-  ["tro42-l2is-65duster", ["duster", 36, 132]],
-  ["tro42-l2is-50slingshot", ["slingshot", 40, 145]],
-  ["tro42-l2is-basilisk1", ["basilisk", 36, 131]],
-  ["tro42-l2is-chiron1", ["chiron", 37, 134]],
-  ["tro42-l2is-outlander1", ["outlander", 40, 147]],
-  ["tro42-vehicles-lns-1swlunis1", ["lunis", 21, 74]],
+/** One printable model: the file's name, how tall the two sizes stand in millimetres, base included, and what it is when it is a variant that only the write-up describes. */
+interface PrintModel {
+  file: string;
+  mini: number;
+  display: number;
+  variant?: string;
+}
+
+/** The fan units we have printable models of, by unit id, the unit as listed first. The files are in the digests repository (`model/`): too large to go offline with the app. */
+const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
+  ["tro42-l2is-gremlin1", [{ file: "gremlin-gr1", mini: 40, display: 150 }]],
+  ["tro42-l2is-gremlin1-a", [{ file: "gremlin-gr1a", mini: 40, display: 150 }]],
+  ["tro42-l2is-gremlin1-b", [{ file: "gremlin-grb", mini: 40, display: 150 }]],
+  ["tro42-l2is-hopper1", [{ file: "hopper", mini: 34, display: 123 }]],
+  ["tro42-l2is-cricket1", [{ file: "cricket", mini: 34, display: 126 }]],
+  ["tro42-l2is-65duster", [{ file: "duster", mini: 36, display: 132 }]],
+  ["tro42-l2is-50slingshot", [{ file: "slingshot", mini: 40, display: 145 }]],
+  ["tro42-l2is-basilisk1", [
+    { file: "basilisk", mini: 36, display: 131 },
+    { file: "basilisk2", mini: 36, display: 131, variant: "Basilisk II: a medium laser under each arm" },
+  ]],
+  ["tro42-l2is-chiron1", [{ file: "chiron", mini: 37, display: 134 }]],
+  ["tro42-l2is-outlander1", [
+    { file: "outlander", mini: 42, display: 154 },
+    { file: "outlanderb", mini: 42, display: 154, variant: "OL-3067b: four extended-range medium lasers" },
+  ]],
+  ["tro42-l1-half-cat1", [
+    { file: "halfcat", mini: 33, display: 119 },
+    { file: "croatan", mini: 33, display: 119, variant: "40-ton Croatan: two medium pulse lasers" },
+  ]],
+  ["tro42-l2c-roadrunner1", [
+    { file: "roadrunner", mini: 30, display: 109 },
+    { file: "roadrunnerp", mini: 30, display: 109, variant: "Prototype: four small lasers" },
+    { file: "roadrunnersl", mini: 30, display: 109, variant: "Star League model: two medium lasers" },
+  ]],
+  ["tro42-l3-cockroach1", [
+    { file: "cockroach", mini: 17, display: 63 },
+    { file: "cockroachr", mini: 17, display: 63, variant: "Field refit: a second heavy medium laser, no grenade launchers" },
+  ]],
+  ["tro42-vehicles-switch-blade1", [
+    { file: "switchblade", mini: 21, display: 77 },
+    { file: "switchblade2", mini: 21, display: 77, variant: "ARMW_SW2: two standard medium lasers" },
+  ]],
+  ["tro42-vehicles-lns-1swlunis1", [{ file: "lunis", mini: 21, display: 74 }]],
 ]);
 
-/** The STL files of a fan unit, small first; empty when we have no model of it. */
-export function unitModels(id: string): readonly { size: string; url: string }[] {
-  const model = MODELS.get(id);
-  if (model === undefined) return [];
-  const [file, mini, display] = model;
-  return [
-    { size: `Mini, ${String(mini)} mm tall`, url: `${DIGESTS_URL}model/${file}-mini.stl` },
-    { size: `Display, ${String(display)} mm tall`, url: `${DIGESTS_URL}model/${file}-display.stl` },
-  ];
+/** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */
+export function unitModels(id: string): readonly { variant?: string; files: readonly { size: string; url: string }[] }[] {
+  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant }) => ({
+    ...(variant !== undefined && { variant }),
+    files: [
+      { size: `Mini, ${String(mini)} mm tall`, url: `${DIGESTS_URL}model/${file}-mini.stl` },
+      { size: `Display, ${String(display)} mm tall`, url: `${DIGESTS_URL}model/${file}-display.stl` },
+    ],
+  }));
 }
 
 /** Every unit id with a model, for the test. */

@@ -1,6 +1,6 @@
 // One chassis: its model to choose, the ways to open it, what its maker told of it, and where it came from.
 import { DigestStatus, EntryPage, imageAlt, useDigest } from "@salvage-rights/shared";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { DRAGONS_TEETH, DRAGONS_TEETH_DIGEST } from "../../data/dragons-teeth-ships";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
@@ -206,13 +206,19 @@ export default function UnitPage() {
       {models.length > 0 && (
         <section aria-label="Print it in 3D">
           <h2>Print it in 3D</h2>
-          <p className="ft-links">
-            {models.map(({ size, url }) => (
-              <a key={url} className="bt-button bt-button--secondary" href={url} download>
-                {`${size} (STL)`}
-              </a>
-            ))}
-          </p>
+          {models.map(({ variant, files }) => (
+            <Fragment key={files[0]?.url}>
+              {variant !== undefined && <h3>{variant}</h3>}
+              <p className="ft-links">
+                {files.map(({ size, url }) => (
+                  <a key={url} className="bt-button bt-button--secondary" href={url} download>
+                    {`${size} (STL)`}
+                  </a>
+                ))}
+              </p>
+            </Fragment>
+          ))}
+          {models.length > 1 && <p className="ft-entry__meta">The other versions come from the write-up. Only the first has its own numbers here.</p>}
           <p className="ft-entry__meta">
             {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
             New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free.
