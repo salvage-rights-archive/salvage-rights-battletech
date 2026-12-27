@@ -151,6 +151,9 @@ export default function UnitPage() {
   const drawing = unitDrawing(unit.id);
   const models = unitModels(unit.id);
   const { line = `${group.type}, ${group.mass}`, content, source } = told(unit, group.models, name);
+  const rules = <RulesUsed rules={rulesOfUnit(unit)} />;
+  // Beside a drawing there is room for the rules; under a story they stay last.
+  const rulesBeside = drawing !== undefined && content === undefined;
   return (
     <EntryPage
       back={BACK}
@@ -228,16 +231,14 @@ export default function UnitPage() {
             <p className="ft-entry__meta">
               {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
               {art !== undefined && `Original design art: ${art}. `}
-              New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free.
-            </p>
-            <p className="ft-links">
-              <Link to={PRINT_PAGE}>All 3D print files</Link>
+              New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free. <Link to={PRINT_PAGE}>All 3D print files</Link>
             </p>
           </section>
         )}
+        {rulesBeside && rules}
       </div>
       {content}
-      <RulesUsed rules={rulesOfUnit(unit)} />
+      {!rulesBeside && rules}
     </EntryPage>
   );
 }
