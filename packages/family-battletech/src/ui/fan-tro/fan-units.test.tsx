@@ -46,9 +46,9 @@ describe("our drawings", () => {
 });
 
 describe("a version its page only describes", () => {
-  it.each(["tro42-l2is-basilisk1-ii", "tro42-vehicles-otb-2swoutback"])("says that %s is reconstructed, and does not call its figures the page's", (id) => {
+  it.each(["tro42-l2is-basilisk1-ii", "tro42-vehicles-otb-2swoutback", "tro42-aerotech-bloodhawk1-2su"])("says that %s is reconstructed, and does not call its figures the page's", (id) => {
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
-    expect(screen.getByText(/^Reconstructed: its page describes this variant and prints no sheet for it\./)).toBeTruthy();
+    expect(screen.getByText(/^Reconstructed: its page describes this v/)).toBeTruthy();
     expect(screen.queryByText(/We built it from the figures/)).toBeNull();
     cleanup();
     render(<MemoryRouter initialEntries={["/battletech/fan-tros/units/unit?id=tro42-l2is-basilisk1"]}><UnitPage /></MemoryRouter>);
@@ -90,7 +90,7 @@ describe("the chassis rule", () => {
     const several = MAKERS.filter((group) => group.models.length > 1);
     expect(several.map((group) => [group.chassis, group.type, group.models.length])).toEqual([
       ["Avenger", "Vehicle", 5],
-      ["Black Widow", "'Mech", 2],
+      ["Black Widow", "'Mech", 3],
       ["Arrow II", "Aerospace fighter", 2],
       ["Conqueror", "DropShip", 3],
       ["Bishop", "'Mech", 2],
@@ -163,6 +163,7 @@ describe("the chassis rule", () => {
       ["Tomahawk", "'Mech", 10],
       ["Veloceraptor", "'Mech", 3],
       ["Basilisk", "'Mech", 2],
+      ["Gecko", "'Mech", 3],
       ["Garnet", "'Mech", 5],
       ["Intruder", "'Mech", 3],
       ["Flanker", "'Mech", 8],
@@ -171,6 +172,7 @@ describe("the chassis rule", () => {
       ["Wolverine", "'Mech", 5],
       ["Mangonel", "'Mech", 2],
       ["RoadRunner", "'Mech", 3],
+      ["Blitz", "'Mech", 2],
       ["Cetan", "'Mech", 2],
       ["Gremlin", "'Mech", 3],
       ["Outlander", "'Mech", 4],

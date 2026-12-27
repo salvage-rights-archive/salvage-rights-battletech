@@ -44,6 +44,7 @@ sampson-akuma-y,i,3058,3,3,0,1791,6
 solaris7-14629,c,3067,3,3,0,2695,2
 sampson-sl-black-widow,c,3058,1,7,7,2147,5
 tro42-l2is-black-widow-bw-7a,i,3062,1,6,6,1377,7
+tro42-l2is-black-widow-bw-7a-a2,i,3062,1,6,6,1275,5
 sampson-pillager-2,c,3058,1,3,0,2788,6
 solaris7-bay-an-old-pillager-maybe-an-example-of-reverse-engineering,i,3025,0,3,3,1977,6
 solaris7-bay-pillager-plg-2z,i,3025,0,3,2,1895,2
@@ -544,6 +545,8 @@ tro42-l2is-basilisk1-ii,i,3062,1,6,0,762,1
 tro42-l2is-beagle-bgl-4h,i,3062,1,5,5,830,1
 tro42-l2is-camelot1,i,3062,1,6,4,1819,5
 tro42-l2is-gk-7-n-gecko,i,3062,1,6,0,1130,5
+tro42-l2is-gk-7-n-gecko-l,i,3062,1,6,0,1321,5
+tro42-l2is-gk-7-n-gecko-r,i,3034,1,6,0,977,1
 tro42-l2is-garnet-gnt-1o-prime,i,3062,1,5,5,1288,5
 tro42-l2is-garnet-gnt-1o-a,i,3062,1,5,5,1479,6
 tro42-l2is-garnet-gnt-1o-b,i,3062,1,5,5,1388,5
@@ -594,6 +597,7 @@ tro42-l2c-roadrunner1-prototype,i,2750,1,14,0,427,4
 tro42-l2c-roadrunner1-star-league,i,2750,1,14,0,604,4
 tro42-l2c-shortbow1,c,3058,1,3,0,2407,6
 tro42-l2is-blitz1,i,3057,1,7,0,1432,5
+tro42-l2is-blitz1-3kh,i,3057,1,7,0,1210,5
 tro42-l2is-cetan1,i,3058,1,7,0,1424,5
 tro42-l2is-cetan1-pulse,i,3058,1,7,0,1236,5
 tro42-l2is-chariot1,i,3058,1,4,4,1340,5
