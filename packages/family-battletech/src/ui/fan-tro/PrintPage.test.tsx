@@ -43,7 +43,7 @@ describe("the list of print files", () => {
     expect(new Set(PRINT_ROWS.map((row) => row.file))).toEqual(files);
     expect(PRINT_ROWS).toHaveLength(files.size);
     for (const row of PRINT_ROWS) {
-      expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters)$/);
+      expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters|Transforming units)$/);
       for (const size of sizesOf("both")) {
         expect(SIZES.sizes[`${row.file}-${size}.stl`], row.file).toBeGreaterThan(0);
         expect(existsSync(`digests/model/${row.file}-${size}.stl`), row.file).toBe(true);

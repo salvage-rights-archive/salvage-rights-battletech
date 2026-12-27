@@ -1133,4 +1133,458 @@ export const TEAM_SAMPLE_CARDS: readonly TeamSampleCardEntry[] = [
       ]
     }
   },
+  {
+    "id": "team-ravelin-rvl-1j-vtol",
+    "unitId": "ravelin-rvl-1",
+    "mode": "VTOL mode",
+    "name": "Ravelin RVL-1J",
+    "chassis": "Ravelin",
+    "model": "RVL-1J",
+    "year": 3152,
+    "card": {
+      "type": "CV",
+      "size": 1,
+      "tmm": 4,
+      "move": [
+        {
+          "inches": 20,
+          "mode": "v"
+        }
+      ],
+      "role": "Scout",
+      "pv": 29,
+      "damage": {
+        "s": {
+          "value": 2
+        },
+        "m": {
+          "value": 2
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 3,
+      "structure": 2,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "CT",
+          "values": [
+            "0.5"
+          ],
+          "raw": "CT0.5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team-ravelin-rvl-1j-mech",
+    "unitId": "ravelin-rvl-1",
+    "mode": "'Mech mode",
+    "name": "Ravelin RVL-1J",
+    "chassis": "Ravelin",
+    "model": "RVL-1J",
+    "year": 3152,
+    "card": {
+      "type": "BM",
+      "size": 1,
+      "tmm": 1,
+      "move": [
+        {
+          "inches": 8,
+          "mode": ""
+        }
+      ],
+      "role": "Brawler",
+      "pv": 18,
+      "damage": {
+        "s": {
+          "value": 2
+        },
+        "m": {
+          "value": 2
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 3,
+      "structure": 3,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "CT",
+          "values": [
+            "0.5"
+          ],
+          "raw": "CT0.5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team-bartizan-btz-1c-vtol",
+    "unitId": "bartizan-btz-1",
+    "mode": "VTOL mode",
+    "name": "Bartizan BTZ-1C",
+    "chassis": "Bartizan",
+    "model": "BTZ-1C",
+    "year": 3152,
+    "card": {
+      "type": "CV",
+      "size": 1,
+      "tmm": 3,
+      "move": [
+        {
+          "inches": 16,
+          "mode": "v"
+        }
+      ],
+      "role": "Skirmisher",
+      "pv": 31,
+      "damage": {
+        "s": {
+          "value": 2
+        },
+        "m": {
+          "value": 2
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 4,
+      "structure": 2,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "LTAG",
+          "values": [],
+          "raw": "LTAG"
+        },
+        {
+          "code": "PRB",
+          "values": [],
+          "raw": "PRB"
+        },
+        {
+          "code": "RCN",
+          "values": [],
+          "raw": "RCN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team-bartizan-btz-1c-wige",
+    "unitId": "bartizan-btz-1",
+    "mode": "WiGE mode",
+    "name": "Bartizan BTZ-1C",
+    "chassis": "Bartizan",
+    "model": "BTZ-1C",
+    "year": 3152,
+    "card": {
+      "type": "CV",
+      "size": 1,
+      "tmm": 2,
+      "move": [
+        {
+          "inches": 12,
+          "mode": "g"
+        }
+      ],
+      "role": "Skirmisher",
+      "pv": 27,
+      "damage": {
+        "s": {
+          "value": 2
+        },
+        "m": {
+          "value": 2
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 4,
+      "structure": 2,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "LTAG",
+          "values": [],
+          "raw": "LTAG"
+        },
+        {
+          "code": "PRB",
+          "values": [],
+          "raw": "PRB"
+        },
+        {
+          "code": "RCN",
+          "values": [],
+          "raw": "RCN"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team-buttress-bts-1e-mech",
+    "unitId": "buttress-bts-1",
+    "mode": "'Mech mode",
+    "name": "Buttress BTS-1E",
+    "chassis": "Buttress",
+    "model": "BTS-1E",
+    "year": 3152,
+    "card": {
+      "type": "BM",
+      "size": 4,
+      "tmm": 1,
+      "move": [
+        {
+          "inches": 8,
+          "mode": ""
+        }
+      ],
+      "role": "Brawler",
+      "pv": 27,
+      "damage": {
+        "s": {
+          "value": 1
+        },
+        "m": {
+          "value": 1
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 7,
+      "structure": 4,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "CT",
+          "values": [
+            "15.5"
+          ],
+          "raw": "CT15.5"
+        },
+        {
+          "code": "ENE",
+          "values": [],
+          "raw": "ENE"
+        },
+        {
+          "code": "ENG",
+          "values": [],
+          "raw": "ENG"
+        },
+        {
+          "code": "MEL",
+          "values": [],
+          "raw": "MEL"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team-buttress-bts-1e-vehicle",
+    "unitId": "buttress-bts-1",
+    "mode": "Vehicle mode",
+    "name": "Buttress BTS-1E",
+    "chassis": "Buttress",
+    "model": "BTS-1E",
+    "year": 3152,
+    "card": {
+      "type": "CV",
+      "size": 4,
+      "tmm": 1,
+      "move": [
+        {
+          "inches": 8,
+          "mode": "t"
+        }
+      ],
+      "role": "Brawler",
+      "pv": 23,
+      "damage": {
+        "s": {
+          "value": 1
+        },
+        "m": {
+          "value": 1
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 7,
+      "structure": 4,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "CT",
+          "values": [
+            "15.5"
+          ],
+          "raw": "CT15.5"
+        },
+        {
+          "code": "ENE",
+          "values": [],
+          "raw": "ENE"
+        },
+        {
+          "code": "ENG",
+          "values": [],
+          "raw": "ENG"
+        },
+        {
+          "code": "MEL",
+          "values": [],
+          "raw": "MEL"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team-moat-dvb-1t-hydrofoil",
+    "unitId": "moat-dvb-1",
+    "mode": "Hydrofoil mode",
+    "name": "Moat DVB-1T",
+    "chassis": "Moat",
+    "model": "DVB-1T",
+    "year": 3152,
+    "card": {
+      "type": "CV",
+      "size": 1,
+      "tmm": 3,
+      "move": [
+        {
+          "inches": 16,
+          "mode": "n"
+        }
+      ],
+      "role": "Skirmisher",
+      "pv": 23,
+      "damage": {
+        "s": {
+          "value": 1
+        },
+        "m": {
+          "value": 1
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 4,
+      "structure": 2,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "TOR",
+          "values": [
+            "1",
+            "1",
+            "0*"
+          ],
+          "raw": "TOR1/1/0*"
+        },
+        {
+          "code": "TUR",
+          "values": [
+            "1",
+            "1",
+            "0"
+          ],
+          "raw": "TUR(1/1/0)",
+          "inner": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "team-moat-dvb-1t-submarine",
+    "unitId": "moat-dvb-1",
+    "mode": "Submarine mode",
+    "name": "Moat DVB-1T",
+    "chassis": "Moat",
+    "model": "DVB-1T",
+    "year": 3152,
+    "card": {
+      "type": "CV",
+      "size": 1,
+      "tmm": 1,
+      "move": [
+        {
+          "inches": 8,
+          "mode": "s"
+        }
+      ],
+      "role": "Brawler",
+      "pv": 14,
+      "damage": {
+        "s": {
+          "value": 1
+        },
+        "m": {
+          "value": 1
+        },
+        "l": null
+      },
+      "ov": 0,
+      "armor": 4,
+      "structure": 2,
+      "specials": [
+        {
+          "code": "CONV",
+          "values": [],
+          "raw": "CONV"
+        },
+        {
+          "code": "TOR",
+          "values": [
+            "1",
+            "1",
+            "0*"
+          ],
+          "raw": "TOR1/1/0*"
+        },
+        {
+          "code": "TUR",
+          "values": [
+            "1",
+            "1",
+            "0"
+          ],
+          "raw": "TUR(1/1/0)",
+          "inner": []
+        }
+      ]
+    }
+  },
 ];

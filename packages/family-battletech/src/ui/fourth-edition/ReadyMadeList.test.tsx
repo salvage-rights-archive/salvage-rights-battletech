@@ -201,9 +201,9 @@ describe("the designs of BattleTechnology magazine", () => {
     const current = render(<ReadyMadeList ruleset={rulesetOf("total-warfare")} editionId="total-warfare" catalog={catalog} onAdd={add} />, { wrapper: MemoryRouter });
     // Total Warfare lists every design, the Land-Air Mech too, though its own rules ask another build.
     const OFFERED_TW = ALL_MAGAZINE_DESIGNS.length;
-    // The two current editions also offer Pleiades Mechworks' 47 units, Sampson Mechanized Industries' 30 (the Archaeology-TRO) and the Salvage Rights Archive Team's 15 Classic samples, Fan-made and never OFFICIAL.
+    // The two current editions also offer Pleiades Mechworks' 47 units, Sampson Mechanized Industries' 30 (the Archaeology-TRO) and the Salvage Rights Archive Team's 26 Classic samples, Fan-made and never OFFICIAL.
     const TEAM_CLASSIC = TEAM_SAMPLES.filter((spec) => spec.family !== "aero").length;
-    expect(TEAM_CLASSIC).toBe(18);
+    expect(TEAM_CLASSIC).toBe(26);
     const everyRow = everyDesign(within(current.container).getAllByRole("listitem"));
     expect(everyRow).toHaveLength(OFFERED_TW + 47 + 30 + TEAM_CLASSIC);
     // Four of StarDrive's armored cars weigh a half ton, which Total Warfare does not build: they are at Unlimited.

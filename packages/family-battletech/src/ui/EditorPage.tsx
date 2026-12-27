@@ -481,7 +481,8 @@ function EditorLoader() {
           } else {
             const team = teamSampleSpecOf(id);
             if (team?.family === "mech") {
-              const record = teamSampleRecordOf(id, DEFAULT_EDITION, catalog) as MechRecord;
+              const record = await withDrawing(id, teamSampleRecordOf(id, DEFAULT_EDITION, catalog) as MechRecord);
+              if (!live) return;
               setLoaded({ state: "ready", storage, catalog, doc: withLevel(record, catalog), unsaved: true });
             } else {
               const omniMech = await fanOmniMechOf(id, catalog, loadDigest);

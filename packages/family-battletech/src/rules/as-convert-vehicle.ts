@@ -11,6 +11,8 @@ import {
   FIRE_CONTROL,
   MOVE,
   WEAPONS_IGNORED,
+  TORPEDO_CITE,
+  TORPEDO_ROW_OF,
   WEAPONS_NOT_ADDED,
   WEAPON_ATTACHMENTS,
   WEAPON_PAGES,
@@ -183,6 +185,8 @@ export interface VehicleWeaponDamage extends Omit<WeaponDamage, "lines" | "all">
   turret: VehicleLine[];
   /** The forward and turret lines; the base attack values and specials except REAR read these. */
   forward: VehicleLine[];
+  /** The forward torpedo launchers: they feed only the Torpedo (TOR) ability. */
+  torpedoes: VehicleLine[];
 }
 
 // The book's rows, then our rows for fan-made weapons (data/as-convert-fan.ts), which it does not list.
@@ -248,7 +252,9 @@ export function convertVehicleWeapons(record: VehicleRecord, catalog: Catalog): 
       working.push({ step: "weapons", rule: `${item.mount.name} has no damage and no ability in the book`, detail: "an item the tables do not list and no other rule accounts for is ignored", cite: WEAPON_PAGES.other });
       continue;
     }
-    const entry = ROW_OF.get(id);
+    // A torpedo launcher on a turret or facing the rear has no worked rule here, so it still stops the conversion below.
+    const torpedo = item.mount.location === "f" ? own(TORPEDO_ROW_OF, id) : undefined;
+    const entry = torpedo ?? ROW_OF.get(id);
     const row = entry && TABLE.get(`${entry.tech}/${entry.name}`);
     if (!row) {
       block({ code: "no-table-row", part: item.mount.name, message: "The book's weapon tables list no row we can match to this weapon, so its damage cannot be placed.", cite: WEAPON_PAGES.tablesIntro });
@@ -355,6 +361,7 @@ export function convertVehicleWeapons(record: VehicleRecord, catalog: Catalog): 
   };
 
   const lines: VehicleLine[] = [];
+  const torpedoes: VehicleLine[] = [];
   for (const c of weapons) {
     const { row, item } = c;
     const base = ZERO();
@@ -384,10 +391,12 @@ export function convertVehicleWeapons(record: VehicleRecord, catalog: Catalog): 
     const plain = ZERO();
     for (const range of ["short", "medium", "long", "extreme"] as const) plain[range] = tidy(factors.reduce((x, f) => x * f.factor, cell(row[range], 0) ?? base[range]));
     const line: VehicleLine = { mountId: item.mount.id, name: item.mount.name, tableRow, rear, location, turret, sponson, base, factors, damage, heat: noHeat ? 0 : row.heat, notes: row.notes, plain, cite: row.cite };
-    lines.push(line);
+    const isTorpedo = own(TORPEDO_ROW_OF, item.row.id) !== undefined;
+    (isTorpedo ? torpedoes : lines).push(line);
     const parts = [`${fmt(base.short)}/${fmt(base.medium)}/${fmt(base.long)}/${fmt(base.extreme)}${c.fireControl ? ` with ${c.fireControl}` : ""}`];
     for (const f of factors) parts.push(`x ${String(f.factor)} ${f.label}`);
     if (ammo.detail) parts.push(`(${ammo.detail})`);
+    if (isTorpedo) parts.push("(for the Torpedo ability only, not the base values)");
     if (item.row.techBase !== record.techBase && record.techBase !== "mixed") parts.push("(a weapon of the other technology base: its own table)");
     working.push({
       step: "weapons",
@@ -410,6 +419,7 @@ export function convertVehicleWeapons(record: VehicleRecord, catalog: Catalog): 
     lines: forward,
     all: lines,
     forward,
+    torpedoes,
     turret: forward.filter((l) => l.turret),
     subtotal,
     roundedUp,
@@ -641,6 +651,13 @@ export function convertVehicleSpecials(record: VehicleRecord, catalog: Catalog, 
     if (ifResult) {
       const long = ifResult.finals[2] ?? null;
       if (long) add(make("IF", [dmgText(long)]), "indirect-fire weapons: their Long-range damage, left-most value", DAMAGE_SPECIALS.IF.cite);
+    }
+
+    // Torpedoes (p. 132): one attack for all the launchers together.
+    if (weapons.torpedoes.length > 0) {
+      const sums = sumRanges(weapons.torpedoes.map((l) => l.plain));
+      const finals = RANGES.map((k) => finalAbilityDamage(sums[k]));
+      if (finals.some((d) => d !== null)) add(make("TOR", finals.map(dmgText)), "torpedo launchers together, rounded normally", TORPEDO_CITE);
     }
 
     // Turret (p. 133): the turret's own attack values, and the abilities of the turret-only weapons inside it.

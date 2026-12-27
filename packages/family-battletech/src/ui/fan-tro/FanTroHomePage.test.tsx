@@ -284,12 +284,12 @@ describe("a unit's page", () => {
       shown.add(unit.id);
       expect(screen.getByText(unit.summary)).toBeTruthy();
       for (const field of unit.fields) expect(screen.getAllByText(field.value).length, `${unit.id} ${field.label}`).toBeGreaterThan(0);
-      if (unit.classId !== undefined) expect(screen.getByRole("link", { name: /: fluff and rules$/ }).getAttribute("href")).toBe(ruleHref(unit.classId));
+      if (unit.classId !== undefined) expect(screen.getByRole("link", { name: /: fluff and rules$/, hidden: true }).getAttribute("href")).toBe(ruleHref(unit.classId));
       else {
         // Built on a fan's idea: a plain unit that says whose, why and how, with the archived page.
         const { idea } = unit;
         if (idea === undefined) throw new Error(`${unit.id} has neither a class nor an idea`);
-        expect(screen.queryByRole("link", { name: /: fluff and rules$/ })).toBeNull();
+        expect(screen.queryByRole("link", { name: /: fluff and rules$/, hidden: true })).toBeNull();
         expect(screen.getByRole("heading", { name: "Whose idea it was, and how we used it", hidden: true })).toBeTruthy();
         for (const text of [idea.designer, idea.why, idea.kept, idea.ours]) expect(document.body.textContent, unit.id).toContain(text);
         expect(screen.getByRole("link", { name: `The original ${idea.original} (archived)` }).getAttribute("href")).toBe(idea.url);

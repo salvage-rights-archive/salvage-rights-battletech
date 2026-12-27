@@ -235,12 +235,56 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
   ["tro42-humor-decoy1", "decoy"],
   ["tro42-l3-thunder-chief1", "thunderchief"],
   ["tro42-l2is-seeker-skr-3d", "seeker"],
+  // Our own designs.
+  ["team-gabion-gbn-2s", "gabion"],
+  ["team-duke-duk-1sr", "duke"],
+  ["team-mash-truck-mk-ivsr", "mash"],
+  ["team-moat-dvb-1-hydrofoil", "moat"],
+  ["team-moat-dvb-1-submarine", "moats"],
+  ["team-moat-dvb-1t-hydrofoil", "moatt"],
+  ["team-moat-dvb-1t-submarine", "moatts"],
+  ["team-palisade-pls-1-hover", "palisade"],
+  ["team-palisade-pls-1-wige", "palisadew"],
+  ["team-bartizan-btz-1-vtol", "bartizan"],
+  ["team-bartizan-btz-1-wige", "bartizanw"],
+  ["team-bartizan-btz-1c-vtol", "bartizanc"],
+  ["team-bartizan-btz-1c-wige", "bartizancw"],
+  ["team-ravelin-rvl-1-mech", "ravelin"],
+  ["team-ravelin-rvl-1-vtol", "ravelinv"],
+  ["team-ravelin-rvl-1j-mech", "ravelinj"],
+  ["team-ravelin-rvl-1j-vtol", "ravelinjv"],
+  ["team-glacis-glc-1-mech", "glacis"],
+  ["team-glacis-glc-1-vtol", "glacisv"],
+  ["team-barbican-brb-1", "barbican"],
+  ["team-buttress-bts-1-mech", "buttress"],
+  ["team-buttress-bts-1-vehicle", "buttressv"],
+  ["team-buttress-bts-1e-mech", "buttresse"],
+  ["team-buttress-bts-1e-vehicle", "buttressev"],
+  ["team-redoubt-rdt-1-mech", "redoubt"],
+  ["team-redoubt-rdt-1-shuttle", "redoubts"],
+  ["team-perigrine-falcon-pgfl-1sr", "perigrine"],
 ]);
 
 /** The drawing of a fan unit, from the image list; undefined when we have drawn none. */
 export function unitDrawing(id: string): ReturnType<typeof battletechImage> | undefined {
   const image = DRAWINGS.get(id);
   return image === undefined ? undefined : battletechImage(image);
+}
+
+/** Drawings of the other shapes of a unit that is one entry in the list, after the shape its first drawing shows. */
+const OTHER_SHAPES: ReadonlyMap<string, { readonly first: string; readonly others: readonly (readonly [string, string])[] }> = new Map([
+  ["tro42-pub-uberurbie", { first: "'Mech", others: [["Fighter", "uberurbief"], ["AirMech", "uberurbiea"]] }],
+  ["tro42-pub-rac-of-lam1", { first: "'Mech", others: [["Fighter", "racoflamf"], ["AirMech", "racoflama"]] }],
+  ["team-gabion-gbn-2s", { first: "On the move", others: [["Dug in", "gabiond"]] }],
+  ["team-perigrine-falcon-pgfl-1sr", { first: "'Mech", others: [["Fighter", "perigrinef"], ["AirMech", "perigrinea"]] }],
+]);
+
+/** Every drawing of a unit with the shape it shows; the name is empty where there is one drawing only. */
+export function unitShapes(id: string): readonly { name: string; drawing: ReturnType<typeof battletechImage> }[] {
+  const first = unitDrawing(id);
+  if (first === undefined) return [];
+  const shapes = OTHER_SHAPES.get(id);
+  return [{ name: shapes?.first ?? "", drawing: first }, ...(shapes?.others ?? []).map(([name, image]) => ({ name, drawing: battletechImage(image) }))];
 }
 
 /** The two sizes: `mini` for the hex map, `display` for the shelf. */
@@ -251,6 +295,8 @@ export interface PrintModel {
   mini: number;
   display: number;
   variant?: string;
+  /** The variant is another shape of the same unit (a fighter mode, an emplacement), not another version. */
+  shape?: true;
 }
 
 /** The fan units we have printable models of, by unit id, the unit as listed first. The files are in the digests repository (`model/`): too large to go offline with the app. */
@@ -474,8 +520,8 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-l2is-zealot1-6w", [{ file: "zealot6w", mini: 33, display: 118 }]],
   ["tro42-l2c-crockett2c", [{ file: "crockett2c", mini: 38, display: 136 }]],
   ["tro42-l2c-crockett2c-tag", [{ file: "crockett2ctag", mini: 38, display: 136 }]],
-  ["tro42-pub-uberurbie", [{ file: "uberurbie", mini: 25, display: 88 }]],
-  ["tro42-pub-rac-of-lam1", [{ file: "racoflam", mini: 25, display: 88 }]],
+  ["tro42-pub-uberurbie", [{ file: "uberurbie", mini: 25, display: 88 }, { file: "uberurbief", mini: 20, display: 70, variant: "Fighter mode", shape: true }, { file: "uberurbiea", mini: 21, display: 74, variant: "AirMech mode", shape: true }]],
+  ["tro42-pub-rac-of-lam1", [{ file: "racoflam", mini: 25, display: 88 }, { file: "racoflamf", mini: 20, display: 70, variant: "Fighter mode", shape: true }, { file: "racoflama", mini: 21, display: 74, variant: "AirMech mode", shape: true }]],
   ["tro42-pub-urb-lite", [{ file: "urbielite", mini: 19, display: 67 }]],
   ["tro42-l2is-wolverine1-prime", [{ file: "wolverineomni", mini: 32, display: 114 }]],
   ["tro42-l2is-wolverine1-a", [{ file: "wolverineomnia", mini: 32, display: 114 }]],
@@ -492,12 +538,41 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-pub-u2c-omni-c", [{ file: "urbaniicc", mini: 24, display: 86 }]],
   ["tro42-pub-u2c-omni-d", [{ file: "urbaniicd", mini: 24, display: 86 }]],
   ["tro42-l2c-crockett2c-ecm", [{ file: "crockett2cecm", mini: 38, display: 136 }]],
+  // Our own designs. A mode with a card of its own is a unit in the list, so its model is under its own id.
+  ["team-gabion-gbn-2s", [{ file: "gabion", mini: 18, display: 62 }, { file: "gabiond", mini: 28, display: 100, variant: "Dug in, gun raised", shape: true }]],
+  ["team-duke-duk-1sr", [{ file: "duke", mini: 20, display: 69 }]],
+  ["team-mash-truck-mk-ivsr", [{ file: "mash", mini: 23, display: 81 }]],
+  ["team-moat-dvb-1-hydrofoil", [{ file: "moat", mini: 20, display: 71 }]],
+  ["team-moat-dvb-1-submarine", [{ file: "moats", mini: 19, display: 68 }]],
+  ["team-moat-dvb-1t-hydrofoil", [{ file: "moatt", mini: 20, display: 71 }]],
+  ["team-moat-dvb-1t-submarine", [{ file: "moatts", mini: 19, display: 68 }]],
+  ["team-palisade-pls-1-hover", [{ file: "palisade", mini: 16, display: 54 }]],
+  ["team-palisade-pls-1-wige", [{ file: "palisadew", mini: 22, display: 79 }]],
+  ["team-bartizan-btz-1-vtol", [{ file: "bartizan", mini: 24, display: 84 }]],
+  ["team-bartizan-btz-1-wige", [{ file: "bartizanw", mini: 22, display: 76 }]],
+  ["team-bartizan-btz-1c-vtol", [{ file: "bartizanc", mini: 24, display: 84 }]],
+  ["team-bartizan-btz-1c-wige", [{ file: "bartizancw", mini: 22, display: 76 }]],
+  ["team-ravelin-rvl-1-mech", [{ file: "ravelin", mini: 28, display: 100 }]],
+  ["team-ravelin-rvl-1-vtol", [{ file: "ravelinv", mini: 25, display: 88 }]],
+  ["team-ravelin-rvl-1j-mech", [{ file: "ravelinj", mini: 28, display: 100 }]],
+  ["team-ravelin-rvl-1j-vtol", [{ file: "ravelinjv", mini: 25, display: 88 }]],
+  ["team-glacis-glc-1-mech", [{ file: "glacis", mini: 39, display: 139 }]],
+  ["team-glacis-glc-1-vtol", [{ file: "glacisv", mini: 22, display: 79 }]],
+  ["team-barbican-brb-1", [{ file: "barbican", mini: 27, display: 95 }]],
+  ["team-buttress-bts-1-mech", [{ file: "buttress", mini: 40, display: 146 }]],
+  ["team-buttress-bts-1-vehicle", [{ file: "buttressv", mini: 24, display: 84 }]],
+  ["team-buttress-bts-1e-mech", [{ file: "buttresse", mini: 40, display: 146 }]],
+  ["team-buttress-bts-1e-vehicle", [{ file: "buttressev", mini: 24, display: 84 }]],
+  ["team-redoubt-rdt-1-mech", [{ file: "redoubt", mini: 47, display: 170 }]],
+  ["team-redoubt-rdt-1-shuttle", [{ file: "redoubts", mini: 25, display: 87 }]],
+  ["team-perigrine-falcon-pgfl-1sr", [{ file: "perigrine", mini: 37, display: 131 }, { file: "perigrinef", mini: 19, display: 65, variant: "Fighter mode", shape: true }, { file: "perigrinea", mini: 26, display: 91, variant: "AirMech mode", shape: true }]],
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */
-export function unitModels(id: string): readonly { variant?: string; files: readonly { size: string; url: string }[] }[] {
-  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant }) => ({
+export function unitModels(id: string): readonly { variant?: string; shape?: true; files: readonly { size: string; url: string }[] }[] {
+  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant, shape }) => ({
     ...(variant !== undefined && { variant }),
+    ...(shape !== undefined && { shape }),
     files: [
       { size: `Mini, ${String(mini)} mm tall`, url: printFile(file, "mini").url },
       { size: `Display, ${String(display)} mm tall`, url: printFile(file, "display").url },

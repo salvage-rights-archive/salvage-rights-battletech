@@ -3,6 +3,7 @@ import type { ListRow } from "@salvage-rights/shared";
 import { UNIT_ROWS } from "./fan-lists";
 import { UNKNOWN_DESIGNER, designArtBy, designerOf } from "./fan-units";
 import { unitHref } from "./archaeology";
+import { teamIdeaOf } from "./team-ideas";
 import { printFile, printModels } from "./unit-drawings";
 import type { PrintSize } from "./unit-drawings";
 
@@ -15,7 +16,7 @@ export interface PrintRow extends ListRow {
   readonly heights: Readonly<Record<PrintSize, number>>;
 }
 
-const KINDS: Readonly<Record<string, string>> = { "'Mech": "'Mechs", Vehicle: "Vehicles", "Aerospace fighter": "Fighters" };
+const KINDS: Readonly<Record<string, string>> = { "'Mech": "'Mechs", Vehicle: "Vehicles", "Aerospace fighter": "Fighters", "Transforming unit": "Transforming units" };
 
 /** One row for each model, by name. */
 export const PRINT_ROWS: readonly PrintRow[] = [
@@ -23,7 +24,9 @@ export const PRINT_ROWS: readonly PrintRow[] = [
     UNIT_ROWS.flatMap((row) =>
       row.group.models.flatMap((unit) =>
         printModels(unit.id).map(({ file, mini, display, variant }): [string, PrintRow] => {
-          const designer = designerOf(unit) ?? UNKNOWN_DESIGNER;
+          // A unit of the team's own has no designer beside its maker.
+          const designer = designerOf(unit) ?? unit.maker;
+          const idea = teamIdeaOf(unit.id);
           const art = designArtBy(unit.id);
           return [
             file,
@@ -33,7 +36,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
               to: unitHref(unit.id),
               name: variant === undefined ? unit.name : `${unit.name}: ${variant.charAt(0).toLowerCase()}${variant.slice(1)}`,
               meta: designer !== UNKNOWN_DESIGNER ? `By ${designer}` : art === undefined ? "Designer unknown" : `Original design art: ${art}`,
-              credit: `Unit designer: ${designer}.${art === undefined ? "" : ` Original design art: ${art}.`}`,
+              credit: `Unit designer: ${designer}.${art === undefined ? "" : ` Original design art: ${art}.`}${idea === undefined ? "" : ` From an idea by ${idea.designer}.`}`,
               heights: { mini, display },
               values: { kind: [KINDS[row.group.type] ?? row.group.type] },
             },
@@ -66,7 +69,7 @@ export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): strin
   return [
     "Salvage Rights: 3D print files of fan-made BattleTech units",
     "",
-    "The 3D models are by the Salvage Rights Archive Team. The units are the ideas and original designs of the people named below.",
+    "The 3D models are by the Salvage Rights Archive Team. The units are the designs of the people named below.",
     "Nobody has test-printed the models yet. Print the minis in resin, and add supports under the parts that hang free.",
     "This is an unofficial fan project. BattleTech, BattleMech and 'Mech are trademarks of The Topps Company, Inc.",
     "",

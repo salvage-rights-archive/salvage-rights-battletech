@@ -69,13 +69,13 @@ function mechRecord(spec: TeamMechSpec, editionId: string, catalog: Catalog): Me
     editionId,
     chassis: spec.chassis,
     model: spec.model,
-    techBase: "inner-sphere",
+    techBase: spec.techBase ?? "inner-sphere",
     tons: spec.tons,
     configuration: spec.configuration ?? "biped",
     engine: { type: spec.engineType ?? "standard", rating: spec.engine },
     heatSinks: { type: spec.heatSinkType ?? "single", count: spec.heatSinks },
     armor: spec.armor,
-    mounts: spec.id === "team-ravelin-rvl-1-mech" || spec.id === "team-glacis-glc-1-mech"
+    mounts: spec.paperDoll === "vtolam"
       ? placedMounts({ model: spec.model, editionId, catalog, items: spec.mounts.map(([id, location, count, rear, amount]) => [id, location, count, rear, amount] as PlacedItem), jump: spec.jump, heatSinks: spec.heatSinks - placedSinks(spec), engine: spec.engine, sideEngine: spec.engineType === "xl" ? 3 : 0 })
       : locatedMechMounts(spec, editionId, catalog),
     cite: { book: TEAM_SAMPLE_BOOK, page: 1 },
@@ -85,6 +85,7 @@ function mechRecord(spec: TeamMechSpec, editionId: string, catalog: Catalog): Me
   record.rulesLevel = "fan-made";
   record.year = sampleYear(spec, editionId);
   if (spec.armorType !== undefined) record.chassis.armorType = spec.armorType;
+  if (spec.noHand !== undefined) record.arms = { ...record.arms, [spec.noHand]: { lowerArm: true, hand: false } };
   if (spec.gyro !== undefined) record.chassis.gyro = spec.gyro;
   if (spec.cockpit !== undefined) record.chassis.cockpit = spec.cockpit;
   if (spec.paperDoll !== undefined) record.paperDoll = spec.paperDoll;
@@ -103,7 +104,7 @@ function vehicleRecord(spec: TeamVehicleSpec, editionId: string, catalog: Catalo
     chassis: spec.chassis,
     model: spec.model,
     motive: spec.motive,
-    techBase: "inner-sphere",
+    techBase: spec.techBase ?? "inner-sphere",
     tons: spec.tons,
     cruise: spec.cruise,
     year: sampleYear(spec, editionId),

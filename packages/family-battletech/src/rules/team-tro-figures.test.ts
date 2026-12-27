@@ -43,9 +43,9 @@ describe("the team's Fan TRO figures", () => {
   it("prints the live cost: the 'Mech build's for a one-build unit, each record's otherwise", () => {
     for (const unitId of unitIds) {
       const modes = TEAM_SAMPLES.filter((s) => s.unitId === unitId);
-      const build = modes.find((s) => s.family === "mech");
+      const builds = modes.filter((s) => s.family === "mech");
       const costText = field(unitId, "Cost");
-      for (const spec of build ? [build] : modes) expect(costText, spec.id).toContain(money(figures(spec).cost));
+      for (const spec of builds.length > 0 ? builds : modes) expect(costText, spec.id).toContain(money(figures(spec).cost));
     }
   });
 });

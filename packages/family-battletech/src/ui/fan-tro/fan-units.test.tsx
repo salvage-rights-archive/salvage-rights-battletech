@@ -46,6 +46,29 @@ describe("our drawings", () => {
   });
 });
 
+describe("a unit that changes shape", () => {
+  const page = (id: string) => render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
+  const files = () => within(screen.getByRole("region", { name: "Print it in 3D", hidden: true })).getAllByRole("link", { hidden: true }).map((link) => (link.getAttribute("href") ?? "").split("/").at(-1));
+
+  it("shows the drawing of the shape the reader picks, and has a print file for each", async () => {
+    const user = userEvent.setup();
+    page("team-perigrine-falcon-pgfl-1sr");
+    const shapes = within(screen.getByRole("group", { name: "Shape shown" }));
+    expect(shapes.getAllByRole("button").map((button) => button.textContent)).toEqual(["'Mech", "Fighter", "AirMech"]);
+    await user.click(shapes.getByRole("button", { name: "Fighter" }));
+    expect(screen.getByRole("img", { name: /PGFL-1SR fighter/ })).toBeTruthy();
+    expect(files()).toEqual(["perigrine-mini.stl", "perigrine-display.stl", "perigrinef-mini.stl", "perigrinef-display.stl", "perigrinea-mini.stl", "perigrinea-display.stl", "print"]);
+    expect(screen.getByText("Unit design: Salvage Rights Archive Team, from an idea by User B. New drawing: Salvage Rights Archive Team, made from our own 3D model of the unit in our own pose. Inked with FLUX.2 klein 4B.")).toBeTruthy();
+  });
+
+  it("offers the files of both modes on the page of either, its own first, and never another version's", () => {
+    page("team-moat-dvb-1t-submarine");
+    expect(screen.queryByRole("group", { name: "Shape shown" })).toBeNull();
+    expect(files()).toEqual(["moatts-mini.stl", "moatts-display.stl", "moatt-mini.stl", "moatt-display.stl", "print"]);
+    expect(screen.getAllByRole("heading", { level: 3, hidden: true }).map((one) => one.textContent)).toEqual(["Submarine mode", "Hydrofoil mode"]);
+  });
+});
+
 describe("a version its page only describes", () => {
   it.each(["tro42-l2is-basilisk1-ii", "tro42-vehicles-otb-2swoutback", "tro42-aerotech-bloodhawk1-2su"])("says that %s is reconstructed, and does not call its figures the page's", (id) => {
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
@@ -278,13 +301,13 @@ describe("the chassis rule", () => {
       ["T10 Main Battle Tank", "Vehicle", 2],
       ["Carrion Medium Tank", "Vehicle", 2],
       ["Dollhouse Heavy Support Vehicle", "Vehicle", 2],
-      ["Ravelin", "Transforming unit", 2],
+      ["Ravelin", "Transforming unit", 4],
       ["Redoubt", "Transforming unit", 2],
       ["Palisade", "Transforming unit", 2],
-      ["Bartizan", "Transforming unit", 2],
+      ["Bartizan", "Transforming unit", 4],
       ["Glacis", "Transforming unit", 2],
-      ["Buttress", "Transforming unit", 2],
-      ["Moat", "Transforming unit", 2],
+      ["Buttress", "Transforming unit", 4],
+      ["Moat", "Transforming unit", 4],
     ]);
     expect(MAKERS.filter((group) => group.chassis === "Black Widow").map((group) => group.mass)).toEqual(["75 t", "50 t", "50 t"]);
     expect(new Set(FAN_UNITS.map((one) => one.id)).size).toBe(FAN_UNITS.length);

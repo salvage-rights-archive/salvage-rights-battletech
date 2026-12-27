@@ -42,7 +42,7 @@ const motiveWord = (motive: string): string => ({ vtol: "VTOL", tracked: "Tracke
 /** The other modes of a team sample: the records of the same unit, by the build's id or by chassis and model. */
 function otherModes(id: string, chassis: string, model: string): Spec[] {
   const own = TEAM_SAMPLES.find((s) => s.id === id);
-  return TEAM_SAMPLES.filter((s) => s.id !== id && (own !== undefined ? s.unitId === own.unitId : s.chassis === chassis && s.model === model));
+  return TEAM_SAMPLES.filter((s) => s.id !== id && (own !== undefined ? s.unitId === own.unitId && s.model === own.model : s.chassis === chassis && s.model === model));
 }
 
 /** The Land-Air 'Mech rules of the record's edition, borrowed from an older book where it prints none (rules/lam-modes.ts). */

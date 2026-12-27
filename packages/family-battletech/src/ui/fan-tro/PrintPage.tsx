@@ -12,7 +12,7 @@ import type { PrintSize } from "./unit-drawings";
 import "../classic.scss";
 import "./fan-tro.scss";
 
-const KINDS = filterOptions(PRINT_ROWS, "kind", ["'Mechs", "Vehicles", "Fighters"]);
+const KINDS = filterOptions(PRINT_ROWS, "kind", ["'Mechs", "Vehicles", "Fighters", "Transforming units"]);
 const CHOICES: readonly { readonly value: SizeChoice; readonly name: string }[] = [
   { value: "mini", name: "Minis" },
   { value: "display", name: "Display models" },

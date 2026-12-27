@@ -235,9 +235,9 @@ describe("section 9 edition matrix", () => {
     for (const edition of ALL_EDITIONS) {
       const expected = expectedByEdition.get(edition.id) ?? new Set<string>();
       const rows = teamSampleListFor(edition.id);
-      const expectedRows = TEAM_SAMPLES.filter((spec) => spec.family !== "aero" && expected.has(spec.chassis)).map((spec) => spec.id);
+      const expectedRows = TEAM_SAMPLES.filter((spec) => spec.family !== "aero" && (spec.currentOnly !== true || CURRENT_EDITIONS.includes(edition.id)) && expected.has(spec.chassis)).map((spec) => spec.id);
       expect(rows.map((row) => row.id), edition.id).toEqual(expectedRows);
-      for (const spec of TEAM_SAMPLES.filter((one) => expected.has(one.chassis))) {
+      for (const spec of TEAM_SAMPLES.filter((one) => expected.has(one.chassis) && (one.currentOnly !== true || CURRENT_EDITIONS.includes(edition.id)))) {
         expect(teamSampleOfferedIn(spec.unitId, edition.id), `${edition.id} ${spec.unitId}`).toBe(true);
         const record = teamSampleRecordOf(spec.id, edition.id, catalog);
         const errors = spec.family === "mech" ? runChecks(record as MechRecord, catalog) : spec.family === "vehicle" ? checkVehicle(record as VehicleRecord, catalog) : checkAero(record as AeroRecord, catalog);
