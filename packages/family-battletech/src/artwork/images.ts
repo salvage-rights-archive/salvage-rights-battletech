@@ -3010,13 +3010,13 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   }),
   inkedModel27({
     id: "crockett2c",
-    title: "Crockett IIC 3 ECM drawing",
+    title: "Crockett IIC 3 drawing",
     file: "crockett2c.png",
     src: crockett2cDrawing,
-    alt: "An ink drawing of the Crockett IIC 3 ECM: a stocky machine with a small domed cabin between two six-tube missile boxes.",
-    appears: "The page of the Crockett IIC 3 ECM among the fan units.",
+    alt: "An ink drawing of the Crockett IIC 3: a stocky machine with a small domed cabin between two six-tube missile boxes.",
+    appears: "The pages of the Crockett IIC 3 and 3 ECM among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a round barrel body, one small domed cabin with two windows and two thin rods like horns. On each side of the cabin stands one tall box with exactly six round openings at the top, two across and three down. Exactly one short thick barrel in the chest. Ball shoulders, ringed arms, each arm ends in one six-sided cuff with exactly one barrel. Wide box shins with one oval plate, spread feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
-    note: "Idea and original design: a designer its page does not name, on the Crockett IIC 3 ECM's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+    note: "Idea and original design: a designer its page does not name, on the Crockett IIC's page in the DropShipCommand Tech Readout. Original design art: Paul Pounds, who signed it. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
   inkedModel27({
     id: "crockett2ctag",
@@ -3026,7 +3026,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     alt: "An ink drawing of the Crockett IIC 3 TAG: a stocky machine with a small domed cabin between two six-tube missile boxes, with a small round designator between its aerials.",
     appears: "The page of the Crockett IIC 3 TAG among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a round barrel body, one small domed cabin with two windows and two thin rods like horns and one small round eye between them. On each side of the cabin stands one tall box with exactly six round openings at the top, two across and three down. Exactly one short thick barrel in the chest. Ball shoulders, ringed arms, each arm ends in one six-sided cuff with exactly one barrel. Wide box shins with one oval plate, spread feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
-    note: "Idea and original design: a designer its page does not name, on the Crockett IIC 3 TAG's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+    note: "Idea and original design: a designer its page does not name, on the Crockett IIC 3 TAG's page in the DropShipCommand Tech Readout. Original design art: Paul Pounds, who signed it. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
   inkedModel27({
     id: "racoflam",

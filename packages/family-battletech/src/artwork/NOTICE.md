@@ -3779,11 +3779,12 @@ complete.
 
 ## crockett2c.png
 
-- The drawing on the page of the Crockett IIC 3 ECM among the fan units. Idea and original design: a designer its
-  page does not name, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/crockett2c.html). New
-  drawing: Salvage Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the
-  team first built its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2
-  klein 4B, Apache-2.0) then turned a view of that model into ink. The prompt is complete.
+- The drawing on the pages of the Crockett IIC 3 and 3 ECM among the fan units. Idea and original design: a designer
+  its page does not name, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/crockett2c.html).
+  Original design art: Paul Pounds, who signed it. New drawing: Salvage Rights Archive Team, 2026-12-27, not a copy
+  of the pictures there. With those as its guide, the team first built its own 3D model in code (three.js) and set
+  it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view of that model into ink.
+  The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -3798,10 +3799,11 @@ complete.
 ## crockett2ctag.png
 
 - The drawing on the page of the Crockett IIC 3 TAG among the fan units. Idea and original design: a designer its
-  page does not name, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/crockett2c.html). New
-  drawing: Salvage Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the
-  team first built its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2
-  klein 4B, Apache-2.0) then turned a view of that model into ink. The prompt is complete.
+  page does not name, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/crockett2c.html). Original
+  design art: Paul Pounds, who signed it. New drawing: Salvage Rights Archive Team, 2026-12-27, not a copy of the
+  pictures there. With those as its guide, the team first built its own 3D model in code (three.js) and set it in a
+  pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view of that model into ink. The
+  prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure

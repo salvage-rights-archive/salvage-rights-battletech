@@ -207,6 +207,8 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
   ["tro42-l2is-camelot1-jump", "camelotjump"],
   ["tro42-l2is-camelot1-laser", "camelotlaser"],
   ["tro42-l2is-camelot1-c3", "camelotslave"],
+  // The ECM suite does not show from outside, so both have one drawing.
+  ["tro42-l2c-crockett2c", "crockett2c"],
   ["tro42-l2c-crockett2c-ecm", "crockett2c"],
   ["tro42-l2c-crockett2c-tag", "crockett2ctag"],
   ["tro42-pub-rac-of-lam1", "racoflam"],
