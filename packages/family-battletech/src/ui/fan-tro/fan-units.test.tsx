@@ -38,17 +38,18 @@ describe("our drawings", () => {
     page("tro42-l2is-gremlin1-b");
     expect(screen.getByRole("img", { name: /long particle cannon/ })).toBeTruthy();
     cleanup();
-    page("tro42-l2is-hopper1");
+    page("tro42-l2is-kestrel1");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Kestrel");
     expect(document.querySelector("figure")).toBeNull();
     expect(screen.queryByText("Print it in 3D")).toBeNull();
   });
 });
 
 describe("our printable models", () => {
-  it.each([["tro42-l2is-gremlin1", "gr1"], ["tro42-l2is-gremlin1-a", "gr1a"], ["tro42-l2is-gremlin1-b", "grb"]])("offers both sizes of %s, and the files are there", (id, code) => {
+  it.each([["tro42-l2is-gremlin1", "gremlin-gr1"], ["tro42-l2is-gremlin1-a", "gremlin-gr1a"], ["tro42-l2is-gremlin1-b", "gremlin-grb"], ["tro42-l2is-hopper1", "hopper"], ["tro42-vehicles-lns-1swlunis1", "lunis"]])("offers both sizes of %s, and the files are there", (id, file) => {
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
     const links = within(screen.getByRole("region", { name: "Print it in 3D" })).getAllByRole("link").map((link) => link.getAttribute("href") ?? "");
-    expect(links.map((href) => href.slice(href.lastIndexOf("/") + 1))).toEqual([`gremlin-${code}-mini.stl`, `gremlin-${code}-display.stl`]);
+    expect(links.map((href) => href.slice(href.lastIndexOf("/") + 1))).toEqual([`${file}-mini.stl`, `${file}-display.stl`]);
     for (const href of links) expect(existsSync(resolve(process.cwd(), "digests/model", href.slice(href.lastIndexOf("/") + 1)))).toBe(true);
   });
 });

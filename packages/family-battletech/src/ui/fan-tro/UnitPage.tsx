@@ -215,7 +215,7 @@ export default function UnitPage() {
           </p>
           <p className="ft-entry__meta">
             {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
-            New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms and the gun.
+            New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free.
           </p>
         </section>
       )}
