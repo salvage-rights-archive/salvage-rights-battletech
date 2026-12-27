@@ -256,6 +256,8 @@ export const TRO42_MECHS: readonly LiveMechRow[] = [
   row("l2is-outlander1-b2", "Outlander", "OL_3067b (extra heat sink)", 30, "TRO/l2is/Outlander1.html", "BeerRunner", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the OL_3067b with a double heat sink in place of the rocket launcher, as its engineers offer." }),
   row("l2is-pulsar1", "Pulsar", "PLS-5KH", 45, "TRO/l2is/Pulsar1.html", "NGTM-1R", { value: [1071, 1172, true] }),
   row("l2is-ryksein1", "Ryksein", "RYK-1SW", 45, "TRO/l2is/Ryksein1.html", "WildWeasel"),
+  row("l2is-ryksein1-2sm", "Ryksein", "RYK-2SM", 45, "TRO/l2is/Ryksein1.html", "WildWeasel", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It has plain SRM 4 racks and puts the 2 tons they save into armor, which brings it to the most its frame can carry, 153 points." }),
+  row("l2is-ryksein1-er", "Ryksein", "RYK-1SW ER", 45, "TRO/l2is/Ryksein1.html", "WildWeasel", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It has plain SRM 4 racks, a ton more armor, one more double heat sink and extended-range large lasers. The page gives it no name. Where the 18 points of armor and the heat sink go is our choice." }),
   row("l2is-zealot1", "Zealot", "ZEL-6T", 55, "TRO/l2is/Zealot1.html", "WildWeasel"),
   row("humor-shaft1", "Shaft", "SHF-01", 65, "TRO/humor/shaft1.html", "Vereth", { guess: true, site: TRO42_JOKES, note: "Its page does not say where its structure and heat sinks are, so their places are ours." }),
   row("l2is-50slingshot", "Slingshot", "SLG-1SW", 50, "TRO/l2is/50Slingshot.html", "Brian/Perrin42", { guess: true, note: "Its page does not say where its structure and heat sinks are, so their places are ours." }),

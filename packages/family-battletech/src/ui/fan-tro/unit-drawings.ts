@@ -249,6 +249,23 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-l2c-nova-wolf1-epsilon", [{ file: "novawolfepsilon", mini: 39, display: 142 }]],
   ["tro42-l2c-nova-wolf1-epsilon-a", [{ file: "novawolfepsilona", mini: 39, display: 142 }]],
   ["tro42-l2c-nova-wolf1-epsilon-b", [{ file: "novawolfepsilonb", mini: 39, display: 142 }]],
+  ["tro42-l2c-heretic1", [{ file: "heretic", mini: 31, display: 112 }]],
+  ["tro42-l2c-gausszillaii", [{ file: "gausszilla", mini: 38, display: 139 }]],
+  ["tro42-l3-peacemaker1", [{ file: "peacemaker", mini: 46, display: 167 }]],
+  ["tro42-l2is-pulsar1", [{ file: "pulsar", mini: 26, display: 93 }]],
+  ["tro42-l2is-rabbitpunch1", [{ file: "rabbitpunch", mini: 28, display: 103 }]],
+  ["tro42-l2is-ryksein1", [{ file: "ryksein", mini: 30, display: 110 }]],
+  ["tro42-l2is-ryksein1-2sm", [{ file: "ryksein2sm", mini: 30, display: 109 }]],
+  ["tro42-l2is-ryksein1-er", [{ file: "rykseiner", mini: 30, display: 109 }]],
+  ["tro42-l1-spw-w2-sparrow", [{ file: "sparrow", mini: 23, display: 85 }]],
+  ["tro42-l1-tommymech1", [{ file: "tommymech", mini: 30, display: 108 }]],
+  ["tro42-l1-turquoise1", [{ file: "turquoise", mini: 37, display: 133 }]],
+  ["tro42-l1-vng-g4-vanguard1", [{ file: "vanguard", mini: 28, display: 103 }]],
+  ["tro42-humor-penguin1", [{ file: "penguin", mini: 29, display: 104 }]],
+  ["tro42-humor-emperorpenguin1", [{ file: "emperorpenguin", mini: 29, display: 104 }]],
+  ["tro42-l2c-furious-penguin1", [{ file: "furiouspenguin", mini: 27, display: 99 }]],
+  ["tro42-humor-shaft1", [{ file: "shaft", mini: 40, display: 143 }]],
+  ["tro42-humor-decoy1", [{ file: "decoy", mini: 38, display: 138 }]],
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */

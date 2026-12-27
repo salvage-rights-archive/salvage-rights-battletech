@@ -612,6 +612,8 @@ tro42-l2is-outlander1-b,i,3067,1,6,6,1021,1
 tro42-l2is-outlander1-b2,i,3067,1,6,6,999,1
 tro42-l2is-pulsar1,i,3067,1,7,0,1225,5
 tro42-l2is-ryksein1,i,3058,1,5,0,1241,5
+tro42-l2is-ryksein1-2sm,i,3058,1,5,0,1302,5
+tro42-l2is-ryksein1-er,i,3058,1,5,0,1336,5
 tro42-l2is-zealot1,i,3062,1,4,4,1699,6
 tro42-humor-shaft1,i,3062,6,5,0,1495,5
 tro42-l2is-50slingshot,i,3062,1,4,0,1321,1
