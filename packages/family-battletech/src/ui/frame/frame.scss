@@ -555,7 +555,20 @@ body:has(.bt-frame) {
   }
 
   .bt-hub .bt-hub__section {
+    padding-top: var(--sr-space-1);
     padding-bottom: var(--sr-space-1);
+
+    a {
+      font-size: .9rem;
+    }
+
+    // A panel with one link has it beside its heading.
+    > div:has(li:only-child) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 var(--sr-space-3);
+    }
   }
 
   .bt-hub .bt-hub__sections {

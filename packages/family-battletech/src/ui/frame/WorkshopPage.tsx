@@ -62,13 +62,13 @@ const SECTIONS: readonly HubSection[] = [
     links: [
       { name: "Alpha Strike units", to: "/battletech/alpha-strike/home" },
       { name: "Aces cards", to: "/battletech/aces/cards" },
+      { name: "Converters", to: "/battletech/classic/converters" },
       { name: "Import from Mordel", to: mordelHref("mech") },
       { name: "Search mordel.net", to: MORDEL_UNITS_PAGE },
-      { name: "Converters", to: "/battletech/classic/converters" },
     ],
   },
 ];
 
 export default function WorkshopPage() {
-  return <HubPage title="Workshop" line="Pick a kind of unit to build one, or to open the ones you have saved." sections={SECTIONS} />;
+  return <HubPage title="Workshop" line="Build a unit, or open the ones you have saved." sections={SECTIONS} />;
 }

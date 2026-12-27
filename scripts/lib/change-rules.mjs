@@ -122,6 +122,7 @@ export const E2E_MAP = [
   // Pictures and print files of units: they can make a page longer, and no more than that.
   ["packages/family-battletech/src/artwork/*|*/ui/fan-tro/unit-drawings.ts|*/ui/fan-tro/print-files.ts", "page-heights"],
   ["digests", "archaeology-tro digests"],
+  ["*/ui/frame/*", "page-heights classic"], // the front page and the area pages
   ["packages/shared/src/pages/*|*/ui/fan-tro/*", "archaeology-tro digests page-heights"],
   ["packages/host/*|packages/shared/*", "accessibility pwa page-heights"],
   ["*/lam*|*/Lam*", "classic-lam-modes"],
