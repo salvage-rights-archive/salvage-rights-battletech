@@ -18,6 +18,13 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
   ["tro42-l2c-roadrunner1", "roadrunner"],
   ["tro42-l3-cockroach1", "cockroach"],
   ["tro42-vehicles-switch-blade1", "switch-blade"],
+  ["tro42-l3-omen1", "omen"],
+  ["tro42-l2is-cetan1", "cetan"],
+  ["tro42-l1-hotei1", "hotei"],
+  ["tro42-l1-vanth1", "vanth"],
+  ["tro42-l2is-35sidekick", "sidekick"],
+  ["tro42-l2is-25scythe", "scythe"],
+  ["tro42-vehicles-stn-1swsustinere1", "sustinere"],
 ]);
 
 /** The drawing of a fan unit, from the image list; undefined when we have drawn none. */
@@ -70,6 +77,19 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
     { file: "switchblade2", mini: 21, display: 77, variant: "ARMW_SW2: two standard medium lasers" },
   ]],
   ["tro42-vehicles-lns-1swlunis1", [{ file: "lunis", mini: 21, display: 74 }]],
+  ["tro42-l3-omen1", [
+    { file: "omen", mini: 46, display: 166 },
+    { file: "omenb", mini: 46, display: 166, variant: "O1b: a Bloodhound active probe" },
+  ]],
+  ["tro42-l2is-cetan1", [
+    { file: "cetan", mini: 37, display: 134 },
+    { file: "cetan2", mini: 37, display: 134, variant: "Pilots' refit: a second large pulse laser in place of the particle cannon" },
+  ]],
+  ["tro42-l1-hotei1", [{ file: "hotei", mini: 29, display: 106 }]],
+  ["tro42-l1-vanth1", [{ file: "vanth", mini: 41, display: 148 }]],
+  ["tro42-l2is-35sidekick", [{ file: "sidekick", mini: 39, display: 142 }]],
+  ["tro42-l2is-25scythe", [{ file: "scythe", mini: 38, display: 137 }]],
+  ["tro42-vehicles-stn-1swsustinere1", [{ file: "sustinere", mini: 19, display: 67 }]],
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */

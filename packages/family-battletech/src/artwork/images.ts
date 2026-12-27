@@ -67,6 +67,13 @@ import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
+import omenDrawing from "./omen.png";
+import cetanDrawing from "./cetan.png";
+import hoteiDrawing from "./hotei.png";
+import vanthDrawing from "./vanth.png";
+import sidekickDrawing from "./sidekick.png";
+import scytheDrawing from "./scythe.png";
+import sustinereDrawing from "./sustinere.png";
 import basiliskDrawing from "./basilisk.png";
 import chironDrawing from "./chiron.png";
 import outlanderDrawing from "./outlander.png";
@@ -892,6 +899,76 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The page of the Switch Blade among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A six-wheeled armored truck with big lugged tires: exactly three wheels on the near side. A long sloping hood, a winch drum between the front fenders, a small cab with two narrow windows, and a small turret on the roof with exactly two gun barrels side by side and two thin rod aerials. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Switch Blade's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
+  }),
+  flux2Klein({
+    id: "omen",
+    title: "Omen drawing",
+    file: "omen.png",
+    src: omenDrawing,
+    alt: "An ink drawing of the Omen stepping forward: a broad, headless walking machine with a cockpit window low in its belly, riveted plates down its chest and a thick five-barrelled cannon for a right arm.",
+    appears: "The page of the Omen among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. The one round gun drum sits close beside the body, under the shoulder cover, and faces the viewer: five short round barrels in one ring round a small hub, all the same length, ending where they end in the picture. Left of the drum there is only empty white paper. The low arm at the right of the picture is empty. All parts are hard metal blocks. Three riveted plates down the middle of the body, one low window of three panes, two short beaded rods on top, two big round drums at the hips, riveted box shins, feet with two long toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the Omen's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "cetan",
+    title: "Cetan drawing",
+    file: "cetan.png",
+    src: cetanDrawing,
+    alt: "An ink drawing of the Cetan sprinting on bird legs: a hunched machine with an egg-shaped body, a wide particle cannon on one shoulder and a ring of six laser barrels on the other.",
+    appears: "The page of the Cetan among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A hunched running war machine on two bird legs with three-pointed feet. The body is a faceted egg with one tall narrow window at the front. On top of the body sit exactly two guns side by side: at the left one wide round barrel with a cone inside, at the right a ring of six thin barrels. One short thin barrel on top of the forearm at the left. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Cetan's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
+  }),
+  flux2Klein({
+    id: "hotei",
+    title: "Hotei drawing",
+    file: "hotei.png",
+    src: hoteiDrawing,
+    alt: "An ink drawing of the Hotei braced wide: a low machine with a flat body slung between two thick legs, and four thin laser barrels and one thicker one on its back.",
+    appears: "The page of the Hotei among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low wide walking war machine: a flat broad body slung between two thick legs that stand far apart. The cockpit has sloping glass and juts forward. On top of the body sit exactly two guns side by side: at the left four thin barrels in two rows of two, at the right one thicker barrel. Tall square blocks over the hips, round calves, split feet, one thin rod aerial. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Hotei's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Two extra aerials were erased afterwards.",
+  }),
+  flux2Klein({
+    id: "vanth",
+    title: "Vanth drawing",
+    file: "vanth.png",
+    src: vanthDrawing,
+    alt: "An ink drawing of the Vanth walking: a barrel-chested machine with a flat pointed hood across its shoulders, a particle cannon for one arm and two lasers above an autocannon for the other.",
+    appears: "The page of the Vanth among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A tall walking war machine with a barrel chest and no neck: a flat pointed hood lies across the shoulders, with sloping glass at the front and one spike at the back. Big round ball shoulders. The arm at the left ends in two short barrels side by side above one long thin barrel. The arm at the right ends in one wide round barrel with a cone inside. Tall pointed blades on the shins, broad flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Vanth's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "sidekick",
+    title: "Sidekick drawing",
+    file: "sidekick.png",
+    src: sidekickDrawing,
+    alt: "An ink drawing of the Sidekick aiming one arm: a tall machine with an eight-sided trunk, a tapering glass cab for a head, five missile tubes in its chest and a comb-shaped aerial on one shoulder.",
+    appears: "The page of the Sidekick among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A tall walking war machine with an eight-sided trunk; the head is a tapering cab with three sloping windows and no face. At the left of the chest is one square plate with exactly five round tubes, like the five on a die. Exactly one short barrel sticks out low in the middle of the trunk. The arm at the right carries two thin barrels side by side. A small comb-shaped aerial on the shoulder at the right. A flared pointed collar round the hips, tall pointed blades on the shins, broad flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Sidekick's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "scythe",
+    title: "Scythe drawing",
+    file: "scythe.png",
+    src: scytheDrawing,
+    alt: "An ink drawing of the Scythe stalking forward: a square-chested machine with a round visored head, two tall curved horns behind it and four missile tubes across the chest.",
+    appears: "The page of the Scythe among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A walking war machine with a square chest. The head is a smooth round helmet with a glass visor split by one upright bar, no face. Two tall curved horns rise behind the shoulders. Across the top of the chest are exactly four round tubes, two on each side, and below them one square grille. The arm at the left ends in one thin barrel with one small nozzle under it. The arm at the right ends in two thin barrels side by side with one small nozzle under them. Round knees, feet with two blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Scythe's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Four small shadows drawn as circles were erased afterwards.",
+  }),
+  flux2Klein({
+    id: "sustinere",
+    title: "Sustinere drawing",
+    file: "sustinere.png",
+    src: sustinereDrawing,
+    alt: "An ink drawing of the Sustinere: a long, low tracked troop carrier with a faceted glass nose, hatches along its roof, a laser on top and twin machine guns in a ball on its side.",
+    appears: "The page of the Sustinere among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A long low tracked troop carrier. The front is one faceted glass nose with a band round its middle. Two flat fenders slope down in front of the tracks. Along the side of the roof are three square hatches. On the roof is exactly one small mount with one barrel. One ball with two thin barrels on the side, and one thin barrel at each side of the glass nose. Seven round road wheels on the near side, one thin rod aerial at the back. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Sustinere's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
 ];
 
