@@ -67,6 +67,18 @@ import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
+import jonkersDrawing from "./jonkers.png";
+import keresDrawing from "./keres.png";
+import stennerDrawing from "./stenner.png";
+import linemanDrawing from "./lineman.png";
+import paganDrawing from "./pagan.png";
+import flySwatterDrawing from "./fly-swatter.png";
+import graingerDrawing from "./grainger.png";
+import serpentDrawing from "./serpent.png";
+import serpentBDrawing from "./serpent-b.png";
+import serpentCDrawing from "./serpent-c.png";
+import serpentDDrawing from "./serpent-d.png";
+import serpentEDrawing from "./serpent-e.png";
 import omenDrawing from "./omen.png";
 import cetanDrawing from "./cetan.png";
 import hoteiDrawing from "./hotei.png";
@@ -107,6 +119,7 @@ const nanoBanana = madeWith("Nano Banana 2", "2026-11-24");
 const nanoBanana3 = madeWith("Nano Banana 3", "2026-12-23");
 const nanoBanana3b = madeWith("Nano Banana 3", "2026-12-26");
 const flux2Klein = (entry: Entry): ImageCredit => ({ ...entry, madeBy: "Salvage Rights Archive Team", tool: "FLUX.2 klein 4B", made: "2026-12-26" });
+const flux2Klein27 = (entry: Entry): ImageCredit => ({ ...flux2Klein(entry), made: "2026-12-27" });
 const flux3Klein = (entry: Entry): ImageCredit => ({ ...entry, madeBy: "Salvage Rights Archive Team", tool: "FLUX 3 Image Klein", made: "2026-12-26" });
 const freebuff = madeWith("Freebuff image generator", "2026-12-15");
 
@@ -971,6 +984,126 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The page of the Sustinere among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A long low tracked troop carrier. The front is one faceted glass nose with a band round its middle. Two flat fenders slope down in front of the tracks. Along the side of the roof are three square hatches. On the roof is exactly one small mount with one barrel. One ball with two thin barrels on the side, and one thin barrel at each side of the glass nose. Seven round road wheels on the near side, one thin rod aerial at the back. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Sustinere's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "jonkers",
+    title: "Jonkers drawing",
+    file: "jonkers.png",
+    src: jonkersDrawing,
+    alt: "An ink drawing of the Jonkers walking: a barrel-chested machine with a round dome for a head, two long barrels raised on its right arm and one thick barrel for a left arm.",
+    appears: "The page of the Jonkers among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tall walking war machine with a deep keg-shaped chest. A round glass bubble is the head. In the middle of the chest is one flat round disc and below it a strip with short dark slots; it is a plate, not a gun. A flat pointed plate runs round the hips. The arm at the left is raised straight up and ends in exactly two thin barrels close together. The arm at the right is raised and ends in exactly one thick barrel. Round knees, long flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Jonkers's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "keres",
+    title: "Keres drawing",
+    file: "keres.png",
+    src: keresDrawing,
+    alt: "An ink drawing of the Keres stepping past: a tall faceted body with a pointed, horned head, one barrel on the right arm and three on the left.",
+    appears: "The page of the Keres among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A slim running war machine with an egg-shaped faceted trunk and a long dark panel down its front. The head is a sloping glass cab with a peak. Two flat swept-back blades behind it. The arm at the left ends in exactly one barrel. The arm at the right ends in two short barrels side by side above one longer thin barrel. Square plates over the knees, feet with two blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Keres's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "stenner",
+    title: "Stenner drawing",
+    file: "stenner.png",
+    src: stennerDrawing,
+    alt: "An ink drawing of the Stenner walking on lean legs: a round body with a big cannon in its belly and a long barrel over each closed hand.",
+    appears: "The page of the Stenner among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a long wedge-shaped body like an aircraft, a long sloping window at its nose and a bent pipe arch over its back. Exactly one very big round gun with a cone inside sits under the nose. Each forearm is a round sleeve with one thin barrel on top of it. Egg-shaped shins, feet with two blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Stenner's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "lineman",
+    title: "Lineman drawing",
+    file: "lineman.png",
+    src: linemanDrawing,
+    alt: "An ink drawing of the Lineman standing guard: a square machine with a wedge head, a column of twelve missile tubes, a wide cannon in its chest and a heavy gun on each arm.",
+    appears: "The page of the Lineman among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tall heavy walking war machine made of upright slabs. A small pointed glass cab is the head, with exactly one short barrel beside it. At the left of the chest are three square frames one above the other, each with exactly four round tubes. A faceted shield covers the breast, and below it is exactly one big round gun with a cone inside. The arm at the left has one barrel under the forearm. The arm at the right is one very wide six-sided gun barrel. Banded square shins, wide flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Lineman's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "pagan",
+    title: "Pagan drawing",
+    file: "pagan.png",
+    src: paganDrawing,
+    alt: "An ink drawing of the Pagan stalking on two long legs: a flat wedge body with a cannon and a six-tube missile box on top and a gun on each arm.",
+    appears: "The page of the Pagan among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A low wide walking war machine with a flat arrow-shaped body and a small sloping window near the nose. On its back sit one square box with two columns of three round openings at the left, and exactly one long thick barrel beside it. The arm at the left ends in exactly one wide round gun with a cone inside. The arm at the right carries exactly two thin barrels. A round drum across the hips, thin legs with round knees, feet splayed like tents. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Pagan's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "fly-swatter",
+    title: "Fly Swatter drawing",
+    file: "fly-swatter.png",
+    src: flySwatterDrawing,
+    alt: "An ink drawing of the Fly Swatter: a tank turret with bundled barrels on four jointed legs with round feet.",
+    appears: "The page of the Fly Swatter among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A four-legged war machine: a tank hull with a long sloping front and a tank turret on top, standing on four spider legs. Each leg ends in a round domed pad. In the turret is exactly one gun of four long dark barrels bundled together, and above it exactly two short thick barrels side by side. On the turret roof stand one square box with slots and one open square hood. A thick round roller hangs under the front of the hull. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the Fly Swatter's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "grainger",
+    title: "Grainger drawing",
+    file: "grainger.png",
+    src: graingerDrawing,
+    alt: "An ink drawing of the Grainger hovertank: an angular hull on a skirt, a cannon turret at the back and a ball turret with four thin barrels at the bow.",
+    appears: "The page of the Grainger among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A hovering tank: a cabin with sloping sides on a thick faceted air skirt, no wheels, no tracks. On the sloping front are one round ball with exactly two thin barrels and one square window. At the back sits a flat wedge turret with exactly one thick gun barrel. One round fan drum on the side, two dark windows, bent handrails on the roof. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Grainger's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "serpent",
+    title: "Serpent drawing",
+    file: "serpent.png",
+    src: serpentDrawing,
+    alt: "An ink drawing of the Serpent SPT-1SW: a round-bodied machine with a flat waist plate and a wide-mouthed cannon under each forearm.",
+    appears: "The page of the Serpent among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. Under the forearm at the left is exactly one wide round barrel, and under the forearm at the right exactly one wide round barrel. One very thin short barrel beside the window. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Serpent's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "serpent-b",
+    title: "Serpent B drawing",
+    file: "serpent-b.png",
+    src: serpentBDrawing,
+    alt: "An ink drawing of the Serpent in configuration B: a ring of missile tubes around each fist and one laser in the belly.",
+    appears: "The page of the Serpent B among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. Each arm ends in one big round drum with a ring of fifteen small round tubes on its face. Exactly one short thin barrel sticks out low in the middle of the chest. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Serpent B's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "serpent-c",
+    title: "Serpent C drawing",
+    file: "serpent-c.png",
+    src: serpentCDrawing,
+    alt: "An ink drawing of the Serpent in configuration C: one huge cannon in place of the right forearm and three thin barrels under the left.",
+    appears: "The page of the Serpent C among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. The arm at the left is one huge gun: a square block with exactly one very wide eight-sided barrel. The forearm at the right has exactly three thin barrels side by side under it. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Serpent C's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "serpent-d",
+    title: "Serpent D drawing",
+    file: "serpent-d.png",
+    src: serpentDDrawing,
+    alt: "An ink drawing of the Serpent in configuration D: a long barrel under each forearm, one in the belly and one beside the head.",
+    appears: "The page of the Serpent D among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. Under each forearm is exactly one long thin barrel. Exactly one thicker barrel sticks out low in the middle of the chest. One small short barrel beside the window. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Serpent D's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein27({
+    id: "serpent-e",
+    title: "Serpent E drawing",
+    file: "serpent-e.png",
+    src: serpentEDrawing,
+    alt: "An ink drawing of the Serpent in configuration E: a large missile box of sixteen tubes for a right arm and four thin barrels under the left.",
+    appears: "The page of the Serpent E among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. The arm at the left is one big square box, its face filled with four rows of four round tubes. The forearm at the right has exactly four thin barrels under it. One very thin short barrel beside the window. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Serpent E's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
 ];
 

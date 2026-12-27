@@ -26,6 +26,18 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
   ["tro42-l2is-25scythe", "scythe"],
   ["tro42-vehicles-stn-1swsustinere1", "sustinere"],
   ["tro42-l2is-outlander1-a", "outlander"], // new software and mounts only: it looks the same
+  ["tro42-l1-40jonkers", "jonkers"],
+  ["tro42-l2c-keres1", "keres"],
+  ["tro42-l2c-45stenner", "stenner"],
+  ["tro42-l2c-lineman1", "lineman"],
+  ["tro42-l2is-pagan1", "pagan"],
+  ["tro42-l3-fly-swatter1", "fly-swatter"],
+  ["tro42-vehicles-grainger1", "grainger"],
+  ["tro42-l2is-serpent1-prime", "serpent"],
+  ["tro42-l2is-serpent1-b", "serpent-b"],
+  ["tro42-l2is-serpent1-c", "serpent-c"],
+  ["tro42-l2is-serpent1-d", "serpent-d"],
+  ["tro42-l2is-serpent1-e", "serpent-e"],
 ]);
 
 /** The drawing of a fan unit, from the image list; undefined when we have drawn none. */
@@ -158,6 +170,16 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-vehicles-flail1", [{ file: "flail", mini: 23, display: 85 }]],
   ["tro42-vehicles-blackmamba1", [{ file: "blackmamba", mini: 23, display: 84 }]],
   ["tro42-vehicles-tennyson1", [{ file: "tennyson", mini: 17, display: 61 }]],
+  ["tro42-vehicles-termite1", [{ file: "termite", mini: 13, display: 47 }]],
+  ["tro42-vehicles-sturmklinge1", [{ file: "sturmklinge", mini: 20, display: 73 }]],
+  ["tro42-vehicles-sturmritter1", [{ file: "sturmritter", mini: 20, display: 73 }]],
+  ["tro42-l3-geryon1", [{ file: "geryon", mini: 22, display: 79 }]],
+  ["tro42-l3-hadesmk1", [{ file: "hades1", mini: 16, display: 59 }]],
+  ["tro42-l3-hadesmk2", [{ file: "hades2", mini: 16, display: 60 }]],
+  ["tro42-aerotech-bloodhawk1", [{ file: "bloodhawk", mini: 24, display: 89 }]],
+  ["tro42-aerotech-bloodhawk1-2su", [{ file: "bloodhawksu", mini: 24, display: 86 }]],
+  ["tro42-aerotech-bloodhawk1-2sl", [{ file: "bloodhawksl", mini: 24, display: 87 }]],
+  ["tro42-aerotech-dragonfly1", [{ file: "dragonfly", mini: 19, display: 70 }]],
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */

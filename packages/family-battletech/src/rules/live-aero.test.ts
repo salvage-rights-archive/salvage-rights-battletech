@@ -25,7 +25,7 @@ describe("the fighters of sites still online", () => {
   // The gear for vertical takeoff weighs nothing under the current rules, so the two Spectres have tons left. The last two are over their weight as printed, and stay so at Unlimited.
   const other: Readonly<Record<string, number>> = { "mex-spectre-ii-mk-i": 48.5, "mex-spectre-ii-mk-ii": 47.5, "dragons-teeth-starfire-printed": 42.5, "dragons-teeth-tigershark-printed": 28 };
   it("weigh what they should, pass the checks, have the Battle Value and the armor their pages print, and make a card", async () => {
-    expect(LIVE_FIGHTERS).toHaveLength(25);
+    expect(LIVE_FIGHTERS).toHaveLength(27);
     for (const { id, tons, bv, page, by, armor, edition } of LIVE_FIGHTERS) {
       expect(isFanAero(id), id).toBe(true);
       const record = await fanAeroOf(id, noDigest);

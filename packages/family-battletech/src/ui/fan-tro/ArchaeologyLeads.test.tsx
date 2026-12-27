@@ -120,7 +120,7 @@ describe("The sites found but not built yet", () => {
     const maker = "maker=DropShipCommand%20Tech%20Readout";
     const hrefOf = (name: string): string | null => screen.getByRole("link", { name }).getAttribute("href");
     expect(hrefOf("142 of its 'Mechs, in 261 layouts")).toBe(`${units}?${maker}&type='Mech`);
-    expect(hrefOf("4 of its aerospace fighters")).toBe(`${units}?${maker}&type=Aerospace%20fighter`);
+    expect(hrefOf("6 of its aerospace fighters")).toBe(`${units}?${maker}&type=Aerospace%20fighter`);
     expect(hrefOf("2 of its DropShips")).toBe(`${units}?${maker}&type=DropShip`);
     expect(hrefOf("4 of its WarShips")).toBe(`${units}?${maker}&type=WarShip`);
     expect(hrefOf("55 of its vehicles")).toBe(`${units}?${maker}&type=Vehicle`);

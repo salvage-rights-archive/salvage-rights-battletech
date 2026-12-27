@@ -20,6 +20,18 @@ export const TRO42_FIGHTERS: readonly LiveFighter[] = [
     bv: 1040, remark: "Its page prints a Battle Value of 1,046, and we count 1,040.",
   },
   {
+    id: "tro42-aerotech-bloodhawk1-2su", chassis: "Bloodhawk", model: "BLH-2SU", ...page("TRO/aerotech/Bloodhawk1"), by: "WildWeasel", edition: EDITION, year: 3067, tons: 60, safe: 6, fuelTons: 3,
+    armor: { type: "standard", tons: 11.5, points: wings(61, 46, 31) }, heatSinks: { type: "double", count: 0 },
+    mounts: [["NO", "srm-2-is"], ["NO", "srm-2-is"], ["NO", "ammo-srm-2-is"], ["NO", "ultra-ac-20-is"], ["NO", "ammo-ultra-ac-20-is", 3], ["LW", "large-laser-is"], ["RW", "large-laser-is"]],
+    bv: 1137, remark: "Reconstructed: its page describes this version in words only. We read its heavy Ultra autocannon as a class 20; with its three tons of ammunition it needs 3 tons more than what came off, and we took them from the fuel.",
+  },
+  {
+    id: "tro42-aerotech-bloodhawk1-2sl", chassis: "Bloodhawk", model: "BLH-2SL", ...page("TRO/aerotech/Bloodhawk1"), by: "WildWeasel", edition: EDITION, year: 3067, tons: 60, safe: 6, fuelTons: 6,
+    armor: { type: "standard", tons: 11.5, points: wings(61, 46, 31) }, heatSinks: { type: "double", count: 0 },
+    mounts: [["NO", "srm-2-is"], ["NO", "srm-2-is"], ["NO", "ammo-srm-2-is"], ["LW", "lrm-10-is"], ["RW", "lrm-10-is"], ["NO", "ammo-lrm-10-is", 3], ["LW", "large-laser-is"], ["RW", "large-laser-is"], ["AF", "er-medium-laser-is"], ["AF", "er-medium-laser-is"]],
+    bv: 1029, remark: "Reconstructed: its page describes this version in words only, and they give every weapon and ton of ammunition.",
+  },
+  {
     id: "tro42-aerotech-dragonfly1", chassis: "Dragonfly", model: "", ...page("TRO/aerotech/Dragonfly1"), by: "Momaw", edition: EDITION, year: 3067, tons: 40, safe: 8, fuelTons: 3,
     armor: { type: "ferro-aluminum", tons: 5, points: wings(31, 22, 15) }, heatSinks: { type: "single", count: 0 }, mounts: [["NO", "arrow-iv-is"], ["NO", "ammo-arrow-iv-is", 2], ["NO", "case-is"]], bv: 650,
   },
