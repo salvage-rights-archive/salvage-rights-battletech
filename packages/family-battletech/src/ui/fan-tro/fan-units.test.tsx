@@ -45,6 +45,18 @@ describe("our drawings", () => {
   });
 });
 
+describe("a version its page only describes", () => {
+  it.each(["tro42-l2is-basilisk1-ii", "tro42-vehicles-otb-2swoutback"])("says that %s is reconstructed, and does not call its figures the page's", (id) => {
+    render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
+    expect(screen.getByText(/^Reconstructed: its page describes this variant and prints no sheet for it\./)).toBeTruthy();
+    expect(screen.queryByText(/We built it from the figures/)).toBeNull();
+    cleanup();
+    render(<MemoryRouter initialEntries={["/battletech/fan-tros/units/unit?id=tro42-l2is-basilisk1"]}><UnitPage /></MemoryRouter>);
+    expect(screen.queryByText(/^Reconstructed/)).toBeNull();
+    expect(screen.getByText(/We built it from the figures printed there/)).toBeTruthy();
+  });
+});
+
 describe("our printable models", () => {
   it.each([["tro42-l2is-gremlin1", "gremlin-gr1"], ["tro42-l2is-gremlin1-a", "gremlin-gr1a"], ["tro42-l2is-gremlin1-b", "gremlin-grb"], ["tro42-l2is-hopper1", "hopper"], ["tro42-vehicles-lns-1swlunis1", "lunis"]])("offers both sizes of %s, and the files are there", (id, file) => {
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
@@ -178,6 +190,7 @@ describe("the chassis rule", () => {
       ["Lionheart", "Vehicle", 8],
       ["Armadillo Siege Tank", "Vehicle", 3],
       ["Hades", "Vehicle", 2],
+      ["Outback", "Vehicle", 2],
       ["Switch Blade", "Vehicle", 2],
       ["Sabre", "Vehicle", 5],
       ["Zebu", "Support vehicle", 2],

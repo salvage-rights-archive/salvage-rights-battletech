@@ -104,7 +104,8 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
       ...(stories === undefined ? {} : { content: <SiteStory id={unit.id} by={unit.by ?? unit.maker} digest={stories} /> }),
       source: (
         <>
-          <p>{unit.gone === true ? "Its site is gone from the web. We built it from the figures its page printed; the Internet Archive has a copy." : "Its page is still online, with its story and pictures: read those there. We built it from the figures printed there."}</p>
+          {unit.rebuilt !== undefined && <p>{unit.rebuilt}</p>}
+          <p>{unit.gone === true ? "Its site is gone from the web. We built it from the figures its page printed; the Internet Archive has a copy." : `Its page is still online, with its story and pictures: read those there.${unit.rebuilt === undefined ? " We built it from the figures printed there." : ""}`}</p>
           <p className="ft-links">
             <a className="bt-button bt-button--secondary" href={unit.origin} target="_blank" rel="noreferrer">
               {unit.gone === true ? "Saved copy of its page" : "Original page"}
@@ -219,7 +220,7 @@ export default function UnitPage() {
                 </p>
               </Fragment>
             ))}
-            {models.length > 1 && <p className="ft-entry__meta">The other versions come from the write-up. Only the first has its own numbers here.</p>}
+            {models.length > 1 && <p className="ft-entry__meta">The second one changes only the look, so it has no sheet of its own.</p>}
             <p className="ft-entry__meta">
               {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
               New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free.

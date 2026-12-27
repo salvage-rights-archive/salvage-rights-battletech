@@ -61,6 +61,8 @@ export interface FanUnit extends ChassisKey {
   readonly origin?: string;
   /** That site is gone, and `origin` is the Internet Archive's copy of the page. */
   readonly gone?: true;
+  /** Its page describes it but prints no sheet: what we worked out ourselves, for the player. */
+  readonly rebuilt?: string;
   /** A second site that shows the same design: its name, its page in the app and the design's own page there. */
   readonly also?: { readonly maker: string; readonly about: string; readonly page: string };
   readonly editor: string;
@@ -399,9 +401,12 @@ const bcg3025Units = (): FanUnit[] => {
   return [...BCG3025_MECHS.map(unit("'Mech", PAGES.mech)), ...BCG3025_VEHICLES.map(unit("Vehicle", PAGES.vehicle))];
 };
 
+/** A remark that opens with this word is on a version we worked out ourselves. */
+const rebuiltOf = (remark: string | undefined): { rebuilt?: string } => (remark?.startsWith("Reconstructed: ") === true ? { rebuilt: remark } : {});
+
 /** The text-only 'Mechs of sites still online (rules/live-mechs.ts). */
 const liveMechUnits = (): FanUnit[] =>
-  LIVE_MECHS.flatMap(([id, chassis, model, tons, site, page, by, , , omni]) => {
+  LIVE_MECHS.flatMap(([id, chassis, model, tons, site, page, by, remark, , omni]) => {
     const query = omni === undefined ? `id=${encodeURIComponent(id)}` : `id=${encodeURIComponent(omni)}&c=${encodeURIComponent(id)}`;
     const name = `${chassis} ${model}`.trim();
     const unit: FanUnit = {
@@ -416,6 +421,7 @@ const liveMechUnits = (): FanUnit[] =>
       ...(by === undefined ? {} : { by }),
       origin: page,
       ...(site.gone === true ? { gone: true as const } : {}),
+      ...rebuiltOf(remark),
       editor: `${PAGES.mech.editor}?${query}`,
       sheet: `${PAGES.mech.sheet}?${query}`,
       ...(LIVE_MECHS_WITHOUT_CARD.has(id) ? {} : { card: cardHref(id) }),
@@ -581,7 +587,7 @@ const liveSuitUnits = (): FanUnit[] =>
 /** The vehicles of sites still online (rules/live-vehicles.ts). */
 const liveVehicleUnits = (): FanUnit[] =>
   LIVE_VEHICLES.map((row) => {
-    const [id, chassis, model, tons, , page = LIVE_VEHICLES_PAGE, by] = row;
+    const [id, chassis, model, tons, remark, page = LIVE_VEHICLES_PAGE, by] = row;
     const query = `id=${encodeURIComponent(id)}`;
     const name = `${chassis} ${model}`.trim();
     const site = liveVehicleSite(row);
@@ -596,6 +602,7 @@ const liveVehicleUnits = (): FanUnit[] =>
       about: siteHref(site.id),
       ...(by === undefined ? {} : { by }),
       origin: page,
+      ...rebuiltOf(remark),
       editor: `${PAGES.vehicle.editor}?${query}`,
       sheet: `${PAGES.vehicle.sheet}?${query}`,
       ...(LIVE_VEHICLES_WITHOUT_CARD.has(id) ? {} : { card: cardHref(id) }),

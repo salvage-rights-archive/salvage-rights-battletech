@@ -39,6 +39,7 @@ export const TRO42_VEHICLES: readonly LiveVehicleRow[] = [
   row("vehicles-kumo1", "Kumo", "KUM-1", 25, "TRO/vehicles/Kumo1.html", "WildWeasel"),
   row("vehicles-lns-1swlunis1", "Lunis", "LNS-1SW", 70, "TRO/vehicles/LNS-1SWLunis1.html", "Brian/Perrin42", { guess: true, unused: 0.5 }),
   row("vehicles-otb-1swoutback", "Outback", "OTB-1SW", 30, "TRO/vehicles/OTB-1SWOutback.html", "Brian/Perrin42", { guess: true }),
+  row("vehicles-otb-2swoutback", "Outback", "OTB-2SW", 30, "TRO/vehicles/OTB-1SWOutback.html", "Brian/Perrin42", { guess: true, note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the police model, with half a ton more armor in place of the cargo space. Where the 8 points more go is our choice." }),
   row("vehicles-olympian1", "Olympian", "OL-5TC", 50, "TRO/vehicles/Olympian1.html", "Akula", { guess: true, unused: 0.5 }),
   row("vehicles-onager1", "Onager", "ONG-1B", 50, "TRO/vehicles/Onager1.html", "Akula", { guess: true, unused: 0.4 }),
   row("vehicles-stn-1swsustinere1", "Sustinere", "STN-1SW", 45, "TRO/vehicles/STN-1SWSustinere1.html", "Brian/Perrin42", { guess: true, unused: 0.5 }),

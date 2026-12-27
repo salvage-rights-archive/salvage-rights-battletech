@@ -67,7 +67,7 @@ const BV: Readonly<Record<string, number>> = {
   "tro42-vehicles-hrc-1swherculescargohauler1": 141,
   "tro42-vehicles-kumo1": 287,
   "tro42-vehicles-lns-1swlunis1": 903,
-  "tro42-vehicles-otb-1swoutback": 401,
+  "tro42-vehicles-otb-1swoutback": 401, "tro42-vehicles-otb-2swoutback": 407,
   "tro42-vehicles-olympian1": 511,
   "tro42-vehicles-onager1": 414,
   "tro42-vehicles-stn-1swsustinere1": 296,
@@ -139,8 +139,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(82);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(82);
+    expect(LIVE_VEHICLES.length).toBe(83);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(83);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {
