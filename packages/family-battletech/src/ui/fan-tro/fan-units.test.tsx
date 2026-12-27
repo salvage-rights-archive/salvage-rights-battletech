@@ -197,6 +197,7 @@ describe("the chassis rule", () => {
       ["Onager", "Vehicle", 2],
       ["Sabre", "Vehicle", 2],
       ["Switch Blade", "Vehicle", 2],
+      ["Tracked Prime Mover", "Vehicle", 4],
       ["Sabre", "Vehicle", 5],
       ["Zebu", "Support vehicle", 2],
       ["Protector", "Support vehicle", 2],

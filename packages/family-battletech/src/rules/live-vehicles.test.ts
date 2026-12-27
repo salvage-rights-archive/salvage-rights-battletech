@@ -76,7 +76,7 @@ const BV: Readonly<Record<string, number>> = {
   "tro42-vehicles-sturmritter1": 461,
   "tro42-vehicles-switch-blade1": 336, "tro42-vehicles-switch-blade1-sw2": 265,
   "tro42-vehicles-tennyson1": 469,
-  "tro42-vehicles-trackedprimemover1": 117,
+  "tro42-vehicles-trackedprimemover1": 117, "tro42-vehicles-trackedprimemover1-crane": 117, "tro42-vehicles-trackedprimemover1-carrier": 117, "tro42-vehicles-trackedprimemover1-ambulance": 117,
   "tro42-vehicles-vgl-1swvigil1": 655,
   "tro42-vehicles-blackmamba1": 882,
   "tro42-vehicles-dagger1": 467,
@@ -118,7 +118,7 @@ const FREE: Readonly<Record<string, number>> = {
   "tro42-vehicles-onager1-a": 0.4,
   "tro42-vehicles-stn-1swsustinere1": 0.5,
   "tro42-vehicles-tennyson1": 0.04,
-  "tro42-vehicles-trackedprimemover1": 0.5,
+  "tro42-vehicles-trackedprimemover1": 0.5, "tro42-vehicles-trackedprimemover1-crane": 0.5, "tro42-vehicles-trackedprimemover1-carrier": 0.5, "tro42-vehicles-trackedprimemover1-ambulance": 0.5,
   "tro42-vehicles-vgl-1swvigil1": 1,
   "tro42-vehicles-flail1": 0.5,
   "tro42-vehicles-grainger1": 0.5,
@@ -140,8 +140,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(85);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(85);
+    expect(LIVE_VEHICLES.length).toBe(88);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(88);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {
