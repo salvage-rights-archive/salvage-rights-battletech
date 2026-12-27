@@ -15,6 +15,7 @@
 //   rotary rows do (RAC/5: 4 x 5 is 2, heat 6). An improved weapon fires as the standard one, so it uses the book's own row.
 import type { AsWeaponRow } from "./as-convert";
 import { SAMPSON_FIGURES_BOOK } from "./archaeology-sampson-figures";
+import { ONE_SHOT } from "./equipment/one-shot";
 import { EXTENDABLE_TURRET_BOOK, EXTENDABLE_TURRET_IDS } from "./extendable-turret";
 import { OPTICAL_PROBE_CITE, VEHICLE_SEALING_CITE } from "./solaris7-vehicle-gear";
 import {
@@ -76,6 +77,8 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   { ...fan("ballistic", "Rotary Autocannon/10", 18, [4, 4, 4, null], true, [], false, post(CLAN_ROTARY_CITE.book)), tech: "clan" },
   { ...fan("ballistic", "Rotary Autocannon/20", 42, [8, 8, null, null], true, [], false, post(CLAN_ROTARY_CITE.book)), tech: "clan" },
   fan("missile", "Disposable Thunderbolt", 0, [0.029, 0.05, 0.05, null], false, ["Indirect Fire"], true, post(ONE_SHOT_THUNDERBOLT_CITE.book)),
+  // A one-shot SRM 2: a tenth of the book's SRM 2 (0.2 at Short and Medium), and no heat.
+  fan("missile", "SRM 2 (one-shot)", 0, [0.02, 0.02, null, null], false, [], true, { ...ONE_SHOT.standard.cite, checked: "text" as const }),
   // The two of Technical Readout 2830: 25 damage at 2/4/7 with a minimum of 1, and 50 at 2/4/8.
   { ...fan("ballistic", "Assault Gauss Rifle", 2, [2.292, 2.5, null, null], true, [], false, post(CLAN_2830_CITE.book)), tech: "clan" },
   { ...fan("ballistic", "Heavy Assault Autocannon/50", 30, [5, 5, null, null], true, [], false, post(CLAN_2830_CITE.book)), tech: "clan" },
@@ -213,6 +216,7 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   { id: "rotary-ac-10-clan", tech: "clan", name: "Rotary Autocannon/10" },
   { id: "rotary-ac-20-clan", tech: "clan", name: "Rotary Autocannon/20" },
   { id: "thunderbolt-5-one-shot-is", tech: "is", name: "Disposable Thunderbolt" },
+  { id: "srm-2-os-is", tech: "is", name: "SRM 2 (one-shot)" },
   { id: "rail-gun-is", tech: "is", name: "Rail Gun" },
   { id: "inner-sphere-heavy-laser-is", tech: "is", name: "Inner Sphere Heavy Laser" },
   { id: "captain-railgun-is", tech: "is", name: "Railgun" },

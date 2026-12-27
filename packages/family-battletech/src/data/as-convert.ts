@@ -732,7 +732,7 @@ export const WEAPONS_NOT_ADDED: { ids: string[]; why: "artillery" | "melee" | "a
 ];
 
 /** Weapons the tables do not list and no other page gives damage for: the book's rule is that they have no effect (p. 101). */
-export const WEAPONS_IGNORED = ["a-pods-is", "a-pods-clan", "improved-a-pods-clan", "anti-personnel-maser-clan", "b-pods-is", "b-pods-clan", "m-pod-is"];
+export const WEAPONS_IGNORED = ["a-pods-is", "a-pods-clan", "improved-a-pods-clan", "anti-personnel-maser-clan", "b-pods-is", "b-pods-clan", "m-pod-is", "vehicular-grenade-launcher-is", "vehicular-grenade-launcher-clan"];
 
 /** Items that sit beside a weapon and change which row of the table it uses: the PPC capacitor and the RISC laser pulse module. The row is
  * the host's own name followed by this text, in the host's own table. */

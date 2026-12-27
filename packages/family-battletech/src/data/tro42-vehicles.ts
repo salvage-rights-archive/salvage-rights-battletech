@@ -52,7 +52,7 @@ export const TRO42_VEHICLES: readonly LiveVehicleRow[] = [
   row("vehicles-sturmritter1", "Sturmritter (Storm Knight)", "", 40, "TRO/vehicles/Sturmritter1.html", "Shrike", { guess: true }),
   row("vehicles-switch-blade1", "Switch Blade", "ARMW_SW1a", 15, "TRO/vehicles/Switch_Blade1.html", "BeerRunner"),
   row("vehicles-switch-blade1-sw2", "Switch Blade", "ARMW_SW2", 15, "TRO/vehicles/Switch_Blade1.html", "BeerRunner", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It has two standard medium lasers and standard armor. How the 88 points are spread is our choice." }),
-  row("vehicles-tennyson1", "Tennyson", "TNS-1B", 50, "TRO/vehicles/Tennyson1.html", "Billybones", { note: "Its page has one point of armor more than its weight allows; it is off the rear. That is why its Battle Value is 469 here and 470 there." }),
+  row("vehicles-tennyson1", "Tennyson", "TNS-1B", 50, "TRO/vehicles/Tennyson1.html", "Billybones", { note: "Its page has one point of armor more than its weight allows; it is off the rear. That is why its Battle Value is 469 here and 470 there. On its Alpha Strike card a one-shot SRM 2 counts a tenth of a normal one; that figure is ours." }),
   row("vehicles-trackedprimemover1", "Tracked Prime Mover", "PM-T1", 45, "TRO/vehicles/TrackedPrimeMover1.html", "Akula", { guess: true, unused: 0.5 }),
   row("vehicles-trackedprimemover1-crane", "Tracked Prime Mover", "PM-T1 (Crane)", 45, "TRO/vehicles/TrackedPrimeMover1.html", "Akula", { guess: true, unused: 0.5, note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the salvage and construction model with a crane on its bed; 7 tons of its cargo space are left. The crane is a lift hoist here." }),
   row("vehicles-trackedprimemover1-carrier", "Tracked Prime Mover", "PM-T1 (Armored Carrier)", 45, "TRO/vehicles/TrackedPrimeMover1.html", "Akula", { guess: true, unused: 0.5, note: "Reconstructed: its page describes this variant and prints no sheet for it. Its cargo bed is an armored body for troops or ammunition. All 10 tons are troop space here." }),
@@ -80,5 +80,5 @@ export const TRO42_VEHICLES: readonly LiveVehicleRow[] = [
   row("vehicles-tiger2", "Tiger Mk. II", "TGR-9S", 75, "TRO/vehicles/tiger2.html", "Akula", { guess: true }),
 ];
 
-/** Alpha Strike's tables have no row for one-shot SRM 2s or for torpedoes, so these have no complete card. */
-export const TRO42_VEHICLES_WITHOUT_CARD: readonly string[] = ["tro42-vehicles-tennyson1", "tro42-dsca-is-barracuda1"];
+/** Alpha Strike's tables have no row for torpedoes, so this one has no complete card. */
+export const TRO42_VEHICLES_WITHOUT_CARD: readonly string[] = ["tro42-dsca-is-barracuda1"];

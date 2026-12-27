@@ -284,7 +284,7 @@ export const TRO42_MECHS: readonly LiveMechRow[] = [
   row("l2c-nova-wolf1-epsilon-b", "Nova Wolf", "Epsilon-B", 100, "TRO/l2c/Nova_Wolf1.html", "WildWeasel", { omni: "tro42-l2c-nova-wolf1", note: "Reconstructed: its page describes this variant and prints no sheet for it. A second Gauss rifle takes the place of the class 20 Ultra autocannon, and the ammunition changes with it. Both guns weigh 12 tons, so the weights match. As on the Epsilon, there are 14 heat sinks." }),
   row("l3-clydesdale1", "Clydesdale", "Cly_1", 100, "TRO/l3/Clydesdale1.html", "BeerRunner"),
   row("l3-clydesdale1-a", "Clydesdale", "Cly_1a", 100, "TRO/l3/Clydesdale1.html", "BeerRunner", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It has two Gauss rifles with 4 tons of ammunition, an extended-range large laser, one more double heat sink and a ton more armor. Where the laser and the 16 points of armor go is our choice." }),
-  row("l3-cockroach1", "Cockroach", "2", 25, "TRO/l3/Cockroach1.html", "BeerRunner", { note: "Its page gives it no number. Another design has the plain name, so ours is the second." }),
+  row("l3-cockroach1", "Cockroach", "2", 25, "TRO/l3/Cockroach1.html", "BeerRunner", { note: "Its page gives it no number. Another design has the plain name, so ours is the second. Alpha Strike gives a grenade launcher no damage, so its card counts only the other weapons." }),
   row("l3-cockroach1-heavy-laser", "Cockroach", "2 (heavy laser)", 25, "TRO/l3/Cockroach1.html", "BeerRunner", { note: "Reconstructed: its page describes this variant and prints no sheet for it. Its pilots swap the two grenade launchers for a second heavy medium laser in the right torso." }),
   row("l3-cockroach1-er-laser", "Cockroach", "2 (ER laser)", 25, "TRO/l3/Cockroach1.html", "BeerRunner", { note: "Reconstructed: its page describes this variant and prints no sheet for it. Its pilots swap the two grenade launchers for an extended-range medium laser in the right torso." }),
   row("l3-fly-swatter1", "Fly Swatter", "FS-1", 60, "TRO/l3/Fly_Swatter1.html", "BeerRunner", { unused: 0.5, value: [1340, 1463, true] }),
@@ -315,8 +315,8 @@ export const TRO42_MECHS: readonly LiveMechRow[] = [
   row("industries-osiris", "Osiris", "OSR-6D", 30, "Industries/3060HTML/Osiris.htm", "Gary G.", { guess: true, note: "Its maker's guess at the Osiris of MechWarrior 4, made to fit the rules, so it has no jump jets. Its page gives it no number. Other designs have 2D to 5D, so ours is 6D. The cost on its page is that of a 'Mech without lower arms, so it has none here." }),
 ];
 
-/** Alpha Strike has no figure for a grenade launcher on a 'Mech, so this one has no complete card. */
-export const TRO42_WITHOUT_CARD: ReadonlySet<string> = new Set(["tro42-l3-cockroach1"]);
+/** None: every one has a complete card. */
+export const TRO42_WITHOUT_CARD: ReadonlySet<string> = new Set();
 
 /** Designs that the app has from their makers' Solaris7 armories and that this site shows too: the unit's id and its page here. */
 export const TRO42_ALSO: Readonly<Record<string, string>> = { "solaris7-file-whiplash3317-omni": "http://www.tro42.com/DSCA/IS/whiplash1.html" };

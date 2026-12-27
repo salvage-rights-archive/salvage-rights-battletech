@@ -314,7 +314,7 @@ export function convertVehicleWeapons(record: VehicleRecord, catalog: Catalog): 
   const ammoFactor = (c: Candidate): { factor: number; detail: string } | null => {
     const { row, item } = c;
     const needsAmmo = (row.section === "ballistic" || row.section === "missile") && !row.name.includes("Rocket Launcher");
-    if (!needsAmmo) return { factor: 1, detail: "" };
+    if (!needsAmmo || row.builtInRounds === true) return { factor: 1, detail: "" };
     const id = item.row.id;
     const count = counted.get(id) ?? 1;
     const mml = MML_ID.exec(id);
