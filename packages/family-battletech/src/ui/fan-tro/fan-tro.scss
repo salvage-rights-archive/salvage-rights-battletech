@@ -1313,8 +1313,16 @@
 @media (min-width: 45rem) {
   .ft-media {
     display: grid;
-    grid-template-columns: 22rem minmax(0, 1fr);
+    grid-template-columns: 18rem minmax(0, 1fr);
     gap: 0 var(--sr-space-6, 2rem);
     align-items: start;
+
+    .ft-drawing {
+      margin-block: 0;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
   }
 }
