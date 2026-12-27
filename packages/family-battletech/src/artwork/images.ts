@@ -67,6 +67,10 @@ import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
+import hopperDrawing from "./hopper.png";
+import cricketDrawing from "./cricket.png";
+import dusterDrawing from "./duster.png";
+import slingshotDrawing from "./slingshot.png";
 
 // Every picture in this folder has one entry here, and the test beside this file checks that none is missing. The
 // Images page (About) lists the entries; the alt text and the manifest's artwork are made from them. The notice that
@@ -760,6 +764,46 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The page of the Gremlin GRb among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. The machine has exactly one gun: the long cannon that points to the right, with ringed collars and one slotted muzzle at its right end. Behind the vented box of the gun there are only two thin whip antennas and empty white paper. Both hands have three solid fingers and a thumb curling toward each other. The legs hang from the big round ringed disc at the rear of the torso: a short thigh goes down and back from the disc to the knee, then a long shin goes forward to the foot. Rounded toe caps. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Gremlin's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "hopper",
+    title: "Hopper drawing",
+    file: "hopper.png",
+    src: hopperDrawing,
+    alt: "An ink drawing of the Hopper stepping forward with one hand raised: a hunched walking machine on clawed bird legs, with a cluster of six short barrels on its back and jet nozzles under its shoulders.",
+    appears: "The page of the Hopper among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A hunched walking war machine on two bird legs with clawed feet. On top of its back is exactly one gun: a cluster of six short barrels held by two rings, pointing forward. The nose has one tall narrow glass canopy. Under the shoulders hang round jet nozzles. Two hands, each with four fingers and a thumb. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Hopper's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "cricket",
+    title: "Cricket drawing",
+    file: "cricket.png",
+    src: cricketDrawing,
+    alt: "An ink drawing of the Cricket: a low, armless walking machine slung between long legs with joints high above its body, with a bubble canopy, a gun pod on each side and a missile tube under the nose.",
+    appears: "The page of the Cricket among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low walking war machine like a grasshopper: the hip struts rise to two high joints above the body, long thighs go down behind it, and the shins go forward to round three-toed feet. The body is a smooth hull with one glass bubble canopy at the front and a round grid screen on its side. No arms and no hands. Exactly one short barrel on each side pod and one round missile tube under the nose. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Snow Cheetah, on the Cricket's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "duster",
+    title: "Duster drawing",
+    file: "duster.png",
+    src: dusterDrawing,
+    alt: "An ink drawing of the Duster standing: a broad walking machine with a pointed glass head, a wide eight-sided cannon mouth for one arm and two long thin barrels for the other.",
+    appears: "The page of the Duster among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A broad walking war machine. The head is a narrow pointed glass canopy with no face. The arm at the left of the picture ends in one wide short eight-sided cannon mouth. The arm at the right ends in a dark block with two thin barrels, one above the other. No hands. A round glass dome sits at the belly. Raised bands around the shins, wide flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Duster's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "slingshot",
+    title: "Slingshot drawing",
+    file: "slingshot.png",
+    src: slingshotDrawing,
+    alt: "An ink drawing of the Slingshot aiming one arm at the viewer: a tall walking machine with a large square launch tube on one shoulder and two short dark barrels in its chest.",
+    appears: "The page of the Slingshot among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A tall walking war machine. The head is a small box with one square window and no face. Exactly one large square launch tube with a dark eight-sided mouth sits on the shoulder at the right of the picture; the other shoulder has none. Two short dark barrels in the chest. At the left of the picture is the block of four stacked bars with one round gun tube on top, seen from the front; directly under this block there is only empty white paper, all the way down to the feet. Heavy blocks at the knees and shins. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Slingshot's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray shapes beside the machine were erased afterwards.",
   }),
 ];
 

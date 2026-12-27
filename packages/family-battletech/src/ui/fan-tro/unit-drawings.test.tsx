@@ -22,7 +22,7 @@ describe("a drawn unit's picture", () => {
     vi.stubGlobal("fetch", fetched);
     const own = { picture: { dataUrl: "data:image/png;base64,AAAA" } };
     expect(await withDrawing("tro42-l2is-gremlin1", own)).toBe(own);
-    expect(await withDrawing("tro42-l2is-hopper1", {})).toEqual({});
+    expect(await withDrawing("tro42-l2is-kestrel1", {})).toEqual({});
     expect(fetched).not.toHaveBeenCalled();
     expect(await withDrawing("tro42-l2is-gremlin1", {})).toEqual({});
   });

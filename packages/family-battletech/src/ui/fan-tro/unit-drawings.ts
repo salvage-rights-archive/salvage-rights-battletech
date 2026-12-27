@@ -6,6 +6,10 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
   ["tro42-l2is-gremlin1", "gremlin-gr1"],
   ["tro42-l2is-gremlin1-a", "gremlin-gr1a"],
   ["tro42-l2is-gremlin1-b", "gremlin-grb"],
+  ["tro42-l2is-hopper1", "hopper"],
+  ["tro42-l2is-cricket1", "cricket"],
+  ["tro42-l2is-65duster", "duster"],
+  ["tro42-l2is-50slingshot", "slingshot"],
 ]);
 
 /** The drawing of a fan unit, from the image list; undefined when we have drawn none. */
