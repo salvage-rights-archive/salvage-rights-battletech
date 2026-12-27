@@ -45,6 +45,7 @@ export const TRO42_VEHICLES: readonly LiveVehicleRow[] = [
   row("vehicles-onager1-a", "Onager", "ONG-1A", 50, "TRO/vehicles/Onager1.html", "Akula", { guess: true, unused: 0.4, note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the first prototype, with a medium laser in the turret and an SRM 2 in front. The laser needs a third heat sink." }),
   row("vehicles-stn-1swsustinere1", "Sustinere", "STN-1SW", 45, "TRO/vehicles/STN-1SWSustinere1.html", "Brian/Perrin42", { guess: true, unused: 0.5 }),
   row("vehicles-sabre1", "Sabre", "T2-A1", 35, "TRO/vehicles/Sabre1.html", "Akula", { guess: true }),
+  row("vehicles-sabre1-lrm", "Sabre", "T2-A1 (Fire Support)", 35, "TRO/vehicles/Sabre1.html", "Akula", { guess: true, note: "Reconstructed: its page describes this variant and prints no sheet for it. It trades the autocannon for a number of LRM launchers. The page does not say how many: here they are four LRM 5 racks with 2 tons of ammunition, which weigh what the autocannon and its ammunition did." }),
   row("vehicles-sturmklinge1", "Sturmklinge", "", 40, "TRO/vehicles/Sturmklinge1.html", "Shrike", { guess: true }),
   row("vehicles-sturmritter1", "Sturmritter (Storm Knight)", "", 40, "TRO/vehicles/Sturmritter1.html", "Shrike", { guess: true }),
   row("vehicles-switch-blade1", "Switch Blade", "ARMW_SW1a", 15, "TRO/vehicles/Switch_Blade1.html", "BeerRunner"),
