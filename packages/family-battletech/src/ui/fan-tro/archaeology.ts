@@ -113,13 +113,24 @@ export const leadWorkCount = (lead: ArchaeologyLead): number => Object.values(le
 export const leadKinds = (lead: ArchaeologyLead): [LeadKind, number][] =>
   LEAD_KINDS.flatMap((kind): [LeadKind, number][] => (lead.counts[kind] === undefined ? [] : [[kind, lead.counts[kind]]])).sort((a, b) => b[1] - a[1]);
 
-/** "Offline · 120 works · Units 80 · Rules 12", or the pages saved where the works are not yet counted by kind. */
+/** "163 layouts of 78 chassis", or "95 layouts": every variant and Omni configuration the site shows, where they were counted. */
+export function designWords({ designs }: ArchaeologyLead): string | undefined {
+  if (designs === undefined) return undefined;
+  const layouts = `${designs.layouts.toLocaleString("en-US")} ${designs.layouts === 1 ? "layout" : "layouts"}`;
+  return designs.chassis === undefined ? layouts : `${layouts} of ${String(designs.chassis)} chassis`;
+}
+
+/** "Offline · 120 works · Units 80 (163 layouts) · Rules 12", or the pages saved where the works are not yet counted by kind. */
 export function leadMeta(lead: ArchaeologyLead): string {
   const works = leadWorkCount(lead);
   const where = lead.offline === true ? "Offline" : "Online";
   if (works === 0) return `${where} · no works counted`;
   const top = leadKinds(lead).slice(0, 3);
-  return `${where} · ${String(works)} ${works === 1 ? "work" : "works"} · ${top.map(([kind, count]) => `${kind} ${String(count)}`).join(" · ")}`;
+  // The variants are named only where they are more than the titles already say.
+  const layouts = lead.designs?.layouts ?? 0;
+  const words = ([kind, count]: [LeadKind, number]): string =>
+    `${kind} ${String(count)}${kind === "Units" && layouts > count ? ` (${layouts.toLocaleString("en-US")} layouts)` : ""}`;
+  return `${where} · ${String(works)} ${works === 1 ? "work" : "works"} · ${top.map(words).join(" · ")}`;
 }
 
 /** What all the leads hold: sites, works by kind, and the sites not yet counted by kind. */

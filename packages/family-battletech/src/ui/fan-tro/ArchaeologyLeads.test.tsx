@@ -9,7 +9,7 @@ import { ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
 import { SOLARIS7_AUTHOR_BAYS } from "../../data/solaris7-bays";
-import { bayHref, leadDigest, leadMeta, leadState, leadTotals, leadWorkCount, scenarioHref, siteHref, totalLine } from "./archaeology";
+import { bayHref, designWords, leadDigest, leadMeta, leadState, leadTotals, leadWorkCount, scenarioHref, siteHref, totalLine } from "./archaeology";
 import ArchaeologySitePage from "./ArchaeologySitePage";
 import { NOT_BUILT } from "./fan-lists";
 import { FAN_UNITS } from "./fan-units";
@@ -42,6 +42,19 @@ describe("The sites found but not built yet", () => {
       expect(JSON.stringify(lead), lead.id).not.toMatch(/\S+@\S+\.\S+/);
       if (lead.bay !== undefined) expect(SOLARIS7_AUTHOR_BAYS.map((bay) => bay.author), lead.id).toContain(lead.bay);
     }
+  });
+
+  it("counts at least one layout for each chassis, and says so on the row and the page", () => {
+    for (const { id, counts, designs } of ARCHAEOLOGY_LEADS) {
+      if (designs === undefined) continue;
+      expect(counts.Units, id).toBeGreaterThan(0);
+      expect(designs.layouts, id).toBeGreaterThanOrEqual(designs.chassis ?? 1);
+    }
+    const lead = ARCHAEOLOGY_LEADS.find((one) => one.id === "kdbx2") as ArchaeologyLead;
+    expect(designWords(lead)).toBe("163 layouts of 78 chassis");
+    expect(leadMeta(lead)).toBe("Offline · 78 works · Units 78 (163 layouts)");
+    show(ArchaeologySitePage, `/?id=${lead.id}`);
+    expect(screen.getByText("Units: 78, 163 layouts of 78 chassis")).toBeTruthy();
   });
 
   it("lists titles that add up to the counts, kind by kind, with no e-mail address", async () => {

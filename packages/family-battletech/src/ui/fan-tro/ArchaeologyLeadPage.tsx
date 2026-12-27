@@ -14,7 +14,7 @@ import { BCG3025, BCG3025_ID, BCG3025_MECHS, BCG3025_VEHICLES } from "../../data
 import { LIVE_FICTION } from "../../data/live-fiction";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
-import { FAN_UNITS_PAGE, LIVE_FICTION_PAGE, SITES_PAGE, bayHref, gearHref, leadDigest, leadKinds, leadMeta, leadState, leadWiring, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
+import { FAN_UNITS_PAGE, LIVE_FICTION_PAGE, SITES_PAGE, bayHref, designWords, gearHref, leadDigest, leadKinds, leadMeta, leadState, leadWiring, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
 import { LiveWork } from "./LiveFictionPage";
 import { Fields } from "./ArchaeologyEntries";
 import type { Field } from "./ArchaeologyEntries";
@@ -84,6 +84,7 @@ function Buttons({ links }: { links: readonly (readonly [label: string, to: stri
 
 export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead }) {
   const kinds = leadKinds(lead);
+  const designs = designWords(lead);
   const fields: Field[] = [
     { label: "Credited to", value: lead.credit },
     { label: "Status", value: lead.offline === true ? "No longer online" : "Still online" },
@@ -205,7 +206,7 @@ export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead })
         ) : (
           <ul className="ft-key" aria-labelledby="ft-lead-works">
             {kinds.map(([kind, count]) => (
-              <li key={kind}>{`${kind}: ${String(count)}`}</li>
+              <li key={kind}>{`${kind}: ${String(count)}${kind === "Units" && designs !== undefined ? `, ${designs}` : ""}`}</li>
             ))}
           </ul>
         )}

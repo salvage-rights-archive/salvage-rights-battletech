@@ -116,7 +116,7 @@ export const ARCHAEOLOGY_SITES: readonly ArchaeologySite[] = [
   {
     id: "pryderock",
     title: "Pryde Rock Industries / The Human Sphere",
-    meta: "2 retained terms · armor-name mappings · page since 12 Nov 2002",
+    meta: "2 armor names · 32 own designs and a list of 389 more, not built yet",
     postedBy: "Pryde Rock Industries (P.R.I.), The Human Sphere.",
     postedWhen:
       "The page footer reads \"Since Tuesday, November 12, 2002\"; the Wayback Machine captured the page on 15 October 2008.",
@@ -125,7 +125,7 @@ export const ARCHAEOLOGY_SITES: readonly ArchaeologySite[] = [
     originalUrl: "http://www.pryderockindustries.com/humansphere/ddb/technology.php",
     archiveUrl: "https://web.archive.org/web/20081015123300/http://www.pryderockindustries.com/humansphere/ddb/technology.php",
     gathered:
-      "Human Sphere Technology page: five technology levels and the faction technology lists. 47 named entries were checked: 43 are already existing canon technology, 2 are not single items (Tactical Handbook weapons, Max Tech weapons), and 2 are retained as new names: Blazer Armor and Glazed Armor. Both are faction-list names only; the page prints no separate stats for them.",
+      "Human Sphere Technology page: five technology levels and the faction technology lists. 47 named entries were checked: 43 are already existing canon technology, 2 are not single items (Tactical Handbook weapons, Max Tech weapons), and 2 are retained as new names: Blazer Armor and Glazed Armor. Both are faction-list names only; the page prints no separate stats for them. The rest of the site is not built here yet: 32 designs of its own, and the Human Sphere master list, with 389 designs in 455 layouts, 82 support units and 63 generic military units.",
     excluded:
       "The other 45 named entries are existing canon technology or generic references, so they are not new catalog rows.",
     rights:
