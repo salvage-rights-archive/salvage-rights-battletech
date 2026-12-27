@@ -143,7 +143,7 @@ describe("the text-only 'Mechs of sites still online", () => {
       ["tro42-l2is-flanker1", 7],
       ["tro42-l2is-wolverine1", 4],
       ["tro42-dsca-is-loki1", 5],
-      ["tro42-l2c-nova-wolf1", 6],
+      ["tro42-l2c-nova-wolf1", 8],
       ["tro42-l2is-serpent1", 6],
       ["tro42-pub-umr2-omni", 5],
       ["tro42-pub-u2c-omni", 5],

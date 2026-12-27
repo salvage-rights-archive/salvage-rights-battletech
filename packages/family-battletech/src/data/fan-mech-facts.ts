@@ -627,6 +627,8 @@ tro42-l2c-nova-wolf1-beta,c,3058,1,3,3,3866,6
 tro42-l2c-nova-wolf1-charlie,c,3058,1,3,3,3541,6
 tro42-l2c-nova-wolf1-delta,c,3058,1,3,3,3365,3
 tro42-l2c-nova-wolf1-epsilon,c,3058,1,3,0,3058,2
+tro42-l2c-nova-wolf1-epsilon-a,c,3058,1,3,0,2917,2
+tro42-l2c-nova-wolf1-epsilon-b,c,3058,1,3,0,3120,2
 tro42-l3-clydesdale1,i,3067,3,3,0,2361,6
 tro42-l3-clydesdale1-a,i,3067,3,3,0,2474,6
 tro42-l3-cockroach1,c,3067,3,6,6,687

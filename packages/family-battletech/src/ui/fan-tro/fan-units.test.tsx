@@ -177,7 +177,7 @@ describe("the chassis rule", () => {
       ["Gremlin", "'Mech", 3],
       ["Outlander", "'Mech", 4],
       ["IS-Loki", "'Mech", 6],
-      ["Nova Wolf", "'Mech", 7],
+      ["Nova Wolf", "'Mech", 9],
       ["Clydesdale", "'Mech", 2],
       ["Cockroach", "'Mech", 3],
       ["Fly Swatter", "'Mech", 2],
