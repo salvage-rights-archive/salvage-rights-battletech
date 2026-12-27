@@ -8,8 +8,8 @@
 // It builds the dev and free editions first, as `npm run test:e2e` does, because the config serves both.
 // The browser run is not part of the per-change check; use it for a major change (scripts/major-change.mjs), and let
 // .github/workflows/nightly.yml run `--app` once a day.
-import { allSpecs, E2E_DIR, specsForApp, specsForChanges } from "./lib/change-rules.mjs";
-import { changedFiles, resolveBase, short } from "./lib/changes.mjs";
+import { allSpecs, DIGESTS_NOT_LOADED, E2E_DIR, matchesAny, specsForApp, specsForChanges } from "./lib/change-rules.mjs";
+import { changedDigests, changedFiles, resolveBase, short, withoutReleaseEdits } from "./lib/changes.mjs";
 import { node, npm, step } from "./lib/run.mjs";
 
 const args = process.argv.slice(2);
@@ -27,7 +27,10 @@ if (args.includes("--app")) {
 } else if (args.includes("--changed")) {
   const base = resolveBase();
   if (base.sha) {
-    chosen = specsForChanges(changedFiles(base.sha), specs);
+    const files = withoutReleaseEdits(changedFiles(base.sha), base.sha);
+    // New print files in the digests reach no page's own text or layout; any other digest does.
+    const onlyPrintFiles = files.includes("digests") && changedDigests(base.sha)?.every((file) => matchesAny(file, DIGESTS_NOT_LOADED));
+    chosen = specsForChanges(onlyPrintFiles ? files.filter((file) => file !== "digests") : files, specs);
     why = `mapped from the change since ${short(base.sha)}`;
   } else {
     chosen = specs;

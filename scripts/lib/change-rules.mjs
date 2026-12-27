@@ -19,9 +19,15 @@ export const FULL_UNIT_TRIGGERS = [
   /(^|\/)(setupTests?|test-setup)\.[cm]?[jt]sx?$/,
   /^tests\/setup[^/]*\.ts$/,
   /^scripts\/vitest\.mjs$/,
+  /^scripts\/lib\/test-files\.mjs$/, // vitest.config.mts sorts the test files with it
   /^\.nvmrc$/,
-  /^digests$/, // the Dig Digests submodule: the tests read it from disk
 ];
+
+/**
+ * Files of the Dig Digests that no page or rule loads: print files, notes and the list that its own check writes. The tests
+ * that look at them read the disk, and those always run.
+ */
+export const DIGESTS_NOT_LOADED = [/^model\//, /\.md$/, /^\.[^/]+$/, /^check\.mjs$/, /^index\.json$/];
 
 /** Files that make eslint run over the whole repository instead of the changed files. */
 export const FULL_LINT_TRIGGERS = [/(^|\/)package(-lock)?\.json$/, /^eslint\.config\.[cm]?js$/, /^eslint-rules\//, /(^|\/)tsconfig[^/]*\.json$/];
@@ -45,8 +51,8 @@ export const MAJOR_AREAS = [
       /^eslint\.config\.[cm]?js$/,
       /^eslint-rules\//,
       /^tests\/setup[^/]*\.ts$/,
-      /^scripts\//,
-      /^\.github\/workflows\//,
+      // Not the scripts that only choose or start unit tests, nor the workflows: the app is the same without them.
+      /^scripts\/(?!((check-quick|check-ship|major-change|vitest)\.mjs|test-lock\.sh|lib\/(changes|change-rules|test-files)\.mjs)$)/,
       /^editions\//,
       /^site\.config\.json$/,
       /^packages\/host\/vite\//,
@@ -113,6 +119,9 @@ export function glob(pattern) {
 export const E2E_MAP = [
   ["*/e2e/*.spec.ts", null], // the spec itself, named by the path
   ["packages/host/vite/ocr-plugin*|*/scan/*|*/ocr*|*/Ocr*", "ocr"],
+  // Pictures and print files of units: they can make a page longer, and no more than that.
+  ["packages/family-battletech/src/artwork/*|*/ui/fan-tro/unit-drawings.ts|*/ui/fan-tro/print-files.ts", "page-heights"],
+  ["digests", "archaeology-tro digests"],
   ["packages/shared/src/pages/*|*/ui/fan-tro/*", "archaeology-tro digests page-heights"],
   ["packages/host/*|packages/shared/*", "accessibility pwa page-heights"],
   ["*/lam*|*/Lam*", "classic-lam-modes"],
@@ -146,6 +155,7 @@ export function specsForChanges(files, specs) {
   const wanted = new Set(["shell"]);
   for (const raw of files) {
     const file = norm(raw);
+    if (/\.md$/.test(file) || /\.test\.[cm]?tsx?$/.test(file)) continue; // no browser sees a unit test or a text file
     const entry = E2E_MAP.find((candidate) => candidate.re.test(file));
     if (!entry) continue;
     if (entry.specs === null) wanted.add(file.split("/").at(-1).replace(/\.spec\.ts$/, ""));

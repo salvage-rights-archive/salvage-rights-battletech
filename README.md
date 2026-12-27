@@ -67,7 +67,7 @@ editor and in saved files, to the mordel.net member who made it.
 
 `npm run check:quick` is the check for a single change: the type check, lint on the changed files, the unit tests that
 import a changed file, the edition checks and the build. A push to `main` runs it (`.github/workflows/check.yml`)
-against the commit `main` was at before the push. The whole unit suite and the browser tests run once a day in
+against the last commit that passed. A new version number alone does not make it run everything. The whole unit suite and the browser tests run once a day in
 `.github/workflows/nightly.yml`, and by hand when a change is major (`npm run major-change` says so; `npm run
 check:ship` picks the right check). See `AGENTS.md`, "Tests".
 

@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # find the last run that passed
 
 concurrency:
   group: check
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The quick check compares with the commit main was at before this push, which may be several commits back.
+          # The quick check compares with the last commit that passed, which may be several commits back.
           fetch-depth: 0
           submodules: true # the Dig Digests, which the unit tests read
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -30,9 +31,22 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # Measure from the last commit that passed, not from this push's own start: a run that failed, or that a newer push cancelled,
+      # leaves its changes for the next one to test. No answer, or a manual run, means no base, and then everything runs.
+      - id: base
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          sha=$(gh api "repos/$REPO/actions/workflows/check.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty') || sha=""
+          # Run again on a commit that passed before: measure from the push, as the first time.
+          if [ "$sha" = "$GITHUB_SHA" ]; then sha="$BEFORE"; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       # With no usable base (a manual run, an all-zero `before`, a sha that is not in the clone) it falls back to the full unit suite.
       - run: npm run check:quick
         env:
-          BASE_REF: ${{ github.event.before }}
+          BASE_REF: ${{ steps.base.outputs.sha }}
           # One test file needs more than the 2 GB that Node takes on a small runner.
           NODE_OPTIONS: --max-old-space-size=4096

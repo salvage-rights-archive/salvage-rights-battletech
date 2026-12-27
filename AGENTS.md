@@ -75,9 +75,11 @@ something major might have broken everything else. Every command below already t
 
 - **Every change:** `npm run check:quick`. It type-checks, lints the changed files, runs the unit tests that import a
   changed file (plus the ones that read the repository's files from disk), runs `check:editions` and builds the
-  edition. It measures from `BASE_REF` (a sha or ref; CI passes the push's `before`), else from the merge-base with
+  edition. It measures from `BASE_REF` (a sha or ref; CI passes the last commit that passed), else from the merge-base with
   `origin/main`. It runs the whole unit suite instead when `package.json`, the lockfile, a `tsconfig`, a vite, vitest
-  or playwright config or the test setup changed, when more than 150 files changed, and when there is no base.
+  or playwright config or the test setup changed, when more than 150 files changed (pictures not counted), and when there is no base.
+  **A new version number alone is none of these**: the check compares what is in the file, so a release tests only what else changed.
+  When `digests` moved, it runs the tests of everything that loads a digest; for new print files (`model/`), only those that read the disk.
   A push to `main` runs it in `.github/workflows/check.yml`.
 - **Browser specs (Playwright) are not run per commit or push.** They run once a day in `.github/workflows/nightly.yml`
   (the whole unit suite, then each app's specs on Chromium: `free`; skipped when `main` has no
@@ -85,12 +87,14 @@ something major might have broken everything else. Every command below already t
   (only the specs mapped to your changed files, map in `scripts/lib/change-rules.mjs`), `npm run test:e2e` (all).
 - **Major change:** `npm run major-change` (`node scripts/major-change.mjs`) prints `MAJOR` and exits 1 when the change
   touches dependencies (any `package.json`, the lockfile, `.nvmrc`), build, test or CI configuration (`tsconfig*`, vite,
-  vitest, playwright and eslint configs, `eslint-rules/`, `tests/setup.ts`, `scripts/`, `.github/workflows/`,
+  vitest, playwright and eslint configs, `eslint-rules/`, `tests/setup.ts`, `scripts/` except the ones that only choose what to test,
   `editions/`, `site.config.json`, `packages/host/vite/`, the e2e fixtures and server), `packages/shared`, or the host
   core (`index.html`, the files directly in `packages/host/src`, the family route page, header, footer and error
-  boundary); with no base it also says MAJOR. Tests and Markdown never count. **Only then** run the full check and the
+  boundary); with no base it also says MAJOR. Tests, Markdown and a new version number never count. **Only then** run the full check and the
   full browser run locally: `npm run check:ship` does it (full `check` and `test:e2e` when MAJOR, `check:quick`
   otherwise). Everything else ships on `check:quick`; the nightly run catches what it did not look at.
+- **Once per change.** Do not run `npm test`, `npm run check` or `npm run test:e2e` by hand for a change that is not major, and do not
+  repeat a check that passed when no file changed since (27 December 2026).
 - **Writing unit tests (three Vitest projects, `vitest.config.mts`).** A `*.test.ts` file shares its worker with other
   files and keeps its modules between them (`isolate: false`; the suite takes about 50 s instead of 120 s): put back
   whatever it patches on `globalThis`, and keep module-level state out of what it tests. A file that calls `vi.mock`
