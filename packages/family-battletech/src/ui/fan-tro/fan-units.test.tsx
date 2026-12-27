@@ -32,8 +32,9 @@ describe("our drawings", () => {
   it("shows each Gremlin its own drawing, with the designer named, and none on a unit we have not drawn", () => {
     page("tro42-l2is-gremlin1");
     expect(screen.getByRole("img", { name: /large ringed laser/ })).toBeTruthy();
-    expect(screen.getByText("Idea and original design: BeerRunner. New drawing: Salvage Rights Archive Team, based on the original picture. Made with FLUX.2 klein 4B.")).toBeTruthy();
+    expect(screen.getByText("Idea and original design: BeerRunner. New drawing: Salvage Rights Archive Team, made from our own 3D model of the unit in our own pose, not from the original picture. Inked with FLUX.2 klein 4B.")).toBeTruthy();
     expect(screen.getByText(/^Turn this picture into a black ink line drawing.* domed glass lens/)).toBeTruthy();
+    expect(screen.getByText(/^Step 1: .* our own 3D model .* not the designer's artwork, and this prompt\./)).toBeTruthy();
     cleanup();
     page("tro42-l2is-gremlin1-b");
     expect(screen.getByRole("img", { name: /long particle cannon/ })).toBeTruthy();

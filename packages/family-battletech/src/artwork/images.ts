@@ -182,6 +182,12 @@ const nanoBanana3 = madeWith("Nano Banana 3", "2026-12-23");
 const nanoBanana3b = madeWith("Nano Banana 3", "2026-12-26");
 const flux2Klein = (entry: Entry): ImageCredit => ({ ...entry, madeBy: "Salvage Rights Archive Team", tool: "FLUX.2 klein 4B", made: "2026-12-26" });
 const flux2Klein27 = (entry: Entry): ImageCredit => ({ ...flux2Klein(entry), made: "2026-12-27" });
+/** What the inking tool was given for a drawing of a fan unit. Never the designer's own picture: see `inkedModel`. */
+const OUR_MODEL =
+  "Step 1: with the designer's picture and write-up as our guide, we built our own 3D model of the unit in code (three.js) and set its pose and angle ourselves. Step 2: we gave the tool a picture of our model, not the designer's artwork, and this prompt. \"This picture\" in it means the picture of our model.";
+/** An ink drawing of a fan unit, made from a view of the team's own posed 3D model. */
+const inkedModel = (entry: Entry): ImageCredit => ({ ...flux2Klein(entry), promptPicture: OUR_MODEL });
+const inkedModel27 = (entry: Entry): ImageCredit => ({ ...flux2Klein27(entry), promptPicture: OUR_MODEL });
 const flux3Klein = (entry: Entry): ImageCredit => ({ ...entry, madeBy: "Salvage Rights Archive Team", tool: "FLUX 3 Image Klein", made: "2026-12-26" });
 const freebuff = madeWith("Freebuff image generator", "2026-12-15");
 
@@ -827,7 +833,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The Role-playing and campaigns page.",
     prompt: "A tight close view inside the cramped cockpit of a war machine, seen from the front over the edge of the instrument panel. One pilot sits strapped into the seat and fills the picture from the waist up. The pilot wears an open-faced padded helmet and a cooling vest with thin tubes, and has a tense sweating face with narrowed eyes that look straight ahead. Each gloved hand grips one upright control stick, the left hand on the left stick and the right hand on the right stick. Red and amber warning lights on the panel below throw their glow up onto the face, and the rest of the cockpit is dark. Behind the seat are cables, pipes and riveted steel walls, and thin smoke hangs in the air. The instruments are only plain round lamps and plain dials without numbers. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "gremlin-gr1",
     title: "Gremlin GR1 drawing",
     file: "gremlin-gr1.png",
@@ -837,7 +843,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. The gun on top is a laser: a domed glass lens with a bright glint, set back inside a round riveted hood, not a hollow barrel. Ringed coils behind it. Hands have three solid fingers and a thumb, palms facing the body, fingers curling toward the thumb. Fingertips are solid. The legs hang from the big round ringed disc at the rear of the torso: a short thigh goes down and back from the disc to the knee, then a long shin goes forward to the foot. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Gremlin's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. The cockpit windows were corrected afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "gremlin-gr1a",
     title: "Gremlin GR1a drawing",
     file: "gremlin-gr1a.png",
@@ -847,7 +853,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. The gun on top is a laser: a domed glass lens with a bright glint, set back inside a round riveted hood, not a hollow barrel. The laser is the machine's only gun. Behind the back and above the hands there is only empty white paper. Both hands have three solid fingers and a thumb curling toward each other. The legs hang from the big round ringed disc at the rear of the torso: a short thigh goes down and back from the disc to the knee, then a long shin goes forward to the foot. Rounded toe caps. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Gremlin's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. The sensor pod, for the variant's probe, is the team's idea. The cockpit windows were corrected afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "gremlin-grb",
     title: "Gremlin GRb drawing",
     file: "gremlin-grb.png",
@@ -857,7 +863,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. The machine has exactly one gun: the long cannon that points to the right, with ringed collars and one slotted muzzle at its right end. Behind the vented box of the gun there are only two thin whip antennas and empty white paper. Both hands have three solid fingers and a thumb curling toward each other. The legs hang from the big round ringed disc at the rear of the torso: a short thigh goes down and back from the disc to the knee, then a long shin goes forward to the foot. Rounded toe caps. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Gremlin's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "hopper",
     title: "Hopper drawing",
     file: "hopper.png",
@@ -867,7 +873,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A hunched walking war machine on two bird legs with clawed feet. On top of its back is exactly one gun: a cluster of six short barrels held by two rings, pointing forward. The nose has one tall narrow glass canopy. Under the shoulders hang round jet nozzles. Two hands, each with four fingers and a thumb. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Hopper's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "cricket",
     title: "Cricket drawing",
     file: "cricket.png",
@@ -877,7 +883,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low walking war machine like a grasshopper: the hip struts rise to two high joints above the body, long thighs go down behind it, and the shins go forward to round three-toed feet. The body is a smooth hull with one glass bubble canopy at the front and a round grid screen on its side. No arms and no hands. Exactly one short barrel on each side pod and one round missile tube under the nose. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Snow Cheetah, on the Cricket's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "duster",
     title: "Duster drawing",
     file: "duster.png",
@@ -887,7 +893,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A broad walking war machine. The head is a narrow pointed glass canopy with no face. The arm at the left of the picture ends in one wide short eight-sided cannon mouth. The arm at the right ends in a dark block with two thin barrels, one above the other. No hands. A round glass dome sits at the belly. Raised bands around the shins, wide flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Duster's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "slingshot",
     title: "Slingshot drawing",
     file: "slingshot.png",
@@ -897,7 +903,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A tall walking war machine. The head is a small box with one square window and no face. Exactly one large square launch tube with a dark eight-sided mouth sits on the shoulder at the right of the picture; the other shoulder has none. Two short dark barrels in the chest. At the left of the picture is the block of four stacked bars with one round gun tube on top, seen from the front; directly under this block there is only empty white paper, all the way down to the feet. Heavy blocks at the knees and shins. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Slingshot's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray shapes beside the machine were erased afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "basilisk",
     title: "Basilisk drawing",
     file: "basilisk.png",
@@ -907,7 +913,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A hunched walking war machine with a broad rounded hull and a long flat beak-like nose under a sloping glass canopy. On each side of the nose stand two square launcher boxes, one above the other, each with exactly six round tubes in two columns of three. A curved armor plate over the shoulder at the left of the picture. A crossed brace on the front of each shin, wide flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Basilisk's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "chiron",
     title: "Chiron drawing",
     file: "chiron.png",
@@ -917,7 +923,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A crouching walking war machine on two bird legs with three-clawed feet. A cab with sloping glass and a long blunt chin forms the head. Exactly one large eight-sided gun mouth at the left of the cab, and one round lens on the box at the right of the cab. One small flat dish and two short rods on top. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Chiron's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "outlander",
     title: "Outlander drawing",
     file: "outlander.png",
@@ -927,7 +933,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. The hatchet stands upright, high above the machine; its short shaft runs down through the one closed block fist in front of the hood, and its wide flat blade at the top points to the right. The low arm at the right of the picture is empty and touches nothing. All parts are hard angular metal blocks. The head is a plain closed angular block, half hidden behind the fist. Two short thin rods on the back pack, a cross on the round shoulder disc, two-toed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Outlander's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "lunis",
     title: "Lunis drawing",
     file: "lunis.png",
@@ -937,7 +943,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low heavy tracked tank with long sloping front fenders. The turret has exactly one very thick short cannon with a round mouth, and on top of the turret one small gun, one flat plate and one thin rod aerial. Two boxes with six round tubes each on the front deck, two short barrels in the front plate below them, and two long tanks lying on the rear deck. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Lunis's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "half-cat",
     title: "Half-Cat drawing",
     file: "half-cat.png",
@@ -947,7 +953,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A walking war machine on two bird legs with three-clawed feet. The body is a flat wedge with one smooth glass bubble for a nose. On each shoulder sits one big square box; its two hatches are open, and behind each hatch are exactly five round tubes. Exactly one thin gun barrel beside the glass nose. No arms and no hands. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Half-Cat's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "roadrunner",
     title: "RoadRunner drawing",
     file: "roadrunner.png",
@@ -957,7 +963,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A running war machine built like a jet fighter on two long bird legs. A long smooth needle nose, a low glass canopy with a hoop frame, a slatted intake on the side, and a big round hub at the hip. Exactly one fat round gun pod on the near shoulder and two thin tubes, one above the other, on the far shoulder. Broad flat feet with two blunt toes. No arms, no hands and no wings. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the RoadRunner's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "cockroach",
     title: "Cockroach drawing",
     file: "cockroach.png",
@@ -967,7 +973,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low walking war machine with exactly four long legs like an insect; each leg rises to a high knee and comes down to a pointed foot. The body has a sloped hood, one square window under a long lamp bar, two small gun barrels on the hood, a barred grille on the snout and one curved shield on each side of the snout. Two short round tubes, one above the other, beside the window. No arms and no hands. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Cockroach's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "switch-blade",
     title: "Switch Blade drawing",
     file: "switch-blade.png",
@@ -977,7 +983,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A six-wheeled armored truck with big lugged tires: exactly three wheels on the near side. A long sloping hood, a winch drum between the front fenders, a small cab with two narrow windows, and a small turret on the roof with exactly two gun barrels side by side and two thin rod aerials. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Switch Blade's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "omen",
     title: "Omen drawing",
     file: "omen.png",
@@ -987,7 +993,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. The one round gun drum sits close beside the body, under the shoulder cover, and faces the viewer: five short round barrels in one ring round a small hub, all the same length, ending where they end in the picture. Left of the drum there is only empty white paper. The low arm at the right of the picture is empty. All parts are hard metal blocks. Three riveted plates down the middle of the body, one low window of three panes, two short beaded rods on top, two big round drums at the hips, riveted box shins, feet with two long toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Omen's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "cetan",
     title: "Cetan drawing",
     file: "cetan.png",
@@ -997,7 +1003,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A hunched running war machine on two bird legs with three-pointed feet. The body is a faceted egg with one tall narrow window at the front. On top of the body sit exactly two guns side by side: at the left one wide round barrel with a cone inside, at the right a ring of six thin barrels. One short thin barrel on top of the forearm at the left. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Cetan's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "hotei",
     title: "Hotei drawing",
     file: "hotei.png",
@@ -1007,7 +1013,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low wide walking war machine: a flat broad body slung between two thick legs that stand far apart. The cockpit has sloping glass and juts forward. On top of the body sit exactly two guns side by side: at the left four thin barrels in two rows of two, at the right one thicker barrel. Tall square blocks over the hips, round calves, split feet, one thin rod aerial. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Hotei's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Two extra aerials were erased afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "vanth",
     title: "Vanth drawing",
     file: "vanth.png",
@@ -1017,7 +1023,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A tall walking war machine with a barrel chest and no neck: a flat pointed hood lies across the shoulders, with sloping glass at the front and one spike at the back. Big round ball shoulders. The arm at the left ends in two short barrels side by side above one long thin barrel. The arm at the right ends in one wide round barrel with a cone inside. Tall pointed blades on the shins, broad flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Vanth's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "sidekick",
     title: "Sidekick drawing",
     file: "sidekick.png",
@@ -1027,7 +1033,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A tall walking war machine with an eight-sided trunk; the head is a tapering cab with three sloping windows and no face. At the left of the chest is one square plate with exactly five round tubes, like the five on a die. Exactly one short barrel sticks out low in the middle of the trunk. The arm at the right carries two thin barrels side by side. A small comb-shaped aerial on the shoulder at the right. A flared pointed collar round the hips, tall pointed blades on the shins, broad flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Sidekick's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "scythe",
     title: "Scythe drawing",
     file: "scythe.png",
@@ -1037,7 +1043,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A walking war machine with a square chest. The head is a smooth round helmet with a glass visor split by one upright bar, no face. Two tall curved horns rise behind the shoulders. Across the top of the chest are exactly four round tubes, two on each side, and below them one square grille. The arm at the left ends in one thin barrel with one small nozzle under it. The arm at the right ends in two thin barrels side by side with one small nozzle under them. Round knees, feet with two blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Scythe's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Four small shadows drawn as circles were erased afterwards.",
   }),
-  flux2Klein({
+  inkedModel({
     id: "sustinere",
     title: "Sustinere drawing",
     file: "sustinere.png",
@@ -1047,7 +1053,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A long low tracked troop carrier. The front is one faceted glass nose with a band round its middle. Two flat fenders slope down in front of the tracks. Along the side of the roof are three square hatches. On the roof is exactly one small mount with one barrel. One ball with two thin barrels on the side, and one thin barrel at each side of the glass nose. Seven round road wheels on the near side, one thin rod aerial at the back. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Sustinere's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "jonkers",
     title: "Jonkers drawing",
     file: "jonkers.png",
@@ -1057,7 +1063,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tall walking war machine with a deep keg-shaped chest. A round glass bubble is the head. In the middle of the chest is one flat round disc and below it a strip with short dark slots; it is a plate, not a gun. A flat pointed plate runs round the hips. The arm at the left is raised straight up and ends in exactly two thin barrels close together. The arm at the right is raised and ends in exactly one thick barrel. Round knees, long flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Jonkers's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "keres",
     title: "Keres drawing",
     file: "keres.png",
@@ -1067,7 +1073,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A slim running war machine with an egg-shaped faceted trunk and a long dark panel down its front. The head is a sloping glass cab with a peak. Two flat swept-back blades behind it. The arm at the left ends in exactly one barrel. The arm at the right ends in two short barrels side by side above one longer thin barrel. Square plates over the knees, feet with two blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Keres's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "stenner",
     title: "Stenner drawing",
     file: "stenner.png",
@@ -1077,7 +1083,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a long wedge-shaped body like an aircraft, a long sloping window at its nose and a bent pipe arch over its back. Exactly one very big round gun with a cone inside sits under the nose. Each forearm is a round sleeve with one thin barrel on top of it. Egg-shaped shins, feet with two blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Stenner's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "lineman",
     title: "Lineman drawing",
     file: "lineman.png",
@@ -1087,7 +1093,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tall heavy walking war machine made of upright slabs. A small pointed glass cab is the head, with exactly one short barrel beside it. At the left of the chest are three square frames one above the other, each with exactly four round tubes. A faceted shield covers the breast, and below it is exactly one big round gun with a cone inside. The arm at the left has one barrel under the forearm. The arm at the right is one very wide six-sided gun barrel. Banded square shins, wide flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Lineman's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "pagan",
     title: "Pagan drawing",
     file: "pagan.png",
@@ -1097,7 +1103,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A low wide walking war machine with a flat arrow-shaped body and a small sloping window near the nose. On its back sit one square box with two columns of three round openings at the left, and exactly one long thick barrel beside it. The arm at the left ends in exactly one wide round gun with a cone inside. The arm at the right carries exactly two thin barrels. A round drum across the hips, thin legs with round knees, feet splayed like tents. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Pagan's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "fly-swatter",
     title: "Fly Swatter drawing",
     file: "fly-swatter.png",
@@ -1107,7 +1113,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A four-legged war machine: a tank hull with a long sloping front and a tank turret on top, standing on four spider legs. Each leg ends in a round domed pad. In the turret is exactly one gun of four long dark barrels bundled together, and above it exactly two short thick barrels side by side. On the turret roof stand one square box with slots and one open square hood. A thick round roller hangs under the front of the hull. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Fly Swatter's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "grainger",
     title: "Grainger drawing",
     file: "grainger.png",
@@ -1117,7 +1123,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A hovering tank: a cabin with sloping sides on a thick faceted air skirt, no wheels, no tracks. On the sloping front are one round ball with exactly two thin barrels and one square window. At the back sits a flat wedge turret with exactly one thick gun barrel. One round fan drum on the side, two dark windows, bent handrails on the roof. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Grainger's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "serpent",
     title: "Serpent drawing",
     file: "serpent.png",
@@ -1127,7 +1133,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. Under the forearm at the left is exactly one wide round barrel, and under the forearm at the right exactly one wide round barrel. One very thin short barrel beside the window. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Serpent's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "serpent-b",
     title: "Serpent B drawing",
     file: "serpent-b.png",
@@ -1137,7 +1143,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. Each arm ends in one big round drum with a ring of fifteen small round tubes on its face. Exactly one short thin barrel sticks out low in the middle of the chest. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Serpent B's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "serpent-c",
     title: "Serpent C drawing",
     file: "serpent-c.png",
@@ -1147,7 +1153,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. The arm at the left is one huge gun: a square block with exactly one very wide eight-sided barrel. The forearm at the right has exactly three thin barrels side by side under it. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Serpent C's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "serpent-d",
     title: "Serpent D drawing",
     file: "serpent-d.png",
@@ -1157,7 +1163,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. Under each forearm is exactly one long thin barrel. Exactly one thicker barrel sticks out low in the middle of the chest. One small short barrel beside the window. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Serpent D's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "serpent-e",
     title: "Serpent E drawing",
     file: "serpent-e.png",
@@ -1167,7 +1173,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine with a wide smooth shell of a torso that bulges forward over the waist. A low head with one wide sloping window sits on top, three short fins stand behind it. Flat wing-like shoulder plates. One small square plate low in the middle of the chest. Thick blocky legs on plain wedge feet. The arm at the left is one big square box, its face filled with four rows of four round tubes. The forearm at the right has exactly four thin barrels under it. One very thin short barrel beside the window. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Serpent E's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "aura",
     title: "Aura ARA-1S drawing",
     file: "aura.png",
@@ -1177,7 +1183,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A two-legged walking war machine with a long low pointed nose like a crocodile and a sloping window. Exactly three long round gun barrels point forward: one on each side of the nose and one under it. Two square boxes with upright fins on the back, one thin upright rod. Small arms close to the body. Long legs that bend backward with round joints, flat split feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Vereth, on the Aura ARA-1S's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "basilisk2",
     title: "Basilisk II drawing",
     file: "basilisk2.png",
@@ -1187,7 +1193,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stooping walking war machine with a low pointed nose and a sloping window. On each shoulder stands one tall square box with round openings in two columns. A curved plate covers the shoulder at the left. Each arm carries exactly one thin barrel under the forearm. Long box shins with an X-shaped brace, flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Basilisk II's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "blackmamba",
     title: "Black Mamba drawing",
     file: "blackmamba.png",
@@ -1197,7 +1203,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small helicopter with one round glass nose with crossing ribs. Exactly one rotor of four flat blades on a domed hub. On each side is one big square box full of round openings. Two round engine housings on the roof, two landing skids, one tail boom with a ring at its end. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Snow Cheetah, on the Black Mamba's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "bloodhawk",
     title: "Bloodhawk BLH-1SW drawing",
     file: "bloodhawk.png",
@@ -1207,7 +1213,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A jet fighter with a long needle nose that is nearly all glass, wide straight wings and two leaning tail fins. Under each wing hangs exactly one long thin barrel, and close to the body one short thick barrel. On each shoulder beside the cockpit is one small box with exactly two round openings. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: WildWeasel, on the Bloodhawk BLH-1SW's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "bloodhawksl",
     title: "Bloodhawk BLH-2SL drawing",
     file: "bloodhawksl.png",
@@ -1217,7 +1223,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A jet fighter with a long needle nose that is nearly all glass, wide straight wings and two leaning tail fins. Under each wing hangs exactly one box with ten round openings, five over five, and close to the body one short thick barrel. On the shoulder beside the cockpit is one small box with exactly two round openings. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: WildWeasel, on the Bloodhawk BLH-2SL's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "bloodhawksu",
     title: "Bloodhawk BLH-2SU drawing",
     file: "bloodhawksu.png",
@@ -1227,7 +1233,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A jet fighter with a long needle nose that is nearly all glass, wide straight wings and two leaning tail fins. Under the body lies exactly one very big thick barrel, and beside it one short thinner barrel. On the shoulder beside the cockpit is one small box with exactly two round openings. Nothing hangs under the wings. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: WildWeasel, on the Bloodhawk BLH-2SU's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "bushmaster",
     title: "Bushmaster MFV-I2 drawing",
     file: "bushmaster.png",
@@ -1237,7 +1243,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A hovercraft with two long floats under it, seen from behind. One turret with a flat slab side, and exactly one thick short barrel that points away to the right out of it. On the left of the turret is one round drum. Two upright rods on the turret. One ribbed fan duct on each side of the stern with a flat rudder plate, and one square double door between them. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: David Kennerly, on the Bushmaster MFV-I2's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "cetan2",
     title: "Cetan CTN-1SW (pulse laser) drawing",
     file: "cetan2.png",
@@ -1247,7 +1253,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A striding walking war machine with a sloping window in a bent body. On each side of the top sits exactly one round gun of several short barrels in a ring, both of the same kind. The arms are bent, with closed blocks at their ends. Round knees, feet with long pointed toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Perrin42, on the Cetan CTN-1SW (pulse laser)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "chariot",
     title: "Chariot CRT-12 drawing",
     file: "chariot.png",
@@ -1257,7 +1263,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tall slim war machine on long straight box legs with round discs at the hips. A flat body with a pointed prow and a small low head with one window and two thin rods. Out from each shoulder stands one tall oval plate with ten round openings in two columns, and under it one smooth egg-shaped pod with exactly one short barrel. Domed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Snow Cheetah, on the Chariot CRT-12's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "clydesdale",
     title: "Clydesdale Cly_1 drawing",
     file: "clydesdale.png",
@@ -1267,7 +1273,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A huge four-legged war machine like a draught horse. One blunt sloping nose with one window. Exactly two very wide round cannon mouths, one on each side above the nose. A square searchlight box stands on its back. On each front leg sits one small gun of thin barrels in a ring. Thick barrel-shaped legs with hoops, wide oval feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Clydesdale Cly_1's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "clydesdalea",
     title: "Clydesdale Cly_1a drawing",
     file: "clydesdalea.png",
@@ -1277,7 +1283,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A huge four-legged war machine like a draught horse. One blunt sloping nose with one window. Exactly two long ringed cannon barrels, one on each side above the nose, and exactly one shorter barrel in the tip of the nose. A square searchlight box stands on its back. On each front leg sits one small gun of thin barrels in a ring. Thick barrel-shaped legs with hoops, wide oval feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Clydesdale Cly_1a's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "cockroache",
     title: "Cockroach 2 (ER laser) drawing",
     file: "cockroache.png",
@@ -1287,7 +1293,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A low four-legged crawling machine like a beetle. A small square window in front, with round barrels on both sides of it, an upright grille below and a curved plate like a bumper in front. Four long bent legs that end in blunt points. One short rod on top. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Cockroach 2 (ER laser)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "cockroachr",
     title: "Cockroach 2 (heavy laser) drawing",
     file: "cockroachr.png",
@@ -1297,7 +1303,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A low four-legged crawling machine like a beetle. A small square window in front, with round barrels on both sides of it, an upright grille below and a curved plate like a bumper in front. Four long bent legs that end in blunt points. One short rod on top. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Cockroach 2 (heavy laser)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "crimsoneagle",
     title: "Crimson Eagle CRM-1 drawing",
     file: "crimsoneagle.png",
@@ -1307,7 +1313,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a wedge-shaped chest that narrows to the waist, a bright strip down its middle, and a dark collar with exactly two small round guns side by side. A square head with one band of windows and one small barrel above it. Smooth egg-shaped upper arms. The arm at the left ends in exactly one long ringed barrel, the arm at the right in exactly one short thick barrel. Box shins, flat plate feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Vereth, on the Crimson Eagle CRM-1's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "dragonfly",
     title: "Dragonfly drawing",
     file: "dragonfly.png",
@@ -1317,7 +1323,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A smooth round-nosed jet with two long curved wings that droop down and reach forward at the tips. One round engine with a bladed fan under each wing root. One glass canopy, two small upright fins, two small flat wings near the nose. Exactly one thick missile with a dark pointed tip hangs under the belly. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Momaw, on the Dragonfly's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "flail",
     title: "Flail 2 drawing",
     file: "flail.png",
@@ -1327,7 +1333,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A slim armed helicopter with a long flat nose and one stepped glass canopy. Exactly one rotor of four flat blades. Exactly two long thin barrels under the nose. On each stub wing is one round drum with five round openings and one small pod. Two round engine housings, one tall tail fin. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Vereth, on the Flail 2's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "frankenstein",
     title: "Frankenstein drawing",
     file: "frankenstein.png",
@@ -1337,7 +1343,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A heavy walking war machine with a wide chest that slopes to a jutting belly. A tall window with bars in the middle, one round lens and one square lamp on each side of it. Above them one row of six round openings on each side under the brow. A small wedge head with a flat crossbar and one upright rod. Each arm ends in exactly one thick round barrel with bands. Round hips, big box shins, feet with two toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Frankenstein's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "geryon",
     title: "Geryon Superheavy Tank drawing",
     file: "geryon.png",
@@ -1347,7 +1353,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A very wide heavy tracked tank. Exactly four big guns: one long barrel in the turret on top, one thick short barrel in a round drum on the bow at the left, and one thinner barrel in a round drum on each side. One window box on the bow with two thin barrels under it. Long flat riveted plates over the tracks. One thin upright rod. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Shrike, on the Geryon Superheavy Tank's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "hades1",
     title: "Hades Mk. I drawing",
     file: "hades1.png",
@@ -1357,7 +1363,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A huge flat tracked tank with a long slab hull. In the low round turret is exactly one giant stepped barrel, with one thinner ringed barrel at its right and two thinner ringed barrels at its left. On each rear corner stands one tall square box full of small round openings. One small cabin with windows behind the turret. A smooth scoop runs down the middle of the bow, one round lamp on each side. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Timberwolf, on the Hades Mk. I's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "hades2",
     title: "Hades Mk. II drawing",
     file: "hades2.png",
@@ -1367,7 +1373,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A huge flat tracked tank with a long slab hull. In the low round turret is exactly one giant stepped barrel, with one square box with a single round opening beside it at the left. On each rear corner stand two square boxes full of small round openings. On the bow are exactly three small boxes, one above two, each with six round openings. One small cabin with windows behind the turret. One round lamp on each side of the bow. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Timberwolf, on the Hades Mk. II's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "hercules",
     title: "Hercules Cargo Hauler HRC-1SW drawing",
     file: "hercules.png",
@@ -1377,7 +1383,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A huge cargo carrier. In front a low wedge-shaped tractor between two three-cornered tracks with one glass strip down its middle. Behind it one big eight-sided barrel-shaped hold with three deep bays, on two short tracks. Exactly two small guns: one on the tractor and one at the back end of the roof, each with one thin barrel. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Hercules Cargo Hauler HRC-1SW's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "hubris",
     title: "Hubris HBR-1SW drawing",
     file: "hubris.png",
@@ -1387,7 +1393,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A wide heavy tank on two tracks with a flat turret. Exactly two big round cannon barrels, one on each side of the turret, and exactly one smaller barrel low between them. A smooth oval bubble on the bow. Two square boxes of six round openings each side by side at the front edge. Two thin upright rods behind the turret. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Hubris HBR-1SW's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "huntingtiger",
     title: "Hunting Tiger HT-4D drawing",
     file: "huntingtiger.png",
@@ -1397,7 +1403,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A turretless tracked tank with one tall sloping armoured cabin. Exactly one very long thick barrel points out of the cabin at the left, and one shorter barrel beside it. One small round gun drum sits low on the bow, and one small thin barrel on the side of the cabin. Two round lamps, one window slit, one ribbed roll in the middle of the nose, wide flat mudguards. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Hunting Tiger HT-4D's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "kestrel",
     title: "Kestrel KRL-9R drawing",
     file: "kestrel.png",
@@ -1407,7 +1413,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A light walking war machine like a bird of prey, hunched forward, with folded pointed plates down both sides of its body and one deep window with a bar down its middle. Exactly one small gun of three thin barrels sits above the window. On each side, out from the shoulder, is one tall box with exactly two short round barrels, one above the other. Thin thighs and great bell-shaped shins. One thin upright rod behind. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Snow Cheetah, on the Kestrel KRL-9R's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "kingtiger",
     title: "King Tiger KT-7D drawing",
     file: "kingtiger.png",
@@ -1417,7 +1423,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with one low flat turret. Exactly two long thick barrels point out of the turret side by side. On the bow is one square box of twelve round openings, and one small ball mount with a thin barrel beside it. Two round lamps, one window slit, wide flat mudguards. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the King Tiger KT-7D's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "kumo2",
     title: "Kumo Type II drawing",
     file: "kumo2.png",
@@ -1427,7 +1433,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small open buggy: two big wheels in front on arms with plates beside them, two behind, and two thick curved tubes that arch from the back to the front wheels. One long smooth glass bubble. Exactly two barrels point forward beside the bubble: one thick barrel, and one thin barrel under it. Flat mudguards over the front wheels. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: WildWeasel, on the Kumo Type II's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "kumo",
     title: "Kumo KUM-1 drawing",
     file: "kumo.png",
@@ -1437,7 +1443,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small open buggy: two big wheels in front on arms with plates beside them, two behind, and two thick curved tubes that arch from the back to the front wheels. One long smooth glass bubble. Exactly one gun of six thin round barrels in a ring points forward beside the bubble. Flat mudguards over the front wheels. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: WildWeasel, on the Kumo KUM-1's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "kumox",
     title: "Kumo Type I-X drawing",
     file: "kumox.png",
@@ -1447,7 +1453,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small open buggy: two big wheels in front on arms with plates beside them, two behind, and two thick curved tubes that arch from the back to the front wheels. One long smooth glass bubble. Exactly one long single barrel with a thick muzzle points forward beside the bubble. Flat mudguards over the front wheels. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: WildWeasel, on the Kumo Type I-X's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "mangonel",
     title: "Mangonel TCH-1M drawing",
     file: "mangonel.png",
@@ -1457,7 +1463,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a tall cone-shaped head and one long pointed window. On each side of the chest is one eight-sided frame with exactly five round openings, and below it one flat row of ten small round openings, five across and two down. Tall leaning shields at the shoulders. The arm at the left ends in exactly one thick round barrel. The arm at the right is one big closed armoured glove. Round thighs, box shins, feet with two toes. One thin upright rod on the head. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: EWRaven, on the Mangonel TCH-1M's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "mangonels",
     title: "Mangonel TCH-1M (SRM 4) drawing",
     file: "mangonels.png",
@@ -1467,7 +1473,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a tall cone-shaped head and one long pointed window. On each side of the chest is one eight-sided frame with exactly four round openings, and below it one flat row of ten small round openings, five across and two down. Tall leaning shields at the shoulders. The arm at the left ends in exactly one thick round barrel. The arm at the right is one big closed armoured glove. Round thighs, box shins, feet with two toes. One thin upright rod on the head. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: EWRaven, on the Mangonel TCH-1M (SRM 4)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "mastermind",
     title: "Mastermind Mobile HQ drawing",
     file: "mastermind.png",
@@ -1477,7 +1483,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A long command truck of two joined cabins on big tyres with treads. One small turret with two thin barrels sits on the front cabin. On the rear cabin are exactly two white balls on short stands and one open lattice mast that carries one flat square panel. Large sloping windscreen of two panes, a row of small square windows along the side. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Mastermind Mobile HQ's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "nimrod",
     title: "Nimrod MFV-C2 drawing",
     file: "nimrod.png",
@@ -1487,7 +1493,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A hovercraft with two long floats under it. One turret with exactly one thick short barrel, and one flat box beside it with eight round openings. On top of the turret is one short mast with a small box of two lenses, and two upright rods. One dark slatted grille and two big round lamps on the sloping bow, one ribbed fan duct at the side. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: David Kennerly, on the Nimrod MFV-C2's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "olympian",
     title: "Olympian OL-5TC drawing",
     file: "olympian.png",
@@ -1497,7 +1503,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with long flat plates standing off both sides, and one tall turret. Exactly one long thick barrel points out of the turret. On each side of the turret is one round drum with four round openings. One small gun with a thin barrel sits in the bow between two window slits, and one more on the turret roof. One thin upright rod behind. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Olympian OL-5TC's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "omenb",
     title: "Omen O1b drawing",
     file: "omenb.png",
@@ -1507,7 +1513,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A broad walking machine without a head. The one round gun drum sits close beside the body at the left, under the shoulder cover: five short round barrels in one ring. Three riveted plates down the middle of the body, one low window of three panes, one small round dish on top. The low arm at the right is empty. Riveted box shins, feet with two long toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Omen O1b's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "onager",
     title: "Onager ONG-1B drawing",
     file: "onager.png",
@@ -1517,7 +1523,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with long flat plates standing off both sides, and one tall box turret. In the front of the turret is one square box of fifteen round openings, five across and three down, with exactly two short thin barrels under it. The bow has two window slits and one small box with exactly four round openings. One thin upright rod behind. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Onager ONG-1B's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "onagera",
     title: "Onager ONG-1A drawing",
     file: "onagera.png",
@@ -1527,7 +1533,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with long flat plates standing off both sides, and one tall box turret. In the front of the turret is one square box of fifteen round openings, five across and three down, with exactly one short barrel under it. The bow has two window slits and one small box with exactly two round openings side by side. One thin upright rod behind. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Onager ONG-1A's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "outback2",
     title: "Outback OTB-2SW drawing",
     file: "outback2.png",
@@ -1537,7 +1543,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small hovercraft with a thick rounded skirt and a pointed bow, a low cabin with one big wrap-round window and a round roof hatch. Exactly one thick barrel lies along the left side of the cabin. An open arch stands over the engine at the back, one thin upright rod beside it. A flat riveted plate along the side. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Outback OTB-2SW's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "outlanderc",
     title: "Outlander OL_3067b (extra heat sink) drawing",
     file: "outlanderc.png",
@@ -1547,7 +1553,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A stocky walking war machine seen from the front, with a square hood and one wide window. The hand at the left holds exactly one big axe upright, its blade seen narrow. The chest has two tall oval pods: the one at the left with exactly four round openings in one column, the one at the right closed by one smooth plain plate. The other arm is empty. Banded shins, feet with two blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Outlander OL_3067b (extra heat sink)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "phalanx",
     title: "Phalanx PLX-45M drawing",
     file: "phalanx.png",
@@ -1557,7 +1563,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine like a knight with a round barrel chest, a smooth bullet-shaped window for a head, and one pointed fin-shaped shield at each shoulder. The hand at the left holds exactly one long straight sword upright, with a ball at the end of the hilt and balls on the crossguard. Exactly two round gun barrels on the chest and one thinner barrel below. The other hand is empty. Smooth box legs, round-toed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Phalanx PLX-45M's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "philistine",
     title: "Philistine drawing",
     file: "philistine.png",
@@ -1567,7 +1573,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine. A tall boxy hood with one deep square window is the head, with one square searchlight at its left and one small sight at its right. Below the head sit exactly three round lenses in one row. One smooth upright pipe runs down the middle of the chest. The arm at the left carries exactly one thick round barrel. The arm at the right carries nothing. Tall box shins, long flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Philistine's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "preta",
     title: "Preta PRA-1SW drawing",
     file: "preta.png",
@@ -1577,7 +1583,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. One aircraft in flight, no landing gear: a slim light space fighter with a needle nose and a long bubble canopy with two cross bars. Folded delta wings, exactly one thin barrel under each wing. Two tail fins leaning outward, one big round exhaust. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Preta PRA-1SW's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "primeambulance",
     title: "Tracked Prime Mover PM-T1 (Ambulance) drawing",
     file: "primeambulance.png",
@@ -1587,7 +1593,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked armoured truck with a tall sloping cab and a closed rear body with three small windows and one plain cross on its side. One small round turret with one thin barrel on the cab roof. Exactly two small ball mounts with thin barrels on the front of the cab, under one slatted grille. One door, one sloping bonnet with four slots, two big flat mudguards over the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Tracked Prime Mover PM-T1 (Ambulance)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. A cross on its side was erased by hand.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "primetroop",
     title: "Tracked Prime Mover PM-T1 (Armored Carrier) drawing",
     file: "primetroop.png",
@@ -1597,7 +1603,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked armoured truck with a tall sloping cab and a closed rear body with three small square ports in its side. One small round turret with one thin barrel on the cab roof. Exactly two small ball mounts with thin barrels on the front of the cab, under one slatted grille. One door, one sloping bonnet with four slots, two big flat mudguards over the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Tracked Prime Mover PM-T1 (Armored Carrier)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "rapier",
     title: "Rapier RPR-2B drawing",
     file: "rapier.png",
@@ -1607,7 +1613,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked missile carrier. On top is one swinging mount with exactly two square boxes side by side, each full of round openings in five rows of four. On the hull stand exactly two white balls on short stands. One small ball mount with a thin barrel on the bow, two round lamps, wide flat mudguards. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Rapier RPR-2B's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "roadrunnerp",
     title: "RoadRunner Prototype drawing",
     file: "roadrunnerp.png",
@@ -1617,7 +1623,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A fast two-legged walking machine shaped like a jet: one long smooth pointed needle nose, a small bubble canopy, a round drum at the hip. Beside the canopy at each side sits one small pod with exactly two thin barrels, one above the other. Long thin pipe legs with rings, flat split feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the RoadRunner Prototype's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "roadrunnersl",
     title: "RoadRunner Star League drawing",
     file: "roadrunnersl.png",
@@ -1627,7 +1633,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A fast two-legged walking machine shaped like a jet: one long smooth pointed needle nose, a small bubble canopy, a round drum at the hip. Beside the canopy at each side sits exactly one round gun pod with a single opening. Long thin pipe legs with rings, flat split feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the RoadRunner Star League's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "sabre41b",
     title: "Sabre M3A70 B drawing",
     file: "sabre41b.png",
@@ -1637,7 +1643,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with a long flat hull and one low sloping turret. On the left side of the turret is exactly one big gun of six long round barrels in a ring. On the turret roof is one box with ten round openings, five over five. One round hatch on the hull, dark window slits, wide flat mudguards at the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Billybones, on the Sabre M3A70 B's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "sabre41c",
     title: "Sabre M3A70 C drawing",
     file: "sabre41c.png",
@@ -1647,7 +1653,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with a long flat hull and one low sloping turret. On the left side of the turret is one block with exactly two guns, each a small ring of thin barrels. On the turret roof is one white ball with one round lens, one bunch of upright rods, and one flat bar on a stand behind. One round hatch on the hull, dark window slits, wide flat mudguards at the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Billybones, on the Sabre M3A70 C's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "sabre41d",
     title: "Sabre M3A70 D drawing",
     file: "sabre41d.png",
@@ -1657,7 +1663,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with a long flat hull and one low sloping turret. On the turret roof are exactly two boxes: one big square box with twenty round openings in five rows of four, and one small box with ten round openings, five over five. One round hatch on the hull, dark window slits, wide flat mudguards at the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Billybones, on the Sabre M3A70 D's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "sabre",
     title: "Sabre T2-A1 drawing",
     file: "sabre.png",
@@ -1667,7 +1673,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A turretless tracked tank with one tall sloping armoured cabin. Exactly one thick barrel points out of a square opening in the front of the cabin. At the left edge of the cabin are two small round openings, one above the other. One round hatch with a short periscope on the roof, one window slit, two big flat mudguards over the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Sabre T2-A1's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "sabrelrm",
     title: "Sabre T2-A1 (Fire Support) drawing",
     file: "sabrelrm.png",
@@ -1677,7 +1683,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A turretless tracked tank with one tall sloping armoured cabin. In the front of the cabin is one square block of four boxes, two above two, each with five round openings. At the left edge of the cabin are two small round openings, one above the other, and one thin barrel. One round hatch with a short periscope on the roof, two big flat mudguards over the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Sabre T2-A1 (Fire Support)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "shortbow",
     title: "Short Bow drawing",
     file: "shortbow.png",
@@ -1687,7 +1693,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A broad walking war machine. On each side of the chest is one tall panel of small round openings, four across and six down, and above each panel its lid stands open, a plate with four grooves. Between them juts a cab with one square window. A small square head behind the lids. Each arm ends in exactly one thick round barrel. Egg-shaped shins, domed feet split by a flat tongue. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Short Bow's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "sturmklinge",
     title: "Sturmklinge drawing",
     file: "sturmklinge.png",
@@ -1697,7 +1703,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A six-wheeled armoured car with a sloping bow and one small rounded turret. Exactly one short fat barrel points out of the turret, and one small tilted box with exactly two round openings sits on the turret's edge at the right. On each front corner is one ball with three thin barrels. Two window slits and two square shutters on the bow. One thin upright rod. Big tyres with treads. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Shrike, on the Sturmklinge's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "sturmritter",
     title: "Sturmritter (Storm Knight) drawing",
     file: "sturmritter.png",
@@ -1707,7 +1713,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with a sloping bow and one small rounded turret. Exactly one short fat barrel points out of the turret, and on each side of the turret sits one small tilted box with exactly two round openings. On each front corner is one ball with three thin barrels. Two window slits and two square shutters on the bow. One thin upright rod. Flat plates over the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Shrike, on the Sturmritter (Storm Knight)'s page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "switchblade2",
     title: "Switch Blade ARMW_SW2 drawing",
     file: "switchblade2.png",
@@ -1717,7 +1723,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A six-wheeled armoured car with a long sloping bonnet and a cab with two window panes. On its roof is one small turret with exactly two short round barrels side by side and two thin upright rods. Six big tyres with treads. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Switch Blade ARMW_SW2's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "templar",
     title: "Templar TPR B-6 drawing",
     file: "templar.png",
@@ -1727,7 +1733,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A six-wheeled gun truck with a long flat bonnet. Exactly one very big thick barrel with a stepped muzzle points up to the left out of one open mount at the back, between two sloping side plates. Two dark slatted grilles on the bonnet, one windscreen of two panes, two square lamps. Big tyres with treads. Two thin upright rods behind. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: David Kennerly, on the Templar TPR B-6's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "tennyson",
     title: "Tennyson TNS-1B drawing",
     file: "tennyson.png",
@@ -1737,7 +1743,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. An armoured hovercraft with one low sloping turret. In the front of the turret is exactly one bundle of three barrels: one short thick one between two thin ones. On the left side of the turret is one rack of six short round tubes. One flat bar on two legs lies across the bow, two round lamps, one window slit, slatted grilles along the side, one flat bar on two short posts on the turret roof. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Billybones, on the Tennyson TNS-1B's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "termite",
     title: "Termite Civil Defence Tank drawing",
     file: "termite.png",
@@ -1747,7 +1753,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small four-wheeled armoured car with a boxy nose of six square blocks, three across and two high. One windscreen of two panes, two round lamps. One small domed turret on top with exactly two short thick barrels side by side. Square blocks of armour between the wheels. Big tyres with treads. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Snow Cheetah, on the Termite Civil Defence Tank's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "thunderchiefa",
     title: "Thunder Chief TC1-a drawing",
     file: "thunderchiefa.png",
@@ -1757,7 +1763,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a low riveted body and a round glass cab in the middle. On the shoulder at the left are exactly two round openings side by side in one frame, and a big smooth ball at the outside. The arm at the left carries exactly one big round barrel with one smaller barrel under it. On the shoulder at the right is one tall round-topped housing with exactly one long thick barrel that sticks out far in front. A square searchlight box stands on top. Big box legs with rivets and square feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Thunder Chief TC1-a's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "tiger1",
     title: "Tiger Mk. I TGR-8S drawing",
     file: "tiger1.png",
@@ -1767,7 +1773,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with one low flat turret. Exactly one long thick barrel points out of the turret. One small thin barrel sits in a block on the bow. Two round lamps, one window slit, one ribbed roll in the middle of the nose, long flat riveted plates along the sides, wide flat mudguards. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Tiger Mk. I TGR-8S's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "tiger2",
     title: "Tiger Mk. II TGR-9S drawing",
     file: "tiger2.png",
@@ -1777,7 +1783,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked tank with one low flat turret. Exactly two barrels point out of the turret side by side, a thick one and a thinner one. One small box gun sits on the turret roof beside one thin upright rod. Two round lamps, one window slit, one ribbed roll in the middle of the nose, long flat riveted plates along the sides, wide flat mudguards. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Tiger Mk. II TGR-9S's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand.",
   }),
-  flux2Klein27({
+  inkedModel27({
     id: "wolfling",
     title: "Wolfling drawing",
     file: "wolfling.png",

@@ -6,7 +6,7 @@ function Prompt({ image }: { image: ImageCredit }) {
   if (image.prompt === undefined) return <>Not recorded.</>;
   return (
     <>
-      “{image.prompt}
+      {image.promptPicture !== undefined && `${image.promptPicture} The prompt: `}“{image.prompt}
       {image.promptPartial === true ? "…" : ""}”{image.promptPartial === true ? " Only the start of the prompt was kept." : ""}
     </>
   );

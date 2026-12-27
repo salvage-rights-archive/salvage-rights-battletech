@@ -194,11 +194,12 @@ export default function UnitPage() {
             <figcaption>
               <p>
                 {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
-                {`New drawing: ${drawing.madeBy}, based on the original picture. Made with ${drawing.tool ?? "no AI tool"}.`}
+                {`New drawing: ${drawing.madeBy}, made from our own 3D model of the unit in our own pose, not from the original picture. Inked with ${drawing.tool ?? "no AI tool"}.`}
               </p>
               {drawing.prompt !== undefined && (
                 <details>
-                  <summary>Prompt used</summary>
+                  <summary>How we made it, and the prompt used</summary>
+                  {drawing.promptPicture !== undefined && <p>{drawing.promptPicture}</p>}
                   <p>{drawing.prompt}</p>
                 </details>
               )}

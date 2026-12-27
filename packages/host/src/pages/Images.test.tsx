@@ -55,6 +55,11 @@ describe("Images page", () => {
     expect(within(item).getByText("“A war machine in a canyon, oil painting”")).toBeTruthy();
   });
 
+  it("says what the tool was given before the prompt, where the entry has it", () => {
+    renderImages([fixtureFamily("alpha", { name: "Alpha Family", images: [{ ...picture, promptPicture: "We gave it our own model." }] })]);
+    expect(within(entry("Picture one")).getByText("We gave it our own model. The prompt: “A war machine in a canyon, oil painting”")).toBeTruthy();
+  });
+
   it("says not recorded when there is no prompt, and says when only the start was kept", () => {
     renderImages([fixtureFamily("alpha", { name: "Alpha Family", images: [partial, unknown] })]);
     expect(within(entry("Picture three")).getByText("Not recorded.")).toBeTruthy();

@@ -28,6 +28,8 @@ export interface ImageCredit {
   prompt?: string;
   /** True when `prompt` is only the start of the prompt that was used. */
   promptPartial?: boolean;
+  /** What the tool was given together with the prompt and where that came from, shown right before the prompt. */
+  promptPicture?: string;
   /** Anything else worth knowing: how it was cropped, which picture it came from. */
   note?: string;
 }

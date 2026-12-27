@@ -204,9 +204,9 @@ complete.
 
 - The drawings on the pages of the Gremlin GR1-2, GR1a and GRb among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Gremlin1.html). New drawings: Salvage Rights Archive
-  Team, 2026-12-26, based on the picture on that page. The team built its own 3D model in new poses, and an AI image
-  tool (FLUX.2 klein 4B, Apache-2.0) turned a view of each into ink. The sensor pod on the GR1a is
-  the team's idea. The cockpit windows of the GR1-2 and the GR1a were corrected afterwards. The prompts are complete.
+  Team, 2026-12-26, not a copy of the picture on that page. With it as the guide, the team first built its own 3D
+  model in code (three.js) and set it in poses of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned
+  a view of each into ink. The sensor pod on the GR1a is the team's idea. The cockpit windows of the GR1-2 and the GR1a were corrected afterwards. The prompts are complete.
 - Prompt (GR1-2): "Turn this picture into a black ink line drawing on plain white paper, in the style of a
   1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same
   head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel
@@ -241,8 +241,9 @@ complete.
 
 - The drawing on the page of the Hopper among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Hopper1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -256,8 +257,9 @@ complete.
 
 - The drawing on the page of the Cricket among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/cricket1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -272,8 +274,9 @@ complete.
 
 - The drawing on the page of the Duster among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/65Duster.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -287,9 +290,9 @@ complete.
 
 - The drawing on the page of the Slingshot among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/50Slingshot.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray shapes beside the machine were erased
-  afterwards. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. Stray shapes beside the machine were erased afterwards. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -305,8 +308,9 @@ complete.
 
 - The drawing on the page of the Basilisk among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Basilisk1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -321,9 +325,9 @@ complete.
 
 - The drawing on the page of the Chiron among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Chiron1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray marks were erased afterwards. The prompt is
-  complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. Stray marks were erased afterwards. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -337,8 +341,9 @@ complete.
 
 - The drawing on the page of the Outlander among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Outlander1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -354,8 +359,9 @@ complete.
 
 - The drawing on the page of the Lunis among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/LNS-1SWLunis1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -370,8 +376,9 @@ complete.
 
 - The drawing on the page of the Half-Cat among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Half-Cat1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -385,9 +392,9 @@ complete.
 
 - The drawing on the page of the RoadRunner among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Roadrunner1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray marks were erased afterwards. The prompt is
-  complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. Stray marks were erased afterwards. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -402,8 +409,9 @@ complete.
 
 - The drawing on the page of the Cockroach among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Cockroach1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -418,9 +426,9 @@ complete.
 
 - The drawing on the page of the Switch Blade among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Switch_Blade1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray marks were erased afterwards. The
-  prompt is complete.
+  Archive Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. Stray marks were erased afterwards. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -434,8 +442,9 @@ complete.
 
 - The drawing on the page of the Omen among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Omen1.html). New drawing: Salvage Rights Archive Team,
-  2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model in
+  code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view
+  of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -452,9 +461,9 @@ complete.
 
 - The drawing on the page of the Cetan among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Cetan1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray marks were erased afterwards. The prompt is
-  complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. Stray marks were erased afterwards. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -469,9 +478,9 @@ complete.
 
 - The drawing on the page of the Hotei among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Hotei1.html). New drawing: Salvage Rights Archive Team,
-  2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Two extra aerials were erased afterwards. The prompt
-  is complete.
+  2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model in
+  code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view
+  of that model into ink. Two extra aerials were erased afterwards. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -486,8 +495,9 @@ complete.
 
 - The drawing on the page of the Vanth among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/vanth1.html). New drawing: Salvage Rights Archive Team,
-  2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model in
+  code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view
+  of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -502,8 +512,9 @@ complete.
 
 - The drawing on the page of the Sidekick among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/35Sidekick.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -519,9 +530,9 @@ complete.
 
 - The drawing on the page of the Scythe among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/25Scythe.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Four small shadows drawn as circles were erased
-  afterwards. The prompt is complete.
+  Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. Four small shadows drawn as circles were erased afterwards. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -537,8 +548,9 @@ complete.
 
 - The drawing on the page of the Sustinere among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/STN-1SWSustinere1.html). New drawing: Salvage
-  Rights Archive Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and
-  an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Rights Archive Team, 2026-12-26, not a copy of the pictures there. With those as its guide, the team first built
+  its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -553,8 +565,9 @@ complete.
 
 - The drawing on the page of the Jonkers among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/40Jonkers.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -570,8 +583,9 @@ complete.
 
 - The drawing on the page of the Keres among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/keres1.html). New drawing: Salvage Rights Archive Team,
-  2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model in
+  code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view
+  of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -586,8 +600,9 @@ complete.
 
 - The drawing on the page of the Stenner among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/45Stenner.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -602,8 +617,9 @@ complete.
 
 - The drawing on the page of the Lineman among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/lineman1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -619,8 +635,9 @@ complete.
 
 - The drawing on the page of the Pagan among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/pagan1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -636,8 +653,9 @@ complete.
 
 - The drawing on the page of the Fly Swatter among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Fly_Swatter1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -653,8 +671,9 @@ complete.
 
 - The drawing on the page of the Grainger among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/grainger1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -669,8 +688,9 @@ complete.
 
 - The drawing on the page of the Serpent among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -686,8 +706,9 @@ complete.
 
 - The drawing on the page of the Serpent B among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -703,8 +724,9 @@ complete.
 
 - The drawing on the page of the Serpent C among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -721,8 +743,9 @@ complete.
 
 - The drawing on the page of the Serpent D among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -738,8 +761,9 @@ complete.
 
 - The drawing on the page of the Serpent E among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -756,8 +780,9 @@ complete.
 
 - The drawing on the page of the Aura ARA-1S among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/aura1.html). New drawing: Salvage Rights Archive Team,
-  2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model in
+  code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view
+  of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -772,8 +797,9 @@ complete.
 
 - The drawing on the page of the Basilisk II among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Basilisk1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -788,8 +814,9 @@ complete.
 
 - The drawing on the page of the Black Mamba among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/blackmamba1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -804,8 +831,9 @@ complete.
 
 - The drawing on the page of the Bloodhawk BLH-1SW among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Bloodhawk1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -820,8 +848,9 @@ complete.
 
 - The drawing on the page of the Bloodhawk BLH-2SL among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Bloodhawk1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -836,9 +865,10 @@ complete.
 
 - The drawing on the page of the Bloodhawk BLH-2SU among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Bloodhawk1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. A few stray marks that looked like
-  lettering were erased by hand. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand. The prompt
+  is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -853,8 +883,9 @@ complete.
 
 - The drawing on the page of the Bushmaster MFV-I2 among the fan units. Idea and original design: David Kennerly, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/nimrod1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -869,8 +900,9 @@ complete.
 
 - The drawing on the page of the Cetan CTN-1SW (pulse laser) among the fan units. Idea and original design:
   Perrin42, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Cetan1.html). New drawing: Salvage
-  Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and
-  an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built
+  its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -885,8 +917,9 @@ complete.
 
 - The drawing on the page of the Chariot CRT-12 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Chariot1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -901,8 +934,9 @@ complete.
 
 - The drawing on the page of the Clydesdale Cly_1 among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Clydesdale1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -917,8 +951,9 @@ complete.
 
 - The drawing on the page of the Clydesdale Cly_1a among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Clydesdale1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -934,8 +969,9 @@ complete.
 
 - The drawing on the page of the Cockroach 2 (ER laser) among the fan units. Idea and original design: BeerRunner,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Cockroach1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -949,8 +985,9 @@ complete.
 
 - The drawing on the page of the Cockroach 2 (heavy laser) among the fan units. Idea and original design:
   BeerRunner, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Cockroach1.html). New drawing:
-  Salvage Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new
-  pose, and an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Salvage Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first
+  built its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -964,8 +1001,9 @@ complete.
 
 - The drawing on the page of the Crimson Eagle CRM-1 among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/crimsoneagle1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -981,9 +1019,10 @@ complete.
 
 - The drawing on the page of the Dragonfly among the fan units. Idea and original design: Momaw, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Dragonfly1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. A few stray marks that looked like
-  lettering were erased by hand. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand. The prompt
+  is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -998,8 +1037,9 @@ complete.
 
 - The drawing on the page of the Flail 2 among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/flail1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1014,8 +1054,9 @@ complete.
 
 - The drawing on the page of the Frankenstein among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Frankenstein1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1031,8 +1072,9 @@ complete.
 
 - The drawing on the page of the Geryon Superheavy Tank among the fan units. Idea and original design: Shrike, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Geryon1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1047,8 +1089,9 @@ complete.
 
 - The drawing on the page of the Hades Mk. I among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/hadesmk1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1064,8 +1107,9 @@ complete.
 
 - The drawing on the page of the Hades Mk. II among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/hadesmk2.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1082,8 +1126,9 @@ complete.
 - The drawing on the page of the Hercules Cargo Hauler HRC-1SW among the fan units. Idea and original design:
   Brian/Perrin42, in the DropShipCommand Tech Readout
   (http://www.tro42.com/TRO/vehicles/HRC-1SWHerculesCargoHauler1.html). New drawing: Salvage Rights Archive Team,
-  2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model in
+  code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view
+  of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1098,8 +1143,9 @@ complete.
 
 - The drawing on the page of the Hubris HBR-1SW among the fan units. Idea and original design: Brian/Perrin42, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/HBR-1SWHubris1.html). New drawing: Salvage
-  Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and
-  an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built
+  its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1114,8 +1160,9 @@ complete.
 
 - The drawing on the page of the Hunting Tiger HT-4D among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/huntingtiger1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1130,8 +1177,9 @@ complete.
 
 - The drawing on the page of the Kestrel KRL-9R among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/kestrel1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1147,9 +1195,10 @@ complete.
 
 - The drawing on the page of the King Tiger KT-7D among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/kingtiger1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. A few stray marks that looked like
-  lettering were erased by hand. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. A few stray marks that looked like lettering were erased by hand. The prompt
+  is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1164,8 +1213,9 @@ complete.
 
 - The drawing on the page of the Kumo Type II among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Kumo1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1180,8 +1230,9 @@ complete.
 
 - The drawing on the page of the Kumo KUM-1 among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Kumo1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1196,8 +1247,9 @@ complete.
 
 - The drawing on the page of the Kumo Type I-X among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Kumo1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1212,8 +1264,9 @@ complete.
 
 - The drawing on the page of the Mangonel TCH-1M among the fan units. Idea and original design: EWRaven, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Mangonel1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1229,8 +1282,9 @@ complete.
 
 - The drawing on the page of the Mangonel TCH-1M (SRM 4) among the fan units. Idea and original design: EWRaven, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Mangonel1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1246,8 +1300,9 @@ complete.
 
 - The drawing on the page of the Mastermind Mobile HQ among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/mastermind1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1262,8 +1317,9 @@ complete.
 
 - The drawing on the page of the Nimrod MFV-C2 among the fan units. Idea and original design: David Kennerly, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/nimrod1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1278,8 +1334,9 @@ complete.
 
 - The drawing on the page of the Olympian OL-5TC among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Olympian1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1294,8 +1351,9 @@ complete.
 
 - The drawing on the page of the Omen O1b among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Omen1.html). New drawing: Salvage Rights Archive Team,
-  2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model in
+  code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a view
+  of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1310,8 +1368,9 @@ complete.
 
 - The drawing on the page of the Onager ONG-1B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Onager1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1326,8 +1385,9 @@ complete.
 
 - The drawing on the page of the Onager ONG-1A among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Onager1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1342,8 +1402,9 @@ complete.
 
 - The drawing on the page of the Outback OTB-2SW among the fan units. Idea and original design: Brian/Perrin42, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/OTB-1SWOutback.html). New drawing: Salvage
-  Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and
-  an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built
+  its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1358,8 +1419,9 @@ complete.
 
 - The drawing on the page of the Outlander OL_3067b (extra heat sink) among the fan units. Idea and original design:
   BeerRunner, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Outlander1.html). New drawing:
-  Salvage Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new
-  pose, and an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Salvage Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first
+  built its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1375,8 +1437,9 @@ complete.
 
 - The drawing on the page of the Phalanx PLX-45M among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/phalanx1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1392,8 +1455,9 @@ complete.
 
 - The drawing on the page of the Philistine among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Philistine1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1409,8 +1473,9 @@ complete.
 
 - The drawing on the page of the Preta PRA-1SW among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/preta1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1424,9 +1489,10 @@ complete.
 
 - The drawing on the page of the Tracked Prime Mover PM-T1 (Ambulance) among the fan units. Idea and original
   design: Akula, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/TrackedPrimeMover1.html).
-  New drawing: Salvage Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model
-  in a new pose, and an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. A cross on its
-  side was erased by hand. The prompt is complete.
+  New drawing: Salvage Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide,
+  the team first built its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2
+  klein 4B, Apache-2.0) then turned a view of that model into ink. A cross on its side was erased by hand. The
+  prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1442,9 +1508,9 @@ complete.
 
 - The drawing on the page of the Tracked Prime Mover PM-T1 (Armored Carrier) among the fan units. Idea and original
   design: Akula, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/TrackedPrimeMover1.html).
-  New drawing: Salvage Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model
-  in a new pose, and an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is
-  complete.
+  New drawing: Salvage Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide,
+  the team first built its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2
+  klein 4B, Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1459,8 +1525,9 @@ complete.
 
 - The drawing on the page of the Rapier RPR-2B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/rapier1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1475,8 +1542,9 @@ complete.
 
 - The drawing on the page of the RoadRunner Prototype among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Roadrunner1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1491,8 +1559,9 @@ complete.
 
 - The drawing on the page of the RoadRunner Star League among the fan units. Idea and original design: BeerRunner,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Roadrunner1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1507,8 +1576,9 @@ complete.
 
 - The drawing on the page of the Sabre M3A70 B among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_b1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1523,8 +1593,9 @@ complete.
 
 - The drawing on the page of the Sabre M3A70 C among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_c1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1540,8 +1611,9 @@ complete.
 
 - The drawing on the page of the Sabre M3A70 D among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_d1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1556,8 +1628,9 @@ complete.
 
 - The drawing on the page of the Sabre T2-A1 among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sabre1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1572,8 +1645,9 @@ complete.
 
 - The drawing on the page of the Sabre T2-A1 (Fire Support) among the fan units. Idea and original design: Akula, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sabre1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1589,8 +1663,9 @@ complete.
 
 - The drawing on the page of the Short Bow among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Shortbow1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1606,8 +1681,9 @@ complete.
 
 - The drawing on the page of the Sturmklinge among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sturmklinge1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1623,8 +1699,9 @@ complete.
 
 - The drawing on the page of the Sturmritter (Storm Knight) among the fan units. Idea and original design: Shrike,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sturmritter1.html). New drawing: Salvage
-  Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and
-  an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built
+  its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1639,8 +1716,9 @@ complete.
 
 - The drawing on the page of the Switch Blade ARMW_SW2 among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Switch_Blade1.html). New drawing: Salvage
-  Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and
-  an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built
+  its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1654,8 +1732,9 @@ complete.
 
 - The drawing on the page of the Templar TPR B-6 among the fan units. Idea and original design: David Kennerly, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/templar1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1670,8 +1749,9 @@ complete.
 
 - The drawing on the page of the Tennyson TNS-1B among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Tennyson1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1687,8 +1767,9 @@ complete.
 
 - The drawing on the page of the Termite Civil Defence Tank among the fan units. Idea and original design: Snow
   Cheetah, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/termite1.html). New drawing:
-  Salvage Rights Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new
-  pose, and an AI image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Salvage Rights Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first
+  built its own 3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B,
+  Apache-2.0) then turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1703,8 +1784,9 @@ complete.
 
 - The drawing on the page of the Thunder Chief TC1-a among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Thunder_Chief1.html). New drawing: Salvage Rights
-  Archive Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI
-  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1721,9 +1803,10 @@ complete.
 
 - The drawing on the page of the Tiger Mk. I TGR-8S among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/tiger1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. A few stray marks that looked like lettering were
-  erased by hand. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. A few stray marks that looked like lettering were erased by hand. The prompt is
+  complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1738,9 +1821,10 @@ complete.
 
 - The drawing on the page of the Tiger Mk. II TGR-9S among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/tiger2.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. A few stray marks that looked like lettering were
-  erased by hand. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. A few stray marks that looked like lettering were erased by hand. The prompt is
+  complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
@@ -1755,8 +1839,9 @@ complete.
 
 - The drawing on the page of the Wolfling among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/wolfling1.html). New drawing: Salvage Rights Archive
-  Team, 2026-12-27, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
-  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+  Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own 3D model
+  in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then turned a
+  view of that model into ink. The prompt is complete.
 - Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
   technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
   feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
