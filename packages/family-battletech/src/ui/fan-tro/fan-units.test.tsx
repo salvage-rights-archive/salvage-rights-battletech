@@ -87,10 +87,14 @@ describe("the chassis rule", () => {
     expect(own?.models.map((one) => optionLabel(one, own))).toEqual(["A", "B"]);
   });
 
-  it("keeps the two 30-ton Crickets apart: Snow Cheetah's and Ice Hellion's are different chassis", () => {
-    const crickets = GROUPS.filter((group) => group.chassis === "Cricket" && group.mass === "30 t");
-    expect(crickets.map((group) => group.models.map((one) => [one.id, one.by])).sort()).toEqual([[["solaris7-6686", "Ice Hellion"]], [["tro42-l2is-cricket1", "Snow Cheetah"]]]);
-    expect(new Set(crickets.map((group) => group.key)).size).toBe(2);
+  it.each([
+    ["Cricket", "30 t", "solaris7-6686", "tro42-l2is-cricket1"],
+    ["Aurora", "45 t", "solaris7-bay-nb-aurora-arr-83", "tro42-l2c-aurora1"],
+    ["Mosquito", "20 t", "bcg3025-mosquito-msq-1s", "tro42-l2is-mosquito1"],
+  ])("keeps the two creators' %s of %s apart", (chassis, mass, one, other) => {
+    const groups = GROUPS.filter((group) => group.chassis === chassis && group.mass === mass);
+    expect(groups.map((group) => group.models.map((unit) => unit.id)).sort()).toEqual([[one], [other]].sort());
+    expect(new Set(groups.map((group) => group.key)).size).toBe(2);
   });
 
   it("groups the app's fan units, and keeps chassis of another name or tonnage apart", () => {
@@ -176,7 +180,6 @@ describe("the chassis rule", () => {
       ["Garnet", "'Mech", 5],
       ["Intruder", "'Mech", 3],
       ["Flanker", "'Mech", 8],
-      ["Mosquito", "'Mech", 2],
       ["Pagan", "'Mech", 3],
       ["Wolverine", "'Mech", 5],
       ["Mangonel", "'Mech", 2],

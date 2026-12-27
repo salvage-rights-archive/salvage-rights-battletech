@@ -620,6 +620,8 @@ export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) =>
 /** Units whose chassis only shares its name, type and tonnage with another creator's, each with the creator it goes under. */
 const OWN_CHASSIS: Readonly<Record<string, string>> = {
   "solaris7-6686": "Ice Hellion", // The Cricket KA-1. Snow Cheetah's Cricket CRT-C4 is another 'Mech.
+  "solaris7-bay-nb-aurora-arr-83": "Fabrizo", // The Aurora ARR-83, a Star League 'Mech. Timberwolf's Aurora is a Clan one.
+  "bcg3025-mosquito-msq-1s": "Hajime", // The Mosquito MSQ-1S, an unarmored jumper. Akula's Mosquito MQT-9A has armor, heavier lasers and no jump jets.
 };
 export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[] =>
   groupByChassis(units, (unit) => {
