@@ -97,6 +97,12 @@ describe("the chassis rule", () => {
     expect(new Set(groups.map((group) => group.key)).size).toBe(2);
   });
 
+  it("gives the 50-ton Taskmasters an entry for each designer, the TSK models in one", () => {
+    const groups = GROUPS.filter((group) => group.chassis === "Taskmaster" && group.mass === "50 t");
+    expect(groups.map((group) => group.models.map((unit) => unit.model).sort()).sort()).toEqual([["TSEMP"], ["TSK-A1", "TSK-A1s", "TSK-A2"], ["TSM-5X"]]);
+    expect(new Set(groups.map((group) => group.key)).size).toBe(3);
+  });
+
   it("groups the app's fan units, and keeps chassis of another name or tonnage apart", () => {
     const several = MAKERS.filter((group) => group.models.length > 1);
     expect(several.map((group) => [group.chassis, group.type, group.models.length])).toEqual([
@@ -140,7 +146,7 @@ describe("the chassis rule", () => {
       ["Timber Wolf", "'Mech", 7],
       ["Steam Hammer", "'Mech", 6],
       ["Zeus", "'Mech", 5],
-      ["Taskmaster", "'Mech", 5],
+      ["Taskmaster", "'Mech", 3],
       ["Leshy", "'Mech", 2],
       ["Hailstorm II", "'Mech", 2],
       ["Hailstorm", "'Mech", 2],

@@ -622,6 +622,9 @@ const OWN_CHASSIS: Readonly<Record<string, string>> = {
   "solaris7-6686": "Ice Hellion", // The Cricket KA-1. Snow Cheetah's Cricket CRT-C4 is another 'Mech.
   "solaris7-bay-nb-aurora-arr-83": "Fabrizo", // The Aurora ARR-83, a Star League 'Mech. Timberwolf's Aurora is a Clan one.
   "bcg3025-mosquito-msq-1s": "Hajime", // The Mosquito MSQ-1S, an unarmored jumper. Akula's Mosquito MQT-9A has armor, heavier lasers and no jump jets.
+  // The Taskmaster TSK-A1, TSK-A1s and TSK-A2 by Strange_novice stay together; these two are other 'Mechs.
+  "btbooks-tsm-5x": "DoubleGreen",
+  "btbooks-taskmaster-tsemp": "Fulcrum",
 };
 export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[] =>
   groupByChassis(units, (unit) => {
