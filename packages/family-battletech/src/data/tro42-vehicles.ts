@@ -46,6 +46,7 @@ export const TRO42_VEHICLES: readonly LiveVehicleRow[] = [
   row("vehicles-sturmklinge1", "Sturmklinge", "", 40, "TRO/vehicles/Sturmklinge1.html", "Shrike", { guess: true }),
   row("vehicles-sturmritter1", "Sturmritter (Storm Knight)", "", 40, "TRO/vehicles/Sturmritter1.html", "Shrike", { guess: true }),
   row("vehicles-switch-blade1", "Switch Blade", "ARMW_SW1a", 15, "TRO/vehicles/Switch_Blade1.html", "BeerRunner"),
+  row("vehicles-switch-blade1-sw2", "Switch Blade", "ARMW_SW2", 15, "TRO/vehicles/Switch_Blade1.html", "BeerRunner", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It has two standard medium lasers and standard armor. How the 88 points are spread is our choice." }),
   row("vehicles-tennyson1", "Tennyson", "TNS-1B", 50, "TRO/vehicles/Tennyson1.html", "Billybones", { note: "Its page has one point of armor more than its weight allows; it is off the rear. That is why its Battle Value is 469 here and 470 there." }),
   row("vehicles-trackedprimemover1", "Tracked Prime Mover", "PM-T1", 45, "TRO/vehicles/TrackedPrimeMover1.html", "Akula", { guess: true, unused: 0.5 }),
   row("vehicles-vgl-1swvigil1", "Vigil", "VGL-1SW", 45, "TRO/vehicles/VGL-1SWVigil1.html", "Brian/Perrin42", { guess: true, unused: 1 }),

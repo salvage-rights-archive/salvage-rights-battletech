@@ -25,6 +25,7 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
   ["tro42-l2is-35sidekick", "sidekick"],
   ["tro42-l2is-25scythe", "scythe"],
   ["tro42-vehicles-stn-1swsustinere1", "sustinere"],
+  ["tro42-l2is-outlander1-a", "outlander"], // new software and mounts only: it looks the same
 ]);
 
 /** The drawing of a fan unit, from the image list; undefined when we have drawn none. */
@@ -33,7 +34,7 @@ export function unitDrawing(id: string): ReturnType<typeof battletechImage> | un
   return image === undefined ? undefined : battletechImage(image);
 }
 
-/** One printable model: the file's name, how tall the two sizes stand in millimetres, base included, and what it is when it is a variant that only the write-up describes. */
+/** One printable model: the file's name, how tall the two sizes stand in millimetres, base included, and what it is when it is a version that is no unit of its own. */
 interface PrintModel {
   file: string;
   mini: number;
@@ -50,46 +51,55 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-l2is-cricket1", [{ file: "cricket", mini: 34, display: 126 }]],
   ["tro42-l2is-65duster", [{ file: "duster", mini: 36, display: 132 }]],
   ["tro42-l2is-50slingshot", [{ file: "slingshot", mini: 40, display: 145 }]],
-  ["tro42-l2is-basilisk1", [
-    { file: "basilisk", mini: 36, display: 131 },
-    { file: "basilisk2", mini: 36, display: 131, variant: "Basilisk II: a medium laser under each arm" },
-  ]],
+  ["tro42-l2is-basilisk1", [{ file: "basilisk", mini: 36, display: 131 }]],
   ["tro42-l2is-chiron1", [{ file: "chiron", mini: 37, display: 134 }]],
-  ["tro42-l2is-outlander1", [
-    { file: "outlander", mini: 42, display: 154 },
-    { file: "outlanderb", mini: 42, display: 154, variant: "OL-3067b: four extended-range medium lasers" },
-  ]],
-  ["tro42-l1-half-cat1", [
-    { file: "halfcat", mini: 33, display: 119 },
-    { file: "croatan", mini: 33, display: 119, variant: "40-ton Croatan: two medium pulse lasers" },
-  ]],
-  ["tro42-l2c-roadrunner1", [
-    { file: "roadrunner", mini: 30, display: 109 },
-    { file: "roadrunnerp", mini: 30, display: 109, variant: "Prototype: four small lasers" },
-    { file: "roadrunnersl", mini: 30, display: 109, variant: "Star League model: two medium lasers" },
-  ]],
-  ["tro42-l3-cockroach1", [
-    { file: "cockroach", mini: 17, display: 63 },
-    { file: "cockroachr", mini: 17, display: 63, variant: "Field refit: a second heavy medium laser, no grenade launchers" },
-  ]],
-  ["tro42-vehicles-switch-blade1", [
-    { file: "switchblade", mini: 21, display: 77 },
-    { file: "switchblade2", mini: 21, display: 77, variant: "ARMW_SW2: two standard medium lasers" },
-  ]],
+  ["tro42-l2is-outlander1", [{ file: "outlander", mini: 42, display: 154 }]],
+  ["tro42-l1-half-cat1", [{ file: "halfcat", mini: 33, display: 119 }]],
+  ["tro42-l2c-roadrunner1", [{ file: "roadrunner", mini: 30, display: 109 }]],
+  ["tro42-l3-cockroach1", [{ file: "cockroach", mini: 17, display: 63 }]],
+  ["tro42-vehicles-switch-blade1", [{ file: "switchblade", mini: 21, display: 77 }]],
   ["tro42-vehicles-lns-1swlunis1", [{ file: "lunis", mini: 21, display: 74 }]],
-  ["tro42-l3-omen1", [
-    { file: "omen", mini: 46, display: 166 },
-    { file: "omenb", mini: 46, display: 166, variant: "O1b: a Bloodhound active probe" },
-  ]],
-  ["tro42-l2is-cetan1", [
-    { file: "cetan", mini: 37, display: 134 },
-    { file: "cetan2", mini: 37, display: 134, variant: "Pilots' refit: a second large pulse laser in place of the particle cannon" },
-  ]],
+  ["tro42-l3-omen1", [{ file: "omen", mini: 46, display: 166 }]],
+  ["tro42-l2is-cetan1", [{ file: "cetan", mini: 37, display: 134 }]],
   ["tro42-l1-hotei1", [{ file: "hotei", mini: 29, display: 106 }]],
   ["tro42-l1-vanth1", [{ file: "vanth", mini: 41, display: 148 }]],
   ["tro42-l2is-35sidekick", [{ file: "sidekick", mini: 39, display: 142 }]],
   ["tro42-l2is-25scythe", [{ file: "scythe", mini: 38, display: 137 }]],
   ["tro42-vehicles-stn-1swsustinere1", [{ file: "sustinere", mini: 19, display: 67 }]],
+  ["tro42-l2is-basilisk1-ii", [{ file: "basilisk2", mini: 36, display: 131 }]],
+  ["tro42-l2is-outlander1-a", [{ file: "outlander", mini: 42, display: 154 }]],
+  ["tro42-l2is-outlander1-b", [{ file: "outlanderb", mini: 42, display: 154 }]],
+  ["tro42-l2is-outlander1-b2", [{ file: "outlanderc", mini: 42, display: 154 }]],
+  ["tro42-l1-half-cat1-croatan", [{ file: "croatan", mini: 33, display: 119 }]],
+  ["tro42-l2c-roadrunner1-prototype", [{ file: "roadrunnerp", mini: 30, display: 109 }]],
+  ["tro42-l2c-roadrunner1-star-league", [{ file: "roadrunnersl", mini: 30, display: 109 }]],
+  ["tro42-l3-cockroach1-heavy-laser", [{ file: "cockroachr", mini: 17, display: 63 }]],
+  ["tro42-l3-cockroach1-er-laser", [{ file: "cockroache", mini: 17, display: 63 }]],
+  ["tro42-vehicles-switch-blade1-sw2", [{ file: "switchblade2", mini: 21, display: 77 }]],
+  ["tro42-l3-omen1-b", [{ file: "omenb", mini: 46, display: 166 }]],
+  ["tro42-l2is-cetan1-pulse", [{ file: "cetan2", mini: 37, display: 134 }]],
+  ["tro42-l1-40jonkers", [{ file: "jonkers", mini: 38, display: 136 }]],
+  ["tro42-l2c-keres1", [{ file: "keres", mini: 38, display: 138 }]],
+  ["tro42-l2c-45stenner", [{ file: "stenner", mini: 37, display: 135 }]],
+  ["tro42-l2c-lineman1", [{ file: "lineman", mini: 45, display: 164 }]],
+  ["tro42-l2is-pagan1", [{ file: "pagan", mini: 36, display: 132 }]],
+  ["tro42-l2is-pagan1-laser", [{ file: "paganb", mini: 36, display: 132 }]],
+  ["tro42-l2is-pagan1-ammo", [{ file: "pagana", mini: 36, display: 132 }]],
+  ["tro42-vehicles-grainger1", [{ file: "grainger", mini: 17, display: 63 }]],
+  ["tro42-l3-fly-swatter1", [
+    { file: "flyswatter", mini: 19, display: 70 },
+    { file: "flyswatterc", mini: 19, display: 70, variant: "With the fuel cans its crews tie on" },
+  ]],
+  ["tro42-l3-fly-swatter1-fs2", [{ file: "flyswatter2", mini: 19, display: 70 }]],
+  ["tro42-l2is-serpent1-prime", [
+    { file: "serpent", mini: 40, display: 144 },
+    { file: "serpent0", mini: 40, display: 146, variant: "The bare chassis, without pods" },
+  ]],
+  ["tro42-l2is-serpent1-a", [{ file: "serpenta", mini: 40, display: 144 }]],
+  ["tro42-l2is-serpent1-b", [{ file: "serpentb", mini: 40, display: 144 }]],
+  ["tro42-l2is-serpent1-c", [{ file: "serpentc", mini: 40, display: 143 }]],
+  ["tro42-l2is-serpent1-d", [{ file: "serpentd", mini: 40, display: 145 }]],
+  ["tro42-l2is-serpent1-e", [{ file: "serpente", mini: 39, display: 143 }]],
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */
