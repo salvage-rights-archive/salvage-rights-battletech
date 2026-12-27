@@ -147,6 +147,17 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-vehicles-nimrod1", [{ file: "nimrod", mini: 23, display: 82 }]],
   ["tro42-vehicles-nimrod1-bushmaster", [{ file: "bushmaster", mini: 23, display: 82 }]],
   ["tro42-vehicles-templar1", [{ file: "templar", mini: 27, display: 99 }]],
+  ["tro42-vehicles-sabre-a1", [{ file: "sabre41a", mini: 16, display: 59 }]],
+  ["tro42-vehicles-sabre-b1", [{ file: "sabre41b", mini: 16, display: 58 }]],
+  ["tro42-vehicles-sabre-c1", [{ file: "sabre41c", mini: 19, display: 69 }]],
+  ["tro42-vehicles-sabre-d1", [{ file: "sabre41d", mini: 18, display: 64 }]],
+  ["tro42-vehicles-sabre-r1", [{ file: "sabre41r", mini: 21, display: 75 }]],
+  ["tro42-vehicles-kumo1", [{ file: "kumo", mini: 16, display: 58 }]],
+  ["tro42-vehicles-kumo1-type-ii", [{ file: "kumo2", mini: 16, display: 58 }]],
+  ["tro42-vehicles-kumo1-type-i-x", [{ file: "kumox", mini: 16, display: 58 }]],
+  ["tro42-vehicles-flail1", [{ file: "flail", mini: 23, display: 85 }]],
+  ["tro42-vehicles-blackmamba1", [{ file: "blackmamba", mini: 23, display: 84 }]],
+  ["tro42-vehicles-tennyson1", [{ file: "tennyson", mini: 17, display: 61 }]],
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */

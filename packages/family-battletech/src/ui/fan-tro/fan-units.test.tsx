@@ -193,6 +193,7 @@ describe("the chassis rule", () => {
       ["Lionheart", "Vehicle", 8],
       ["Armadillo Siege Tank", "Vehicle", 3],
       ["Hades", "Vehicle", 2],
+      ["Kumo", "Vehicle", 3],
       ["Outback", "Vehicle", 2],
       ["Onager", "Vehicle", 2],
       ["Sabre", "Vehicle", 2],

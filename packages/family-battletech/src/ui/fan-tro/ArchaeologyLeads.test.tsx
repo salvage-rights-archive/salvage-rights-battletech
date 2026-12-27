@@ -123,7 +123,7 @@ describe("The sites found but not built yet", () => {
     expect(hrefOf("4 of its aerospace fighters")).toBe(`${units}?${maker}&type=Aerospace%20fighter`);
     expect(hrefOf("2 of its DropShips")).toBe(`${units}?${maker}&type=DropShip`);
     expect(hrefOf("4 of its WarShips")).toBe(`${units}?${maker}&type=WarShip`);
-    expect(hrefOf("53 of its vehicles")).toBe(`${units}?${maker}&type=Vehicle`);
+    expect(hrefOf("55 of its vehicles")).toBe(`${units}?${maker}&type=Vehicle`);
     expect(hrefOf("Whiplash, from Solaris7 armories")).toBe(`${units}/unit?id=solaris7-file-whiplash3317-omni`);
     cleanup();
     show(ArchaeologySitePage, "/?id=btbooks_ru");

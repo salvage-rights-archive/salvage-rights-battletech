@@ -37,6 +37,8 @@ export const TRO42_VEHICLES: readonly LiveVehicleRow[] = [
   row("vehicles-hbr-1swhubris1", "Hubris", "HBR-1SW", 100, "TRO/vehicles/HBR-1SWHubris1.html", "Brian/Perrin42", { guess: true, unused: 0.5 }),
   row("vehicles-hrc-1swherculescargohauler1", "Hercules Cargo Hauler", "HRC-1SW", 100, "TRO/vehicles/HRC-1SWHerculesCargoHauler1.html", "Brian/Perrin42", { guess: true }),
   row("vehicles-kumo1", "Kumo", "KUM-1", 25, "TRO/vehicles/Kumo1.html", "WildWeasel"),
+  row("vehicles-kumo1-type-ii", "Kumo", "Type II", 25, "TRO/vehicles/Kumo1.html", "WildWeasel", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It has a large and a medium laser, one more heat sink, no CASE and 2.5 tons more armor. How the 88 points are spread is our choice." }),
+  row("vehicles-kumo1-type-i-x", "Kumo", "Type I-X", 25, "TRO/vehicles/Kumo1.html", "WildWeasel", { note: "Reconstructed: its page describes this variant and prints no sheet for it. It is one of the five early copies, with a class 5 autocannon and a ton of ammunition." }),
   row("vehicles-lns-1swlunis1", "Lunis", "LNS-1SW", 70, "TRO/vehicles/LNS-1SWLunis1.html", "Brian/Perrin42", { guess: true, unused: 0.5 }),
   row("vehicles-otb-1swoutback", "Outback", "OTB-1SW", 30, "TRO/vehicles/OTB-1SWOutback.html", "Brian/Perrin42", { guess: true }),
   row("vehicles-otb-2swoutback", "Outback", "OTB-2SW", 30, "TRO/vehicles/OTB-1SWOutback.html", "Brian/Perrin42", { guess: true, note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the police model, with half a ton more armor in place of the cargo space. Where the 8 points more go is our choice." }),
