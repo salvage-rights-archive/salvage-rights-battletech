@@ -193,7 +193,7 @@ export default function PrintPage() {
             Each unit is the idea and original design of the person named with it. The 3D models are new work of the Salvage Rights Archive Team, as STL files. A mini
             stands on a 32 mm hex base for the map, a display model on one of 116 mm. The heights include the base.
           </p>
-          <p>On the &apos;Mechs, the front edge of the base has the make and model, and the underside names the team and the unit&apos;s designer.</p>
+          <p>The front edge of the base has the make and model, and the underside names the team and the unit&apos;s designer.</p>
           <p>Nobody has test-printed them yet. Print the minis in resin, and add supports under the arms, the guns and other parts that hang free.</p>
         </div>
       </details>
