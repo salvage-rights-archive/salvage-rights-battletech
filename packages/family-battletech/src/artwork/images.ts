@@ -67,6 +67,14 @@ import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
+import basiliskDrawing from "./basilisk.png";
+import chironDrawing from "./chiron.png";
+import outlanderDrawing from "./outlander.png";
+import lunisDrawing from "./lunis.png";
+import halfCatDrawing from "./half-cat.png";
+import roadrunnerDrawing from "./roadrunner.png";
+import cockroachDrawing from "./cockroach.png";
+import switchBladeDrawing from "./switch-blade.png";
 import hopperDrawing from "./hopper.png";
 import cricketDrawing from "./cricket.png";
 import dusterDrawing from "./duster.png";
@@ -804,6 +812,86 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The page of the Slingshot among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A tall walking war machine. The head is a small box with one square window and no face. Exactly one large square launch tube with a dark eight-sided mouth sits on the shoulder at the right of the picture; the other shoulder has none. Two short dark barrels in the chest. At the left of the picture is the block of four stacked bars with one round gun tube on top, seen from the front; directly under this block there is only empty white paper, all the way down to the feet. Heavy blocks at the knees and shins. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Brian/Perrin42, on the Slingshot's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray shapes beside the machine were erased afterwards.",
+  }),
+  flux2Klein({
+    id: "basilisk",
+    title: "Basilisk drawing",
+    file: "basilisk.png",
+    src: basiliskDrawing,
+    alt: "An ink drawing of the Basilisk striding with one hand out: a hunched walking machine with a beak-like nose and two square boxes of six launch tubes on each side of it.",
+    appears: "The page of the Basilisk among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A hunched walking war machine with a broad rounded hull and a long flat beak-like nose under a sloping glass canopy. On each side of the nose stand two square launcher boxes, one above the other, each with exactly six round tubes in two columns of three. A curved armor plate over the shoulder at the left of the picture. A crossed brace on the front of each shin, wide flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Basilisk's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "chiron",
+    title: "Chiron drawing",
+    file: "chiron.png",
+    src: chironDrawing,
+    alt: "An ink drawing of the Chiron crouching on clawed bird legs: a walking machine with a sloping glass cab, a large eight-sided gun mouth on one side of it and a round lens on the other.",
+    appears: "The page of the Chiron among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A crouching walking war machine on two bird legs with three-clawed feet. A cab with sloping glass and a long blunt chin forms the head. Exactly one large eight-sided gun mouth at the left of the cab, and one round lens on the box at the right of the cab. One small flat dish and two short rods on top. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Chiron's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
+  }),
+  flux2Klein({
+    id: "outlander",
+    title: "Outlander drawing",
+    file: "outlander.png",
+    src: outlanderDrawing,
+    alt: "An ink drawing of the Outlander walking, seen from its side: a lean machine with a tall back pack, one fist closed round the shaft of a raised hatchet with its blade forward.",
+    appears: "The page of the Outlander among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. The hatchet stands upright, high above the machine; its short shaft runs down through the one closed block fist in front of the hood, and its wide flat blade at the top points to the right. The low arm at the right of the picture is empty and touches nothing. All parts are hard angular metal blocks. The head is a plain closed angular block, half hidden behind the fist. Two short thin rods on the back pack, a cross on the round shoulder disc, two-toed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the Outlander's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "lunis",
+    title: "Lunis drawing",
+    file: "lunis.png",
+    src: lunisDrawing,
+    alt: "An ink drawing of the Lunis: a low tracked tank with long sloping fenders, one very thick short cannon in the turret and two boxes of six launch tubes on the front deck.",
+    appears: "The page of the Lunis among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low heavy tracked tank with long sloping front fenders. The turret has exactly one very thick short cannon with a round mouth, and on top of the turret one small gun, one flat plate and one thin rod aerial. Two boxes with six round tubes each on the front deck, two short barrels in the front plate below them, and two long tanks lying on the rear deck. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Brian/Perrin42, on the Lunis's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "half-cat",
+    title: "Half-Cat drawing",
+    file: "half-cat.png",
+    src: halfCatDrawing,
+    alt: "An ink drawing of the Half-Cat: an armless walking machine on clawed bird legs, with a glass bubble nose and a big square missile box with open hatches on each shoulder.",
+    appears: "The page of the Half-Cat among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A walking war machine on two bird legs with three-clawed feet. The body is a flat wedge with one smooth glass bubble for a nose. On each shoulder sits one big square box; its two hatches are open, and behind each hatch are exactly five round tubes. Exactly one thin gun barrel beside the glass nose. No arms and no hands. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Perrin42, on the Half-Cat's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "roadrunner",
+    title: "RoadRunner drawing",
+    file: "roadrunner.png",
+    src: roadrunnerDrawing,
+    alt: "An ink drawing of the RoadRunner running: an armless machine built like a jet fighter, with a long needle nose, two long bird legs and a fat round gun pod on its shoulder.",
+    appears: "The page of the RoadRunner among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A running war machine built like a jet fighter on two long bird legs. A long smooth needle nose, a low glass canopy with a hoop frame, a slatted intake on the side, and a big round hub at the hip. Exactly one fat round gun pod on the near shoulder and two thin tubes, one above the other, on the far shoulder. Broad flat feet with two blunt toes. No arms, no hands and no wings. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the RoadRunner's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
+  }),
+  flux2Klein({
+    id: "cockroach",
+    title: "Cockroach drawing",
+    file: "cockroach.png",
+    src: cockroachDrawing,
+    alt: "An ink drawing of the Cockroach: a low machine on four long insect legs, with a square window under a lamp bar and a barred grille between two curved shields.",
+    appears: "The page of the Cockroach among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A low walking war machine with exactly four long legs like an insect; each leg rises to a high knee and comes down to a pointed foot. The body has a sloped hood, one square window under a long lamp bar, two small gun barrels on the hood, a barred grille on the snout and one curved shield on each side of the snout. Two short round tubes, one above the other, beside the window. No arms and no hands. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the Cockroach's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  flux2Klein({
+    id: "switch-blade",
+    title: "Switch Blade drawing",
+    file: "switch-blade.png",
+    src: switchBladeDrawing,
+    alt: "An ink drawing of the Switch Blade: a six-wheeled armored truck with a sloping hood, a winch at the front and two gun barrels side by side in a small turret on the cab.",
+    appears: "The page of the Switch Blade among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. A six-wheeled armored truck with big lugged tires: exactly three wheels on the near side. A long sloping hood, a winch drum between the front fenders, a small cab with two narrow windows, and a small turret on the roof with exactly two gun barrels side by side and two thin rod aerials. No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the Switch Blade's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Stray marks were erased afterwards.",
   }),
 ];
 

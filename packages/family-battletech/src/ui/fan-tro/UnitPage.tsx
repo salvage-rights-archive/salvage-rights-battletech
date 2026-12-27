@@ -186,45 +186,47 @@ export default function UnitPage() {
       source={source}
     >
       <p className="ft-entry__meta">{wiringWords(unit.wiring)}</p>
-      {drawing !== undefined && (
-        <figure className="ft-drawing">
-          <img src={drawing.src} alt={imageAlt(drawing)} width={1024} height={1024} />
-          <figcaption>
-            <p>
-              {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
-              {`New drawing: ${drawing.madeBy}, based on the original picture. Made with ${drawing.tool ?? "no AI tool"}.`}
-            </p>
-            {drawing.prompt !== undefined && (
-              <details>
-                <summary>Prompt used</summary>
-                <p>{drawing.prompt}</p>
-              </details>
-            )}
-          </figcaption>
-        </figure>
-      )}
-      {models.length > 0 && (
-        <section aria-label="Print it in 3D">
-          <h2>Print it in 3D</h2>
-          {models.map(({ variant, files }) => (
-            <Fragment key={files[0]?.url}>
-              {variant !== undefined && <h3>{variant}</h3>}
-              <p className="ft-links">
-                {files.map(({ size, url }) => (
-                  <a key={url} className="bt-button bt-button--secondary" href={url} download>
-                    {`${size} (STL)`}
-                  </a>
-                ))}
+      <div className={drawing === undefined ? undefined : "ft-media"}>
+        {drawing !== undefined && (
+          <figure className="ft-drawing">
+            <img src={drawing.src} alt={imageAlt(drawing)} width={1024} height={1024} />
+            <figcaption>
+              <p>
+                {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
+                {`New drawing: ${drawing.madeBy}, based on the original picture. Made with ${drawing.tool ?? "no AI tool"}.`}
               </p>
-            </Fragment>
-          ))}
-          {models.length > 1 && <p className="ft-entry__meta">The other versions come from the write-up. Only the first has its own numbers here.</p>}
-          <p className="ft-entry__meta">
-            {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
-            New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free.
-          </p>
-        </section>
-      )}
+              {drawing.prompt !== undefined && (
+                <details>
+                  <summary>Prompt used</summary>
+                  <p>{drawing.prompt}</p>
+                </details>
+              )}
+            </figcaption>
+          </figure>
+        )}
+        {models.length > 0 && (
+          <section aria-label="Print it in 3D">
+            <h2>Print it in 3D</h2>
+            {models.map(({ variant, files }) => (
+              <Fragment key={files[0]?.url}>
+                {variant !== undefined && <h3>{variant}</h3>}
+                <p className="ft-links">
+                  {files.map(({ size, url }) => (
+                    <a key={url} className="bt-button bt-button--secondary" href={url} download>
+                      {`${size} (STL)`}
+                    </a>
+                  ))}
+                </p>
+              </Fragment>
+            ))}
+            {models.length > 1 && <p className="ft-entry__meta">The other versions come from the write-up. Only the first has its own numbers here.</p>}
+            <p className="ft-entry__meta">
+              {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
+              New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free.
+            </p>
+          </section>
+        )}
+      </div>
       {content}
       <RulesUsed rules={rulesOfUnit(unit)} />
     </EntryPage>

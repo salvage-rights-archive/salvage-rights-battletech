@@ -1308,3 +1308,13 @@
     }
   }
 }
+
+// A unit's drawing with its print files beside it where there is room, so the page stays short.
+@media (min-width: 45rem) {
+  .ft-media {
+    display: grid;
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 0 var(--sr-space-6, 2rem);
+    align-items: start;
+  }
+}

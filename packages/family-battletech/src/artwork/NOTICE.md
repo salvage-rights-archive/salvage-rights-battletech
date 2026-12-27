@@ -296,6 +296,135 @@ complete, where they were kept.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
+## basilisk.png
+
+- The drawing on the page of the Basilisk among the fan units. Idea and original design: Perrin42, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Basilisk1.html). New drawing: Salvage Rights Archive
+  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
+  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. A hunched walking war machine with a broad rounded hull and a
+  long flat beak-like nose under a sloping glass canopy. On each side of the nose stand two square launcher boxes,
+  one above the other, each with exactly six round tubes in two columns of three. A curved armor plate over the
+  shoulder at the left of the picture. A crossed brace on the front of each shin, wide flat feet. Around the machine
+  there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
+  no shadow on the ground."
+
+## chiron.png
+
+- The drawing on the page of the Chiron among the fan units. Idea and original design: Perrin42, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Chiron1.html). New drawing: Salvage Rights Archive
+  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
+  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray marks were erased afterwards. The prompt is
+  complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. A crouching walking war machine on two bird legs with
+  three-clawed feet. A cab with sloping glass and a long blunt chin forms the head. Exactly one large eight-sided
+  gun mouth at the left of the cab, and one round lens on the box at the right of the cab. One small flat dish and
+  two short rods on top. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
+  hatch that is in the picture. No ground, no shadow on the ground."
+
+## outlander.png
+
+- The drawing on the page of the Outlander among the fan units. Idea and original design: BeerRunner, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Outlander1.html). New drawing: Salvage Rights Archive
+  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
+  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same
+  size, same place on the page. The hatchet stands upright, high above the machine; its short shaft runs down
+  through the one closed block fist in front of the hood, and its wide flat blade at the top points to the right.
+  The low arm at the right of the picture is empty and touches nothing. All parts are hard angular metal blocks. The
+  head is a plain closed angular block, half hidden behind the fist. Two short thin rods on the back pack, a cross
+  on the round shoulder disc, two-toed feet. Around the machine there is only empty white paper. Keep every rivet,
+  vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
+
+## lunis.png
+
+- The drawing on the page of the Lunis among the fan units. Idea and original design: Brian/Perrin42, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/LNS-1SWLunis1.html). New drawing: Salvage Rights
+  Archive Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI
+  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. A low heavy tracked tank with long sloping front fenders. The
+  turret has exactly one very thick short cannon with a round mouth, and on top of the turret one small gun, one
+  flat plate and one thin rod aerial. Two boxes with six round tubes each on the front deck, two short barrels in
+  the front plate below them, and two long tanks lying on the rear deck. No crew. Around the machine there is only
+  empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on
+  the ground."
+
+## half-cat.png
+
+- The drawing on the page of the Half-Cat among the fan units. Idea and original design: Perrin42, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Half-Cat1.html). New drawing: Salvage Rights Archive
+  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
+  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. A walking war machine on two bird legs with three-clawed feet.
+  The body is a flat wedge with one smooth glass bubble for a nose. On each shoulder sits one big square box; its
+  two hatches are open, and behind each hatch are exactly five round tubes. Exactly one thin gun barrel beside the
+  glass nose. No arms and no hands. Around the machine there is only empty white paper. Keep every rivet, vent slat
+  and access hatch that is in the picture. No ground, no shadow on the ground."
+
+## roadrunner.png
+
+- The drawing on the page of the RoadRunner among the fan units. Idea and original design: BeerRunner, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Roadrunner1.html). New drawing: Salvage Rights Archive
+  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
+  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray marks were erased afterwards. The prompt is
+  complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. A running war machine built like a jet fighter on two long bird
+  legs. A long smooth needle nose, a low glass canopy with a hoop frame, a slatted intake on the side, and a big
+  round hub at the hip. Exactly one fat round gun pod on the near shoulder and two thin tubes, one above the other,
+  on the far shoulder. Broad flat feet with two blunt toes. No arms, no hands and no wings. Around the machine there
+  is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
+  shadow on the ground."
+
+## cockroach.png
+
+- The drawing on the page of the Cockroach among the fan units. Idea and original design: BeerRunner, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Cockroach1.html). New drawing: Salvage Rights Archive
+  Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI image tool
+  (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. The prompt is complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. A low walking war machine with exactly four long legs like an
+  insect; each leg rises to a high knee and comes down to a pointed foot. The body has a sloped hood, one square
+  window under a long lamp bar, two small gun barrels on the hood, a barred grille on the snout and one curved
+  shield on each side of the snout. Two short round tubes, one above the other, beside the window. No arms and no
+  hands. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
+  the picture. No ground, no shadow on the ground."
+
+## switch-blade.png
+
+- The drawing on the page of the Switch Blade among the fan units. Idea and original design: BeerRunner, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Switch_Blade1.html). New drawing: Salvage Rights
+  Archive Team, 2026-12-26, based on the pictures there. The team built its own 3D model in a new pose, and an AI
+  image tool (FLUX.2 klein 4B, Apache-2.0) turned a view of it into ink. Stray marks were erased afterwards. The
+  prompt is complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. A six-wheeled armored truck with big lugged tires: exactly
+  three wheels on the near side. A long sloping hood, a winch drum between the front fenders, a small cab with two
+  narrow windows, and a small turret on the roof with exactly two gun barrels side by side and two thin rod aerials.
+  No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is
+  in the picture. No ground, no shadow on the ground."
+
 ## Unit type pictures
 
 The small pictures in the Workshop, on the Fan units page (`type-*.jpg`) and beside the role-playing books
