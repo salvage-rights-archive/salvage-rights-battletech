@@ -68,6 +68,7 @@ import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
+import seekerDrawing from "./seeker.png";
 import flankerDrawing from "./flanker.png";
 import decoyDrawing from "./decoy.png";
 import thunderchiefDrawing from "./thunderchief.png";
@@ -3256,6 +3257,16 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The page of the Thunder Chief TC-1 among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a low riveted body and a round glass cab in the middle. On the shoulder at the left are exactly two round openings side by side in one frame, and a big smooth ball at the outside. The arm at the left carries exactly one big round barrel with one smaller barrel under it. On the shoulder at the right is one tall round-topped housing with exactly one wide round opening in its front. One small gun with a thin barrel sits at the waist. A square searchlight box stands on top. Big box legs with rivets and square feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: BeerRunner, on the Thunder Chief TC-1's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  inkedModel27({
+    id: "seeker",
+    title: "Seeker SKR-3D drawing",
+    file: "seeker.png",
+    src: seekerDrawing,
+    alt: "An ink drawing of the Seeker SKR-3D: a box-bodied machine with a bright wedge window, a lamp box on one shoulder, one short ringed barrel for one arm and two thin barrels for the other.",
+    appears: "The page of the Seeker SKR-3D among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a tall box body, slotted grilles on both sides of the chest and one bright wedge window in the middle with exactly one short barrel in it. One square lamp box on the shoulder at the left, one short round periscope with two thin rods on top. The arm at the left points left and ends in exactly one short thick ringed barrel. The arm at the right points right and ends in exactly two thin barrels side by side. Long legs, smooth round calves, feet with wide pointed toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Akula, on the Seeker SKR-3D's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
 ];
 

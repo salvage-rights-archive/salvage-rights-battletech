@@ -4236,6 +4236,25 @@ complete.
   square feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
+## seeker.png
+
+- The drawing on the page of the Seeker SKR-3D among the fan units. Idea and original design: Akula, in the
+  DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Seeker_SKR-3D.html). New drawing: Salvage Rights
+  Archive Team, 2026-12-27, not a copy of the pictures there. With those as its guide, the team first built its own
+  3D model in code (three.js) and set it in a pose of its own; an AI image tool (FLUX.2 klein 4B, Apache-2.0) then
+  turned a view of that model into ink. The prompt is complete.
+- Prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military
+  technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and
+  feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure
+  black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same
+  size, same place on the page. A walking war machine with a tall box body, slotted grilles on both sides of the
+  chest and one bright wedge window in the middle with exactly one short barrel in it. One square lamp box on the
+  shoulder at the left, one short round periscope with two thin rods on top. The arm at the left points left and
+  ends in exactly one short thick ringed barrel. The arm at the right points right and ends in exactly two thin
+  barrels side by side. Long legs, smooth round calves, feet with wide pointed toes. Around the machine there is
+  only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
+  on the ground."
+
 ## Unit type pictures
 
 The small pictures in the Workshop, on the Fan units page (`type-*.jpg`) and beside the role-playing books
