@@ -29,8 +29,8 @@ describe("the BattleTech image list", () => {
       if (image.prompt !== undefined) expect(image.prompt.trim(), image.id).not.toBe("");
       expect(image.prompt ?? "", image.id).not.toMatch(/not recorded/i);
     }
-    // The two pictures whose prompts were not kept.
-    expect(BATTLETECH_IMAGES.filter((image) => image.prompt === undefined).map((image) => image.id)).toEqual(["empty-bay", "battletech-workshop"]);
+    // The empty bay is the one picture whose prompt was never kept.
+    expect(BATTLETECH_IMAGES.filter((image) => image.prompt === undefined).map((image) => image.id)).toEqual(["empty-bay"]);
   });
 
   it("ends the alt text of every picture shown on a page with the plain note, and leaves an icon's empty", () => {

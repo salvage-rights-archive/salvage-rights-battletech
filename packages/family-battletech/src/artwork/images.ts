@@ -497,6 +497,8 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     src: workshop,
     alt: "A rust-coloured walking war machine with twin guns for arms in a large workshop, one arm hanging from a crane while welders work on the shoulder.",
     appears: "The Workshop panel on the front page.",
+    prompt: "4x3 ratio. Engineers lowering a massive arm onto an unfinished walking war machine with a gantry crane, welding sparks, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark / change the mech entirely... too close to others we have already used / make the mech look more like an old school Rifleman / drop the satelite dish... place a flat radar atop the cockpit section",
+    note: "Made in four steps: the first prompt, then three changes, set apart here by a slash.",
   }),
   nanoBanana3b({
     id: "do-aids",

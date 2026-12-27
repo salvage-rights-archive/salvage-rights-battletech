@@ -175,7 +175,7 @@ complete.
 ## Front page, Role-playing and Fanzines pictures
 
 Made by the Salvage Rights team with an AI image tool (Nano Banana 3) on 2026-12-26, and resized. The prompts are
-complete, where they were kept.
+complete.
 
 - `fan-fanzines.jpg`: "A stack of hand-stapled fan magazines with blank covers beside an old photocopier in a
   cluttered garage, a small metal robot miniature standing on top of the stack, cinematic retro sci-fi book
@@ -185,7 +185,12 @@ complete, where they were kept.
   sketching them in a logbook, cinematic retro sci-fi book cover art, oil painting texture, rust orange and
   verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no
   text, no logo, no watermark"
-- `battletech-workshop.jpg`: the prompt was not recorded.
+- `battletech-workshop.jpg`, made in four steps, set apart here by a slash: "4x3 ratio. Engineers lowering a
+  massive arm onto an unfinished walking war machine with a gantry crane, welding sparks, cinematic retro
+  sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light,
+  one clear subject in the centre, uncluttered background, no text, no logo, no watermark / change the mech
+  entirely... too close to others we have already used / make the mech look more like an old school Rifleman
+  / drop the satelite dish... place a flat radar atop the cockpit section"
 - `do-aids.jpg`: "A field technician's kit: clipboard with blank forms, gauges, dice and a folding ruler on a
   steel crate, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green
   palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no
