@@ -200,6 +200,12 @@ complete.
   verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no
   text, no logo, no watermark"
 
+## fan-print.jpg
+
+- The 3D print files tile on the Fan TROs page. A view of three of our own print files, drawn by code (three.js) by the
+  Salvage Rights Archive Team, 2026-12-27, with no AI image tool. Ideas and original designs: Snow Cheetah (Cricket),
+  BeerRunner (Outlander) and Perrin42 (Hopper).
+
 ## gremlin-gr1.png, gremlin-gr1a.png and gremlin-grb.png
 
 - The drawings on the pages of the Gremlin GR1-2, GR1a and GRb among the fan units. Idea and original design: BeerRunner, in

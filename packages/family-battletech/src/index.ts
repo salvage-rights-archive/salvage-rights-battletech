@@ -78,6 +78,7 @@ const fanTroRoutes: FamilyRoute[] = [
   { path: "units", label: "BattleTech: Fan units", section: "archive", load: () => import("./ui/fan-tro/FanUnitsPage") },
   { path: "units/unit", label: "Fan TROs: one unit", section: "archive", load: () => import("./ui/fan-tro/UnitPage") },
   { path: "units/mordel", label: "Fan TROs: search mordel.net", section: "archive", load: () => import("./ui/fan-tro/MordelPage") },
+  { path: "print", label: "BattleTech: 3D print files", section: "archive", load: () => import("./ui/fan-tro/PrintPage") },
   { path: "gear", label: "BattleTech: Fan equipment", section: "archive", load: () => import("./ui/fan-tro/GearPage") },
   { path: "gear/item", label: "Fan TROs: one item", section: "archive", load: () => import("./ui/fan-tro/GearItemPage") },
   { path: "rules", label: "BattleTech: Fan rules", section: "archive", load: () => import("./ui/fan-tro/RulesPage") },

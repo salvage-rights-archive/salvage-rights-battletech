@@ -11,6 +11,9 @@ import { UNIT_PICTURES } from "./unit-pictures";
 // The tests run from the repository root.
 const folder = resolve(process.cwd(), "packages/family-battletech/src/artwork");
 
+/** Our own renders: no tool made them, so they name none and say so. */
+const DRAWN_BY_CODE = ["fan-print"];
+
 describe("the BattleTech image list", () => {
   it("has one entry for each picture file in the artwork folder, and none for a file that is not there", () => {
     const files = readdirSync(folder).filter((name) => /\.(jpe?g|png|webp)$/i.test(name));
@@ -24,13 +27,14 @@ describe("the BattleTech image list", () => {
 
   it("names the tool of every picture, and gives a prompt or leaves it out, never a stand-in", () => {
     for (const image of BATTLETECH_IMAGES) {
-      expect(image.tool, image.id).toBeTruthy();
+      if (DRAWN_BY_CODE.includes(image.id)) expect([image.tool, image.prompt, image.note], image.id).toEqual([undefined, undefined, expect.stringContaining("No AI image tool")]);
+      else expect(image.tool, image.id).toBeTruthy();
       expect(image.src, image.id).toBeTruthy();
       if (image.prompt !== undefined) expect(image.prompt.trim(), image.id).not.toBe("");
       expect(image.prompt ?? "", image.id).not.toMatch(/not recorded/i);
     }
-    // The empty bay is the one picture whose prompt was never kept.
-    expect(BATTLETECH_IMAGES.filter((image) => image.prompt === undefined).map((image) => image.id)).toEqual(["empty-bay"]);
+    // The empty bay is the one generated picture whose prompt was never kept.
+    expect(BATTLETECH_IMAGES.filter((image) => image.prompt === undefined).map((image) => image.id)).toEqual(["empty-bay", ...DRAWN_BY_CODE]);
   });
 
   it("ends the alt text of every picture shown on a page with the plain note, and leaves an icon's empty", () => {

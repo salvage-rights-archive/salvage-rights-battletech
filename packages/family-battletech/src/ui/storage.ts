@@ -411,7 +411,12 @@ export function downloadJson(filename: string, value: unknown): void {
 
 /** Starts the download of a text file (a MegaMekLab .mtf or .blk, a JSON file). */
 export function downloadText(filename: string, text: string, type = "text/plain"): void {
-  const url = URL.createObjectURL(new Blob([text], { type }));
+  downloadBlob(filename, new Blob([text], { type }));
+}
+
+/** Starts the download of a file made here, such as a zip. */
+export function downloadBlob(filename: string, blob: Blob): void {
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;

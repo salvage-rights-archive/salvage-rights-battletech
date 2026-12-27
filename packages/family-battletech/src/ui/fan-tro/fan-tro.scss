@@ -1326,3 +1326,113 @@
     }
   }
 }
+
+// The 3D print files: what goes in the zip, and the models to tick.
+.ft-print {
+  &__zip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--sr-space-2);
+    margin-top: var(--sr-space-2);
+    padding: var(--sr-space-2) 12px;
+    background: var(--sr-surface);
+    border: var(--sr-border) solid var(--sr-line);
+    border-radius: var(--sr-radius);
+
+    p {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--sr-ink-muted);
+    }
+  }
+
+  &__rows {
+    margin: var(--sr-space-2) 0 0;
+    padding: 0;
+    border-top: 2px solid var(--sr-line-strong);
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto auto;
+      align-items: center;
+      max-width: none;
+      min-height: 48px;
+      margin: 0;
+      border-bottom: var(--sr-border) solid var(--sr-line);
+
+      > a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 var(--sr-space-1);
+        font-size: .9rem;
+        line-height: 1.2;
+
+        span {
+          color: var(--sr-ink-muted);
+        }
+      }
+    }
+  }
+
+  &__tick {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+
+    input {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--sr-accent);
+    }
+  }
+
+  &__what {
+    min-width: 0;
+    line-height: 1.25;
+
+    a {
+      display: -webkit-box;
+      overflow: hidden;
+      font-weight: 600;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    span {
+      display: block;
+      overflow: hidden;
+      color: var(--sr-ink-muted);
+      font-size: .85rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (min-width: 48rem) {
+  .ft-print {
+    &__zip {
+      grid-template-columns: 12rem auto auto auto minmax(0, 1fr);
+
+      p {
+        display: flex;
+        grid-column: auto;
+        align-items: center;
+        min-height: 44px;
+      }
+    }
+
+    &__rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sr-space-4);
+    }
+  }
+}

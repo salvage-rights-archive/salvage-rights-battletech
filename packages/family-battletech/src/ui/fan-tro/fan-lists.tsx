@@ -38,7 +38,7 @@ import type { ChassisGroup } from "./chassis-groups";
 import { matchesUnit } from "./ChassisList";
 import { kindOfChassis } from "./unit-homes";
 import type { UnitKind } from "./unit-homes";
-import { designerOf, FAN_UNITS, entryName, groupFanUnits } from "./fan-units";
+import { designArtBy, designerOf, FAN_UNITS, entryName, groupFanUnits } from "./fan-units";
 import type { FanUnit } from "./fan-units";
 import { HOUSE_RULES } from "./house-rules";
 import { GEAR_KINDS, PLEIADES_ROWS, amount, slotsText } from "./PleiadesParts";
@@ -87,7 +87,7 @@ export const UNIT_ROWS: readonly UnitRow[] = groupFanUnits(FAN_UNITS)
       by,
       meta: `${group.type}, ${group.mass} · ${by}`,
       mark: <StateMark state={familyState(group.models.map((unit) => wiringState(unit.wiring)))} />,
-      search: group.models.map((unit) => `${unit.name} ${unit.model} ${designerOf(unit) ?? ""} ${IDEAS.get(unit.id) ?? ""}`).join(" "),
+      search: group.models.map((unit) => `${unit.name} ${unit.model} ${designerOf(unit) ?? ""} ${designArtBy(unit.id) ?? ""} ${IDEAS.get(unit.id) ?? ""}`).join(" "),
       values: { type: [group.type], maker: makers },
     };
   });

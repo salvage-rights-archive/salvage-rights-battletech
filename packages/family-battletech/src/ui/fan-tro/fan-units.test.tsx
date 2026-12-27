@@ -58,12 +58,20 @@ describe("a version its page only describes", () => {
   });
 });
 
+describe("a unit whose designer nobody names", () => {
+  it("credits the artist who signed its drawing with the art alone", () => {
+    render(<MemoryRouter initialEntries={["/battletech/fan-tros/units/unit?id=tro42-l2c-crockett2c"]}><UnitPage /></MemoryRouter>);
+    expect(document.body.textContent).toContain("Designer: unknown. Original design art: Paul Pounds");
+    expect(document.body.textContent).not.toMatch(/(Designed by|original design:) Paul Pounds/);
+  });
+});
+
 describe("our printable models", () => {
   it.each([["tro42-l2is-gremlin1", "gremlin-gr1"], ["tro42-l2is-gremlin1-a", "gremlin-gr1a"], ["tro42-l2is-gremlin1-b", "gremlin-grb"], ["tro42-l2is-hopper1", "hopper"], ["tro42-vehicles-lns-1swlunis1", "lunis"]])("offers both sizes of %s, and the files are there", (id, file) => {
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
     const links = within(screen.getByRole("region", { name: "Print it in 3D" })).getAllByRole("link").map((link) => link.getAttribute("href") ?? "");
-    expect(links.map((href) => href.slice(href.lastIndexOf("/") + 1))).toEqual([`${file}-mini.stl`, `${file}-display.stl`]);
-    for (const href of links) expect(existsSync(resolve(process.cwd(), "digests/model", href.slice(href.lastIndexOf("/") + 1)))).toBe(true);
+    expect(links.map((href) => href.slice(href.lastIndexOf("/") + 1))).toEqual([`${file}-mini.stl`, `${file}-display.stl`, "print"]);
+    for (const href of links.slice(0, 2)) expect(existsSync(resolve(process.cwd(), "digests/model", href.slice(href.lastIndexOf("/") + 1)))).toBe(true);
   });
 });
 

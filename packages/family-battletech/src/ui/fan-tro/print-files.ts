@@ -1,0 +1,105 @@
+// Every printable model of a fan unit, in one list, and the zip of the ones a reader ticks. The files are in the digests repository (unit-drawings.ts).
+import type { ListRow } from "@salvage-rights/shared";
+import { UNIT_ROWS } from "./fan-lists";
+import { UNKNOWN_DESIGNER, designArtBy, designerOf } from "./fan-units";
+import { unitHref } from "./archaeology";
+import { printFile, printModels } from "./unit-drawings";
+import type { PrintSize } from "./unit-drawings";
+
+export interface PrintRow extends ListRow {
+  /** The model's name in the folder of files. It is the row's id too: no two rows share a file. */
+  readonly file: string;
+  readonly to: string;
+  /** Who the unit is credited to, in words. */
+  readonly credit: string;
+  readonly heights: Readonly<Record<PrintSize, number>>;
+}
+
+const KINDS: Readonly<Record<string, string>> = { "'Mech": "'Mechs", Vehicle: "Vehicles", "Aerospace fighter": "Fighters" };
+
+/** One row for each model, by name. */
+export const PRINT_ROWS: readonly PrintRow[] = [
+  ...new Map(
+    UNIT_ROWS.flatMap((row) =>
+      row.group.models.flatMap((unit) =>
+        printModels(unit.id).map(({ file, mini, display, variant }): [string, PrintRow] => {
+          const designer = designerOf(unit) ?? UNKNOWN_DESIGNER;
+          const art = designArtBy(unit.id);
+          return [
+            file,
+            {
+              id: file,
+              file,
+              to: unitHref(unit.id),
+              name: variant === undefined ? unit.name : `${unit.name}: ${variant.charAt(0).toLowerCase()}${variant.slice(1)}`,
+              meta: designer !== UNKNOWN_DESIGNER ? `By ${designer}` : art === undefined ? "Designer unknown" : `Original design art: ${art}`,
+              credit: `Unit designer: ${designer}.${art === undefined ? "" : ` Original design art: ${art}.`}`,
+              heights: { mini, display },
+              values: { kind: [KINDS[row.group.type] ?? row.group.type] },
+            },
+          ];
+        }),
+      ),
+    ),
+  ).values(),
+].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
+
+/** Which files of a model to take. */
+export type SizeChoice = PrintSize | "both";
+export const sizesOf = (choice: SizeChoice): readonly PrintSize[] => (choice === "both" ? ["mini", "display"] : [choice]);
+
+/** The bytes of these rows' files; undefined where the list of sizes is not here, or misses one. */
+export function bytesOf(rows: readonly PrintRow[], choice: SizeChoice, sizes: Readonly<Record<string, number>> | undefined): number | undefined {
+  let sum = 0;
+  for (const row of rows) {
+    for (const size of sizesOf(choice)) {
+      const bytes = sizes?.[printFile(row.file, size).name];
+      if (bytes === undefined) return undefined;
+      sum += bytes;
+    }
+  }
+  return sum;
+}
+
+/** The text file that goes in the zip: what each file is and whose design it was. */
+export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): string {
+  return [
+    "Salvage Rights: 3D print files of fan-made BattleTech units",
+    "",
+    "The 3D models are by the Salvage Rights Archive Team. The units are the ideas and original designs of the people named below.",
+    "Nobody has test-printed the models yet. Print the minis in resin, and add supports under the parts that hang free.",
+    "This is an unofficial fan project. BattleTech, BattleMech and 'Mech are trademarks of The Topps Company, Inc.",
+    "",
+    ...rows.flatMap((row) => sizesOf(choice).map((size) => `${printFile(row.file, size).name}: ${row.name}, ${String(row.heights[size])} mm tall. ${row.credit}`)),
+    "",
+  ].join("\r\n");
+}
+
+const AT_ONCE = 4;
+/** Fetches the files, a few at a time, and packs them. `stop` ends it, and the first file that fails ends the rest: a zip with a file missing would look whole. */
+export async function zipPrintFiles(rows: readonly PrintRow[], choice: SizeChoice, stop: AbortController, onDone: (files: number) => void): Promise<Blob> {
+  const { packEntry, zipOf } = await import("./zip");
+  const wanted = rows.flatMap((row) => sizesOf(choice).map((size) => printFile(row.file, size)));
+  const packed: Awaited<ReturnType<typeof packEntry>>[] = [];
+  let next = 0;
+  let done = 0;
+  const work = async (): Promise<void> => {
+    for (let at = next++; at < wanted.length; at = next++) {
+      const file = wanted[at];
+      if (file === undefined) return;
+      const answer = await fetch(file.url, { credentials: "omit", signal: stop.signal });
+      if (!answer.ok) throw new Error(`${file.name}: ${String(answer.status)}`);
+      packed[at] = await packEntry(file.name, new Uint8Array(await answer.arrayBuffer()));
+      stop.signal.throwIfAborted();
+      done += 1;
+      onDone(done);
+    }
+  };
+  try {
+    await Promise.all(Array.from({ length: Math.min(AT_ONCE, wanted.length) }, work));
+  } catch (error) {
+    stop.abort();
+    throw error;
+  }
+  return zipOf([await packEntry("READ ME.txt", new TextEncoder().encode(printNotes(rows, choice))), ...packed]);
+}

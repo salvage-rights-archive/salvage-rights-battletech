@@ -14,6 +14,8 @@ export const FAN_TRO_HOME = "/battletech/fan-tros/home";
 /** Every fan unit, whoever made it. */
 export const FAN_UNITS_PAGE = "/battletech/fan-tros/units";
 export const MORDEL_UNITS_PAGE = "/battletech/fan-tros/units/mordel";
+/** Every printable model, to pick from and download as one zip. */
+export const PRINT_PAGE = "/battletech/fan-tros/print";
 export const GEAR_PAGE = "/battletech/fan-tros/gear";
 /** What people carry and wear, from the role-playing side. */
 export const PERSONNEL_PAGE = "/battletech/role-playing/gear";

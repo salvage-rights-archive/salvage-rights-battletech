@@ -237,8 +237,10 @@ export function unitDrawing(id: string): ReturnType<typeof battletechImage> | un
   return image === undefined ? undefined : battletechImage(image);
 }
 
+/** The two sizes: `mini` for the hex map, `display` for the shelf. */
+export type PrintSize = "mini" | "display";
 /** One printable model: the file's name, how tall the two sizes stand in millimetres, base included, and what it is when it is a version that is no unit of its own. */
-interface PrintModel {
+export interface PrintModel {
   file: string;
   mini: number;
   display: number;
@@ -491,13 +493,19 @@ export function unitModels(id: string): readonly { variant?: string; files: read
   return (MODELS.get(id) ?? []).map(({ file, mini, display, variant }) => ({
     ...(variant !== undefined && { variant }),
     files: [
-      { size: `Mini, ${String(mini)} mm tall`, url: `${DIGESTS_URL}model/${file}-mini.stl` },
-      { size: `Display, ${String(display)} mm tall`, url: `${DIGESTS_URL}model/${file}-display.stl` },
+      { size: `Mini, ${String(mini)} mm tall`, url: printFile(file, "mini").url },
+      { size: `Display, ${String(display)} mm tall`, url: printFile(file, "display").url },
     ],
   }));
 }
 
-/** Every unit id with a model, for the test. */
+/** One print file as it is published: its name in the digests' `model/` folder, and its address. */
+export const printFile = (file: string, size: PrintSize): { readonly name: string; readonly url: string } => ({ name: `${file}-${size}.stl`, url: `${DIGESTS_URL}model/${file}-${size}.stl` });
+
+/** The models of one unit as they are kept, for the page that lists them all. */
+export const printModels = (id: string): readonly PrintModel[] => MODELS.get(id) ?? [];
+
+/** Every unit id with a model. */
 export const MODEL_IDS: readonly string[] = [...MODELS.keys()];
 
 /** The picture as a data address, which a saved record can carry; undefined when it cannot be read. */

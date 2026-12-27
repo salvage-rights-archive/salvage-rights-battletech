@@ -9,10 +9,10 @@ import { PLEIADES_AERO } from "../../data/pleiades-aero";
 import { PLEIADES_DESIGNS, pleiadesDesignId } from "../../data/pleiades-designs";
 import { PLEIADES_SUITS } from "../../data/pleiades-suits";
 import { TEAM_SAMPLES } from "../../data/team-samples";
-import { FAN_UNITS_PAGE } from "./archaeology";
+import { FAN_UNITS_PAGE, PRINT_PAGE } from "./archaeology";
 import { UnitLinks } from "./ChassisList";
 import { UNIT_ROWS } from "./fan-lists";
-import { UNKNOWN_DESIGNER, choiceWord, designerOf, entryName, optionLabel } from "./fan-units";
+import { UNKNOWN_DESIGNER, choiceWord, designArtBy, designerOf, entryName, optionLabel } from "./fan-units";
 import type { FanUnit, PleiadesAnySpec } from "./fan-units";
 import ModelPicker from "./ModelPicker";
 import NotFound from "./NotFound";
@@ -146,6 +146,7 @@ export default function UnitPage() {
   const unit = group?.models.find((one) => one.id === id);
   if (group === undefined || unit === undefined) return <NotFound back={BACK} what="unit" />;
   const designer = designerOf(unit);
+  const art = designArtBy(unit.id);
   const name = entryName(group);
   const drawing = unitDrawing(unit.id);
   const models = unitModels(unit.id);
@@ -165,6 +166,7 @@ export default function UnitPage() {
             </>
           )}
           {designer !== undefined && `. Designer: ${designer}`}
+          {art !== undefined && `. Original design art: ${art}`}
         </>
       }
       line={line}
@@ -194,6 +196,7 @@ export default function UnitPage() {
             <figcaption>
               <p>
                 {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
+                {art !== undefined && `Original design art: ${art}. `}
                 {`New drawing: ${drawing.madeBy}, made from our own 3D model of the unit in our own pose, not from the original picture. Inked with ${drawing.tool ?? "no AI tool"}.`}
               </p>
               {drawing.prompt !== undefined && (
@@ -224,7 +227,11 @@ export default function UnitPage() {
             {models.length > 1 && <p className="ft-entry__meta">The second one changes only the look, so it has no sheet of its own.</p>}
             <p className="ft-entry__meta">
               {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
+              {art !== undefined && `Original design art: ${art}. `}
               New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free.
+            </p>
+            <p className="ft-links">
+              <Link to={PRINT_PAGE}>All 3D print files</Link>
             </p>
           </section>
         )}

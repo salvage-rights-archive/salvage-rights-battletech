@@ -17,6 +17,7 @@ const PAGES: Readonly<Record<string, number | typeof GAME | undefined>> = {
   [`${FAN}/units?by=source`]: LAUNCHER,
   [`${FAN}/units?by=creator`]: LAUNCHER,
   [`${FAN}/units?maker=BCG3025`]: LAUNCHER,
+  [`${FAN}/print`]: LAUNCHER,
   [`${FAN}/gear`]: LIST,
   [`${FAN}/rules`]: LIST,
   [`${FAN}/planets`]: LIST,

@@ -135,6 +135,9 @@ function pleiadesUnit(spec: PleiadesAnySpec): FanUnit {
 /** Its designer as a page tells it: "unknown" where the page or file we have names nobody. Undefined where the maker is the designer. */
 export const designerOf = ({ by, origin, maker }: FanUnit): string | undefined => by ?? (origin !== undefined || maker === SOLARIS7_MAKER ? UNKNOWN_DESIGNER : undefined);
 export const UNKNOWN_DESIGNER = "unknown";
+/** Who drew a unit whose designer nobody names, from the signature on the drawing on its page. The drawing says nothing about who designed the unit's build. */
+const DESIGN_ART: ReadonlyMap<string, string> = new Map(["tro42-l2c-crockett2c", "tro42-l2c-crockett2c-ecm", "tro42-l2c-crockett2c-tag"].map((id) => [id, "Paul Pounds"]));
+export const designArtBy = (id: string): string | undefined => DESIGN_ART.get(id);
 
 /** The base of an Omni, from one of its configurations: it opens the same chassis (`c=base`) and is in the game that builds it. */
 function baseUnit(unit: FanUnit, omni: string, model: string, pages: { readonly editor: string; readonly sheet: string }): FanUnit {

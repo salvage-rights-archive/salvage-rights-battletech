@@ -1,0 +1,104 @@
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { existsSync, readFileSync } from "node:fs";
+import { MemoryRouter } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { PRINT_ROWS, printNotes, sizesOf } from "./print-files";
+import PrintPage from "./PrintPage";
+import { MODEL_IDS, printModels } from "./unit-drawings";
+
+const SIZES = JSON.parse(readFileSync("digests/model/sizes.json", "utf8")) as { sizes: Record<string, number> };
+const saved: { name: string; blob: Blob }[] = [];
+let blobs: Blob[] = [];
+
+/** The site with the files; `stl` answers for a print file. */
+function site(stl: (signal: AbortSignal) => Promise<Response> = () => Promise.resolve(new Response("solid"))) {
+  const asked: string[] = [];
+  vi.stubGlobal("fetch", (url: string, { signal }: { signal: AbortSignal }) => {
+    if (url.endsWith("sizes.json")) return Promise.resolve(Response.json(SIZES));
+    asked.push(url.split("/").at(-1) ?? "");
+    return stl(signal);
+  });
+  blobs = [];
+  saved.length = 0;
+  vi.spyOn(URL, "createObjectURL").mockImplementation((blob) => { blobs.push(blob as Blob); return "blob:zip"; });
+  vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) { saved.push({ name: this.download, blob: blobs.at(-1) ?? new Blob() }); });
+  return asked;
+}
+const open = (at = "/") => render(<MemoryRouter initialEntries={[at]}><PrintPage /></MemoryRouter>);
+const says = () => screen.getByRole("status").textContent;
+
+afterEach(async () => {
+  // The ticks outlive the page, so each test takes its own away.
+  const clear = screen.queryByRole("button", { name: "Clear" });
+  if (clear !== null) await userEvent.click(clear);
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe("the list of print files", () => {
+  it("has every model once, with its designer, and a size for both its files", () => {
+    const files = new Set(MODEL_IDS.flatMap((id) => printModels(id).map(({ file }) => file)));
+    expect(new Set(PRINT_ROWS.map((row) => row.file))).toEqual(files);
+    expect(PRINT_ROWS).toHaveLength(files.size);
+    for (const row of PRINT_ROWS) {
+      expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters)$/);
+      for (const size of sizesOf("both")) {
+        expect(SIZES.sizes[`${row.file}-${size}.stl`], row.file).toBeGreaterThan(0);
+        expect(existsSync(`digests/model/${row.file}-${size}.stl`), row.file).toBe(true);
+      }
+    }
+    expect(PRINT_ROWS.find((row) => row.file === "crockett2c")?.credit).toBe("Unit designer: unknown. Original design art: Paul Pounds.");
+  });
+
+  it("names the designer of each file in the notes that go with them", () => {
+    const row = PRINT_ROWS.filter(({ file }) => file === "cricket");
+    expect(printNotes(row, "both")).toMatch(/cricket-mini\.stl: Cricket CRT-C4, \d+ mm tall\. Unit designer: Snow Cheetah\.\r\ncricket-display\.stl:/);
+  });
+});
+
+describe("the print files page", () => {
+  it("puts the ticked models in one zip, and keeps the ticks when it is opened again", async () => {
+    const asked = site();
+    const user = userEvent.setup();
+    const { unmount } = open("/?q=cricket");
+    expect(screen.getByRole("button", { name: "Download zip" }).hasAttribute("disabled")).toBe(true);
+    await user.click(screen.getByRole("checkbox", { name: "Cricket CRT-C4" }));
+    await waitFor(() => { expect(says()).toMatch(/^1 file ticked, [\d.]+ MB to fetch\.$/); });
+    unmount();
+    open("/?q=cricket&size=both");
+    expect(says()).toMatch(/^2 files ticked/);
+    await user.click(screen.getByRole("button", { name: "Download zip" }));
+    await waitFor(() => { expect(says()).toMatch(/^The zip is made, with 2 files/); });
+    expect(asked.sort()).toEqual(["cricket-display.stl", "cricket-mini.stl"]);
+    expect(saved.map(({ name }) => name)).toEqual(["salvage-rights-print-files.zip"]);
+    const zip = Buffer.from(await (saved[0]?.blob ?? new Blob()).arrayBuffer()).toString("latin1");
+    for (const name of ["READ ME.txt", "cricket-mini.stl", "cricket-display.stl"]) expect(zip).toContain(name);
+  });
+
+  it("ticks everything the search finds, on every page of it", async () => {
+    site();
+    open("/?kind=Vehicles");
+    const vehicles = PRINT_ROWS.filter((row) => row.values?.["kind"]?.[0] === "Vehicles").length;
+    await userEvent.click(screen.getByRole("button", { name: `Tick all ${String(vehicles)}` }));
+    await waitFor(() => { expect(says()).toContain(`${String(vehicles)} files ticked`); });
+    await userEvent.click(screen.getByRole("button", { name: `Untick these ${String(vehicles)}` }));
+    expect(says()).toBe("Tick the models you want.");
+  });
+
+  it("makes no zip when a file cannot be fetched, and none when the reader cancels", async () => {
+    site(() => Promise.resolve(new Response("", { status: 404 })));
+    const first = open("/?q=cricket");
+    await userEvent.click(screen.getByRole("checkbox", { name: "Cricket CRT-C4" }));
+    await userEvent.click(screen.getByRole("button", { name: "Download zip" }));
+    await waitFor(() => { expect(says()).toMatch(/could not be fetched/); });
+    first.unmount();
+    site((signal) => new Promise((_, no) => { signal.addEventListener("abort", () => { no(new Error("stopped")); }); }));
+    open("/?q=cricket");
+    await userEvent.click(screen.getByRole("button", { name: "Download zip" }));
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(says()).toMatch(/^1 file ticked/);
+    expect(saved).toEqual([]);
+  });
+});

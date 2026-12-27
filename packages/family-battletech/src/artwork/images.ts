@@ -25,6 +25,7 @@ import campaignIcon from "./campaign-play-icon.jpg";
 import succession from "./succession-wars-war-room.jpg";
 import successionIcon from "./succession-wars-icon.jpg";
 import fanUnits from "./fan-units.jpg";
+import fanPrint from "./fan-print.jpg";
 import fanGear from "./fan-gear.jpg";
 import fanRules from "./fan-rules.jpg";
 import fanScenarios from "./fan-scenarios.jpg";
@@ -601,6 +602,17 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The Units tile on the Fan TROs page, and the Fan TROs panel on the front page.",
     prompt: "A row of five mismatched walking war machines of different sizes parked in a salvage yard at dusk, each painted by a different owner, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark",
   }),
+  {
+    id: "fan-print",
+    title: "3D print files picture",
+    file: "fan-print.jpg",
+    src: fanPrint,
+    alt: "Three of our 3D models of fan-made 'Mechs on six-sided bases with their names cut into the front: a green Cricket, an orange Outlander holding up an axe and a sand-colored Hopper.",
+    appears: "The 3D print files tile on the Fan TROs page.",
+    madeBy: "Salvage Rights Archive Team",
+    made: "2026-12-27",
+    note: "A view of three of our own print files, drawn by code (three.js). No AI image tool was used. Ideas and original designs: Snow Cheetah (Cricket), BeerRunner (Outlander) and Perrin42 (Hopper).",
+  },
   nanoBanana3({
     id: "fan-gear",
     title: "Fan gear picture",
