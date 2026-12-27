@@ -585,6 +585,7 @@ tro42-l1-half-cat1,i,3025,1,4,4,789,3
 tro42-l1-half-cat1-croatan,i,3060,1,4,4,773,6
 tro42-l1-hotei1,i,3025,1,5,5,1434,5
 tro42-l1-mangonel1,i,3025,1,4,0,1206,3
+tro42-l1-mangonel1-srm,i,3025,1,4,0,1198,6
 tro42-l1-mechjager1,i,3025,1,5,0,1082,5
 tro42-l2c-frankenstein1,c,3067,1,4,0,2522,1
 tro42-l2c-philistine1,c,3067,1,5,5,1999,5

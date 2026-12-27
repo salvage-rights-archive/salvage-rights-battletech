@@ -229,6 +229,7 @@ export const TRO42_MECHS: readonly LiveMechRow[] = [
   row("l1-half-cat1-croatan", "Half-Cat", "Croatan prototype", 40, "TRO/l1/Half-Cat1.html", "Perrin42", { guess: true, note: "Reconstructed: its page describes this variant and prints no sheet for it. It is the first design at 40 tons, with a 160 engine, 4 tons of missiles and two medium pulse lasers. The page does not give its armor: 5 tons is what is left. Where things go is our choice." }),
   row("l1-hotei1", "Hotei", "HTI-1SW", 65, "TRO/l1/Hotei1.html", "Perrin42"),
   row("l1-mangonel1", "Mangonel", "TCH-1M", 60, "TRO/l1/Mangonel1.html", "EWRaven"),
+  row("l1-mangonel1-srm", "Mangonel", "TCH-1M (SRM 4)", 60, "TRO/l1/Mangonel1.html", "EWRaven", { note: "Reconstructed: its page describes this variant and prints no sheet for it. Its pilots swap the two LRM 5 racks for SRM 4 racks; their ton of ammunition is swapped with them. For play, the page has you roll 1D6 for each Mangonel: on a 6 it is this one." }),
   row("l1-mechjager1", "Mechjager", "MJG-4K", 50, "TRO/l1/Mechjager1.html", "NGTM-1R"),
   row("l2c-frankenstein1", "Frankenstein", "", 75, "TRO/l2c/Frankenstein1.html", "BeerRunner"),
   row("l2c-philistine1", "Philistine", "", 55, "TRO/l2c/Philistine1.html", "BeerRunner"),
