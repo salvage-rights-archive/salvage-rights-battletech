@@ -86,6 +86,12 @@ describe("the chassis rule", () => {
     expect(own?.models.map((one) => optionLabel(one, own))).toEqual(["A", "B"]);
   });
 
+  it("keeps the two 30-ton Crickets apart: Snow Cheetah's and Ice Hellion's are different chassis", () => {
+    const crickets = GROUPS.filter((group) => group.chassis === "Cricket" && group.mass === "30 t");
+    expect(crickets.map((group) => group.models.map((one) => [one.id, one.by])).sort()).toEqual([[["solaris7-6686", "Ice Hellion"]], [["tro42-l2is-cricket1", "Snow Cheetah"]]]);
+    expect(new Set(crickets.map((group) => group.key)).size).toBe(2);
+  });
+
   it("groups the app's fan units, and keeps chassis of another name or tonnage apart", () => {
     const several = MAKERS.filter((group) => group.models.length > 1);
     expect(several.map((group) => [group.chassis, group.type, group.models.length])).toEqual([

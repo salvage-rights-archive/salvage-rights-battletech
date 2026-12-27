@@ -617,7 +617,15 @@ const liveVehicleUnits = (): FanUnit[] =>
 export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...solaris7Units(() => true)];
 export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) => unit.maker))];
 
-export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[] => groupByChassis(units, (unit) => unit);
+/** Units whose chassis only shares its name, type and tonnage with another creator's, each with the creator it goes under. */
+const OWN_CHASSIS: Readonly<Record<string, string>> = {
+  "solaris7-6686": "Ice Hellion", // The Cricket KA-1. Snow Cheetah's Cricket CRT-C4 is another 'Mech.
+};
+export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[] =>
+  groupByChassis(units, (unit) => {
+    const own = OWN_CHASSIS[unit.id];
+    return own === undefined ? unit : { ...unit, own };
+  });
 
 /** What an entry is called: by its chassis where it has more than one model, by the unit's whole name where it has one. */
 export const entryName = (group: ChassisGroup<{ name: string }>): string => (group.models.length > 1 ? group.chassis : group.models[0].name);
