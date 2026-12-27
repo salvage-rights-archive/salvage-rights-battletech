@@ -232,6 +232,165 @@ complete, where they were kept.
   forward to the foot. Rounded toe caps. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
+## Unit type pictures
+
+The small pictures in the Workshop and on the Fan units page (`type-*.jpg`), made by the Salvage Rights Archive Team on
+2026-12-26 with AI image tools run on our own computer, and resized. They show machines of no particular design. The
+prompts are complete.
+
+### FLUX.2 klein 4B (Apache-2.0)
+
+Each was given a part of our own Classic BattleTech picture, or our Fan planets picture for the small craft and the
+station, as a guide to the painting style.
+
+- `type-mech.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust orange
+  and verdigris green palette, weathered metal and light. Do not copy its subject, machine or composition. Paint
+  a completely new picture: A giant two-legged armoured robot striding through smoke, seen from low down, boxy
+  torso with a small cockpit window, a heavy autocannon in place of the right forearm, a clawed left hand,
+  missile box on one shoulder, cinematic retro sci-fi book cover art, oil painting texture, rust orange and
+  verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no
+  text, no logo, no watermark, no signature, no paper border"
+- `type-support.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: A huge armoured six-wheeled recovery truck with a crane towing a
+  wrecked tank along a mountain road, cinematic retro sci-fi book cover art, oil painting texture, rust orange
+  and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no
+  text, no logo, no watermark, no signature, no paper border"
+- `type-infantry.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: Five soldiers in sealed armoured suits with closed helmets and
+  dark mirrored visors that hide their faces, crouching with rifles behind the giant fallen steel foot of a
+  wrecked war robot, the foot has three huge metal toes and is twice as tall as the soldiers, cinematic retro
+  sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one
+  clear subject in the centre, uncluttered background, no text, no logo, no watermark, no signature, no paper
+  border"
+- `type-emplacement.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: A squat round concrete bunker half buried in a snowy cliff top,
+  and on its flat roof one big armoured steel dome turret with a single long heavy gun barrel pointing left over
+  the valley, narrow vision slits, snow on the ledges, cinematic retro sci-fi book cover art, oil painting
+  texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre,
+  uncluttered background, no text, no logo, no watermark, no signature, no paper border"
+- `type-airship.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: An enormous rigid zeppelin airship covered in riveted armour
+  plates, seen from the side over a mountain valley, with four steel gun turrets hanging under its belly, each
+  turret with twin cannon barrels pointing outward, a small bridge cabin at the front and tail fins at the back,
+  cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic
+  side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark, no
+  signature, no paper border"
+- `type-surface-ship.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: A long grey steel navy battle cruiser at sea seen from the side,
+  sharp tall bow cutting through storm waves, two big gun turrets in front of a high bridge tower and one behind
+  it, each turret with three barrels all firing to the right, two funnels, masts and radar, no wheels, no tank,
+  cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic
+  side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark, no
+  signature, no paper border"
+- `type-submarine.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: Deep underwater scene, no water surface visible, a long black
+  military submarine fully submerged seen from the side, smooth round bow, a conning tower fin on top, propeller
+  at the stern, two floodlights shining forward through dark green water at a rocky undersea cliff, bubbles,
+  drifting particles, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris
+  green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo,
+  no watermark, no signature, no paper border"
+- `type-small-craft.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: A stubby armoured space shuttle leaving a lit docking bay, planet
+  curve below, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green
+  palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no
+  watermark, no signature, no paper border"
+- `type-station.jpg`: "Use the reference picture only for its painting style: the same oil brushwork, rust
+  orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or
+  composition. Paint a completely new picture: Outer space, black sky with stars: a giant ring-shaped orbital
+  space station floating above a planet, one smooth closed ring of white and green metal modules with tiny lit
+  windows, four thick tube corridors joining the ring to a round central hub, two small rocket-powered cargo
+  spaceships attached at the hub, a thin red line of sunrise on the curve of the planet below, no ground, no
+  clouds, no wagons, no room, no window frame, cinematic retro sci-fi book cover art, oil painting texture, rust
+  orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered
+  background, no text, no logo, no watermark, no signature, no paper border"
+
+### FLUX 3 Image Klein (FLUX Kommunity License v1.0, which claims no rights in the pictures)
+
+- `type-vehicle.jpg`: "A low three-quarter view of one heavy battle tank driving over the top of a muddy ridge,
+  its front lifted a little. It has two wide caterpillar tracks with a row of round road wheels, sloped armour
+  plates with rivets, and one broad turret with exactly two long parallel gun barrels of the same length side by
+  side, both pointing forward. Wet mud falls from the tracks, and deep ruts lead up the slope. Behind the tank
+  are only low hills and a cloudy evening sky. The whole picture is a traditional oil painting for the cover of
+  a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The
+  palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and
+  streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely
+  painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no
+  signature and no border."
+- `type-fighter.jpg`: "Two angular armoured space fighters dive side by side through dark storm clouds from the
+  upper right toward the lower left, seen from the front and a little from the side. Each fighter has one sharp
+  pointed nose at the front, one dark glass cockpit behind the nose, two short swept wings, two upright tail
+  fins and two engine nozzles at the very back. Long orange flames stream only from the nozzles at the back and
+  trail away up and to the right behind the aircraft. The noses are dark and without any light. The nearer
+  fighter is large in the middle, and the second is smaller and well apart from it. A thin fork of lightning
+  lights the clouds. The whole picture is a traditional oil painting for the cover of a 1970s science fiction
+  paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange,
+  verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light
+  falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear
+  subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border."
+- `type-ship.jpg`: "A wide view of one enormous round spaceship, a ball-shaped steel hull as tall as a
+  skyscraper, coming down upright to land on a dusty plain. The ball is covered in riveted armour plates with
+  rows of tiny lit windows and a few gun turrets, four short landing legs are folded out below it, and four
+  strong straight columns of orange flame burn from rocket nozzles under its belly and blow dust outward on the
+  ground. High above in the pale evening sky, small and hazy, floats a second spaceship: a long, slim,
+  dagger-shaped war spaceship with engines at its back, no masts, no funnels, clearly a spacecraft and not an
+  ocean ship. Tiny vehicles on the plain show the scale. The whole picture is a traditional oil painting for the
+  cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film
+  grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped
+  and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is
+  loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no
+  logo, no signature and no border."
+- `type-vtol.jpg`: "A side view of one slender armoured attack helicopter flying to the left, hovering just
+  above a ruined street, seen in profile from slightly in front. The body is long and very thin, like a
+  dragonfly, with flat angular armour plates. Two separate small glass canopies sit one behind the other along
+  the top of the nose like two steps of a staircase: in the low front canopy sits one helmeted gunner, and
+  behind it, clearly higher, a second canopy with one helmeted pilot. Behind the second canopy the engine
+  housing rises to the rotor mast. Under the chin hangs a small round turret with one long thin gun barrel
+  pointing left. In the middle of the body a short stub wing carries two fat round rocket pods, each with many
+  small open tubes at the front. There is one main rotor with four long blades above the body, and a long thin
+  tail boom with a small tail rotor at the right. The body behind the canopies is solid, closed armour, and the
+  green paint is plain and bare. The wind of the rotor blows thick ochre dust along the ground, and broken,
+  empty apartment buildings stand behind on the left and the right in the haze. The whole picture is a
+  traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes,
+  canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown,
+  and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft
+  shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no
+  writing, no lettering, no logo, no signature and no border."
+- `type-wige.jpg`: "A low side view, from just above the waves, of one broad armoured aircraft flying very low
+  and level over a grey sea, about two metres above the water. The whole craft is in the air: its flat belly is
+  dry, and a clear, open strip of air with the far horizon showing through it separates the belly from the
+  waves. Its long dark shadow lies on the water directly below it. The craft has a wide, flat, heavy fuselage
+  with riveted armour plates, a small cockpit with narrow windows at the front, two short, thick, square wings,
+  and a tall T-shaped tail at the back. Four big round jet engines sit in a row on top of the fuselage behind
+  the cockpit. Behind the craft its wind whips up a long trail of white spray from the sea surface. The sea is
+  grey with small waves, and the sky is pale and cloudy. The whole picture is a traditional oil painting for the
+  cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film
+  grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped
+  and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is
+  loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no
+  logo, no signature and no border."
+- `type-jumpship.jpg`: "A very wide view of deep space with one extremely long, needle-thin starship seen from
+  the side, small in the vast darkness. The ship is a straight, slender steel spine with a sharp pointed bow at
+  the left, a few small round modules along its length and a small engine block at its stern, and it fills only
+  the left half of the picture. Then comes a wide gap of empty space, crossed only by many hair-thin straight
+  cables that spread out from the stern like a long narrow cone. At the far right end of the cables hangs a vast
+  circular sail, seen at an angle as a tall oval. The sail is pitch black all over, a flat disc of the deepest
+  black without any shine, folds or pattern, darker than the space around it, and only its thin rim catches a
+  line of orange light. Behind the sail glows a soft verdigris green and rust brown nebula, so the black disc
+  stands out clearly as a silhouette. High in the upper left corner, far away from the ship, shines one tiny
+  distant orange sun. Many fine stars fill the background. The whole picture is a traditional oil painting for
+  the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film
+  grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped
+  and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is
+  loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no
+  logo, no signature and no border."
+
 ## All files
 
 - The game this package supports belongs to its owners. None of these pictures is official artwork.

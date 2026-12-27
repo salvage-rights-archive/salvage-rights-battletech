@@ -351,6 +351,29 @@ body:has(.bt-frame) {
       min-height: 44px;
       font-weight: 600;
     }
+
+    // Links with a small picture stand in columns, so the pictures line up.
+    .bt-hub__pictured {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 6px;
+      margin-top: var(--sr-space-1);
+
+      a {
+        display: flex;
+        gap: 6px;
+        font-size: .9rem;
+        line-height: 1.2;
+      }
+
+      img {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: var(--sr-radius);
+      }
+    }
   }
 }
 
@@ -469,6 +492,22 @@ body:has(.bt-frame) {
 }
 
 @media (min-width: 48rem) {
+  .bt-hub .bt-hub__pictured {
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: 6px var(--sr-space-2);
+
+    a {
+      gap: var(--sr-space-2);
+      min-height: 54px;
+      font-size: 1rem;
+    }
+
+    img {
+      width: 72px;
+      height: 54px;
+    }
+  }
+
   .bt-hub__sections {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

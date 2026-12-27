@@ -976,6 +976,23 @@
     margin-bottom: var(--sr-space-2);
   }
 
+  // The picture of the chosen kind, at the right of the group and kind buttons.
+  &__groups--picture {
+    position: relative;
+    min-height: 96px;
+    padding-right: calc(128px + var(--sr-space-3));
+
+    > img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 128px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: var(--sr-radius);
+    }
+  }
+
   &__pickers {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

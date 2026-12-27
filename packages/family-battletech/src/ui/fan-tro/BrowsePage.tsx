@@ -31,6 +31,8 @@ interface Props<Row extends BrowseRow> {
   readonly toOf?: (row: Row, words: readonly string[], fits: (layout: number) => boolean) => string | undefined;
   /** Under the search box: that more rows are on their way, or why they are not. */
   readonly loading?: ReactNode;
+  /** The address of a picture of a kind, shown beside the buttons on a wide screen. It is decoration. */
+  readonly pictureOf?: (kind: string) => string | undefined;
   readonly about: ReactNode;
 }
 
@@ -138,7 +140,7 @@ function Pager({ page, pages, turn }: { page: number; pages: number; turn: (to: 
   );
 }
 
-export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups, noun, searchLabel, filters, sorts = [], filtersOf, page: home, modes = ["type", "source", "creator"], toOf, loading, about }: Props<Row>) {
+export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups, noun, searchLabel, filters, sorts = [], filtersOf, page: home, modes = ["type", "source", "creator"], toOf, loading, pictureOf, about }: Props<Row>) {
   const id = useId();
   const { pathname, search } = useLocation();
   const { params, text, set } = useAddressSearch();
@@ -262,6 +264,8 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
     );
   }
 
+  const picture = wide && mode === "type" && kind !== undefined ? pictureOf?.(kind) : undefined;
+
   const pickers = asked.map((one) => {
     const { filter, values } = one;
     const choose = (to: string) => { set({ [filter.param]: to, p: "" }); };
@@ -290,7 +294,8 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
         />
       </div>
       {mode === "type" && (
-        <div className={wide ? "ft-browse__groups" : "ft-browse__pickers"}>
+        <div className={wide ? (picture === undefined ? "ft-browse__groups" : "ft-browse__groups ft-browse__groups--picture") : "ft-browse__pickers"}>
+          {picture !== undefined && <img src={picture} alt="" width={128} height={96} />}
           {there.length > 1 && (
             <Choices
               label="Group"

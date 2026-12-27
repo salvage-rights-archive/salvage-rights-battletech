@@ -9,7 +9,11 @@ export interface HubSection {
   readonly line?: string;
   /** The id of a picture beside the links on a wide screen. It is decoration: the heading says what the panel is. */
   readonly picture?: string;
-  readonly links: readonly NavItem[];
+  readonly links: readonly HubLink[];
+}
+/** A link of a panel, with the id of a small picture beside its name, or none. */
+export interface HubLink extends NavItem {
+  readonly picture?: string | undefined;
 }
 
 function Section({ name, line, picture, links }: HubSection) {
@@ -20,10 +24,13 @@ function Section({ name, line, picture, links }: HubSection) {
       <div>
         <h2 id={id}>{name}</h2>
         {line !== undefined && <p>{line}</p>}
-        <ul>
+        <ul className={links.some((link) => link.picture !== undefined) ? "bt-hub__pictured" : undefined}>
           {links.map((link) => (
             <li key={link.name}>
-              <Link to={link.to}>{link.name}</Link>
+              <Link to={link.to}>
+                {link.picture !== undefined && <img src={battletechImage(link.picture).src} alt="" width={72} height={54} loading="lazy" />}
+                {link.name}
+              </Link>
             </li>
           ))}
         </ul>

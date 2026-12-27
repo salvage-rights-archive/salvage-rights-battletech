@@ -1,5 +1,7 @@
 // Every fan-made unit in the app, whoever made it: one row for each chassis, with its models inside (UnitPage.tsx), by type (unit-homes.ts), source or creator.
 import { Link } from "react-router";
+import { battletechImage } from "../../artwork/images";
+import { unitPicture } from "../../artwork/unit-pictures";
 import { FAN_UNITS_PAGE, MORDEL_UNITS_PAGE } from "./archaeology";
 import BrowsePage from "./BrowsePage";
 import { UNIT_ROWS, unitRowTo } from "./fan-lists";
@@ -9,6 +11,10 @@ import { UNIT_GROUPS } from "./unit-homes";
 import { MarkKey } from "./WiringMark";
 
 const FILTERS = mechFilters(UNIT_ROWS.filter((row) => row.kind === "BattleMechs"));
+const pictureOf = (kind: string): string | undefined => {
+  const id = unitPicture(kind);
+  return id === undefined ? undefined : battletechImage(id).src;
+};
 /** A chassis opens on a model that has what the filters ask for. */
 const rowTo = (row: UnitRow, words: readonly string[], fits: (layout: number) => boolean): string | undefined => {
   if (row.kind !== "BattleMechs") return unitRowTo(row, words);
@@ -29,6 +35,7 @@ export default function FanUnitsPage() {
       sorts={MECH_SORTS}
       filtersOf="BattleMechs"
       toOf={rowTo}
+      pictureOf={pictureOf}
       about={
         <>
           <p>

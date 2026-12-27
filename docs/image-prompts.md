@@ -9,6 +9,9 @@ generated picture.
 For the other games (CAV, Ogre, Mekton, Heavy Gear, VOTOMS, Renegade Legion), reject a result that looks like a real
 design from that game. Order: C, D, E and G finish the new layout; F and the rest of B come after.
 
+Fifteen unit type pictures were made on 2026-12-26 with other prompts, on our own computer. The prompts used are in
+`packages/family-battletech/src/artwork/NOTICE.md`.
+
 ## A. Fan TRO tiles
 
 ### fan-units: Units (made 2026-12-23)

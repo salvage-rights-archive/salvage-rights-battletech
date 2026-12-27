@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 import { validateManifest } from "@salvage-rights/shared";
 import manifest from "../index";
 import { AERO_EDITION_ART, FAMILY_ART, GAME_ART } from "./games";
+import { UNIT_GROUPS } from "../ui/fan-tro/unit-homes";
 import { BATTLETECH_IMAGES, battletechImage } from "./images";
+import { UNIT_PICTURES } from "./unit-pictures";
 
 // The tests run from the repository root.
 const folder = resolve(process.cwd(), "packages/family-battletech/src/artwork");
@@ -45,6 +47,15 @@ describe("the BattleTech image list", () => {
   it("gives every game's icon from its own entry", () => {
     expect(GAME_ART["classic"]?.icon).toBe(battletechImage("classic-icon").src);
     expect(AERO_EDITION_ART["battlespace"]?.icon).toBe(battletechImage("battlespace-icon").src);
+  });
+
+  it("gives a kind of unit a picture there is, under the name the Fan units page has for it", () => {
+    const kinds: readonly string[] = UNIT_GROUPS.flatMap((group) => group.kinds);
+    for (const [kind, id] of Object.entries(UNIT_PICTURES)) {
+      expect(kinds, kind).toContain(kind);
+      expect(battletechImage(id).src, id).toBeTruthy();
+    }
+    expect(Object.values(UNIT_PICTURES).sort()).toEqual(BATTLETECH_IMAGES.map((image) => image.id).filter((id) => id.startsWith("type-")).sort());
   });
 
   it("puts no label, apology or promise to replace in any text of an entry", () => {
