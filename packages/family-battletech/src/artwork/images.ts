@@ -68,6 +68,9 @@ import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
+import flankerDrawing from "./flanker.png";
+import decoyDrawing from "./decoy.png";
+import thunderchiefDrawing from "./thunderchief.png";
 import outlanderbDrawing from "./outlanderb.png";
 import croatanDrawing from "./croatan.png";
 import flyswatter2Drawing from "./flyswatter2.png";
@@ -3223,6 +3226,36 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The page of the Zealot ZEL-6W among the fan units.",
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a flat wide body, one square window in the middle and no neck. On a flat plate above each shoulder lies one gun box with exactly one long thick barrel. Exactly one small barrel on each side of the window. The arm at the left carries exactly one thick barrel hanging under a box. The arm at the right is empty. Box legs with square knee plates, slots on the thighs, plain block feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: WildWeasel, on the Zealot ZEL-6W's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. Parts the tool added that are not on the model were erased afterwards.",
+  }),
+  inkedModel27({
+    id: "flanker",
+    title: "Flanker FLR-7O Prime drawing",
+    file: "flanker.png",
+    src: flankerDrawing,
+    alt: "An ink drawing of the Flanker FLR-7O Prime: a machine with a wide, crab-like body and arched arms, with a ten-tube missile rack in its body and three thin barrels on one arm.",
+    appears: "The page of the Flanker FLR-7O Prime among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a wide faceted body like a crab, one square window on top and two short dark pipes behind it. One smooth ball in the body at the right. In the body at the left is one square plate full of small round openings, three across and five down. The arm at the left is one box with exactly three thin barrels, the arm at the right one box with exactly two round muzzles side by side. Arched tube arms like elbows. Box hips, round ball knees, egg-shaped shins, feet with three pointed toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Akula, on the Flanker FLR-7O Prime's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink. The ten launch tubes were redrawn by hand to match the model.",
+  }),
+  inkedModel27({
+    id: "decoy",
+    title: "Decoy WTF-42 drawing",
+    file: "decoy.png",
+    src: decoyDrawing,
+    alt: "An ink drawing of the Decoy WTF-42: a slim, comical machine covered in loudspeakers, with two mirror balls on top.",
+    appears: "The page of the Decoy WTF-42 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A funny slim walking machine covered in loudspeakers. On top are two round balls with a net of lines like disco balls, and four square plates on poles, each with one round loudspeaker, spread like a fan. One big round loudspeaker in the chest. Both arms point forward with small thin barrels on them. Slim box legs, pointed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: Timberwolf, on the Decoy WTF-42's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
+  }),
+  inkedModel27({
+    id: "thunderchief",
+    title: "Thunder Chief TC-1 drawing",
+    file: "thunderchief.png",
+    src: thunderchiefDrawing,
+    alt: "An ink drawing of the Thunder Chief TC-1: a riveted machine with one huge cannon over its shoulder and one gun arm.",
+    appears: "The page of the Thunder Chief TC-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a low riveted body and a round glass cab in the middle. On the shoulder at the left are exactly two round openings side by side in one frame, and a big smooth ball at the outside. The arm at the left carries exactly one big round barrel with one smaller barrel under it. On the shoulder at the right is one tall round-topped housing with exactly one wide round opening in its front. One small gun with a thin barrel sits at the waist. A square searchlight box stands on top. Big box legs with rivets and square feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
+    note: "Idea and original design: BeerRunner, on the Thunder Chief TC-1's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
 ];
 
