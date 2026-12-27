@@ -617,19 +617,44 @@ const liveVehicleUnits = (): FanUnit[] =>
 export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...solaris7Units(() => true)];
 export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) => unit.maker))];
 
-/** Units whose chassis only shares its name, type and tonnage with another creator's, each with the creator it goes under. */
+/** Units whose chassis only shares its name, type and tonnage with another's, each with the creator it goes under (its model code where nobody is named).
+ * Models of one name stay together where their codes share a prefix or they are versions of one canon chassis; the others stand apart (owner's rulings, 2026-12-27). */
 const OWN_CHASSIS: Readonly<Record<string, string>> = {
-  "solaris7-6686": "Ice Hellion", // The Cricket KA-1. Snow Cheetah's Cricket CRT-C4 is another 'Mech.
-  "solaris7-bay-nb-aurora-arr-83": "Fabrizo", // The Aurora ARR-83, a Star League 'Mech. Timberwolf's Aurora is a Clan one.
-  "bcg3025-mosquito-msq-1s": "Hajime", // The Mosquito MSQ-1S, an unarmored jumper. Akula's Mosquito MQT-9A has armor, heavier lasers and no jump jets.
+  "solaris7-6686": "Ice Hellion", // Cricket KA-1. Snow Cheetah's is the CRT-C4.
+  "solaris7-bay-nb-aurora-arr-83": "Fabrizo", // Aurora ARR-83, a Star League 'Mech. Timberwolf's Aurora is a Clan one.
+  "bcg3025-mosquito-msq-1s": "Hajime", // Mosquito MSQ-1S, an unarmored jumper. Akula's MQT-9A has armor and no jump jets.
   // The Taskmaster TSK-A1, TSK-A1s and TSK-A2 by Strange_novice stay together; these two are other 'Mechs.
   "btbooks-tsm-5x": "DoubleGreen",
   "btbooks-taskmaster-tsemp": "Fulcrum",
+  "sampson-sl-black-widow": "Nathan J. Galeotti", // A Clan 'Mech. Akula's Black Widows are the BW-7A and its variant.
+  "solaris7-10014": "Prime", // Cavalier CV-3W. Pleiades's are the CAV-1 and CAV-3.
+  "solaris7-6653": "Lonely Coyote", // Cheshire Cat CHR-C7. The other is the CCC-6T.
+  "solaris7-file-dauntless6529": "DLS-2A", // Toodles's Dauntless is the DAT-3Y.
+  "solaris7-1182": "Enigma", // Defender DFR-1. wolfcannon's is the DFNDR-1.
+  "solaris7-7955": "Toodles", // Katyusha AKT-3M. MechForce UK's are the 1A and 1B.
+  "solaris7-bay-nb-kshatriya-ksat-k1": "Nuts and Bolts catalog", // DoubleGreen's Kshatriyas are the KSH-T01 to T04.
+  "solaris7-6208": "Santander", // Reaver MAD-3AL. OdMagnus's are the RVR-1L and RVR-3L.
+  "bcg3025-serpent-sur-4t": "沙仁", // Serpent SUR-4T. Perrin42's is the OmniMech SPT-1SW.
+  "solaris7-bay-nb-sidewinder": "Nuts and Bolts catalog", // A Clan 'Mech. Snake Eyes's SideWinder is an Inner Sphere OmniMech.
+  "mfuk-templar-crg-1g": "CRG-1G", // MechForce UK's other Templar, the CRD-6T, has another engine, jump jets and other weapons.
+  "tro42-l1-nx-1b-nyx": "Shrike", // Nyx NX-1B, a 3025 design. Prince's NX-120 is a version of the canon Nyx of the Republic.
+  "solaris7-8089": "StarColonel", // Warhammer HPT-01 of 80 tons. The other is the WHM-13JC.
+};
+/** Units stored as a "IIC" model of an Inner Sphere chassis. The Clans' IIC is a chassis of its own, as the app's other IIC units are. */
+const IIC_CHASSIS: Readonly<Record<string, string>> = {
+  "solaris7-14629": "Akuma IIC",
+  "solaris7-vehicle-513": "Burke IIC",
+  "solaris7-9052": "Dervish IIC",
+  "solaris7-2896": "Devastator IIC",
+  "solaris7-1364": "Highlander IIC",
+  "solaris7-3118": "Hunchback IIC",
+  "solaris7-file-panther3764": "Panther IIC",
+  "solaris7-9107": "Vindicator IIC",
 };
 export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[] =>
   groupByChassis(units, (unit) => {
     const own = OWN_CHASSIS[unit.id];
-    return own === undefined ? unit : { ...unit, own };
+    return { chassis: IIC_CHASSIS[unit.id] ?? unit.chassis, type: unit.type, mass: unit.mass, ...(own === undefined ? {} : { own }) };
   });
 
 /** What an entry is called: by its chassis where it has more than one model, by the unit's whole name where it has one. */

@@ -97,6 +97,33 @@ describe("the chassis rule", () => {
     expect(new Set(groups.map((group) => group.key)).size).toBe(2);
   });
 
+  it.each([
+    ["sampson-sl-black-widow", "tro42-l2is-black-widow-bw-7a"],
+    ["solaris7-10014", "pleiades-cavalier-cav-1"],
+    ["solaris7-6653", "bcg3025-cheshire-cat-ccc-6t"],
+    ["solaris7-file-dauntless6529", "solaris7-7932"],
+    ["solaris7-1182", "solaris7-bay-defender-dfndr-1"],
+    ["solaris7-7955", "mfuk-katyusha-1a"],
+    ["solaris7-bay-nb-kshatriya-ksat-k1", "btbooks-ksh-t01"],
+    ["solaris7-6208", "solaris7-1474-standard"],
+    ["bcg3025-serpent-sur-4t", "tro42-l2is-serpent1-prime"],
+    ["solaris7-bay-nb-sidewinder", "tro42-dsca-is-sidewinder1-prime"],
+    ["mfuk-templar-crg-1g", "mfuk-templar-crd-6t"],
+    ["tro42-l1-nx-1b-nyx", "solaris7-bay-prince-s-goofy-ideas-republic-of-the-sphere-mechs-2"],
+    ["solaris7-8089", "solaris7-file-warhammer657"],
+  ])("keeps %s apart from %s, another chassis of its name", (one, other) => {
+    const holds = (id: string) => GROUPS.filter((group) => group.models.some((unit) => unit.id === id));
+    expect(holds(one).map((group) => group.models.map((unit) => unit.id))).toEqual([[one]]);
+    expect(holds(other)).toHaveLength(1);
+  });
+
+  it("lists a IIC of a canon chassis under a chassis of its own, never as a model of the Inner Sphere one", () => {
+    // Queek One-Eye's Felis Domesticus, both models of it their own work, is one chassis.
+    const stray = GROUPS.filter((group) => group.models.length > 1 && !/IIC/.test(group.chassis)).flatMap((group) => group.models.filter((unit) => /\bIIC\b/.test(unit.model)).map((unit) => unit.id));
+    expect(stray).toEqual(["solaris7-9048"]);
+    expect(GROUPS.find((group) => group.chassis === "Highlander IIC" && group.mass === "90 t")?.models.map((unit) => unit.id)).toContain("solaris7-1364");
+  });
+
   it("gives the 50-ton Taskmasters an entry for each designer, the TSK models in one", () => {
     const groups = GROUPS.filter((group) => group.chassis === "Taskmaster" && group.mass === "50 t");
     expect(groups.map((group) => group.models.map((unit) => unit.model).sort()).sort()).toEqual([["TSEMP"], ["TSK-A1", "TSK-A1s", "TSK-A2"], ["TSM-5X"]]);
@@ -107,7 +134,6 @@ describe("the chassis rule", () => {
     const several = MAKERS.filter((group) => group.models.length > 1);
     expect(several.map((group) => [group.chassis, group.type, group.models.length])).toEqual([
       ["Avenger", "Vehicle", 5],
-      ["Black Widow", "'Mech", 3],
       ["Arrow II", "Aerospace fighter", 2],
       ["Conqueror", "DropShip", 3],
       ["Bishop", "'Mech", 2],
@@ -136,7 +162,6 @@ describe("the chassis rule", () => {
       ["JagerMech IIC", "'Mech", 2],
       ["Katyusha", "'Mech", 2],
       ["Rifleman II", "'Mech", 2],
-      ["Templar", "'Mech", 2],
       ["Hades", "'Mech", 8],
       ["Iron Bear", "'Mech", 7],
       ["Lykophos", "'Mech", 5],
@@ -181,6 +206,7 @@ describe("the chassis rule", () => {
       ["Tomahawk", "'Mech", 10],
       ["Veloceraptor", "'Mech", 3],
       ["Basilisk", "'Mech", 2],
+      ["Black Widow", "'Mech", 2],
       ["Camelot", "'Mech", 4],
       ["Gecko", "'Mech", 3],
       ["Garnet", "'Mech", 5],
@@ -203,7 +229,7 @@ describe("the chassis rule", () => {
       ["Fly Swatter", "'Mech", 2],
       ["Omen", "'Mech", 2],
       ["Thunder Chief", "'Mech", 2],
-      ["Serpent", "'Mech", 8],
+      ["Serpent", "'Mech", 7],
       ["UberUrbie", "'Mech", 2],
       ["UrbanMech II", "'Mech", 6],
       ["UrbanMech IIC Omni Prototype", "'Mech", 6],
@@ -252,7 +278,7 @@ describe("the chassis rule", () => {
       ["Buttress", "Transforming unit", 2],
       ["Moat", "Transforming unit", 2],
     ]);
-    expect(MAKERS.filter((group) => group.chassis === "Black Widow").map((group) => group.mass)).toEqual(["75 t", "50 t"]);
+    expect(MAKERS.filter((group) => group.chassis === "Black Widow").map((group) => group.mass)).toEqual(["75 t", "50 t", "50 t"]);
     expect(new Set(FAN_UNITS.map((one) => one.id)).size).toBe(FAN_UNITS.length);
     for (const group of GROUPS) expect([group.chassis, new Set(group.models.map((one) => optionLabel(one, group))).size]).toEqual([group.chassis, group.models.length]);
   });
