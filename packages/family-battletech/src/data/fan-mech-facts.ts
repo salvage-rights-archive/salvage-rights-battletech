@@ -503,6 +503,8 @@ tro42-l2c-45stenner,c,3062,1,6,6,1916,5
 tro42-l2c-aurora1,c,3062,1,5,4,1789,7
 solaris7-bay-nb-aurora-arr-83,i,,1,6,6,1590,5
 tro42-l2c-crockett2c,c,3062,1,3,3,2685,6
+tro42-l2c-crockett2c-ecm,c,3062,1,3,3,2744,6
+tro42-l2c-crockett2c-tag,c,3062,1,3,3,2671,6
 tro42-l2c-furious-penguin1,c,3062,1,6,0,947,1
 tro42-l2c-gatekeeper1,c,3062,1,4,0,2495,6
 tro42-l2c-gausszillaii,c,3062,1,1,0,1989,6
@@ -544,6 +546,9 @@ tro42-l2is-basilisk1,i,3062,1,7,0,923,5
 tro42-l2is-basilisk1-ii,i,3062,1,6,0,762,1
 tro42-l2is-beagle-bgl-4h,i,3062,1,5,5,830,1
 tro42-l2is-camelot1,i,3062,1,6,4,1819,5
+tro42-l2is-camelot1-jump,i,3062,1,6,6,1836,5
+tro42-l2is-camelot1-laser,i,3062,1,6,4,1896,5
+tro42-l2is-camelot1-c3,i,3062,1,6,4,1836,6
 tro42-l2is-gk-7-n-gecko,i,3062,1,6,0,1130,5
 tro42-l2is-gk-7-n-gecko-l,i,3062,1,6,0,1321,5
 tro42-l2is-gk-7-n-gecko-r,i,3034,1,6,0,977,1
@@ -615,6 +620,8 @@ tro42-l2is-ryksein1,i,3058,1,5,0,1241,5
 tro42-l2is-ryksein1-2sm,i,3058,1,5,0,1302,5
 tro42-l2is-ryksein1-er,i,3058,1,5,0,1336,5
 tro42-l2is-zealot1,i,3062,1,4,4,1699,6
+tro42-l2is-zealot1-6v,i,3062,1,4,4,1251,5
+tro42-l2is-zealot1-6w,i,3062,1,4,4,1535,6
 tro42-humor-shaft1,i,3062,6,5,0,1495,5
 tro42-l2is-50slingshot,i,3062,1,4,0,1321,1
 tro42-l3-peacemaker1,m,3062,3,3,0,2773,6

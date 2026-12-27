@@ -38,8 +38,8 @@ describe("our drawings", () => {
     page("tro42-l2is-gremlin1-b");
     expect(screen.getByRole("img", { name: /long particle cannon/ })).toBeTruthy();
     cleanup();
-    page("tro42-l2is-camelot1");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Camelot");
+    page("tro42-dsca-is-arbalest1");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Arbalest");
     expect(document.querySelector("figure")).toBeNull();
     expect(screen.queryByText("Print it in 3D")).toBeNull();
   });
@@ -157,12 +157,14 @@ describe("the chassis rule", () => {
       ["Super Phoenix Hawk", "'Mech", 4],
       ["Antipode", "'Mech", 2],
       ["Domino", "'Mech", 2],
+      ["Crockett IIC", "'Mech", 3],
       ["Grey Wolf", "'Mech", 6],
       ["Mist Hunter", "'Mech", 7],
       ["Tigershark", "'Mech", 6],
       ["Tomahawk", "'Mech", 10],
       ["Veloceraptor", "'Mech", 3],
       ["Basilisk", "'Mech", 2],
+      ["Camelot", "'Mech", 4],
       ["Gecko", "'Mech", 3],
       ["Garnet", "'Mech", 5],
       ["Intruder", "'Mech", 3],
@@ -177,6 +179,7 @@ describe("the chassis rule", () => {
       ["Gremlin", "'Mech", 3],
       ["Outlander", "'Mech", 4],
       ["Ryksein", "'Mech", 3],
+      ["Zealot", "'Mech", 3],
       ["IS-Loki", "'Mech", 6],
       ["Nova Wolf", "'Mech", 9],
       ["Clydesdale", "'Mech", 2],
