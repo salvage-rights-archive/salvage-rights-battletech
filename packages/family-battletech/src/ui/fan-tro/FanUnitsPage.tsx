@@ -43,7 +43,7 @@ export default function FanUnitsPage() {
             entry too, with its base and every pod layout. A link opens a preview: nothing is saved until you press Save.
           </p>
           <p>
-            Vehicles are sorted by how they move. mordel.net does not tell us how its vehicles move, so those wait under Not sorted yet.{" "}
+            Vehicles are sorted by how they move.{" "}
             <Link to={MORDEL_UNITS_PAGE}>Search mordel.net</Link>
           </p>
           <p>

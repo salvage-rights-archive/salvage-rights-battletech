@@ -36,7 +36,7 @@ const BY_TYPE: Readonly<Record<string, UnitKind>> = {
   "Space station": "Stations",
 };
 
-/** A unit's kind. mordel.net does not tell the app how its vehicles move, so those wait under "Vehicles". */
+/** A unit's kind. mordel.net does not tell the app how its vehicles move: data/unit-kinds.ts lists them, and one it lacks waits under "Vehicles". */
 export function kindOf(unit: FanUnit): UnitKind {
   const listed = LISTED.get(unit.id);
   if (listed !== undefined) return listed;

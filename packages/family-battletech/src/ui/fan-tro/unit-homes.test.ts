@@ -81,8 +81,14 @@ describe("where a fan unit goes", () => {
     expect(new Set(listed).size).toBe(listed.length);
   });
 
-  it("gives every type a home of its own, and leaves only mordel.net's vehicles unsorted", () => {
-    expect([...new Set(FAN_UNITS.filter((unit) => kindOf(unit) === "Vehicles").map((unit) => `${unit.type} ${unit.mordel === undefined ? "here" : "on mordel.net"}`))]).toEqual(["Vehicle on mordel.net"]);
+  it("gives every unit a home, mordel.net's vehicles too: a new one is added to data/unit-kinds.ts by how it moves", () => {
+    expect(FAN_UNITS.filter((unit) => kindOf(unit) === "Vehicles").map((unit) => unit.id)).toEqual([]);
+  });
+
+  it("sorts mordel.net's vehicles by their designers' sheets", () => {
+    const home = (id: string) => kindOf(FAN_UNITS.find((unit) => unit.id === id) as FanUnit);
+    // Burke IIC (tracked), Nimbus Airship (its sheet gives it a rotor), Minnow (hydrofoil), Sawtooth (submarine).
+    expect(["solaris7-vehicle-513", "solaris7-vehicle-584", "solaris7-vehicle-1190", "solaris7-vehicle-1111"].map(home)).toEqual(["Combat Vehicles", "VTOLs", "Surface", "Subsurface"]);
   });
 
   it("puts a unit that changes group under Special, and one that stays in its group with it", () => {

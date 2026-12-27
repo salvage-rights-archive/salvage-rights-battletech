@@ -134,7 +134,7 @@ describe("Fan units", () => {
     const buttons = (group: string) => within(screen.getByRole("group", { name: group })).getAllByRole("button");
     const said = (group: string) => buttons(group).map((button) => (button.textContent ?? "").replace(/ [\d,]+$/, ""));
     const chosen = (group: string) => buttons(group).filter((button) => button.getAttribute("aria-pressed") === "true").map((button) => button.textContent);
-    expect(said("Group")).toEqual(["Ground", "Air", "Wet Navy", "Black Navy", "Special", "Not sorted yet"]);
+    expect(said("Group")).toEqual(["Ground", "Air", "Wet Navy", "Black Navy", "Special"]);
     expect(said("Kind")).toEqual(["BattleMechs", "IndustrialMechs", "ProtoMechs", "QuadVees", "Combat Vehicles", "Support Vehicles", "Infantry", "Battle Armor"]);
     expect(chosen("Browse")).toEqual(["By type"]);
     const count = UNIT_ROWS.filter((row) => row.kind === "BattleMechs").length.toLocaleString("en-US");
