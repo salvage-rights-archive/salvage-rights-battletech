@@ -7,12 +7,15 @@ import { RPG_BASE, RPG_HOME, rpgBookHref } from "../rpg/routes";
 import { HubPage } from "./HubPage";
 import type { HubSection } from "./HubPage";
 
+/** The picture of each book, by the book's id. A book without one is not listed. */
+const BOOK_PICTURES: Readonly<Record<string, string>> = { mw1: "rpg-mw1", mw2: "rpg-mw2", "classic-rpg": "rpg-classic", atow: "rpg-atow", destiny: "rpg-destiny" };
+
 const SECTIONS: readonly HubSection[] = [
   {
     name: "The books",
     line: "Turn a character of any of the six books into a pilot for the board games.",
     picture: "mechwarrior-rpg",
-    links: [...RPG_EDITIONS.map((edition) => ({ name: edition.title, to: rpgBookHref(edition.id) })), { name: "What each book has here", to: RPG_HOME }],
+    links: [...RPG_EDITIONS.map((edition) => ({ name: edition.title, to: rpgBookHref(edition.id), picture: BOOK_PICTURES[edition.id] })), { name: "What each book has here", to: RPG_HOME }],
   },
   {
     name: "Campaigns",

@@ -54,6 +54,16 @@ import typeSubmarine from "./type-submarine.jpg";
 import typeSmallCraft from "./type-small-craft.jpg";
 import typeJumpship from "./type-jumpship.jpg";
 import typeStation from "./type-station.jpg";
+import typeProtomech from "./type-protomech.jpg";
+import typeIndustrialmech from "./type-industrialmech.jpg";
+import typeBattleArmor from "./type-battle-armor.jpg";
+import typeConventionalFighter from "./type-conventional-fighter.jpg";
+import typeWarship from "./type-warship.jpg";
+import rpgMw1 from "./rpg-mw1.jpg";
+import rpgMw2 from "./rpg-mw2.jpg";
+import rpgClassic from "./rpg-classic.jpg";
+import rpgAtow from "./rpg-atow.jpg";
+import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
@@ -630,6 +640,96 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     appears: "The Workshop page and the Fan units page.",
     prompt: "Use the reference picture only for its painting style: the same oil brushwork, rust orange and verdigris green palette, weathered metal and light. Do not copy its subject, machine or composition. Paint a completely new picture: Outer space, black sky with stars: a giant ring-shaped orbital space station floating above a planet, one smooth closed ring of white and green metal modules with tiny lit windows, four thick tube corridors joining the ring to a round central hub, two small rocket-powered cargo spaceships attached at the hub, a thin red line of sunrise on the curve of the planet below, no ground, no clouds, no wagons, no room, no window frame, cinematic retro sci-fi book cover art, oil painting texture, rust orange and verdigris green palette, dramatic side light, one clear subject in the centre, uncluttered background, no text, no logo, no watermark, no signature, no paper border",
     note: "The Fan planets picture was given to the tool as a guide to the painting style.",
+  }),
+  flux3Klein({
+    id: "type-protomech",
+    title: "ProtoMechs picture",
+    file: "type-protomech.jpg",
+    src: typeProtomech,
+    alt: "Five squat armoured machines with long arms and short legs charging through tall yellow grass.",
+    appears: "The Workshop page and the Fan units page.",
+    prompt: "A wide, low view across a plain of tall yellow grass, with a pack of exactly five small war machines running through it from the right to the left. Each machine is only about twice as tall as a man and is built like a crouched beast: a low hunched armoured body leaning far forward, a small wedge-shaped steel head with two dark glass eyes held low at the front, two strong backward-bent legs with clawed steel feet, and two short arms with steel claws. None of them has a gun turret or wheels. The nearest one is large in the middle, in full stride, and the other four are smaller, spread out behind it on both sides. The grass reaches up to their knees and is pushed aside, and dust and torn grass fly up behind them. Behind are low hills and a hazy ochre sky. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "type-industrialmech",
+    title: "IndustrialMechs picture",
+    file: "type-industrialmech.jpg",
+    src: typeIndustrialmech,
+    alt: "A yellow and black walking work machine in a forest, sawing through a tree with one arm and holding a log in the claw of the other.",
+    appears: "The Fan units page.",
+    prompt: "A low three-quarter view of one boxy two-legged work machine, as tall as a house, felling trees in a muddy logging camp. Its square steel body is painted worn yellow with broad black diagonal warning stripes, and a small cabin with a big window and one driver sits at the front. It stands on two thick jointed legs with wide flat steel feet, deep in the mud. Its right arm ends in one giant round circular saw blade with sharp teeth, which cuts into the trunk of a tall pine tree in a spray of wood chips. Its left arm ends in a heavy steel lifting claw with three curved fingers that holds one cut log. Tree stumps, stacked logs and a small wooden hut stand around it, and a misty dark pine forest rises behind under a grey morning sky. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "type-battle-armor",
+    title: "Battle armor picture",
+    file: "type-battle-armor.jpg",
+    src: typeBattleArmor,
+    alt: "Five soldiers in heavy powered armour leaping over ruined rooftops on the jets of their backpacks.",
+    appears: "The Workshop page and the Fan units page.",
+    prompt: "A low view from the street looking up at a squad of exactly five soldiers in bulky powered armour, leaping together off the flat rooftop edge of a ruined concrete building. Each soldier wears a thick rounded steel suit that covers the whole body, with a closed helmet with one narrow dark visor slit, big round shoulder plates, two heavy arms with steel gloves, two thick legs with broad boots and a square backpack with two small jet nozzles. A short orange flame burns from each backpack nozzle and leaves a thin trail of smoke. The five are spread out in the air in a loose diagonal line, well apart from each other, the nearest one large in the middle and the others smaller behind, with knees bent for the landing. They carry no loose guns. Behind them are broken empty buildings in the haze and a pale cloudy evening sky. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "type-conventional-fighter",
+    title: "Conventional fighters picture",
+    file: "type-conventional-fighter.jpg",
+    src: typeConventionalFighter,
+    alt: "Two green jet fighters taking off from a desert runway, one close and one farther off.",
+    appears: "The Workshop page and the Fan units page.",
+    prompt: "A low side view of two rugged old jet fighters just lifting off from a dusty desert airstrip, both flying toward the left with their noses at the left. Each fighter has a thick, sturdy steel body with a blunt round nose, one glass cockpit with one pilot near the front, two broad straight wings that stick out square from the middle of the body, one upright tail fin with two small flat tail wings at the back, and one round engine nozzle at the very end of the tail on the right, with one small short orange flame. The nearer fighter is large in the middle, about one man's height above the runway, with its wheels still out. The second fighter is much smaller, clearly farther back and higher up on the right, with a wide strip of open empty sky between the two, so that they do not touch or overlap. Pale dust streams along the runway below them. There is no other fire, no smoke column and no weapon being fired. Behind are a flat desert, low red hills in the haze and a pale evening sky. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "type-warship",
+    title: "WarShips picture",
+    file: "type-warship.jpg",
+    src: typeWarship,
+    alt: "A long armoured warship above a burning planet, firing five guns down along its side.",
+    appears: "The Workshop page and the Fan units page.",
+    prompt: "An exact side view, in flat profile, of one colossal slab-sided armoured spaceship in orbit in black space, stretched across the picture from left to right. Its hull is one long, heavy, flat-sided steel block with thick riveted armour plates and rows of tiny lit windows. The left end is the bow, a closed blunt solid wedge of plain armour. The right end is the stern, cut off flat, and from it four long straight blue-white engine flames stream out to the right into empty space, away from the ship; the engines are hidden behind the edge of the hull, and only the flames can be seen. The flank that faces the viewer is plain armour with one straight row of six round gun turrets, and all their barrels point down to the lower left. From the ends of the barrels thin straight beams of orange light shoot away in parallel to the lower left corner. Below the ship, filling the bottom right of the picture, curves the edge of one huge dark planet covered in glowing orange fires and brown smoke clouds, with a thin bright rim of air. The rest is black space with fine stars, which reaches to all four edges of the picture. It has no masts, no funnels and no deck, and there is no water anywhere. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "rpg-mw1",
+    title: "MechWarrior, First Edition picture",
+    file: "rpg-mw1.jpg",
+    src: rpgMw1,
+    alt: "A tired young pilot with a smudged face holding a battered helmet beside a huge machine's foot.",
+    appears: "The Role-playing and campaigns page.",
+    prompt: "A half-length view of one young pilot standing in front of the huge steel leg of a worn war machine. The pilot has short dark tousled hair, a calm, tired face with a smear of oil on one cheek, and looks a little past the viewer. The pilot wears a padded olive cooling vest with thin flexible tubes sewn across the chest over a plain grey undershirt, and holds one large heavy round helmet with a dark visor in front of the belly with both hands, one hand on each side of it. Directly behind the pilot stands the machine's armoured leg, as thick as a tower, with a big round knee joint, rivets, scratches and peeling green paint, and beside it a dim hangar with a wide open door full of warm evening light. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "rpg-mw2",
+    title: "MechWarrior, Second Edition picture",
+    file: "rpg-mw2.jpg",
+    src: rpgMw2,
+    alt: "Four people arguing over a blank contract at a round table under a lamp, with a ship outside the window.",
+    appears: "The Role-playing and campaigns page.",
+    prompt: "A view into a smoky spaceport bar at night. Four hard-bitten mercenaries argue around one small round table with a single lamp hanging low above it. In the middle of the table lies one large sheet of completely blank cream paper with a pen beside it. All four wear simple, plain, worn work clothes in one colour each, smooth cloth with only buttons and seams, and their heads are bare. On the left a broad grey-bearded man in a plain brown leather jacket leans forward and points at the sheet with one finger. On the right a woman with short red hair in a plain olive wool sweater leans back with crossed arms and an angry frown. Behind the table, between them, a bald man in a plain grey coat raises one open hand as he speaks, and a young woman with dark curly hair in a plain ochre shirt rests her chin on her fist and listens. Three metal mugs stand on the table. Behind them thick blue-grey tobacco smoke drifts in front of a dim bare steel wall, and one big round window looks out on a landed round spaceship on a dark landing field with small orange lamps. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "rpg-classic",
+    title: "Classic BattleTech RPG picture",
+    file: "rpg-classic.jpg",
+    src: rpgClassic,
+    alt: "Three crew members sharing a meal at a campfire between the feet of a great machine at night.",
+    appears: "The Role-playing and campaigns page.",
+    prompt: "A wide evening view of three travellers sharing rations around a small campfire, beside the two gigantic steel feet of a parked war machine. On the left sits a technician in stained overalls with a tool belt, who holds out an open tin. In the middle behind the fire sits a scout in a hooded dusty cloak with binoculars around the neck, who holds a spoon and a metal bowl. On the right sits a pilot in a padded vest, with a big round helmet lying on the ground beside, who warms both hands on a metal mug. They sit on wooden crates and smile a little. Behind them the machine's two broad flat feet and thick armoured lower legs rise like towers out of the top of the picture, lit orange from below by the fire. Around them lies a dark empty plain, and the first stars stand in a deep green-blue evening sky. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "rpg-atow",
+    title: "A Time of War picture",
+    file: "rpg-atow.jpg",
+    src: rpgAtow,
+    alt: "A figure in a long coat and hat waiting in a rainy alley of coloured signs, with a searchlight behind.",
+    appears: "The Role-playing and campaigns page.",
+    prompt: "A tall view down a narrow city alley at night in heavy rain. In the middle one lone spy in a long dark coat with a turned-up collar and a wide-brimmed hat slips along the wall on the left, seen from the side, with one hand in the pocket and the head turned to look back over the shoulder. On the walls of the alley hang a few plain glowing panels of solid colour, orange, green and dull red, completely empty and smooth, only flat light without any marks. Behind the spy, at the far end of the alley, one strong pale searchlight beam sweeps down from above through the rain and lights the wet ground. Puddles mirror the coloured light. Pipes, fire stairs and dark windows cover the high walls, and steam rises from a grating. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
+  }),
+  flux3Klein({
+    id: "rpg-destiny",
+    title: "MechWarrior: Destiny picture",
+    file: "rpg-destiny.jpg",
+    src: rpgDestiny,
+    alt: "A pilot in a green helmet gripping two control sticks in a cramped, smoking cockpit.",
+    appears: "The Role-playing and campaigns page.",
+    prompt: "A tight close view inside the cramped cockpit of a war machine, seen from the front over the edge of the instrument panel. One pilot sits strapped into the seat and fills the picture from the waist up. The pilot wears an open-faced padded helmet and a cooling vest with thin tubes, and has a tense sweating face with narrowed eyes that look straight ahead. Each gloved hand grips one upright control stick, the left hand on the left stick and the right hand on the right stick. Red and amber warning lights on the panel below throw their glow up onto the face, and the rest of the cockpit is dark. Behind the seat are cables, pipes and riveted steel walls, and thin smoke hangs in the air. The instruments are only plain round lamps and plain dials without numbers. The whole picture is a traditional oil painting for the cover of a 1970s science fiction paperback, with thick visible brushstrokes, canvas texture and fine film grain. The palette is rust orange, verdigris green, ochre and soft grey-brown, and all metal is worn, chipped and streaked with rust. Warm light falls from one side and leaves deep, soft shadows, and the distance is loosely painted and hazy. One clear subject in the middle, calm surroundings, no writing, no lettering, no logo, no signature and no border.",
   }),
   flux2Klein({
     id: "gremlin-gr1",
