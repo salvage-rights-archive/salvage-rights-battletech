@@ -20,6 +20,11 @@ describe("content security policy", () => {
     expect(contentSecurityPolicy({ ocr: true, tables: false })).toContain("script-src 'self' 'wasm-unsafe-eval';");
   });
 
+  it("lets in a script of the page itself by its hash, and no other", () => {
+    // The hash of "a", as `openssl dgst -sha256 -binary | base64` gives it.
+    expect(contentSecurityPolicy({ ocr: false, tables: true, inline: ["a"] })).toContain("script-src 'self' 'sha256-ypeBEsobvcr6wjGzmiPcTaeG7/gUfE5yuYB3ha/uSLs=';");
+  });
+
   it("lets a build with a shared table reach a table server of the player's own, at any https address", () => {
     const policy = contentSecurityPolicy({ ocr: false, tables: true });
     const connect = sources(policy, "connect-src");

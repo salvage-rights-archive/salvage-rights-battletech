@@ -19,6 +19,10 @@ What a game must have and what it must leave alone is written down in the main r
   small front page and `404.html` above the folder, so a build also works as a site by itself. The browser tests use that.
 - **Offline.** Nothing is kept on the device until a player adds BattleTech, here or in Salvage Rights. Adding registers this app's worker for the
   folder; that registration is what "added" means to both apps. The caches start with `sr-app:battletech:` (`packages/host/src/pwa.ts`).
+- **An update downloads only what changed.** The worker lists each file with a hash of its bytes, and takes every file that is still the same from the
+  version already on the device (`packages/host/vite/service-worker.ts`). The build writes an import map into `index.html` (`build.chunkImportMap`, an
+  experimental option of Vite), so that one changed script does not rename the scripts that import it. The page's security policy names the map by
+  its hash (`packages/host/vite/csp-plugin.ts`). A web worker's script cannot use the map: one that imports shared scripts would need another way.
 - **Devices that had the old app**, from when BattleTech was part of Salvage Rights, get BattleTech added once without asking, unless the player had
   hidden it. Whichever app is opened first does it and sets `sr-moved:battletech` (`localStorage`).
 - **Saved work** stays where it always was, in the database `salvage-rights:battletech`. The kept Dig Digests are in `salvage-rights:digests`.

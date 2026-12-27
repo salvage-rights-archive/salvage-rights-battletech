@@ -38,14 +38,21 @@ export function cacheVersion(entries: { file: string; content: Uint8Array | stri
   return hash.digest("hex").slice(0, 12);
 }
 
+/** What tells one content of a file from another: enough of its SHA-256 to compare a player's copy with. The worker works out the same. */
+export const fileHash = (content: Uint8Array | string): string => createHash("sha256").update(content).digest("hex").slice(0, 20);
+
+/** A file the worker keeps: its address and its fileHash. */
+export type KeptFile = readonly [url: string, hash: string];
+
 /**
  * The service worker, written out by hand (no library). The page URLs are absolute paths under the base. Behaviour:
- * install fetches every file fresh into a cache named for the version; the new worker then waits until the page asks
+ * install fills a cache named for the version, with the older version's copy of each file that has not changed and a fresh
+ * download of the others; the new worker then waits until the page asks
  * it to take over; activation deletes the older caches; same-origin GETs come from the cache; a page navigation is
  * answered with the app shell (the SPA decides what to show), so deep links work offline. Everything else, including
  * every request to mordel.net and to the rest of the site, is left to the network untouched.
  */
-export function serviceWorkerSource(version: string, base: string, urls: string[]): string {
+export function serviceWorkerSource(version: string, base: string, files: readonly KeptFile[]): string {
   const cacheName = `${CACHE_PREFIX}${version}`;
   return `// The BattleTech app's service worker, written by the build (vite/service-worker.ts). Do not edit.
 const VERSION = ${JSON.stringify(version)};
@@ -53,7 +60,7 @@ const CACHE = ${JSON.stringify(cacheName)};
 const PREFIX = ${JSON.stringify(CACHE_PREFIX)};
 const BASE = ${JSON.stringify(base)};
 const SHELL = BASE + "index.html";
-const URLS = ${JSON.stringify(urls)};
+const FILES = ${JSON.stringify(files)};
 const OCR_PREFIX = ${JSON.stringify(OCR_CACHE_PREFIX)};
 const OCR_FOLDER = BASE + ${JSON.stringify(OCR_FOLDER)};
 
@@ -74,9 +81,30 @@ async function fromReaderCache(request) {
   return fetch(request);
 }
 
+// The caches of the version that is on this device now, from which an update takes every file that has not changed.
+async function olderCaches() {
+  const names = (await caches.keys()).filter((name) => name.startsWith(PREFIX));
+  return Promise.all(names.map((name) => caches.open(name)));
+}
+
+// The same file as in this version, going by its bytes and not by its name: "hash" is what the build wrote down for it.
+async function keptCopy(older, url, hash) {
+  for (const cache of older) {
+    const copy = await cache.match(url);
+    if (!copy) continue;
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", await copy.clone().arrayBuffer()));
+    const hex = Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    if (hex.startsWith(hash)) return copy;
+  }
+  return undefined;
+}
+
 // "reload" skips the browser's own HTTP cache, so a half-finished deploy cannot fill the cache with old files.
 // A phone's connection drops a request now and then, so each file gets three tries.
-async function keepFile(cache, url) {
+async function keepFile(cache, older, [url, hash]) {
+  // A copy that cannot be read is no reason to fail: the file is downloaded instead.
+  const copy = await keptCopy(older, url, hash).catch(() => undefined);
+  if (copy) return cache.put(url, copy);
   for (let attempt = 1; ; attempt += 1) {
     try {
       const response = await fetch(new Request(url, { cache: "reload" }));
@@ -92,7 +120,8 @@ async function keepFile(cache, url) {
 async function keepFiles() {
   const cache = await caches.open(CACHE);
   try {
-    await Promise.all(URLS.map((url) => keepFile(cache, url)));
+    const older = await olderCaches();
+    await Promise.all(FILES.map((file) => keepFile(cache, older, file)));
   } catch (error) {
     // All of it or none: half a copy would only take up room.
     await caches.delete(CACHE);
@@ -160,7 +189,7 @@ export function builtFiles(dir: string): string[] {
 /** Writes the worker of the finished build in `dir`, served at `base`. */
 export function writeServiceWorker(dir: string, base: string): void {
   const files = builtFiles(dir);
-  const version = cacheVersion(files.map((file) => ({ file, content: readFileSync(join(dir, file)) })));
-  const urls = files.map((file) => `${base}${file}`);
-  writeFileSync(join(dir, SERVICE_WORKER_FILE), serviceWorkerSource(version, base, urls));
+  const entries = files.map((file) => ({ file, content: readFileSync(join(dir, file)) }));
+  const kept = entries.map(({ file, content }): KeptFile => [`${base}${file}`, fileHash(content)]);
+  writeFileSync(join(dir, SERVICE_WORKER_FILE), serviceWorkerSource(cacheVersion(entries), base, kept));
 }

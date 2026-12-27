@@ -19,7 +19,7 @@ describe("the card reader's build files", () => {
     expect(bundle.hash).toMatch(/^[0-9a-f]{12}$/);
     expect(JSON.parse(bundle.manifest)).toMatchObject({ hash: bundle.hash, folder: `ocr/${bundle.hash}/` });
     expect(precacheFiles(["index.html", "ocr.json", `ocr/${bundle.hash}/worker.min.js`])).toEqual(["index.html", "ocr.json"]);
-    const source = serviceWorkerSource("v1", "/salvage-rights/", ["/salvage-rights/index.html"]);
+    const source = serviceWorkerSource("v1", "/salvage-rights/", [["/salvage-rights/index.html", "aa"]]);
     expect(() => new Function(source)).not.toThrow();
     expect(source).toContain('"sr-app:battletech:ocr-"');
     expect(source).toContain('BASE + "ocr/"');

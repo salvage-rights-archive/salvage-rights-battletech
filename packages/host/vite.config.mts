@@ -60,6 +60,7 @@ export default defineConfig(async ({ mode }) => {
         },
       }),
     ],
-    build: { outDir: join(repoRoot, "dist", edition.id, GAME_ID), emptyOutDir: true },
+    // chunkImportMap: a changed script no longer renames the scripts that import it, so an update downloads only what changed (vite/csp-plugin.ts).
+    build: { outDir: join(repoRoot, "dist", edition.id, GAME_ID), emptyOutDir: true, chunkImportMap: true },
   };
 });
