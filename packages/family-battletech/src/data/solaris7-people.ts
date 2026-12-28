@@ -209,6 +209,7 @@ export const DIGEST_PEOPLE: readonly (readonly [name: string, ...counts: number[
   ["FALCO",1,0,0,0,0,0,0,0,0,0,0],
   ["Fabrizo",14,0,0,0,0,0,0,0,0,0,0],
   ["Fahrertuer",1,0,0,0,0,0,0,0,0,0,0],
+  ["Fang",32,0,0,0,0,0,0,0,0,0,0],
   ["FatTony",0,0,0,0,0,1,0,0,0,0,1],
   ["Fatebringer",0,0,0,0,0,0,0,0,1,0,1],
   ["Feor",0,0,0,0,0,0,0,0,1,0,1],
@@ -713,7 +714,6 @@ export const DIGEST_PEOPLE: readonly (readonly [name: string, ...counts: number[
   ["User A.T. (2)",2,0,0,0,0,0,0,0,0,0,0],
   ["User A.T. (3)",22,26,0,0,0,0,0,0,0,0,0],
   ["User A.V.",9,0,0,0,0,0,0,0,0,0,0],
-  ["User A.V. (2)",33,0,0,0,0,0,0,0,0,0,0],
   ["User A.W.",2,5,0,0,0,0,0,0,0,0,0],
   ["User A.W. (2)",2,0,0,0,0,0,0,0,0,0,0],
   ["User A.Z.",5,0,0,0,0,0,0,0,0,0,0],
@@ -906,7 +906,6 @@ export const DIGEST_PEOPLE: readonly (readonly [name: string, ...counts: number[
   ["User M.M.",23,0,0,0,0,0,0,0,0,0,0],
   ["User M.R.",5,0,0,0,0,0,0,0,1,0,1],
   ["User M.R. (2)",2,1,0,0,0,0,0,0,0,0,0],
-  ["User M.S.",32,0,0,0,0,0,0,0,0,0,0],
   ["User M.S. (2)",9,3,0,0,0,0,0,0,0,0,0],
   ["User M.S. (3)",7,0,0,0,0,0,0,0,0,0,0],
   ["User M.T.",10,5,0,0,0,0,0,0,4,1,1],
@@ -1161,7 +1160,7 @@ export const DIGEST_PEOPLE: readonly (readonly [name: string, ...counts: number[
   ["madcat22",0,0,0,0,0,0,0,0,1,0,1],
   ["magermh",55,0,0,0,0,0,0,0,0,0,0],
   ["marauder67",0,0,0,0,0,0,0,0,1,0,1],
-  ["master arminas",0,0,0,0,0,1,0,0,1,0,1],
+  ["master arminas",33,0,0,0,0,1,0,0,1,0,1],
   ["matrix",1,0,0,0,0,0,0,0,0,0,0],
   ["maxgags",0,0,0,0,0,3,0,0,0,0,1],
   ["mc. loud",5,0,0,0,0,0,0,0,0,0,0],
@@ -1212,4 +1211,10 @@ export const DIGEST_PEOPLE: readonly (readonly [name: string, ...counts: number[
   ["wraith leader",0,0,0,0,0,1,0,0,0,0,1],
   ["yongary",0,0,0,0,0,0,0,0,1,0,1],
   ["zerofire",3,0,0,0,0,0,0,0,0,0,0],
+];
+/** [a site that many share, a person, how many of their units there they have elsewhere too, under the same name] */
+export const REPEATED_UNITS: readonly (readonly [site: string, name: string, units: number])[] = [
+  ["mordel","CJ_Keys",6],
+  ["mordel","Fang",7],
+  ["mordel","master arminas",8],
 ];

@@ -15,7 +15,9 @@ export const armoryHref = (key: string): string => `${SOLARIS7_HOME}/armory?id=$
 export const armoryByKey = (key: string | null): ArmoryRow | undefined => SOLARIS7_ARMORIES.find((row) => row[0] === key);
 
 export const armoryName = (row: ArmoryRow): string => row[1];
-export const armoryOwner = (row: ArmoryRow): string => row[2];
+/** Armories whose page gives only initials here, and whose owner is known by the designs they share with a list on Mordel (data/same-person.ts). */
+const KNOWN_OWNERS: Readonly<Record<string, string>> = { "new-1591": "Fang", "new-1939": "master arminas" };
+export const armoryOwner = (row: ArmoryRow): string => KNOWN_OWNERS[row[0]] ?? row[2];
 export const armoryUrl = (row: ArmoryRow): string => row[3];
 /** The Wayback copy of the armory's page. */
 export const armoryArchive = (row: ArmoryRow): string => `https://web.archive.org/web/${row[4]}/${row[3]}`;

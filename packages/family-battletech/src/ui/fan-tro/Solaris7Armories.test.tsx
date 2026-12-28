@@ -86,7 +86,8 @@ describe("What the Solaris7 tiles say is built", () => {
     expect(line("Teufelhund")).toBe("New site: 1 work, a story");
     expect(line("Captain")).toBe("New site: 10 works, 6 built");
     expect(line("magermh")).toMatch(/^New site: 2 works, (all|2) built/);
-    expect(line("master arminas")).toMatch(/^Old armory: \d+ designs built$/);
+    // Known by the designs its armory shares with Mordel, though the armory gives only initials.
+    expect(line("master arminas")).toMatch(/^Old armory: 1 armory, 33 designs, \d+ built · \d+ more designs built$/);
     expect(line("Lycaon")).toMatch(/^New site: 4 works, 3 built · \d+ more designs built$/);
     const all = SOLARIS7_AUTHORS.find((author) => author.bay !== undefined && author.armories.length > 0 && author.loose.length > 0)!;
     expect(authorMeta(all)).toMatch(/^New site: .* · Old armory: .*(built|none built yet) · \d+ more designs? built$/);

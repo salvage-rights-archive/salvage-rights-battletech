@@ -26,10 +26,10 @@ export default function CreatorsPage() {
       about={
         <>
           <p>
-            Every variant and every configuration of an Omni counts as a unit of its own. A design that is on two lists of one creator, or on a list and in the forum, counts once. The count takes in what we found and have not built yet.
+            Every variant and every configuration of an Omni counts as a unit of its own. A design that is on two lists of one creator, or on a list and in the forum, counts once. The count takes in what we found and have not built yet, and what each designer has on Mordel.
           </p>
           <p>
-            One name is one creator here, so two people who used the same name on different sites are listed together: the creator&apos;s page says where each work is from. A site whose maker nobody names, or that many people wrote, is listed under its own title. Work that
+            A name on several sites is one creator only where something proves it, such as the same designs under both names: the creator&apos;s page says what. Otherwise the later one has the site behind the name, such as Rook (Mordel). A site whose maker nobody names, has its own title in the list, and so has the work on a shared site that nobody signed. Work that
             several people made together, with no word of who made what, is given as shared.
           </p>
           <MarkKey />

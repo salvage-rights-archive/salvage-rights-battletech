@@ -95,7 +95,9 @@ function merge(): Solaris7Author[] {
 export const SOLARIS7_AUTHORS: readonly Solaris7Author[] = merge();
 
 export const authorByName = (name: string | null): Solaris7Author | undefined =>
-  name === null ? undefined : name === UNNAMED_DESIGNER ? SOLARIS7_UNNAMED : SOLARIS7_AUTHORS.find((author) => author.name === name) ?? SOLARIS7_AUTHORS.find((author) => plainName(author.name) === plainName(name));
+  name === null ? undefined : name === UNNAMED_DESIGNER ? SOLARIS7_UNNAMED : SOLARIS7_AUTHORS.find((author) => author.name === name) ?? SOLARIS7_AUTHORS.find((author) => plainName(author.name) === plainName(name)) ??
+      // A link saved when an armory's owner had only initials.
+      SOLARIS7_AUTHORS.find((author) => author.armories.some((row) => row[2] === name));
 /** The author who kept an armory. */
 export const authorOfArmory = (key: string | null): Solaris7Author | undefined => SOLARIS7_AUTHORS.find((author) => author.armories.some((row) => row[0] === key));
 /** An author's page: the old bay address, so links saved before the merge still open it. */

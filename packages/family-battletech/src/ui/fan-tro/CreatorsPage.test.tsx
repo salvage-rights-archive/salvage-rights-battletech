@@ -2,8 +2,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
+import { SHARED_SITE_PEOPLE } from "../../data/shared-site-people";
 import CreatorPage from "./CreatorPage";
 import CreatorsPage from "./CreatorsPage";
+import MakerWorksPage from "./MakerWorksPage";
 import { makerHref } from "./archaeology";
 import { CREATOR_ROWS, creatorByName } from "./creators";
 
@@ -21,8 +23,8 @@ describe("the list of creators", () => {
     expect(byName.length).toBeGreaterThan(5);
     expect(byName).toEqual([...byName].sort((a, b) => a.localeCompare(b, "en", { ignorePunctuation: true, numeric: true })));
     choose("Sort by", "works");
-    expect(names()[0]).toBe("Sarna Downloads: custom designs");
-    choose("Who", "People");
+    expect(names()[0]).toBe("Kirbanzo");
+    choose("From", "Solaris7");
     expect(names()[0]).toContain("Thunder");
   });
 
@@ -52,6 +54,19 @@ describe("a creator's page", () => {
     open("lerxst");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Lerxst");
     expect(document.querySelectorAll("details a")).toHaveLength(creatorByName("Lerxst")?.counts.Fiction ?? 0);
+  });
+
+  it("ties a creator's sites together where it is proven, and lists what they have on Mordel", async () => {
+    open("Thunder");
+    expect(document.body.textContent).toContain("One creator on several sites: Eight designs");
+    const list = screen.getByRole("link", { name: "Mordel.net" }).getAttribute("href") ?? "";
+    cleanup();
+    render(<MemoryRouter initialEntries={[list]}><MakerWorksPage /></MemoryRouter>);
+    expect(await screen.findByText(new RegExp(`^${String(SHARED_SITE_PEOPLE["mordel"]?.people.find(([name]) => name === "Thunder")?.[1])} designs\\. Page 1 of`), undefined, { timeout: 5000 })).toBeTruthy();
+    expect(document.querySelector("a.sr-row")?.getAttribute("href")).toMatch(/^https:\/\/www\.mordel\.net\/tro\.php\?a=vt&ut=(bm|cv|im|pm)&id=\d+$/);
+    cleanup();
+    open("Rook");
+    expect(screen.getByRole("link", { name: "Rook (Mordel)" })).toBeTruthy();
   });
 
   it("says when there is nobody of that name", () => {

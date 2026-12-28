@@ -94,6 +94,7 @@ const fanTroRoutes: FamilyRoute[] = [
   { path: "sites", label: "BattleTech: Recovered fan sites", section: "archive", load: () => import("./ui/fan-tro/SitesPage") },
   { path: "creators", label: "BattleTech: Fan creators", section: "archive", load: () => import("./ui/fan-tro/CreatorsPage") },
   { path: "creators/creator", label: "Fan TROs: one creator", section: "archive", load: () => import("./ui/fan-tro/CreatorPage") },
+  { path: "creators/works", label: "Fan TROs: one creator's works on a shared site", section: "archive", load: () => import("./ui/fan-tro/MakerWorksPage") },
   { path: "search", label: "Search the Fan TROs", section: "archive", load: () => import("./ui/fan-tro/SearchPage") },
   { path: "archaeology/site", label: "Archaeology-TRO: recovered site", section: "archive", load: () => import("./ui/fan-tro/ArchaeologySitePage") },
   { path: "archaeology/solaris7", label: "Archaeology-TRO: Solaris7", section: "archive", load: () => import("./ui/fan-tro/Solaris7Page") },
