@@ -2738,4 +2738,14 @@ solaris7-7395,c,3067,1,4,0,2492,1
 solaris7-file-zeus-ranger-zeu-7r500,i,,1,3,0,1746,3
 solaris7-file-zoomer689,i,3062,3,18,0,345,4
 solaris7-file-zoroaster2873,i,,1,3,3,1974,6
-solaris7-file-zyheyic252,i,3060,1,6,6,805,5`;
+solaris7-file-zyheyic252,i,3060,1,6,6,805,5
+sarna-blitzkrieg-2,m,3060,3,7,0,1568,5
+sarna-johnny,i,3067,1,6,6,905,5
+sarna-scp-1q,i,3025,1,5,0,1180,6
+sarna-um-wtf,i,3025,1,2,2,569,3
+sarna-um-wtf-production,i,3025,1,2,2,624,3
+sarna-warbow-prime,i,3067,1,3,0,1954,3
+sarna-warbow-a,i,3067,1,3,0,1934,2
+sarna-warbow-b,i,3067,1,3,0,2206,6
+sarna-warbow-c,i,3067,1,3,0,1643,6
+sarna-wvl-2e,i,2750,1,6,0,768,5`;

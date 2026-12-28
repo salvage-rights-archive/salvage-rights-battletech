@@ -365,6 +365,13 @@ describe("a unit's page", () => {
     expect(screen.getByRole("link", { name: "Saved copy of its page" }).getAttribute("href")).toMatch(/^https:\/\/web\.archive\.org\//);
   });
 
+  it("says that a unit comes from a story, links the zip and says where the story was first", async () => {
+    show(UnitPage, unitHref("sarna-um-wtf"));
+    const zip = await screen.findByRole("link", { name: "The story (zip)" });
+    expect(zip.getAttribute("href")).toMatch(/greys_shadow_3028_where_are_those_lrms_coming_from\.zip$/);
+    expect(screen.getByText(/Pryde Rock Industries/)).toBeTruthy();
+  });
+
   it("shows the Champ's story from the digest of its own site", async () => {
     show(UnitPage, unitHref("henderson-chp-3x-lam"));
     expect(await screen.findByText(/^An offshott of the CHP-1X Champ prototype/)).toBeTruthy();

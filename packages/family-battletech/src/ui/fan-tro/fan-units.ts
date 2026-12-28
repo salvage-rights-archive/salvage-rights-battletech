@@ -570,12 +570,13 @@ const liveSupportUnits = (): FanUnit[] =>
     };
   });
 
+const SUIT_CLASS = { pal: "PA(L)", light: "Light", medium: "Medium", heavy: "Heavy" } as const;
 /** The battle armor of sites still online (rules/live-suits.ts). */
 const liveSuitUnits = (): FanUnit[] =>
   LIVE_SUITS.map(({ id, chassis, model, weightClass, site, page, by }) => ({
     chassis,
     type: "Battle armor",
-    mass: weightClass === "pal" ? "PA(L)" : "Medium",
+    mass: SUIT_CLASS[weightClass],
     id,
     name: `${chassis} ${model}`,
     model,

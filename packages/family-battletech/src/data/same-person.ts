@@ -24,6 +24,7 @@ export const SAME_PEOPLE: readonly SamePerson[] = [
   { name: "The Nice Guy", on: { [ON_SOLARIS7]: "The_Nice_Guy", kdbx2: "The Nice Guy" }, proof: "The novel Across The Sea Of Stars is on the site and, chapter by chapter, on Solaris7." },
   { name: "Centurion13", on: { mordel: "Centurion13", battletechreader: "Centurion13" }, proof: "Their one design on Mordel, the Vulcan VLC-N3, is in the site's book." },
   { name: "Motown Scrapper", on: { mordel: "Motown Scrapper", dropship_irregulars: "Motown Scrapper" }, proof: "The Cheetah CHT-1RS-MS of the site belongs to the line of Cheetahs on Mordel." },
+  { name: "Grey's Shadow", on: { sarna_downloads_designs: "Grey's Shadow", dropship_irregulars: "Grey's Shadow" }, proof: "The Johnny and its story are the same on both." },
   { name: "Jeremy L Thompson", on: { outworlds_wastes: "Jeremy L Thompson", jeremylt: "Jeremy L Thompson", fanonwiki: "Jeremy L Thompson" }, proof: "The maker of both sites, and of Outworlds Wastes on the Fanon Wiki." },
   { name: "Armageddon Unlimited", on: { spawningpool: "Armageddon Unlimited", wolvesau: "Armageddon Unlimited" }, proof: "One club and its magazine." },
   { name: "MechForce Germany", on: { oldbattletech: "MechForce Germany", mechforce_germany: "MechForce Germany" }, proof: "One club." },

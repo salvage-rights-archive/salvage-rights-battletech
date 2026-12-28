@@ -12,7 +12,7 @@ const noDigest = () => Promise.reject(new Error("a live suit needs no digest"));
 
 describe("the battle armor of sites still online", () => {
   it("passes the checks, has the Battle Value its page prints, and names its page and designer", async () => {
-    expect(LIVE_SUITS).toHaveLength(16);
+    expect(LIVE_SUITS).toHaveLength(21);
     for (const { id, bv, page, by } of LIVE_SUITS) {
       const record = await fanSuitOf(id, noDigest);
       if (record === undefined) throw new Error(id);
@@ -23,11 +23,13 @@ describe("the battle armor of sites still online", () => {
       expect(record.notes.notes).toContain(by);
     }
   });
-  it("fills each suit to the last kilogram: 1,000 for a medium suit, 400 for a PA(L)", async () => {
+  it("fills each suit to the last kilogram of its class; two Barbary suits stop 100 short, as their pages have it", async () => {
+    const full: Readonly<Record<string, number>> = { pal: 400, light: 750, medium: 1000, heavy: 1500 };
+    const short: Readonly<Record<string, number>> = { "sarna-barbary-mg": 650, "sarna-barbary-hgl": 650 };
     for (const { id, weightClass } of LIVE_SUITS) {
       const record = await fanSuitOf(id, noDigest);
       if (record === undefined) throw new Error(id);
-      expect([id, build(record, catalog).totalKg]).toEqual([id, weightClass === "pal" ? 400 : 1000]);
+      expect([id, build(record, catalog).totalKg]).toEqual([id, short[id] ?? full[weightClass]]);
     }
   });
 });

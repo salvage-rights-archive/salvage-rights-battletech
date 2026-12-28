@@ -1,6 +1,9 @@
 // The battle armor that sites still online give only as text: built here with credit and a link, and none of their story kept.
 import { BTBOOKS } from "./btbooks-mechs";
 import type { LiveMechSite } from "./live-mechs";
+import { SARNA_STORY_SUITS } from "./sarna-stories";
+
+type Manipulator = "basic" | "basic-mine" | "armored-glove" | "battle-claw-vibro";
 
 export interface LiveSuit {
   readonly id: string;
@@ -11,18 +14,25 @@ export interface LiveSuit {
   /** Its designer, as the site names them. */
   readonly by: string;
   readonly year: number;
-  readonly weightClass: "pal" | "medium";
+  readonly weightClass: "pal" | "light" | "medium" | "heavy";
   readonly ground: number;
   /** Jumping MP of its jump jets. */
   readonly jump: number;
-  readonly armor: { readonly type: "standard-advanced" | "stealth-improved"; readonly points: number; readonly slots: { readonly ra: number; readonly la: number; readonly body: number } };
-  /** The same manipulator in both arms. */
-  readonly manipulators: "basic" | "basic-mine" | "armored-glove";
+  readonly armor: { readonly type: "standard" | "standard-advanced" | "stealth-improved"; readonly points: number; readonly slots: { readonly ra: number; readonly la: number; readonly body: number } };
+  /** One manipulator in both arms, or the left arm's and the right arm's. */
+  readonly manipulators: Manipulator | readonly [left: Manipulator, right: Manipulator];
+  /** The left arm has a modular equipment adaptor. */
+  readonly laAdaptor?: true;
   readonly ra: readonly string[];
   readonly la: readonly string[];
   readonly body: readonly string[];
-  /** The Battle Value its page prints for the four troopers. */
+  /** Kilograms of mission equipment, in the body. */
+  readonly missionKg?: number;
+  /** An item that our table lacks, as its page gives it. */
+  readonly own?: { readonly name: string; readonly location: "ra" | "la" | "body"; readonly kg: number; readonly slots: number };
+  /** The Battle Value of the four troopers: what its page prints, or what we count where `printedBv` has the page's. */
   readonly bv: number;
+  readonly printedBv?: number;
   /** Where we differ from its page. */
   readonly remark?: string;
 }
@@ -71,4 +81,5 @@ export const LIVE_SUITS: readonly LiveSuit[] = [
   suit("drf-02", "Dragon Fury", "DRF-02", 7491, 258, [1, 1, 3], { ra: [HEAVY_MG, LAMP], la: [HEAVY_MG, AP_MOUNT], body: [TAG] }, ON_FOOT),
   suit("sdw-01", "Shadow", "SDW-01", 7491, 90, [1, 2, 2], { ra: [LIGHT_MG], la: [], body: [] }, { stealth: 2, weightClass: "pal", ground: 3, manipulators: "armored-glove" }),
   suit("sdw-02", "Shadow", "SDW-02", 7491, 93, [1, 2, 2], { ra: [MG], la: [], body: ["ba-mechanical-jump-booster-is"] }, { stealth: 2, weightClass: "pal", ground: 3, jump: 0, manipulators: "armored-glove" }),
+  ...SARNA_STORY_SUITS,
 ];

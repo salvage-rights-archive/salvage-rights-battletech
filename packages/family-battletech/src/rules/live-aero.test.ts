@@ -7,6 +7,7 @@ import { DRAGONS_TEETH_DIGEST, DRAGONS_TEETH_SHIPS } from "../data/dragons-teeth
 import { LIVE_FIGHTERS } from "../data/live-aero";
 import { LIVE_CRAFT, LIVE_SHIPS, LIVE_SHIPS_PAGE } from "../data/live-ships";
 import { MEX_FIGHTERS } from "../data/mex-aero";
+import { SARNA_STORY_SHIPS } from "../data/sarna-stories";
 import { TRO42_BATTLESPACE_SHIPS, TRO42_SHIPS } from "../data/tro42-aero";
 import { capitalHeat, capitalTally, craftArmor, craftHeat, craftMaxThrust, craftTally, fighterArmorPoints, fighterTally, jumpSail, kfDrive } from "./aero";
 import { aeroBattleValue } from "./aero-bv";
@@ -25,7 +26,7 @@ describe("the fighters of sites still online", () => {
   // The gear for vertical takeoff weighs nothing under the current rules, so the two Spectres have tons left. The last two are over their weight as printed, and stay so at Unlimited.
   const other: Readonly<Record<string, number>> = { "mex-spectre-ii-mk-i": 48.5, "mex-spectre-ii-mk-ii": 47.5, "dragons-teeth-starfire-printed": 42.5, "dragons-teeth-tigershark-printed": 28 };
   it("weigh what they should, pass the checks, have the Battle Value and the armor their pages print, and make a card", async () => {
-    expect(LIVE_FIGHTERS).toHaveLength(27);
+    expect(LIVE_FIGHTERS).toHaveLength(30);
     for (const { id, tons, bv, page, by, armor, edition } of LIVE_FIGHTERS) {
       expect(isFanAero(id), id).toBe(true);
       const record = await fanAeroOf(id, noDigest);
@@ -219,6 +220,30 @@ describe("the Dragon's Teeth ships and fighters, of a site that is gone", () => 
     for (const [id, story] of Object.entries(units)) {
       expect(ids.has(id), id).toBe(true);
       expect(Object.values(story).every((text) => text.length > 100), id).toBe(true);
+    }
+  });
+});
+
+describe("the ships inside Sarna's stories", () => {
+  it("have the drive, the sail and the heat sinks their sheets print, break no rule and make a card", async () => {
+    // [K-F drive integrity, sail integrity, heat sinks]
+    const page: Readonly<Record<string, readonly number[]>> = {
+      "sarna-eyrie": [7, 3, 1612],
+      "sarna-freedoms-ring": [29, 6, 4552],
+      "sarna-ddx-1": [13, 4, 1504],
+      "sarna-valiant": [13, 4, 1800],
+    };
+    expect(SARNA_STORY_SHIPS.map((ship) => ship.id)).toEqual(Object.keys(page));
+    for (const { id, bv, from } of SARNA_STORY_SHIPS) {
+      const record = await fanAeroOf(id, noDigest);
+      if (record === undefined) throw new Error(id);
+      expect([id, kfDrive(record)?.integrity, jumpSail(record)?.integrity, capitalHeat(record)?.total]).toEqual([id, ...(page[id] ?? [])]);
+      expect(capitalTally(record, catalog).remaining, id).toBeGreaterThanOrEqual(0);
+      expect([id, aeroBattleValue(record, catalog)?.total, errorsOf(record)]).toEqual([id, bv, []]);
+      for (const text of ["Designed by Grey's Shadow", from?.page ?? "no page"]) expect(record.notes.notes).toContain(text);
+      const { findings, unit } = convertAero({ ...record, editionId: DEFAULT_AERO_EDITION }, catalog);
+      expect([id, findings.filter((f) => CARD_FAULTS.includes(f.code)).map((f) => f.message)]).toEqual([id, []]);
+      expect(unit.card.pv, id).toBeGreaterThan(0);
     }
   });
 });

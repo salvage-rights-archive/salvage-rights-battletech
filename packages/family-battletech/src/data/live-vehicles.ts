@@ -2,6 +2,7 @@
 // The site is still online, so each links to its page. The blog's rules for them are linked in data/site-rules.ts. Its Heavy Tracked APC (MG) is an official design: not here.
 import { BTBOOKS } from "./btbooks-mechs";
 import type { LiveMechSite } from "./live-mechs";
+import { SARNA_STORY_VEHICLES } from "./sarna-stories";
 import { TRO42_VEHICLES, TRO42_VEHICLES_WITHOUT_CARD } from "./tro42-vehicles";
 
 export const LIVE_VEHICLES_DIGEST = "site/live-vehicles";
@@ -60,4 +61,5 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ["btbooks-lionheart-g", "Lionheart", "OG", 80, LIONHEART, thread(8427), "acefalcon"],
   ["btbooks-new-tank", "New Tank", "", 5, "New Tank is all the name its page gives it. It names no year either.", thread(8353), "Fulcrum"],
   ...TRO42_VEHICLES,
+  ...SARNA_STORY_VEHICLES,
 ];

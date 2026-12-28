@@ -5,6 +5,7 @@ import { DRAGONS_TEETH_SHIPS } from "./dragons-teeth-ships";
 import { FROGGIE, FROGGIE_ID } from "./froggie-gear";
 import { OPEN_TRO } from "./live-mechs";
 import type { LiveMechSite } from "./live-mechs";
+import { SARNA_STORY_SHIPS } from "./sarna-stories";
 import { TRO42_SHIPS } from "./tro42-aero";
 
 type Figures = Required<Pick<AeroReadyMadeSpec, "chassis" | "model" | "year" | "tons" | "safe" | "si" | "fuelTons" | "armor" | "heatSinks" | "crew" | "bays" | "systems" | "quarters">>;
@@ -84,6 +85,7 @@ export const LIVE_SHIPS: readonly LiveShip[] = [
   naga("Dystopia 2.0", { id: "btbooks-naga-dystopia-2", sinks: 2195, cargo: 89732, missiles: ["FL FR", ...barracudas(1)], ppc: ["heavy-n-ppc-is", 3], printedBv: 55303, bv: 56182, remark: DOORS }),
   ...TRO42_SHIPS,
   ...DRAGONS_TEETH_SHIPS,
+  ...SARNA_STORY_SHIPS,
   {
     id: "froggie-intruder-ba", from: { site: { id: FROGGIE_ID, maker: FROGGIE }, page: "http://www.ajfroggie.com/battletech/at2/dropships/intruder-ba.htm", by: "Froggie" },
     chassis: "Intruder-BA", model: "Assault Ship", unitType: "dropship", shape: "spheroid", year: 3059, tons: 3200, safe: 4, si: 25, fuelTons: 500, armor: { type: "standard", tons: 90, points: { NO: 460, LS: 380, RS: 380, AF: 320 } },

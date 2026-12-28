@@ -5,6 +5,7 @@ import { DRAGONS_TEETH_MECHS } from "./dragons-teeth-mechs";
 import { DRAGONS_TEETH } from "./dragons-teeth-ships";
 import { HENDERSON, HENDERSON_MECHS, HENDERSON_WITHOUT_CARD } from "./henderson";
 import { OLD_BATTLETECH, OLD_BATTLETECH_MECHS } from "./old-battletech-mechs";
+import { SARNA_DOWNLOADS, SARNA_STORY_MECHS } from "./sarna-stories";
 import { TRO42, TRO42_MECHS, TRO42_WITHOUT_CARD } from "./tro42-mechs";
 
 export const LIVE_MECHS_DIGEST = "site/live-mechs";
@@ -25,7 +26,7 @@ const FROGGIE: LiveMechSite = { id: "ajfroggie", maker: "Froggie's BattleTech Pa
 const INTO_THE_FUTURE: LiveMechSite = { id: "battletechfuture", maker: "Battletech Into The Future", edition: "total-warfare" };
 const COMSTAR_BLOG: LiveMechSite = { id: "comstar_home_blog", maker: "ComStar blog", edition: "total-warfare" };
 const PRIDE: LiveMechSite = { id: "prideanthology", maker: "BattleTech Pride Anthology", edition: "total-warfare" };
-export const LIVE_MECH_SITES: readonly LiveMechSite[] = [OPEN_TRO, FROGGIE, INTO_THE_FUTURE, COMSTAR_BLOG, PRIDE, OLD_BATTLETECH, BTBOOKS, TRO42, DRAGONS_TEETH, HENDERSON];
+export const LIVE_MECH_SITES: readonly LiveMechSite[] = [OPEN_TRO, FROGGIE, INTO_THE_FUTURE, COMSTAR_BLOG, PRIDE, OLD_BATTLETECH, BTBOOKS, TRO42, DRAGONS_TEETH, HENDERSON, SARNA_DOWNLOADS];
 
 /** [id, chassis, model, tons, site, its page, designer where the page names one, what a player should know of our build, tons its page leaves unused, the OmniMech it is a configuration of] */
 export type LiveMechRow = readonly [id: string, chassis: string, model: string, tons: number, site: LiveMechSite, page: string, by?: string, remark?: string, unused?: number, omni?: string];
@@ -54,6 +55,7 @@ export const LIVE_MECHS: readonly LiveMechRow[] = [
   ...TRO42_MECHS,
   ...DRAGONS_TEETH_MECHS,
   ...HENDERSON_MECHS,
+  ...SARNA_STORY_MECHS,
 ];
 
 /** Those with an item or a body that the Alpha Strike conversion has no figure for: they have no complete card. */

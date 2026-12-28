@@ -5,6 +5,7 @@ import { BTBOOKS } from "./btbooks-mechs";
 import { DRAGONS_TEETH_FIGHTERS } from "./dragons-teeth-fighters";
 import type { LiveMechSite } from "./live-mechs";
 import { MEX_FIGHTERS } from "./mex-aero";
+import { SARNA_STORY_FIGHTERS } from "./sarna-stories";
 import { TRO42_FIGHTERS } from "./tro42-aero";
 
 export interface LiveFighter {
@@ -96,4 +97,5 @@ export const LIVE_FIGHTERS: readonly LiveFighter[] = [
   ...TRO42_FIGHTERS,
   ...MEX_FIGHTERS,
   ...DRAGONS_TEETH_FIGHTERS,
+  ...SARNA_STORY_FIGHTERS,
 ];

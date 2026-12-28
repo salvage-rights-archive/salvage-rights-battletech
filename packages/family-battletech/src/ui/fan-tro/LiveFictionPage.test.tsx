@@ -4,12 +4,14 @@ import { afterEach, describe, expect, it } from "vitest";
 import { FICTION_SITES } from "../../data/fiction-sites";
 import ArchaeologySitePage from "./ArchaeologySitePage";
 import { readFileSync } from "node:fs";
+import { SOLARIS7_STORY_UNITS, SARNA_STORY_FIGHTERS, SARNA_STORY_MECHS, SARNA_STORY_SHIPS, SARNA_STORY_SUITS, SARNA_STORY_VEHICLES, STORY_UNITS } from "../../data/sarna-stories";
 import { SAME_PEOPLE } from "../../data/same-person";
 import { SOLARIS7_LORE } from "../../data/fiction-sites";
 import { SOLARIS7_STORY_COUNT } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
+import { unitHref } from "./archaeology";
 import { CREATORS } from "./creators";
-import { FICTION_COUNT, FICTION_ROWS, FICTION_STORIES, SOLARIS7_STORIES, TITLE_ONLY, WIKI_DIGEST, storyRows, wikiRows } from "./fiction";
+import { FICTION_COUNT, FICTION_ROWS, FICTION_STORIES, SOLARIS7_STORIES, TITLE_ONLY, WIKI_DIGEST, WITH_UNIT, storyRows, wikiRows } from "./fiction";
 import type { SharedWorks } from "./shared-sites";
 import { plainName } from "./solaris7-authors";
 import LiveFictionPage from "./LiveFictionPage";
@@ -138,6 +140,32 @@ describe("Fan fiction on live sites", () => {
     expect(within(chapters).getAllByRole("listitem").map((one) => /Ch\.\d+/.exec(one.textContent)?.[0] ?? "")).toEqual([...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13].map((n) => `Ch.${String(n)}`), ""]);
     expect(within(chapters).getAllByRole("link")).toHaveLength(5);
     expect(within(chapters).getAllByText(TITLE_ONLY)).toHaveLength(8);
+  });
+
+  it("calls out the units inside stories: each opens here or on Mordel, its story still goes to the zip, and every unit of a story is called out", () => {
+    const rows = STORY_UNITS.map((one) => FICTION_ROWS.find((row) => row.href === one.story));
+    for (const [at, held] of STORY_UNITS.entries()) {
+      expect(held.story).toMatch(/^https:\/\/www\.sarna\.net\/files\/docs\/stories\/.*\.zip$/);
+      expect(rows[at]?.meta, held.story).toContain(`has the record sheet of the ${held.name}`);
+      expect((held.unit === undefined) !== (held.mordel === undefined), held.name).toBe(true);
+    }
+    const saved = storyRows(digest<readonly Solaris7Writing[]>("list/solaris7-writings"));
+    for (const held of SOLARIS7_STORY_UNITS) expect(saved.find((row) => row.href === held.story)?.meta, held.story).toContain(`has the record sheet of the ${held.name}`);
+    const built = [...SARNA_STORY_MECHS.map((one) => one[5]), ...SARNA_STORY_VEHICLES.map((one) => one[5]), ...SARNA_STORY_FIGHTERS.map((one) => one.page), ...SARNA_STORY_SHIPS.map((one) => one.from?.page), ...SARNA_STORY_SUITS.map((one) => one.page)];
+    expect([...new Set(built)].sort()).toEqual(STORY_UNITS.filter((one) => one.unit !== undefined).map((one) => one.story).sort());
+  });
+
+  it("narrows to the stories with a unit, and links the unit beside the zip", () => {
+    show(<LiveFictionPage />);
+    fireEvent.change(screen.getByLabelText("Units"), { target: { value: WITH_UNIT } });
+    const search = screen.getByLabelText("Search by title, author, kind or site");
+    const linksOf = (words: string) => {
+      fireEvent.change(search, { target: { value: words } });
+      return within(screen.getByRole("list", { name: "Fan fiction" })).getAllByRole("link").map((link) => link.getAttribute("href"));
+    };
+    expect(linksOf("UM-WTF")).toEqual(["https://www.sarna.net/files/docs/stories/greys_shadow_3028_where_are_those_lrms_coming_from.zip", unitHref("sarna-um-wtf")]);
+    fireEvent.change(search, { target: { value: "dark falcons" } });
+    expect(names()).toEqual([]);
   });
 
   it("lists an anthology and each of its stories, all on its own page, and finds them by their author", () => {

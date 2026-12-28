@@ -19,7 +19,7 @@ const PRINTED: Readonly<Record<string, number>> = { "froggie-hbk-6g": 1283, "fro
   "mfuk-templar-crg-1g": 1030, "mfuk-warhammer-6-wdr": 2330, "mfuk-iron-bear-prime": 1781, "mfuk-iron-bear-a": 1585, "mfuk-iron-bear-b": 1947, "mfuk-iron-bear-c": 2255, "mfuk-iron-bear-d": 1655, "mfuk-iron-bear-e": 1857,
   "mfuk-lykophos-prime": 2647, "mfuk-lykophos-a": 2729, "mfuk-lykophos-b": 2961, "mfuk-lykophos-c": 3133, "mfuk-tree-frog-prime": 1533, "mfuk-tree-frog-a": 1502, "mfuk-tree-frog-b": 1326, "mfuk-tree-frog-c": 1585,
   "mfuk-tree-frog-d": 1935, "mfuk-wind-coyote-prime": 1593, "mfuk-wind-coyote-a": 1391, "mfuk-wind-coyote-b": 1593, "mfuk-wind-coyote-c": 1434, "mfuk-wind-coyote-d": 1369, "mfuk-wind-coyote-e": 1616, "mfuk-wotan-prime": 2582,
-  "mfuk-wotan-a": 2603, "mfuk-wotan-b": 1996, "mfuk-wotan-c": 2706, "oldbt-shd-2l": 936, "oldbt-mad-cat-ghost": 2351,
+  "mfuk-wotan-a": 2603, "mfuk-wotan-b": 1996, "mfuk-wotan-c": 2706, "oldbt-shd-2l": 936, "sarna-um-wtf": 521, "sarna-johnny": 767, "sarna-scp-1q": 985, "sarna-wvl-2e": 653, "sarna-warbow-prime": 1612, "sarna-warbow-a": 1380, "sarna-warbow-b": 1967, "sarna-blitzkrieg-2": 1354, "oldbt-mad-cat-ghost": 2351,
   // MechForce UK prints the C3 computer apart: 1,526 and 259, 2,012 and 293, 1,744 and 274, 1,661 and 339.
   "mfuk-full-metal-jacket-mk-iii": 1785, "mfuk-ironclad-mk-ii": 2305, "mfuk-katyusha-1b": 2018, "mfuk-rifleman-ii-a": 2000,
   // The workshop of btbooks.ru prints 1,606 and 1,272 for the Epicyon A and D; their rows say so.
@@ -147,6 +147,7 @@ describe("the text-only 'Mechs of sites still online", () => {
       ["tro42-l2is-serpent1", 6],
       ["tro42-pub-umr2-omni", 5],
       ["tro42-pub-u2c-omni", 5],
+      ["sarna-warbow", 4],
     ]);
     for (const [omni, ids] of omnis) {
       const whole = await fanOmniMechOf(omni, catalog, readOnce);

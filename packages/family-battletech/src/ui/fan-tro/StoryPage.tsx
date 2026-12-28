@@ -1,5 +1,5 @@
 // One story of the Fan fiction list that was posted in parts: its chapters in their order, each opened where it is kept.
-import { DigestStatus, EntryPage } from "@salvage-rights/shared";
+import { AlsoLink, DigestStatus, EntryPage } from "@salvage-rights/shared";
 import type { ListRow } from "@salvage-rights/shared";
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -29,11 +29,7 @@ function Chapter({ row: { name, href, to, also } }: { row: ListRow }) {
           <span className="ft-entry__meta">{TITLE_ONLY}</span>
         </span>
       )}
-      {also !== undefined && (
-        <a href={also.href} target="_blank" rel="noreferrer" aria-label={`${also.label}: ${also.about}`}>
-          {also.label}
-        </a>
-      )}
+      {also !== undefined && <AlsoLink also={also} />}
     </li>
   );
 }

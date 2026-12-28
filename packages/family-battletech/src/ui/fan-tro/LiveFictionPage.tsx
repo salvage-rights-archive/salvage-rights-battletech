@@ -6,7 +6,7 @@ import { Link } from "react-router";
 import type { LiveFictionWork } from "../../data/live-fiction";
 import { CREATORS_PAGE, FAN_TRO_HOME } from "./archaeology";
 import { storiesOf } from "./chapters";
-import { FICTION_KINDS, FICTION_STORIES, FICTION_SORTS, READING, solaris7Stories, useWiki, useWritings, wikiRows } from "./fiction";
+import { FICTION_KINDS, FICTION_STORIES, FICTION_SORTS, READING, WITH_UNIT, solaris7Stories, useWiki, useWritings, wikiRows } from "./fiction";
 import { translated } from "./translate";
 import "../classic.scss";
 import "./fan-tro.scss";
@@ -58,6 +58,7 @@ export default function LiveFictionPage() {
         { id: "kind", label: "Kind", all: "Every kind", options: filterOptions(rows, "kind", FICTION_KINDS) },
         { id: "read", label: "Where to read", all: "Anywhere", options: filterOptions(rows, "read", READING) },
         { id: "site", label: "Site", all: "All sites", options: filterOptions(rows, "site") },
+        { id: "unit", label: "Units", all: "Any story", options: filterOptions(rows, "unit", [WITH_UNIT]) },
       ]}
       sorts={FICTION_SORTS}
       status={
@@ -77,6 +78,7 @@ export default function LiveFictionPage() {
             Archive, those of the old Solaris7 too; some have adult language. A story of which only the title was saved is not on this list: its title is on its writer&apos;s page.
           </p>
           <p>A story posted in chapters is one entry, which opens a page with its chapters. A search finds it by a chapter&apos;s title too.</p>
+          <p>Some stories end in the record sheet of a new unit. Those say so, and Unit opens it, built and ready to play, or on Mordel where it already was.</p>
           <p>
             Everything someone wrote, here and elsewhere, is on their page in <Link to={CREATORS_PAGE}>By creator</Link>.
           </p>

@@ -45,6 +45,20 @@ interface Props {
   readonly actions?: ReactNode;
 }
 
+/** The second link of a row: a page of the app, or one on the web in a new tab. */
+export function AlsoLink({ also, className }: { also: NonNullable<ListRow["also"]>; className?: string }) {
+  const words = { className, "aria-label": `${also.label}: ${also.about}` };
+  return "to" in also ? (
+    <Link to={also.to} {...words}>
+      {also.label}
+    </Link>
+  ) : (
+    <a href={also.href} target="_blank" rel="noreferrer" {...words}>
+      {also.label}
+    </a>
+  );
+}
+
 function Row({ row, to, from }: { row: ListRow; to: string | undefined; from: FromList }) {
   const text = (
     <>
@@ -189,11 +203,7 @@ export function ListPage({ back, title, line, about, searchLabel, noun, rows, fi
           {shown.map((row) => (
             <li key={row.id}>
               <Row row={row} to={toOf?.(row, words) ?? row.to} from={{ from: `${pathname}${search}`, label: title }} />
-              {row.also !== undefined && (
-                <a className="sr-row__also" href={row.also.href} target="_blank" rel="noreferrer" aria-label={`${row.also.label}: ${row.also.about}`}>
-                  {row.also.label}
-                </a>
-              )}
+              {row.also !== undefined && <AlsoLink also={row.also} className="sr-row__also" />}
             </li>
           ))}
         </ul>

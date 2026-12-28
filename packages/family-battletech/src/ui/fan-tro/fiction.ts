@@ -9,7 +9,9 @@ import { otherWork } from "../../data/not-stories";
 import { peopleOf } from "../../data/people";
 import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
-import { bayHref, fanzineHref } from "./archaeology";
+import { SOLARIS7_STORY_UNITS, STORY_UNITS } from "../../data/sarna-stories";
+import { mordelPage } from "../../data/solaris7-mordel";
+import { bayHref, fanzineHref, unitHref } from "./archaeology";
 import { canRead, storiesOf } from "./chapters";
 import type { Story } from "./chapters";
 import { count } from "./fan-lists";
@@ -36,6 +38,10 @@ export const TITLE_ONLY = "Only the title was saved";
 export const READING: readonly string[] = [ON_ITS_SITE, SAVED_COPY];
 const readingOf = (url: string): string => (url.startsWith("https://web.archive.org/") ? SAVED_COPY : ON_ITS_SITE);
 
+/** A story that is also the write-up of a unit. */
+export const WITH_UNIT = "With a unit's record sheet";
+const UNIT_OF = new Map([...STORY_UNITS, ...SOLARIS7_STORY_UNITS].map((one) => [one.story, one]));
+
 interface Work {
   readonly id: string;
   readonly title: string;
@@ -50,19 +56,29 @@ interface Work {
   readonly href?: string;
   readonly also?: ListRow["also"];
   readonly search?: string;
+  /** The unit whose record sheet is in it. */
+  readonly unit?: string;
 }
-const row = ({ id, title, credit = "", kind, notes = [], site, read, to, href, also, search }: Work): ListRow => {
+const row = ({ id, title, credit = "", kind, notes = [], site, read, to, href, also, search, unit }: Work): ListRow => {
   const writers = peopleOf(credit);
   return {
     id,
     name: title,
-    meta: [writers.length > 0 ? writers.join(" and ") : "Writer not named", ...notes, site, ...(read === ON_ITS_SITE ? [] : [read.toLowerCase()])].join(" · "),
+    meta: [writers.length > 0 ? writers.join(" and ") : "Writer not named", ...notes, ...(unit === undefined ? [] : [`has the record sheet of the ${unit}`]), site, ...(read === ON_ITS_SITE ? [] : [read.toLowerCase()])].join(" · "),
     ...(to === undefined ? {} : { to }),
     ...(href === undefined ? {} : { href }),
     ...(also === undefined ? {} : { also }),
     search: `${credit} ${kind} ${search ?? ""}`,
-    values: { kind: [kind], site: [site], read: [read], writer: writers },
+    values: { kind: [kind], site: [site], read: [read], writer: writers, ...(unit === undefined ? {} : { unit: [WITH_UNIT] }) },
   };
+};
+
+/** What a row says of the unit in its story, and the way to it. */
+const unitIn = (url: string): Pick<Work, "unit" | "also"> => {
+  const held = UNIT_OF.get(url);
+  if (held === undefined) return {};
+  const also = held.unit !== undefined ? { label: "Unit", about: `the ${held.name}`, to: unitHref(held.unit) } : held.mordel !== undefined ? { label: "Unit", about: `the ${held.name}, on Mordel`, href: mordelPage({ unitType: "bm", id: held.mordel }) } : undefined;
+  return { unit: held.name, ...(also === undefined ? {} : { also }) };
 };
 
 const ANTHOLOGIES = FANZINES.filter((zine) => zine.anthology === true);
@@ -89,6 +105,7 @@ export const FICTION_ROWS: readonly ListRow[] = [
         site: site.title,
         read: readingOf(url),
         href: url,
+        ...unitIn(url),
         ...(english === undefined ? {} : { also: { label: "Translate", about: `${title}, in English by Google`, href: english } }),
       });
     }),
@@ -107,7 +124,7 @@ export const storyRows = (works: readonly Solaris7Writing[]): ListRow[] =>
     const kind = work.book === undefined ? STORY_KINDS[work.kind ?? ""] : BOOK;
     if (kind === undefined) return [];
     const { title, author, read, blurb } = work;
-    return [row({ id: `solaris7 ${String(i)}`, title, ...(author === undefined ? {} : { credit: author }), kind, site: SOLARIS7_STORIES, read: read === undefined ? TITLE_ONLY : SAVED_COPY, ...(read === undefined ? {} : { href: read }), ...(blurb === undefined ? {} : { search: blurb }) })];
+    return [row({ id: `solaris7 ${String(i)}`, title, ...(author === undefined ? {} : { credit: author }), kind, site: SOLARIS7_STORIES, read: read === undefined ? TITLE_ONLY : SAVED_COPY, ...(read === undefined ? {} : { href: read, ...unitIn(read) }), ...(blurb === undefined ? {} : { search: blurb }) })];
   });
 /** What the list shows of them: a story in chapters once, and none that is lost altogether. */
 export const solaris7Stories = (works: readonly Solaris7Writing[]): Story[] => storiesOf(storyRows(works)).filter(canRead);

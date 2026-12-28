@@ -173,16 +173,17 @@ export function storiesOf(rows: readonly ListRow[]): Story[] {
     const writers = every(chapters, "writer");
     const read = every(chapters.filter(canOpen), "read");
     const site = every(chapters, "site");
+    const units = every(chapters, "unit");
     const open = chapters.filter(canOpen).length;
     return {
       row: {
         id: key,
         name,
-        meta: [writers.length > 0 ? writers.join(" and ") : "Writer not named", `${String(chapters.length)} ${parts ? partsOf(chapters) : "postings"}`, ...site, ...(open === chapters.length ? [] : [`${String(open)} can be read`])].join(" · "),
+        meta: [writers.length > 0 ? writers.join(" and ") : "Writer not named", `${String(chapters.length)} ${parts ? partsOf(chapters) : "postings"}`, ...(units.length > 0 ? ["with record sheets of units"] : []), ...site, ...(open === chapters.length ? [] : [`${String(open)} can be read`])].join(" · "),
         to: storyHref(key),
         // A chapter is found by its own title and words too.
         search: chapters.map((one) => `${one.name} ${one.search ?? ""}`).join(" "),
-        values: { kind: every(chapters, "kind").slice(0, 1), site, read, writer: writers },
+        values: { kind: every(chapters, "kind").slice(0, 1), site, read, writer: writers, ...(units.length > 0 ? { unit: units } : {}) },
       },
       chapters,
     };

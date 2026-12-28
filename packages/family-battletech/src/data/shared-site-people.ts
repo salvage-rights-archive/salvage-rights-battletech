@@ -1889,9 +1889,12 @@ export const SHARED_SITE_PEOPLE: Readonly<Record<string, SharedPeople>> = {
     parts: 1,
     kinds: ["Units"],
     people: [
+      ["Cray",3],
       ["Don Meyer",1],
       ["Duke Royal",140],
+      ["Endersdouble",1],
       ["Gauntlet",2],
+      ["Grey's Shadow",26],
       ["Herb Barents",3],
       ["Highball",10],
       ["Hitman",1],

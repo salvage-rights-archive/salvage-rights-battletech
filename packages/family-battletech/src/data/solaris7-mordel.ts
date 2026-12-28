@@ -71,7 +71,7 @@ const SERVED_BY_ID = new Map(SOLARIS7_SERVED.flatMap((one) => [one.row[0], ...(o
 /** The served design that has this id, or had it as one of its layouts. */
 export const servedOf = (id: string): Solaris7Served | undefined => SERVED_BY_ID.get(id);
 
-export const mordelPage = (ref: MordelRef): string => `https://www.mordel.net/tro.php?a=vt&ut=${ref.unitType}&id=${String(ref.id)}`;
+export const mordelPage = (ref: Pick<MordelRef, "unitType" | "id">): string => `https://www.mordel.net/tro.php?a=vt&ut=${ref.unitType}&id=${String(ref.id)}`;
 
 /** Our import page with a Mordel unit filled in. */
 export const mordelRefImport = (ref: MordelRef): string => `/battletech/classic/import?${new URLSearchParams({ ...(ref.unitType === "cv" ? { type: "vehicle" } : ref.unitType === "pm" ? { type: "protomech" } : {}), ref: `${ref.unitType} ${String(ref.id)}` }).toString()}`;
