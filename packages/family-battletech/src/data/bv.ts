@@ -14,6 +14,7 @@ import { ASSAULT_GAUSS_ID, CLAN_2830_BV, CLAN_2830_CITE, COMNET_ID } from "./cla
 import { HEDGEHOG_BV, HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { ANTI_AIR_LRM_CITE, CAPTAIN_RAILGUN_CITE, IS_HEAVY_LASER_CITE, RAIL_GUN_CITE, CLAN_ROTARY_CITE, ONE_SHOT_THUNDERBOLT_CITE, RECON_POD_CITE, SCABBARD_CITE, SOLARIS7_MECH_GEAR_BV, SUPPORT_MOUNT_CITE } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_CITE, SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
+import { IZZY193_BV, IZZY193_CITE } from "./izzy193-weapons";
 import { PPC_X_CITE, VIDEO_GAME_BV } from "./video-game-weapons";
 import { BLACK_KNIGHT_CITE, HAWKEYE_CITE, HAWKEYE_FACTOR, HAWKEYE_ID, LASER_CANNON_CITE, ORION_BV } from "./orion-gear";
 import { ADVANCED_AMS_IDS, DAMAGE_INC_BV, DAMAGE_INC_CITE, GAUSS_BEAR_BV, GAUSS_BEAR_CITE, GAUSS_BEAR_NO_BV } from "./old-site-gear";
@@ -698,6 +699,7 @@ export const WEAPON_BV: BvGroup[] = [
   { cite: GAUSS_BEAR_CITE, checked: "text", rows: Object.entries(GAUSS_BEAR_BV).filter(([id]) => id !== "improved-a-pods-clan").map(([id, v]): BvRow => [id, v.bv]) },
   // The video games' weapons (data/video-game-weapons.ts).
   { cite: PPC_X_CITE, checked: "text", rows: [["ppc-x-is", VIDEO_GAME_BV["ppc-x-is"] ?? 0]] },
+  { cite: IZZY193_CITE, checked: "text", rows: Object.entries(IZZY193_BV) },
   // What players added by hand to Heavy Metal Pro and Heavy Metal Vehicle (data/heavy-metal-gear.ts): the files' own figures.
   ...[HEAVY_METAL_CITE, SSW_LIST_CITE].map((cite) => ({
     cite,

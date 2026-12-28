@@ -6,6 +6,12 @@ import type { Dispatch } from "@salvage-rights/shared";
  */
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
+    date: "2026-12-28",
+    kind: "added",
+    title: "Izzy193's COIL weapons and Assault Laser",
+    text: "Izzy193's three COILs and Assault Laser are in the builders as Fan-made gear, with a link to the topic on the BattleTech forums. These COILs do more damage the farther the target is. The COIL-S, COIL-M and COIL-L of the video game are out, because we have no source for them that we may use. A saved 'Mech that has one shows it as unknown.",
+  },
+  {
     date: "2026-12-26",
     kind: "added",
     title: "Find the fan 'Mech you are after",

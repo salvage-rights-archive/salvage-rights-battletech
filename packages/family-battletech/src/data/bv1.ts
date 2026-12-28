@@ -15,6 +15,7 @@ import { HEAVY_METAL_INVENTIONS } from "./heavy-metal-gear-rows";
 import { HEDGEHOG_BV, HEDGEHOG_ID } from "./dragons-hobbies";
 import { SOLARIS7_MECH_GEAR_BV } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
+import { IZZY193_BV } from "./izzy193-weapons";
 import { VIDEO_GAME_BV } from "./video-game-weapons";
 import { HAWKEYE_FACTOR, HAWKEYE_ID, ORION_BV } from "./orion-gear";
 import { DAMAGE_INC_BV, GAUSS_BEAR_BV, GAUSS_BEAR_NO_BV } from "./old-site-gear";
@@ -431,7 +432,7 @@ const SOLARIS7_BV1 = new Map<string, Bv1Entry>([
   // Froggie's BattleTech Page and the video games' weapons: the same figure under both systems.
   ...Object.entries(FROGGIE_BV).map(([id, [bv, ammoBv]]): [string, Bv1Entry] => [id, { bv, ...(ammoBv === undefined ? {} : { ammoBv }), pages: [] }]),
   ...Object.entries(ORION_BV).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
-  ...Object.entries(VIDEO_GAME_BV).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
+  ...Object.entries({ ...VIDEO_GAME_BV, ...IZZY193_BV }).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
   // What players added by hand to the Heavy Metal programs: the files' own figures, which are of the old system.
   ...HEAVY_METAL_INVENTIONS.map((one): [string, Bv1Entry] => [one.id, { bv: one.bv, ...(one.ammoBv === undefined ? {} : { ammoBv: one.ammoBv }), pages: [] }]),
   // The old site's Custom Weaponry: the same Battle Value under the old system; a ton of ammunition is the weapon's / 8.9 (docs/solaris7-weapons-figures.md).

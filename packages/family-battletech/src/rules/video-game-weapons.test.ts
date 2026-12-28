@@ -1,5 +1,6 @@
 // The video games' weapon (data/video-game-weapons.ts) and the Enhanced LRT (Tactical Operations: Advanced Units and Equipment, the Enhanced LRM's entry).
 import { describe, expect, it } from "vitest";
+import { IZZY193_BV } from "../data/izzy193-weapons";
 import { VIDEO_GAME_BV } from "../data/video-game-weapons";
 import { battleValue } from "./bv";
 import { loadCatalog } from "./catalog";
@@ -33,6 +34,14 @@ describe("the PPC-X", () => {
   });
   it("the PPC-X is worth the same on any 'Mech", () => {
     for (const walk of [2, 7]) expect(battleValue(withWeapon("ppc-x-is", walk), catalog)?.offensive.weapons.find((w) => w.mountId === "w")?.unmodifiedBv).toBe(180);
+  });
+});
+
+describe("Izzy193's weapons", () => {
+  it.each(Object.entries(IZZY193_BV))("%s is offered at Fan-made with its printed Battle Value, a credit and a price", (id, bv) => {
+    const row = catalog.byId(id);
+    expect([row?.rulesLevel, row?.credit?.startsWith("Izzy193's"), (row && priceOf(row)?.price) === undefined]).toEqual(["fan-made", true, false]);
+    for (const walk of [2, 7]) expect(battleValue(withWeapon(id, walk), catalog)?.offensive.weapons.find((w) => w.mountId === "w")?.unmodifiedBv).toBe(bv);
   });
 });
 

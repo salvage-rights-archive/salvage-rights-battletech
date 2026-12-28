@@ -1290,13 +1290,8 @@ Listing snapshots: 86 topics across 3 pages. Starter names and reply counts come
 
 | # | Topic | Starter | Replies | Link |
 | ---: | --- | --- | ---: | --- |
-| 1 | 25 YEARS OF ART & FICTION SCENARIO ADAPTATIONS | gwaedin | 14 | [topic 91906](https://www.battletech.com/forums/index.php/topic,91906.0.html) |
-| 2 | Turning Point - Helios | Cpt\_Reaper0232 | 1 | [topic 92146](https://www.battletech.com/forums/index.php/topic,92146.0.html) |
-| 3 | Tin Star: a free 2D6 fan RPG of disgraced Marshals in the New Colony Region 3061 | Fokker | 3 | [topic 91880](https://www.battletech.com/forums/index.php/topic,91880.0.html) |
 | 4 | A collection of small scenarios for BattleTech / Alpha Strike | gwaedin | 23 | [topic 82308](https://www.battletech.com/forums/index.php/topic,82308.0.html) |
-| 5 | Death on Shira: A Black Marauder Scenario | Mechman08 | 0 | [topic 91842](https://www.battletech.com/forums/index.php/topic,91842.0.html) |
 | 6 | Alpha Strike Campaign Rules | Descronan | 13 | [topic 83334](https://www.battletech.com/forums/index.php/topic,83334.0.html) |
-| 7 | Supply Cache Raid - Constructive Criticism Requested | Manchu | 0 | [topic 91689](https://www.battletech.com/forums/index.php/topic,91689.0.html) |
 | 8 | Historical: Battle of Tukayyid—Work-in-Progress Campaign Rules Update | SANSd20 | 1 | [topic 91479](https://www.battletech.com/forums/index.php/topic,91479.0.html) |
 | 9 | A Little Something I'm Tinkering WIth... | HABeas2 | 5 | [topic 91337](https://www.battletech.com/forums/index.php/topic,91337.0.html) |
 | 10 | Alpha Strike Chess | mechstrategen | 0 | [topic 91010](https://www.battletech.com/forums/index.php/topic,91010.0.html) |

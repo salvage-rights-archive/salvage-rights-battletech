@@ -18,6 +18,7 @@ import { CLAN_2830_CITE, CLAN_2830_PRICES } from "./clan-2830";
 import { HEDGEHOG_CITE, HEDGEHOG_ID, HEDGEHOG_PRICE } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, RAIL_GUN_CITE } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_CITE, SOLARIS7_WEAPON_PRICES } from "./solaris7-weapon-figures";
+import { IZZY193_CITE, IZZY193_PRICES } from "./izzy193-weapons";
 import { PPC_X_CITE, PPC_X_PRICES } from "./video-game-weapons";
 import { BLACK_KNIGHT_CITE, HAWKEYE_CITE, LASER_CANNON_CITE } from "./orion-gear";
 import { DAMAGE_INC_CITE, DAMAGE_INC_PRICES, GAUSS_BEAR_CITE, GAUSS_BEAR_PRICES } from "./old-site-gear";
@@ -709,6 +710,7 @@ export const EQUIPMENT_COST: PriceGroup[] = [
   { cite: SSW_LIST_CITE, checked: "text", prices: SSW_LIST_PRICES },
   // The video games' weapons: ours (data/video-game-weapons.ts).
   { cite: PPC_X_CITE, checked: "text", prices: PPC_X_PRICES },
+  { cite: IZZY193_CITE, checked: "text", prices: IZZY193_PRICES },
   {
     // The old Solaris7 site's Custom Weaponry (data/solaris7-weapon-figures.ts): a page's own price where it prints one, else ours, scaled from the canon weapon it is most like (docs/solaris7-weapons-figures.md).
     cite: SOLARIS7_WEAPONS_CITE,

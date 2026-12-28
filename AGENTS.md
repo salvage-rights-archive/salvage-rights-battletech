@@ -120,6 +120,7 @@ The owner's rule, for every agent, script and scraper, and for a link you follow
   only after its policies were read.
 - **battletech.com, all its subdomains and its forums: never.** Its terms forbid spidering, crawling and scraping. We link to it. A topic is listed only when
   archive.org holds a copy, and its entry names that copy and its date.
+  The one exception is what the owner read there by hand and gave us: its entry says so, with the date, and holds figures, title, maker and link, never the post's text.
 - Say truthfully where a thing came from. Never name an archive as the source of something that was read somewhere else.
 
 ## BattleTech content: the owner's rulings

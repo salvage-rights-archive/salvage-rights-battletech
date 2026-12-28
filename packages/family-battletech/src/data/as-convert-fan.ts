@@ -25,6 +25,7 @@ import {
 import { ASSAULT_GAUSS_ID, CLAN_2830_CITE, GAA_22_ID, HAAC_ID } from "./clan-2830";
 import { HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, IS_HEAVY_LASER_CITE, ONE_SHOT_THUNDERBOLT_CITE, RAIL_GUN_CITE, RECON_POD_CITE } from "./solaris7-mech-gear";
+import { IZZY193_CITE } from "./izzy193-weapons";
 import { PPC_X_CITE } from "./video-game-weapons";
 import { LASER_CANNON_CITE } from "./orion-gear";
 import { DAMAGE_INC_CITE, GAUSS_BEAR_CITE } from "./old-site-gear";
@@ -111,6 +112,11 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   fan("energy", "Laser Cannon", 16, [0.87, 1.5, 1.5, null], true, [], false, post(LASER_CANNON_CITE.book)),
   // The video games' weapon: the PPC-X's 15 at the 0.63 of a cluster weapon.
   fan("energy", "PPC-X", 10, [0.945, 0.945, null, null], false, [], false, post(PPC_X_CITE.book)),
+  // Izzy193's: a COIL's damage grows with the range (data/izzy193-weapons.ts), at the 1.1 of a weapon with -1 to hit.
+  fan("energy", "COIL-L (Izzy193)", 4, [0.33, 0.825, null, null], true, [], false, post(IZZY193_CITE.book)),
+  fan("energy", "COIL-M (Izzy193)", 8, [0.44, 1.1, null, null], true, [], false, post(IZZY193_CITE.book)),
+  fan("energy", "COIL-H (Izzy193)", 12, [0.55, 1.375, null, null], true, [], false, post(IZZY193_CITE.book)),
+  fan("energy", "Assault Laser (Izzy193)", 15, [1.5, 1.5, null, null], true, [], false, post(IZZY193_CITE.book)),
   // What players added by hand to the Heavy Metal programs (data/heavy-metal-gear.ts).
   ...HEAVY_METAL_AS_ROWS,
   // The old site's Custom Weaponry: built the same way, scaled from the canon weapon each is most like (docs/solaris7-weapons-figures.md).
@@ -236,6 +242,10 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   ...COMPACT_LRM_SIZES.map((n) => ({ id: `compact-lrm-${String(n)}-is`, tech: "is" as const, name: `Compact LRM ${String(n)}` })),
   { id: "laser-cannon-is", tech: "is", name: "Laser Cannon" },
   { id: "ppc-x-is", tech: "is", name: "PPC-X" },
+  { id: "coil-light-is", tech: "is", name: "COIL-L (Izzy193)" },
+  { id: "coil-medium-is", tech: "is", name: "COIL-M (Izzy193)" },
+  { id: "coil-heavy-is", tech: "is", name: "COIL-H (Izzy193)" },
+  { id: "silk-road-assault-laser-is", tech: "is", name: "Assault Laser (Izzy193)" },
   ...HEAVY_METAL_AS_ROW_OF,
   ...SOLARIS7_AS_ROW_OF,
 ];
