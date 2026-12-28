@@ -8,7 +8,7 @@ description: Use when bringing BattleTech fan content (units, gear, rules, scena
 The rulings are in `AGENTS.md`, "BattleTech content". This is the order of work.
 
 1. **Is the site up?** Open its present address, not only the archive's copy. This decides everything after it.
-2. **Read its terms** (legal page, readme, the book's own notice). Terms that forbid copying win: link only, and tell the owner.
+2. **Read its terms and `robots.txt`** (legal page, readme, the book's own notice) before the first automated request, and note what they say. `AGENTS.md`, "Before you take anything from a web site", is the rule. Terms that forbid copying win: link only, and tell the owner.
 3. **Is it done already?** Look in the app's data, the Dig Digests, mordel.net and MegaMek's data. An official or existing design
    is not built again.
 4. **Choose:**
