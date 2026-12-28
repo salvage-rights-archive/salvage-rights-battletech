@@ -1,12 +1,12 @@
 // 'Mechs whose record sheets are inside fan stories, anthologies and scenarios of other sites than Sarna's Downloads (sarna-stories.ts), built from their figures
 // and with nothing of the story kept. Their unit files are in the Dig Digests, with the others of sites still online.
-import { ABER_TRO } from "./aber-tro";
 import { BTBOOKS } from "./btbooks-mechs";
 import type { LiveMechRow, LiveMechSite } from "./live-mechs";
 import type { StoryUnit } from "./sarna-stories";
 
 export const PIRATE_POINT: LiveMechSite = { id: "piratepoint", maker: "PIRATE POINT", edition: "total-warfare" };
-export const CAVALIER: LiveMechSite = { id: "cavalier_cavalry", maker: ABER_TRO, edition: "master-rules-revised" };
+/** The campaign, apart from the ABER TRO of the same makers, which has a list of its own. */
+export const CAVALIER: LiveMechSite = { id: "cavalier_cavalry", maker: "Operation Red Array", edition: "master-rules-revised" };
 /** "Время перемен", as the Fan fiction list has its address. */
 export const TIME_OF_CHANGE = "https://web.archive.org/web/2/http://www.btbooksstore.nm.ru/fanfiction/Time.rar";
 export const OL_JACKIE = "https://piratepoint.itch.io/issue-1";
