@@ -156,6 +156,8 @@ something major might have broken everything else. Every command below already t
 
 - Numbered versions of one 'Mech (UrbanMech IIC 2, 3 and 4) are one entry with each version under it, never entries of their own. They must
   match in tonnage, and an omni version keeps its own entry. The entry names every designer.
+- Every Archer IIC of 70 tons is a model of the one Archer IIC, whatever number or letters follow the name.
+- Names that are only alike stay apart: Cross Bow and Crossbow, Light Bringer and Lightbringer, Widow-Maker and Widowmaker.
 - After fan units are added or renamed, run `node docs/archive-org-archaeology/build-versions.mjs`, then `node check.mjs --write` in `digests/`: they
   hold the lists of the other known versions of each official chassis.
 
