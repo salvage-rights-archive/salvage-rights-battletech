@@ -20,7 +20,7 @@ import { translated } from "./translate";
 export const STORY = "Stories";
 export const NOVEL = "Novels and novellas";
 export const COMIC = "Comics";
-export const BOOK = "Anthologies and magazines";
+export const BOOK = "Books and anthologies";
 export const FICTION_KINDS: readonly string[] = [STORY, NOVEL, COMIC, BOOK];
 /** What a work is, from the words of its site: "Fan fiction novel", "Fan comic page". */
 function kindOf(words: string): string {
@@ -104,7 +104,7 @@ export const SOLARIS7_STORIES = "The old Solaris7";
 /** The old Solaris7's stories: those that the Internet Archive still has open there, and of the others we have the title. */
 export const storyRows = (works: readonly Solaris7Writing[]): ListRow[] =>
   works.flatMap((work, i) => {
-    const kind = STORY_KINDS[work.kind ?? ""];
+    const kind = work.book === undefined ? STORY_KINDS[work.kind ?? ""] : BOOK;
     if (kind === undefined) return [];
     const { title, author, read, blurb } = work;
     return [row({ id: `solaris7 ${String(i)}`, title, ...(author === undefined ? {} : { credit: author }), kind, site: SOLARIS7_STORIES, read: read === undefined ? TITLE_ONLY : SAVED_COPY, ...(read === undefined ? {} : { href: read }), ...(blurb === undefined ? {} : { search: blurb }) })];
@@ -135,8 +135,8 @@ export const wikiRows = (people: SharedWorks): ListRow[] => {
 export const useWiki = () => useDigest<SharedWorks>(WIKI_DIGEST);
 
 /** The stories of the old Solaris7 that can be read, and those of the wiki, a story in chapters once (the test compares both with the digests). */
-const SOLARIS7_TALES = 337;
-const WIKI_TALES = 367;
+const SOLARIS7_TALES = 332;
+const WIKI_TALES = 364;
 /** How many works the page lists. */
 export const FICTION_COUNT = FICTION_STORIES.length + SOLARIS7_TALES + WIKI_TALES;
 

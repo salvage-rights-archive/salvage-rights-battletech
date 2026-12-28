@@ -5,6 +5,8 @@ export interface Solaris7Writing {
   readonly author?: string;
   /** The site's own category; "Story vault" is the collection it had before 2002. "Tool", "Scenario", "Campaign", "Equipment" and "About the author" are ours: the site filed those, and some articles and histories, under its stories. */
   readonly kind?: string;
+  /** Ours: the longer work that this is a chapter of, where the writer posted one in numbered pieces. Its chapters are together on the Fan fiction list, whatever each one's kind. */
+  readonly book?: string;
   /** The day it was posted, YYYY-MM-DD. */
   readonly posted?: string;
   /** The line the site's list printed under the title. */
@@ -15,8 +17,8 @@ export interface Solaris7Writing {
 
 export const SOLARIS7_WRITINGS_DIGEST = "list/solaris7-writings";
 export const SOLARIS7_WRITING_COUNT = 1137;
-/** The stories among them (ui/fan-tro/fiction.ts). */
-export const SOLARIS7_STORY_COUNT = 825;
+/** The stories among them, and the chapters of the longer works (ui/fan-tro/fiction.ts). */
+export const SOLARIS7_STORY_COUNT = 845;
 /** The tools among them, for the Rules page (the test compares these two lists with the digest). */
 export const SOLARIS7_TOOLS = [
   { title: "3030 Random unit generator", author: "Lonely Coyote", read: "https://web.archive.org/web/20090103105509/http://www.solaris7.com/Fiction/FictionInfo.asp?ID=755" },

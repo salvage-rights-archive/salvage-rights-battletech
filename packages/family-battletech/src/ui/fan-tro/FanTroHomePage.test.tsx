@@ -118,7 +118,7 @@ describe("everything in the data is on a list", () => {
     expect(inBooks.length).toBeGreaterThan(50);
     expect(FICTION_ROWS.map((row) => `${row.name} ${row.to ?? ""}`)).toEqual(expect.arrayContaining(inBooks));
     const writings = await loadDigest<readonly Solaris7Writing[]>(SOLARIS7_WRITINGS_DIGEST);
-    const stories = writings.filter((work) => ["Novella", "Short Stories", "Story vault"].includes(work.kind ?? ""));
+    const stories = writings.filter((work) => work.book !== undefined || ["Novella", "Short Stories", "Story vault"].includes(work.kind ?? ""));
     expect(stories.length).toBeGreaterThan(50);
     expect(storyRows(writings).map((row) => row.href)).toEqual(stories.map((work) => work.read));
     // A tool or a scenario is no story: the Rules page and the Scenarios page link them.

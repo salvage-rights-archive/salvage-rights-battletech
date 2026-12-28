@@ -30,6 +30,8 @@ const GOES_ON = /\b(?:cont|con't|continued)\b/i;
 const BARE = new RegExp(`(?<=\\S)[\\s,]*[[(]?\\s*(?<![\\w.])${NUMBER}\\s*(?:[\\])]\\s*$|$|:)`, "i");
 const LATER_WORDS = /[\s(-]*\b(?:revised|new|fixed|TSLQ|TLSQ)\b[\s)-]*$/i;
 
+/** Before a chapter 0. */
+const OPENS = -1;
 const BEFORE = 0;
 const WHOLE = 0.5;
 const AFTER = 900;
@@ -69,13 +71,24 @@ const NAMED: readonly (readonly [title: RegExp, story: string, place?: number])[
   [/^Battle for Graham IV: 2776: The Plight/, "Battle for Graham IV", 2],
   [/^Battle for Graham IV: 2776: Blind/, "Battle for Graham IV", 3],
   [/^Battle for Graham IV: 2776: All/, "Battle for Graham IV", 4],
-  [/^([IVX]+)\. .*(?:Dire Boar|232nd Technical Division|Pertinent Information)/, "Dire Boar"],
+  [/^Clan Dire Boar Field Manual$/, "Clan Dire Boar Field Manual", OPENS],
+  [/^([IVX]+)\. .*(?:Dire Boar|232nd Technical Division|Pertinent Information)/, "Clan Dire Boar Field Manual"],
+  [/^Field Manual: Cuthbert Commonality$/, "Field Manual: Cuthbert Commonality", OPENS],
+  [/^(\d+)[:.] (?:Forgotten Child|The Ring Worlds|Jonathan Nietz|Faith Cuthbert|The Nietzschean War|The Vanoszan|The Tortugan|The Capellan Connection|Expansion and Decl|Military Str|Civilian Str|Maps and Symbols|Roleplaying the Comm)/, "Field Manual: Cuthbert Commonality"],
+  [/^Dark Angels' Chronicles - First Strike/, "Dark Angels' Chronicles", 1],
+  [/^Dark Angels' Chronicles - Seconds Out/, "Dark Angels' Chronicles", 2],
+  [/^The Black Knight's$|^the black knights test$/, "The Black Knight", 1],
+  [/^Gathering Power\(part (\d) of the Black Knight/, "The Black Knight"],
+  [/^A Lesson in Civics \(/, "A Lesson in Civics (RoTSA)", 1],
+  [/^A Lesson in Civics Part (\d)/, "A Lesson in Civics (RoTSA)"],
+  [/^Weapons of War Saga: The Director/, "Weapons of War Saga", 1],
+  [/^Weapons of War Saga: The Final/, "Weapons of War Saga", AFTER],
+  [/^Operation Overlord II: The Speech/, "Operation Overlord II", 2],
   [/^Chapter (\d): (?:Naga's court|The Juko Waza|Fallen Naga|Broken badge|Foiled by a Naval PPC|A lesson in clan medicene)/, "Naga's court (the writer gave no title)"],
   [/^Resurgence - The Week of Hell Day (\d)/, "Resurgence", 2],
   [/^Resurgence (?:- |Capellan Confederation$|DCMS$|Operation Blindside$|Reports from the Inner Sphere$)/, "Resurgence", 2],
   [/^DMHFV(\d+)$/, "Dead Man's Hand: Family Values"],
   [/^DMHWPG(\d+)$/, "Dead Man's Hand: What Price Glory?"],
-  [/^Can you tell me where can (?:we )?start over\?$/, "Can you tell me where can we start over?", 1],
   [/^MyOps (\d):/, "MyOps"],
   [/^When Angels Cry$/, "When Angels Cry", 1],
   [/^D-Day 2:? Chapters:? (\d+)/, "D-Day 2"],
@@ -87,6 +100,9 @@ const NAMED: readonly (readonly [title: RegExp, story: string, place?: number])[
   [/^Reasons for Failure, Revised \( 1 \)$/, "Reasons for Failure", 1],
   [/^Tall Tales from Terra (\w+) \(/, "Tall Tales from Terra"],
 ];
+
+/** Stories whose chapters were posted under more than one name. */
+const SEVERAL_NAMES = new Set(["taipan", "operationoverlordii"]);
 
 interface Place {
   /** The story's name as this title writes it. */
@@ -103,6 +119,8 @@ const SEND_UP = /mi?st\w*fication|MST3K/i;
 /** Which story a title is of, and where in it. */
 export function placeOf(title: string): Place {
   if (SEND_UP.test(title)) return { story: title, at: [WHOLE], part: false };
+  // The wiki has this one a second time, with a word missing from its title.
+  if (title === "Can you tell me where can start over?") return { story: "Can you tell me where can we start over?", at: [WHOLE], part: false };
   for (const [pattern, story, place] of NAMED) {
     const found = pattern.exec(title);
     if (found !== null) return { story, at: [place ?? numberOf(found[1] ?? "")], part: true };
@@ -140,7 +158,7 @@ export function storiesOf(rows: readonly ListRow[]): Story[] {
   const groups = new Map<string, { place: Place; row: ListRow }[]>();
   for (const row of rows) {
     const place = placeOf(row.name);
-    const key = [row.values?.["site"]?.[0] ?? "", row.values?.["writer"]?.[0] ?? "", plain(place.story)].join(" | ");
+    const key = [row.values?.["site"]?.[0] ?? "", SEVERAL_NAMES.has(plain(place.story)) ? "" : (row.values?.["writer"]?.[0] ?? "").toLowerCase(), plain(place.story)].join(" | ");
     // An untitled story has only its file's name to tell it apart.
     const own = /^Untitled story/.test(row.name) || plain(place.story) === "" ? `${key} ${row.id}` : key;
     groups.set(own, [...(groups.get(own) ?? []), { place, row }]);

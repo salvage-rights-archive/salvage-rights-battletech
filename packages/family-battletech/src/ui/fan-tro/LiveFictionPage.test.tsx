@@ -112,6 +112,9 @@ describe("Fan fiction on live sites", () => {
   });
 
   it.each([
+    ["0: Forgotten Child (file of report)", "Field Manual: Cuthbert Commonality", 0],
+    ["10. Civilian Structure", "Field Manual: Cuthbert Commonality", 10],
+    ["DMHFV12", "Dead Man's Hand: Family Values", 12],
     ["Outlanders, Ch 14", "Outlanders", 14],
     ["The Glitch, Part 2 (an interlude)", "The Glitch", 2],
     ["Meet the Jade Frogs (PART2)", "Meet the Jade Frogs", 2],
