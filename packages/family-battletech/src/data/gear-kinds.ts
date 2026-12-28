@@ -2,6 +2,7 @@
 // `solaris7-page-` and its number. Plain ammunition is not here: it is on its weapon's page (ui/fan-tro/gear-homes.ts).
 export const GEAR_KIND_IDS = {
   Energy: [
+    "inner-sphere-heavy-laser-is",
     "improved-large-laser-is",
     "improved-ppc-is",
     "small-emp-cannon-is",
@@ -93,6 +94,11 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2665",
   ],
   Ballistic: [
+    "rotary-ac-10-clan",
+    "rotary-ac-20-clan",
+    "rail-gun-is",
+    "captain-railgun-is",
+    "support-weapon-mount-is",
     "improved-ac-2-is",
     "improved-ac-5-is",
     "improved-ac-10-is",
@@ -190,6 +196,11 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2784",
   ],
   Missile: [
+    "thunderbolt-5-one-shot-is",
+    "anti-air-lrm-5-is",
+    "anti-air-lrm-10-is",
+    "anti-air-lrm-15-is",
+    "anti-air-lrm-20-is",
     "compact-lrm-5-is",
     "compact-lrm-10-is",
     "compact-lrm-15-is",
@@ -355,6 +366,11 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-1548",
   ],
   "Special rounds": [
+    "ammo-gauss-rifle-penetrator-is",
+    "ammo-hyper-velocity-lrm-is",
+    "ammo-arrow-iv-falcon-is",
+    "ammo-arrow-iv-falcon-clan",
+    "ammo-thunderbolt-5-falcon-is",
     "ammo-boosted-ac-2-is",
     "ammo-boosted-ac-5-is",
     "ammo-boosted-ac-10-is",
@@ -406,6 +422,7 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2435",
   ],
   "Jump, boosters and drives": [
+    "space-lam-fuel-is",
     "ground-effect-jump-jets-is",
     "masc-safety-cut-off-clan",
     "compressed-air-canister-clan",
@@ -426,6 +443,7 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2642",
   ],
   "ECM and probes": [
+    "recon-pod-is",
     "personal-ecm-suite-is",
     "black-knight-ews-is",
     "hm-bloodhound-probe-8-hex-clan",
@@ -482,6 +500,7 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2239",
   ],
   "Weapon add-ons": [
+    "torso-scabbard-is",
     "advanced-ammunition-feed-is",
     "hm-er-ppc-capacitor-clan",
     "hm-laser-extension-lens-clan",

@@ -25,6 +25,7 @@ import { PLEIADES_DIGEST, pleiadesPostUrl } from "../../data/pleiades-fluff";
 import type { PleiadesDigest } from "../../data/pleiades-fluff";
 import { PLEIADES_BOOKS, PLEIADES_EQUIPMENT, PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { PLEIADES_SUITS } from "../../data/pleiades-suits";
+import { SOLARIS7_MECH_GEAR } from "../../data/solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_PAGES } from "../../data/solaris7-weapon-figures";
 import { SOLARIS7_CAMPAIGNS, SOLARIS7_SCENARIOS, SOLARIS7_TOOLS, SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
@@ -92,7 +93,7 @@ describe("everything in the data is on a list", () => {
   });
 
   it("gear: every Pleiades and recovered row, and every saved Solaris7 weapon page", async () => {
-    const ids = [...PLEIADES_EQUIPMENT, ...ARCHAEOLOGY_EQUIPMENT, ...DRAGONS_HOBBIES_GEAR, ...CLAN_2830_GEAR, ...DARK_PHOENIX_GEAR, ...VIDEO_GAME_GEAR, ...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...ORION_GEAR, ...HEAVY_METAL_GEAR].flatMap((group) => group.items.map((item) => item.id));
+    const ids = [...PLEIADES_EQUIPMENT, ...ARCHAEOLOGY_EQUIPMENT, ...DRAGONS_HOBBIES_GEAR, ...CLAN_2830_GEAR, ...DARK_PHOENIX_GEAR, ...VIDEO_GAME_GEAR, ...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...ORION_GEAR, ...SOLARIS7_MECH_GEAR, ...HEAVY_METAL_GEAR].flatMap((group) => group.items.map((item) => item.id));
     expect(GEAR_ROWS.map((row) => row.id).sort()).toEqual([...ids, PILOT_SUIT].sort());
     const pages = await loadDigest<readonly Solaris7WeaponPage[]>(SOLARIS7_WEAPONS_DIGEST);
     expect(pages).toHaveLength(SOLARIS7_WEAPON_PAGES);
@@ -388,6 +389,15 @@ describe("gear", () => {
     cleanup();
     await opened(GearItemPage, gearHref("solaris7-page-999999"));
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Not found");
+  });
+
+  it("tells how an item of the old Solaris7 'Mechs plays, on its own page and not among the rules", async () => {
+    await opened(GearItemPage, gearHref("captain-railgun-is"));
+    expect(within(screen.getByRole("region", { name: "How it plays" })).getByText(/makes it explode for 60 points/)).toBeTruthy();
+    cleanup();
+    show(RulePage, ruleHref("solaris7-mechs"));
+    expect(screen.queryByText("Railgun")).toBeNull();
+    expect(screen.getByRole("link", { name: "Fan equipment" })).toBeTruthy();
   });
 });
 

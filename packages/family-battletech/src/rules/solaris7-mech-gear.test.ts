@@ -1,6 +1,6 @@
 // The gear and the "as designed" rule that the Solaris7 players' 'Mechs need (data/solaris7-mech-gear.ts, docs/house-rule-solaris7-mechs.md), tried on the designs that need them.
 import { beforeAll, describe, expect, it } from "vitest";
-import { SOLARIS7_MECH_GEAR, SOLARIS7_MECH_GEAR_BV, SOLARIS7_MECH_RULES } from "../data/solaris7-mech-gear";
+import { SOLARIS7_MECH_GEAR, SOLARIS7_MECH_GEAR_BV, SOLARIS7_MECH_GEAR_NOTES, SOLARIS7_MECH_RULES } from "../data/solaris7-mech-gear";
 import { SOLARIS7_FIGHTERS, SOLARIS7_SUITS, SOLARIS7_VEHICLES } from "../data/solaris7-units";
 import { battleValueOf } from "./battle-value";
 import { convertClassicMech } from "./as-convert-all";
@@ -60,8 +60,13 @@ describe("the fan-made gear", () => {
       expect([figures("rotary-ac-10-clan"), figures("rotary-ac-20-clan"), figures("thunderbolt-5-one-shot-is"), figures("recon-pod-is")]).toEqual([[14, 7], [16, 10], [1, 1], [0.5, 1]]);
     }
   });
-  it("has each item in the players' write-up", () => {
-    expect(SOLARIS7_MECH_RULES.map((rule) => rule.title)).toEqual(["As designed", "Clan Rotary AC/10", "Clan Rotary AC/20", "Thunderbolt (OS)", "Recon Pod", "Torso Scabbard", "Rail Gun", "Anti-Air LRM", "Inner Sphere Heavy Laser", "Railgun", "Penetrator Gauss rounds", "Hyper-velocity LRMs", "Claws and combustion engines", "Narrow Hull", "Narrow Hull, second generation", "Heavier Internal Structure", "Falcon IV", "Falcon 5", "Modular Support Weapon Mount", "Protean Space Land-Air 'Mech: movement", "Protean Space Land-Air 'Mech: damage", "Protean Space Land-Air 'Mech: construction", "Protean Space Land-Air 'Mech: in the app"]);
+  it("tells how each item plays on the item's own page, and keeps the rules to what changes play", () => {
+    const items = SOLARIS7_MECH_GEAR.flatMap((group) => group.items);
+    const told = SOLARIS7_MECH_GEAR_NOTES.flatMap((note) => note.ids);
+    expect(told.filter((id) => !items.some((item) => item.id === id))).toEqual([]);
+    // Plain ammunition is told with its weapon, and the fuel cell with the Protean, whose rule it is part of.
+    expect(items.map((item) => item.id).filter((id) => !told.includes(id) && !told.includes(id.replace(/^ammo-/, "")))).toEqual(["space-lam-fuel-is"]);
+    expect(SOLARIS7_MECH_RULES.map((rule) => rule.title)).toEqual(["As designed", "Claws and combustion engines", "Narrow Hull", "Narrow Hull, second generation", "Heavier Internal Structure", "Protean Space Land-Air 'Mech: movement", "Protean Space Land-Air 'Mech: damage", "Protean Space Land-Air 'Mech: construction", "Protean Space Land-Air 'Mech: in the app"]);
   });
   it("has Captain's two weapons, the laser worth what the Clans' own of the same damage and range is", () => {
     const row = (id: string) => catalog.rowFor(id, "total-warfare");

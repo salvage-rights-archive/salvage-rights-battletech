@@ -447,7 +447,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-23",
     kind: "added",
     title: "From the old Solaris7 articles: a gun mount, a space Land-Air 'Mech and the Polo",
-    text: "Three finds from the articles of the old Solaris7 site. Toby's Modular Support Weapon Mount puts an infantry support weapon on a 'Mech for half a ton; choose it in the 'Mech editor at Fan-made. ketsuen ryu's Protean is a Land-Air 'Mech that can fight in space, with its own movement, hit tables and construction rules, to play at the table. Both are under Fan rules, and each says what is ours. Taipan's Puch-Lorenz \"Polo\" machine gun is new role-playing gear, offered when you turn on fan-made gear. Its article gives no damage, so settle that with your game master.",
+    text: "Three finds from the articles of the old Solaris7 site. Toby's Modular Support Weapon Mount puts an infantry support weapon on a 'Mech for half a ton; choose it in the 'Mech editor at Fan-made. ketsuen ryu's Protean is a Land-Air 'Mech that can fight in space, with its own movement, hit tables and construction rules, to play at the table. The Protean is under Fan rules and the mount under Fan equipment, and each says what is ours. Taipan's Puch-Lorenz \"Polo\" machine gun is new role-playing gear, offered when you turn on fan-made gear. Its article gives no damage, so settle that with your game master.",
   },
   {
     date: "2026-12-23",

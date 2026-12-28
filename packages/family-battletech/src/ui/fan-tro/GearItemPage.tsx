@@ -8,7 +8,7 @@ import { siteRules } from "../../data/site-rules";
 import { PagePart, PageTabs } from "../frame/PageTabs";
 import { GEAR_PAGE, RULES_PAGE, SOLARIS7_HOME, creatorHref, gearHref, siteHref } from "./archaeology";
 import { EquipmentBody, EquipmentEntry } from "./ArchaeologyEntries";
-import { AMMO_WEAPONS, GEAR, GEAR_ROWS, PILOT_SUIT, PLEIADES, isEquipmentPage, useWeaponPages, weaponIdOf, weaponRow } from "./fan-lists";
+import { AMMO_WEAPONS, GEAR, GEAR_ROWS, PILOT_SUIT, PLEIADES, SOLARIS7, isEquipmentPage, useWeaponPages, weaponIdOf, weaponRow } from "./fan-lists";
 import type { Gear } from "./fan-lists";
 import NotFound from "./NotFound";
 import { RolePlayingFigures, rolePlayingItem } from "./personnel";
@@ -99,7 +99,7 @@ export default function GearItemPage() {
   // An old link to plain ammunition opens its weapon.
   const weaponOfAmmo = AMMO_WEAPONS.get(gear.row.id);
   if (weaponOfAmmo !== undefined) return <Navigate to={gearHref(weaponOfAmmo)} replace state={state} />;
-  const { row, maker, site, page: own } = gear;
+  const { row, maker, site, page: own, note } = gear;
   const line = GEAR_ROWS.find((one) => one.id === row.id)?.meta ?? "";
   // Its site is still online: the item links its own page there.
   const rules = siteRules(site);
@@ -127,6 +127,21 @@ export default function GearItemPage() {
         <EquipmentBody row={row} />
         <Ammunition of={gear} />
         <RulesUsed rules={siteRulesUsed(site)} />
+      </EntryPage>
+    );
+  }
+  if (maker === SOLARIS7) {
+    return (
+      <EntryPage back={BACK} title={row.name} by={<Link to={SOLARIS7_HOME}>From the old Solaris7 site</Link>} line={line} source={<p>{row.credit}</p>}>
+        <EquipmentBody row={row} />
+        {note !== undefined && (
+          <section aria-label="How it plays">
+            <h2>How it plays</h2>
+            <p>{note.text}</p>
+            <p className="ft-rules__ours">{`Our part: ${note.ours}`}</p>
+          </section>
+        )}
+        <Ammunition of={gear} />
       </EntryPage>
     );
   }

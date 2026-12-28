@@ -121,6 +121,8 @@ something major might have broken everything else. Every command below already t
 - Items with usable figures are built. Balanced ones are Fan-made; jokes and unbalanced ones are Unlimited, with the reason in the
   note. Leave an item out only when there is nothing to build from.
 - A Fan-made item in its prototype years stays Fan-made. There are no Custom sublevels.
+- **Equipment is not a rule** (28 December 2026). A weapon, round or piece of gear goes under Fan equipment, with how it plays on its own
+  page. The Fan rules hold only what fundamentally changes play.
 - In the RPGs, fan gear has the standing Fan-made in every edition, hidden until the player turns fan content on.
 - An undated unit gets the earliest year all its gear was in production, unless its text points later.
 

@@ -28,6 +28,8 @@ import { peopleOf } from "../../data/people";
 import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import { SOLARIS7_META } from "../../data/solaris7-bays";
+import { SOLARIS7_MECH_GEAR, SOLARIS7_MECH_GEAR_NOTES } from "../../data/solaris7-mech-gear";
+import type { Solaris7GearNote } from "../../data/solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_LOST, SOLARIS7_WEAPON_PAGES } from "../../data/solaris7-weapon-figures";
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
@@ -51,7 +53,7 @@ import { StateMark, WiringMark } from "./WiringMark";
 
 export const PLEIADES = "Pleiades Mechworks";
 export const TEAM = SALVAGE_RIGHTS_PUBLISHER.name;
-const SOLARIS7 = "Solaris7";
+export const SOLARIS7 = "Solaris7";
 export const count = (n: number, one: string, many: string): string => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 
 // Units: one row for each chassis (chassis-groups.ts).
@@ -124,6 +126,8 @@ export interface Gear {
   readonly site?: string;
   /** The page or public thread its figures are from, where the item links one of its own. */
   readonly page?: string;
+  /** How it plays and whose it is, for an item of the old Solaris7 site. */
+  readonly note?: Solaris7GearNote;
 }
 const siteRows = new Map(expand(ARCHAEOLOGY_EQUIPMENT).map((row) => [row.id, row]));
 export const GEAR: readonly Gear[] = [
@@ -142,6 +146,7 @@ export const GEAR: readonly Gear[] = [
   ...expand(DAMAGE_INC_GEAR).map((row) => ({ row, maker: DAMAGE_INC, site: DAMAGE_INC_ID, page: DAMAGE_INC_PAGE })),
   ...expand(GAUSS_BEAR_GEAR).map((row) => ({ row, maker: GAUSS_BEAR, site: GAUSS_BEAR_ID, page: GAUSS_BEAR_PAGE })),
   ...expand(ORION_GEAR).map((row) => ({ row, maker: ORION, site: ORION_SITE_ID, page: ORION_ADDENDUM })),
+  ...expand(SOLARIS7_MECH_GEAR).map((row) => ({ row, maker: SOLARIS7, note: SOLARIS7_MECH_GEAR_NOTES.find((one) => one.ids.includes(row.id)) })),
   ...expand(HEAVY_METAL_GEAR).map((row) => ({ row, maker: isSswItem(row.id) ? SSW_LIST_MAKER : HEAVY_METAL_MAKER })),
 ];
 /** Told apart where both tech bases have an item of one name. */
@@ -152,12 +157,12 @@ export interface GearRow extends BrowseRow {
   readonly kind: GearKind;
 }
 export const GEAR_ROWS: readonly GearRow[] = [
-  ...GEAR.map(({ row, maker, site }) => ({
+  ...GEAR.map(({ row, maker, site, note }) => ({
     kind: kindOfGear(row.id),
     makers: [maker],
-    designers: NO_CREATOR.includes(maker) ? [] : [maker],
+    designers: maker === SOLARIS7 ? (note?.by === undefined ? [] : [note.by]) : NO_CREATOR.includes(maker) ? [] : [maker],
     figure: `${amount(row.tons)}, ${slotsText(row.slots)}`,
-    by: `${maker}${techOf(row)}`,
+    by: `${maker}${note?.by === undefined ? "" : `: ${note.by}`}${techOf(row)}`,
     id: row.id,
     name: row.name,
     meta: `${site === undefined ? `${GEAR_KINDS[row.kind]}, ${amount(row.tons)}, ${slotsText(row.slots)}` : equipmentLine(row)}${techOf(row)} · ${maker}`,

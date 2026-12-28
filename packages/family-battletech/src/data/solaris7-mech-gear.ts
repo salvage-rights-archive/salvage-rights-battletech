@@ -1,12 +1,12 @@
-// The gear and the one house rule that the players' 'Mechs of the old Solaris7 armories need and no book prints (docs/house-rule-solaris7-mechs.md is this file for
-// players). Everything else those 'Mechs carry is in a book, read under the edition each was built for. Each item is credited to where the old site had it; what the
+// The gear and the house rules that the players' 'Mechs of the old Solaris7 armories need and no book prints (docs/house-rule-solaris7-mechs.md has the rules for players,
+// docs/solaris7-mech-equipment.md the gear). Everything else those 'Mechs carry is in a book, read under the edition each was built for. Each item is credited to where the old site had it; what the
 // pages leave open is settled by the Salvage Rights Archive Team and said to be ours.
 import type { Cite } from "./chassis";
 import { SPACE_LAM_CITE, SPACE_LAM_FUEL, SPACE_LAM_RULES, SPACE_LAM_YEAR } from "./space-lam";
 import type { EquipmentGroup } from "../rules/catalog";
 import type { HexapodRule } from "./hexapod";
 
-const book = (what: string): Cite => ({ book: `Solaris7: ${what}; house rule written by the Salvage Rights Archive Team`, page: 1 });
+const book = (what: string): Cite => ({ book: `Solaris7: ${what}; written out by the Salvage Rights Archive Team`, page: 1 });
 export const CLAN_ROTARY_CITE = book("Clan Rotary AC/10 and AC/20, from the site's own weapon list");
 export const ONE_SHOT_THUNDERBOLT_CITE = book("Thunderbolt (OS), as Lonely Coyote used it");
 export const RECON_POD_CITE = book("Recon Pod, by the armory Kinnetic Impact Weapons Industries");
@@ -24,8 +24,8 @@ export const SOLARIS7_ARTICLE_MUNITIONS: readonly string[] = ["ammo-hyper-veloci
 
 const TEAM = "the Salvage Rights Archive Team wrote out the rules and filled the gaps";
 
-export const SOLARIS7_MECH_GEAR_CREDIT =
-  "These rules let the players' 'Mechs of the old Solaris7 armories be played as they were designed. The items are the old site's and its members' ideas: the Clan Rotary AC/10 and AC/20 stood in the site's own weapon list, Lonely Coyote put one-shot Thunderbolts on three designs, and the armory Kinnetic Impact Weapons Industries sold the Recon Pod. The Rail Gun and the Anti-Air LRM are from the forum's book of contest designs, Technical Readout: Nuts & Bolts. Captain posted the Inner Sphere Heavy Laser and the Railgun on the forum. Mark Tsunami, Lancehead and DeadFish described the Penetrator round, the hyper-velocity LRM and the Falcon missiles in articles on the site, and Toby the Modular Support Weapon Mount. The Protean is ketsuen ryu's. The wording and everything marked \"Our part\" are ours.";
+export const SOLARIS7_MECH_RULES_CREDIT =
+  "These rules let the players' 'Mechs of the old Solaris7 armories be played as they were designed. The Narrow Hull and the Heavier Internal Structure are Coalition's, and the Protean is ketsuen ryu's. The wording and everything marked \"Our part\" are ours.";
 
 export const SOLARIS7_MECH_RULES: readonly HexapodRule[] = [
   {
@@ -33,72 +33,6 @@ export const SOLARIS7_MECH_RULES: readonly HexapodRule[] = [
     title: "As designed",
     text: "A player's old design may be played as its designer made it where it breaks one of these construction rules: it weighs more or less than its tonnage, an item sits in a place its book bars, there are too few slots for its structure, armor or heat sinks, or its body or an item is not in the book it was built by. The check says what is wrong, as a note and not an error. Nothing else about the design changes: its armor, speed and Battle Value are those of its sheet.",
     ours: "All of it. It is for a design by someone else that cannot be put right without redesigning it, so agree on it with your opponent before the game. Each such design lists what is kept. Anything you change beyond that is checked as usual.",
-  },
-  {
-    letter: "",
-    title: "Clan Rotary AC/10",
-    text: "14 tons, 7 slots, heat 3 and damage 10 for each shot, range 6/12/18, 10 shots to a ton. It fires one to six shots a turn and jams as the other rotary autocannons do.",
-    ours: "The figures are the old site's. The price, 400,000 C-bills, is ours.",
-  },
-  {
-    letter: "",
-    title: "Clan Rotary AC/20",
-    text: "16 tons, 10 slots, heat 7 and damage 20 for each shot, range 4/8/12, 5 shots to a ton. It fires one to six shots a turn and jams as the other rotary autocannons do. It may be split over two adjacent locations, as any ranged weapon of ten or more slots may.",
-    ours: "The figures are the old site's. The price, 600,000 C-bills, is ours.",
-  },
-  {
-    letter: "",
-    title: "Thunderbolt (OS)",
-    text: "1 ton, 1 slot. One Thunderbolt missile in a disposable launcher: heat 3, damage 5 to one location, minimum range 5, range 6/12/18. It fires once in a game and cannot be reloaded.",
-    ours: "The pages print the name, the weight and the slot. We gave it the figures of the Thunderbolt 5 launcher (Maximum Tech, Revised, p. 84), a Battle Value of 13 (a fifth of that launcher's 64, as other one-shot launchers are valued) and half its price.",
-  },
-  {
-    letter: "",
-    title: "Recon Pod",
-    text: "Half a ton, 1 slot. A video camera for all weathers that sees ultraviolet and infrared, with a range of 22/44/66 hexes and its own navigation computer.",
-    ours: "The weight, slot, range and description are the armory's. The rest is ours: it works as the Recon Camera of Tactical Operations does, it costs the same, it adds no Battle Value, and on an Alpha Strike card it gives the Recon ability (RCN).",
-  },
-  {
-    letter: "",
-    title: "Torso Scabbard",
-    text: "Half a ton, 1 slot. A sheath on the torso for a 'Mech's sword, so that its hand is free while there is no fight. It does nothing in play.",
-    ours: "The name, the weight and the slot are the design's. The rest is ours: the price, 1,000 C-bills, that it adds no Battle Value, and that drawing the sword takes no time.",
-  },
-  {
-    letter: "",
-    title: "Rail Gun",
-    text: "15 tons, 7 slots. Heat 1, damage 14, range 5/8/12, 12 shots to a ton. A forerunner of the Gauss rifle, made to go through one tank and into the next. If a vehicle stands in the line of fire, make a to-hit roll for each one in the way as well as for the target. A vehicle hit in the front, the rear or the turret takes 6 points to its armor and 6 to its structure. One hit in a side takes 4 points to both sides and a critical hit on everything in that place. A turret hit on a vehicle with no turret goes on without harm. It does 4 points to conventional infantry. Its critical hits and heat are those of a Gauss rifle.",
-    ours: "The figures and the rules are the book's, in our words. The price is ours, a Gauss Rifle's 300,000 C-bills. So is the year, the time of its story: 2437, two years before the Mackie. The app does not play the shot through several vehicles: do that at the table.",
-  },
-  {
-    letter: "",
-    title: "Anti-Air LRM",
-    text: "The launchers of 5, 10, 15 and 20 missiles have the weight, slots, heat, range and ammunition of the LRMs of their size. They fire only at units that use VTOL or WiGE movement and at aerospace units, with -2 to hit, and never at a target on the ground.",
-    ours: "The figures and the rules are the book's, in our words. The price is ours, half as much again as an LRM of the size. So is the year, 2437. They have no Alpha Strike figures: a 'Mech that carries one gets no card.",
-  },
-  {
-    letter: "",
-    title: "Inner Sphere Heavy Laser",
-    text: "9 tons, 5 slots. Heat 16, damage 16, range 5/10/15. The Word of Blake's copy of the Clans' heavy large laser. Layers of shielding take away the original's penalty to hit and some of its heat, and make it much heavier. When a critical hit strikes it, it melts down: 25 points of damage to its location, and one more critical hit there, rolled at random.",
-    ours: "The figures and the rules are Captain's, in our words. The price is ours, 267,000 C-bills, and so is the year, 3068. Its Battle Value of 296 is worked out from the Binary Laser Cannon's by damage, and is that of the Clans' Improved Heavy Large Laser, which does the same damage at the same range. The app does not roll the meltdown: do that at the table.",
-  },
-  {
-    letter: "",
-    title: "Railgun",
-    text: "30 tons, 22 slots. Heat 5, damage 50, minimum range 10, range 11/22/33, 2 shots to a ton. A critical hit makes it explode for 60 points. When it fires, a 'Mech that is not superheavy rolls Piloting to stay on its feet: at +1 for an assault 'Mech and +2 for a heavy one, twice that if it moved this turn, and a medium one falls without a roll. A superheavy 'Mech rolls only if it moved, with no penalty.",
-    ours: "The figures and the rules are Captain's, in our words, after the weapon of that name in MechWarrior 4: Mercenaries. It is far stronger than anything its size, so it is in the list at Unlimited. It may be split over two places side by side, as other weapons too big for one are. The post does not speak of light 'Mechs: they fall as medium ones do. The price is ours, a million C-bills, as are the year, 3067, and the Battle Value of 1,600, worked out from the Gauss Rifle's by damage and range. The app does not roll the explosion or the fall: do that at the table.",
-  },
-  {
-    letter: "",
-    title: "Penetrator Gauss rounds",
-    text: "Ammunition for the standard Gauss Rifle, not the Light or the Heavy one. A slug around a core of depleted uranium, 4 shots to a ton. Damage 15, minimum range 3, range 7/15/22. Every hit rolls for critical hits with +1 to the roll, even where armor is left. A hit that damages the internal structure rolls with +1 too.",
-    ours: "The figures and the rules are Mark Tsunami's, in our words. A ton costs 100,000 C-bills, five times the standard rounds, as the article says. The year, 3067, is ours, and so is the Battle Value, that of a ton of standard rounds. The app does not roll the critical hits: do that at the table.",
-  },
-  {
-    letter: "",
-    title: "Hyper-velocity LRMs",
-    text: "Ammunition for Inner Sphere LRM launchers. The missiles have a hard nose and no warhead, and weigh twice as much: a ton has half the shots. Each does 1 point of damage. They are so fast that attacks get -1 to hit, and an Anti-Missile System cannot stop them.",
-    ours: "The figures and the rules are Lancehead's, in our words, and so is the price of 90,000 C-bills a ton. The year, 3067, is ours, and so is the Battle Value, that of a ton of the launcher's standard rounds. The app does not apply the bonus to hit: do that at the table.",
   },
   {
     letter: "",
@@ -124,25 +58,96 @@ export const SOLARIS7_MECH_RULES: readonly HexapodRule[] = [
     text: "Chosen in the 'Mech editor. A 'Mech gives 1, 2, 3 or 4% more of its tonnage to its internal structure, and the armor maximum of every location but the head grows by 20, 35, 45 or 50%. The armor is bought as usual. The 'Mech gains no structure points, adds 1 to all its Piloting Skill Rolls, and a structure or armor type that takes critical slots takes 2 more. Repairs to the structure take 25% longer.",
     ours: "The rule is Coalition's, in our words. The weight is rounded with the rest of the structure, up to half a ton, and a part point of armor is lost. Stealth armor and other types with a fixed place for each slot take no more slots, and patchwork armor does not either. Each percent adds a tenth to the structure's price. The Battle Value counts the armor and not the piloting penalty. It is not for OmniMechs, FrankenMechs or 'Mechs over 100 tons.",
   },
+  ...SPACE_LAM_RULES,
+];
+
+/** How an item plays and what of it is ours, on its page under Fan equipment (ui/fan-tro/GearItemPage.tsx). An item is no rule: it is not on the Fan rules page. */
+export interface Solaris7GearNote {
+  readonly ids: readonly string[];
+  /** Its designer, where the old site names one. */
+  readonly by?: string;
+  readonly text: string;
+  readonly ours: string;
+}
+export const SOLARIS7_MECH_GEAR_NOTES: readonly Solaris7GearNote[] = [
   {
-    letter: "",
-    title: "Falcon IV",
+    ids: ["rotary-ac-10-clan"],
+    text: "14 tons, 7 slots, heat 3 and damage 10 for each shot, range 6/12/18, 10 shots to a ton. It fires one to six shots a turn and jams as the other rotary autocannons do.",
+    ours: "The figures are the old site's. The price, 400,000 C-bills, is ours.",
+  },
+  {
+    ids: ["rotary-ac-20-clan"],
+    text: "16 tons, 10 slots, heat 7 and damage 20 for each shot, range 4/8/12, 5 shots to a ton. It fires one to six shots a turn and jams as the other rotary autocannons do. It may be split over two adjacent locations, as any ranged weapon of ten or more slots may.",
+    ours: "The figures are the old site's. The price, 600,000 C-bills, is ours.",
+  },
+  {
+    ids: ["thunderbolt-5-one-shot-is"],
+    by: "Lonely Coyote",
+    text: "1 ton, 1 slot. One Thunderbolt missile in a disposable launcher: heat 3, damage 5 to one location, minimum range 5, range 6/12/18. It fires once in a game and cannot be reloaded.",
+    ours: "The pages print the name, the weight and the slot. We gave it the figures of the Thunderbolt 5 launcher (Maximum Tech, Revised, p. 84), a Battle Value of 13 (a fifth of that launcher's 64, as other one-shot launchers are valued) and half its price.",
+  },
+  {
+    ids: ["recon-pod-is"],
+    text: "Half a ton, 1 slot. A video camera for all weathers that sees ultraviolet and infrared, with a range of 22/44/66 hexes and its own navigation computer.",
+    ours: "The weight, slot, range and description are the armory's. The rest is ours: it works as the Recon Camera of Tactical Operations does, it costs the same, it adds no Battle Value, and on an Alpha Strike card it gives the Recon ability (RCN).",
+  },
+  {
+    ids: ["torso-scabbard-is"],
+    text: "Half a ton, 1 slot. A sheath on the torso for a 'Mech's sword, so that its hand is free while there is no fight. It does nothing in play.",
+    ours: "The name, the weight and the slot are the design's. The rest is ours: the price, 1,000 C-bills, that it adds no Battle Value, and that drawing the sword takes no time.",
+  },
+  {
+    ids: ["rail-gun-is"],
+    text: "15 tons, 7 slots. Heat 1, damage 14, range 5/8/12, 12 shots to a ton. A forerunner of the Gauss rifle, made to go through one tank and into the next. If a vehicle stands in the line of fire, make a to-hit roll for each one in the way as well as for the target. A vehicle hit in the front, the rear or the turret takes 6 points to its armor and 6 to its structure. One hit in a side takes 4 points to both sides and a critical hit on everything in that place. A turret hit on a vehicle with no turret goes on without harm. It does 4 points to conventional infantry. Its critical hits and heat are those of a Gauss rifle.",
+    ours: "The figures and the rules are the book's, in our words. The price is ours, a Gauss Rifle's 300,000 C-bills. So is the year, the time of its story: 2437, two years before the Mackie. The app does not play the shot through several vehicles: do that at the table.",
+  },
+  {
+    ids: ["anti-air-lrm-5-is", "anti-air-lrm-10-is", "anti-air-lrm-15-is", "anti-air-lrm-20-is"],
+    text: "The launchers of 5, 10, 15 and 20 missiles have the weight, slots, heat, range and ammunition of the LRMs of their size. They fire only at units that use VTOL or WiGE movement and at aerospace units, with -2 to hit, and never at a target on the ground.",
+    ours: "The figures and the rules are the book's, in our words. The price is ours, half as much again as an LRM of the size. So is the year, 2437. They have no Alpha Strike figures: a 'Mech that carries one gets no card.",
+  },
+  {
+    ids: ["inner-sphere-heavy-laser-is"],
+    by: "Captain",
+    text: "9 tons, 5 slots. Heat 16, damage 16, range 5/10/15. The Word of Blake's copy of the Clans' heavy large laser. Layers of shielding take away the original's penalty to hit and some of its heat, and make it much heavier. When a critical hit strikes it, it melts down: 25 points of damage to its location, and one more critical hit there, rolled at random.",
+    ours: "The figures and the rules are Captain's, in our words. The price is ours, 267,000 C-bills, and so is the year, 3068. Its Battle Value of 296 is worked out from the Binary Laser Cannon's by damage, and is that of the Clans' Improved Heavy Large Laser, which does the same damage at the same range. The app does not roll the meltdown: do that at the table.",
+  },
+  {
+    ids: ["captain-railgun-is"],
+    by: "Captain",
+    text: "30 tons, 22 slots. Heat 5, damage 50, minimum range 10, range 11/22/33, 2 shots to a ton. A critical hit makes it explode for 60 points. When it fires, a 'Mech that is not superheavy rolls Piloting to stay on its feet: at +1 for an assault 'Mech and +2 for a heavy one, twice that if it moved this turn, and a medium one falls without a roll. A superheavy 'Mech rolls only if it moved, with no penalty.",
+    ours: "The figures and the rules are Captain's, in our words, after the weapon of that name in MechWarrior 4: Mercenaries. It is far stronger than anything its size, so it is in the list at Unlimited. It may be split over two places side by side, as other weapons too big for one are. The post does not speak of light 'Mechs: they fall as medium ones do. The price is ours, a million C-bills, as are the year, 3067, and the Battle Value of 1,600, worked out from the Gauss Rifle's by damage and range. The app does not roll the explosion or the fall: do that at the table.",
+  },
+  {
+    ids: ["ammo-gauss-rifle-penetrator-is"],
+    by: "Mark Tsunami",
+    text: "Ammunition for the standard Gauss Rifle, not the Light or the Heavy one. A slug around a core of depleted uranium, 4 shots to a ton. Damage 15, minimum range 3, range 7/15/22. Every hit rolls for critical hits with +1 to the roll, even where armor is left. A hit that damages the internal structure rolls with +1 too.",
+    ours: "The figures and the rules are Mark Tsunami's, in our words. A ton costs 100,000 C-bills, five times the standard rounds, as the article says. The year, 3067, is ours, and so is the Battle Value, that of a ton of standard rounds. The app does not roll the critical hits: do that at the table.",
+  },
+  {
+    ids: ["ammo-hyper-velocity-lrm-is"],
+    by: "Lancehead",
+    text: "Ammunition for Inner Sphere LRM launchers. The missiles have a hard nose and no warhead, and weigh twice as much: a ton has half the shots. Each does 1 point of damage. They are so fast that attacks get -1 to hit, and an Anti-Missile System cannot stop them.",
+    ours: "The figures and the rules are Lancehead's, in our words, and so is the price of 90,000 C-bills a ton. The year, 3067, is ours, and so is the Battle Value, that of a ton of the launcher's standard rounds. The app does not apply the bonus to hit: do that at the table.",
+  },
+  {
+    ids: ["ammo-arrow-iv-falcon-is", "ammo-arrow-iv-falcon-clan"],
+    by: "DeadFish",
     text: "A round for an Arrow IV launcher that was made to fire it, 5 shots to a ton, against aircraft. Its range is that of the Arrow IV and a fifth more, up to 20 km high. Roll percentage dice to lock on: 75%, and 0.2% more for each ton of the target. Take 10% off for ECM and 10% for stealth armor on the target; a target with an active probe adds 10% instead, and neither counts. A DropShip is always locked on. A targeting computer and Artemis do not help. Then roll to destroy the engines: 100% less 0.5% for each ton, or 0.25% for an XL engine and 0.35% for a light one; 120% less 0.5% for a turbine. If that fails, every side but the nose takes 2 points and the aircraft loses 2 from its speed. Against a DropShip the chance is 20%, and 10% more for each earlier missile that failed; each failure takes a tenth off its speed. Fired at a 'Mech it flies unguided and does half the Arrow IV's damage.",
     ours: "The rule is DeadFish's, in our words. The shots, the year (3067), the price (45,000 C-bills a ton) and the Battle Value, a ton of Arrow IV rounds, are ours. The Falcon rounds are rolled at the table; the app only carries them.",
   },
   {
-    letter: "",
-    title: "Falcon 5",
+    ids: ["ammo-thunderbolt-5-falcon-is"],
+    by: "DeadFish",
     text: "A round for any Thunderbolt 5 launcher, 12 shots to a ton, against aircraft up to 5,000 feet high. Roll percentage dice to hit: 60%, and 0.3% more for each ton of the target. The launcher's targeting computer, Artemis IV and active probe add 10% each; ECM on the target cancels all three and takes 10% off. Stealth armor on the target takes 10% off. An active probe on the target adds 10% and cancels its own ECM and stealth armor, but the launcher's bonuses stay lost to ECM. Then roll to destroy the engines: 80% less 0.5% for each ton, and 10% more for each earlier missile that failed. For an XL engine that is 0.25% and 20%, for a light one 0.35% and 15%; a turbine starts from 100%. If it fails, every side but the nose takes 1 point and the aircraft loses 1 from its speed. It does nothing to a DropShip's engines.",
     ours: "The rule is DeadFish's, in our words. The year 3080 is the article's. The shots are the Thunderbolt 5's, and so is the Battle Value. The price, 75,000 C-bills a ton, is ours.",
   },
   {
-    letter: "",
-    title: "Modular Support Weapon Mount",
+    ids: ["support-weapon-mount-is"],
+    by: "Toby",
     text: "A quarter of a ton of aiming gear in 1 slot, with modules that change to suit the gun. It holds one ballistic infantry support weapon of up to 250 kg: a support machine gun, a grenade launcher, a recoilless rifle, a sniper rifle. A ton of ammunition is 200 shots.",
     ours: "The weight, the slot, the 250 kg and the 200 shots are Toby's; the page gives no figures for play. Mount and gun count as half a ton together, and whatever gun is in the mount plays the same: no heat, damage 1, range 1/2/3, and extra damage to conventional infantry as a machine gun. The price is a machine gun's, 5,000 C-bills, and the Battle Value is 3, with 1 for a ton of ammunition. The page would also allow the Magshot, but that has a row of its own at its own weight.",
   },
-  ...SPACE_LAM_RULES,
 ];
 
 /** The items' Battle Value and that of a ton of their ammunition, under the old system and the new alike. The rotaries' are worked back from the Battle Values printed for the designs that carry them. */
@@ -171,7 +176,7 @@ const CAPTAIN_CREDIT = (item: string) => `The ${item} is by Captain, from the So
 
 const ARTICLE_CREDIT = (item: string, by: string) => `The ${item} is by ${by}, from an article on the old Solaris7 site; ${TEAM}.`;
 
-const FALCON_IV_NOTE = "Fires at aircraft and DropShips, from an Arrow IV launcher made for it. Roll percentage dice to lock on, then to destroy the engines; see the rules (fan-made).";
+const FALCON_IV_NOTE = "Fires at aircraft and DropShips, from an Arrow IV launcher made for it. Roll percentage dice to lock on, then to destroy the engines; see its page under Fan equipment (fan-made).";
 
 export const SOLARIS7_MECH_GEAR: EquipmentGroup[] = [
   {
@@ -300,7 +305,7 @@ export const SOLARIS7_MECH_GEAR: EquipmentGroup[] = [
     items: [
       { id: "ammo-arrow-iv-falcon-is", name: "Falcon IV Ammo", aliases: ["Falcon IV Anti-Air Missile"], techBase: "inner-sphere", shotsPerTon: 5, availability: [{ from: 3067 }], reloadCostPerTon: 45_000, printedNote: FALCON_IV_NOTE },
       { id: "ammo-arrow-iv-falcon-clan", name: "Falcon IV Ammo", aliases: ["Falcon IV Anti-Air Missile"], techBase: "clan", shotsPerTon: 5, availability: [{ from: 3067 }], reloadCostPerTon: 45_000, printedNote: FALCON_IV_NOTE },
-      { id: "ammo-thunderbolt-5-falcon-is", name: "Falcon 5 Ammo", aliases: ["Falcon 5 Anti-Air Missile"], techBase: "inner-sphere", shotsPerTon: 12, availability: [{ from: 3080 }], reloadCostPerTon: 75_000, printedNote: "Fires only at aircraft, from a Thunderbolt 5 launcher. Roll percentage dice to hit, then to destroy the engines; see the rules (fan-made)." },
+      { id: "ammo-thunderbolt-5-falcon-is", name: "Falcon 5 Ammo", aliases: ["Falcon 5 Anti-Air Missile"], techBase: "inner-sphere", shotsPerTon: 12, availability: [{ from: 3080 }], reloadCostPerTon: 75_000, printedNote: "Fires only at aircraft, from a Thunderbolt 5 launcher. Roll percentage dice to hit, then to destroy the engines; see its page under Fan equipment (fan-made)." },
     ],
   },
   {
