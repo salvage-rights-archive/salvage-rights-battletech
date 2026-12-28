@@ -27,6 +27,7 @@ import { DRAGONS_HOBBIES_OMNIS, DRAGONS_HOBBIES_UNITS } from "../../data/dragons
 import type { DragonsHobbiesRow } from "../../data/dragons-hobbies-units";
 import { GAUSS_BEAR, GAUSS_BEAR_ID } from "../../data/old-site-gear";
 import { GAUSS_BEAR_SHIPS, MARAUDER, MARAUDER_ID, MARAUDER_SHIPS, MARAUDER_SHIPS_PAGE, gaussBearShipPage } from "../../data/old-site-ships";
+import { peopleOf } from "../../data/people";
 import { SOLARIS7_INFANTRY } from "../../data/solaris7-infantry";
 import { SOLARIS7_SUPPORT } from "../../data/solaris7-support";
 import { SOLARIS7_FIGHTERS, SOLARIS7_OMNIS, SOLARIS7_PROTOS, SOLARIS7_SUITS, SOLARIS7_UNITS, SOLARIS7_VEHICLES } from "../../data/solaris7-units";
@@ -203,8 +204,11 @@ export const SOLARIS7_MAKER = "Solaris7 armories";
 type Solaris7Family = "mech" | "vehicle" | "support" | "infantry" | "aero" | "battlearmor" | "protomech";
 const SOLARIS7_PAGES = { ...PAGES, aero: { editor: AERO_EDITOR, sheet: AERO_SHEET }, protomech: { editor: PROTO_EDITOR, sheet: PROTO_SHEET }, support: { editor: SV_EDITOR, sheet: SV_SHEET }, infantry: { editor: INFANTRY_EDITOR, sheet: INFANTRY_SHEET } } as const;
 const SOLARIS7_OMNI_OF = new Map<string, Solaris7OmniRow>(SOLARIS7_OMNIS.flatMap((row) => row[2].map((id) => [id, row] as const)));
-function solaris7Unit(family: Solaris7Family, type: string, [id, chassis, model, tons, by, armories, card, kind]: Solaris7UnitRow): FanUnit {
-  const name = `${chassis} ${model}`.trim();
+/** The Clans number the versions of a IIC: "UrbanMech IIC 3" is the third of the UrbanMech IIC, and no chassis of its own (owner's ruling, 2026-12-28). */
+const NUMBERED_IIC = /^(.+ IIC) (\d+)$/;
+function solaris7Unit(family: Solaris7Family, type: string, [id, printed, code, tons, by, armories, card, kind]: Solaris7UnitRow): FanUnit {
+  const name = `${printed} ${code}`.trim();
+  const [, chassis = printed, model = code] = code === "" ? (NUMBERED_IIC.exec(printed) ?? []) : [];
   const omni = SOLARIS7_OMNI_OF.get(id)?.[0];
   const query = omni === undefined ? `id=${encodeURIComponent(id)}` : `id=${encodeURIComponent(omni)}&c=${encodeURIComponent(id)}`;
   return {
@@ -664,11 +668,26 @@ export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[
 /** What an entry is called: by its chassis where it has more than one model, by the unit's whole name where it has one. */
 export const entryName = (group: ChassisGroup<{ name: string }>): string => (group.models.length > 1 ? group.chassis : group.models[0].name);
 
-/** The chooser's line for a unit: its model, with its maker where the chassis has models of several, and its designer where two of one maker's share the name. */
+/** Everyone who designed a model of the entry, in the order of its models, each once whatever the spelling. "unknown" comes last, where a model names nobody. */
+export function designersIn(group: ChassisGroup<FanUnit>): readonly string[] {
+  const found = new Map<string, string>();
+  for (const name of group.models.flatMap((unit) => peopleOf(designerOf(unit)))) found.set(plainName(name) || name, found.get(plainName(name) || name) ?? name);
+  const named = [...found.values()].filter((name) => name !== UNKNOWN_DESIGNER);
+  return found.has(UNKNOWN_DESIGNER) ? [...named, UNKNOWN_DESIGNER] : named;
+}
+/** What an entry says of its designers: the one it has, or all of them and then the chosen model's. */
+export function designerLine(unit: FanUnit, group: ChassisGroup<FanUnit>): string | undefined {
+  const designer = designerOf(unit);
+  const all = designersIn(group);
+  if (all.length < 2) return designer === undefined ? undefined : `Designer: ${designer}`;
+  return `Designers: ${all.join(", ")}${designer === undefined ? "" : `. This ${choiceWord(group)}: ${designer}`}`;
+}
+
+/** The chooser's line for a unit: its model, with its maker where the chassis has models of several, and its designer where it has several of those or two of one maker's share the name. */
 export const optionLabel = (unit: FanUnit, group: ChassisGroup<FanUnit>): string => {
   const several = group.models.some((one) => one.maker !== unit.maker);
   const twin = group.models.some((one) => one !== unit && one.maker === unit.maker && one.model === unit.model);
-  const told = [several ? unit.maker : "", twin ? (unit.by ?? "") : ""].filter((text) => text !== "");
+  const told = [several ? unit.maker : "", twin || designersIn(group).length > 1 ? (unit.by ?? "") : ""].filter((text) => text !== "");
   return told.length === 0 ? unit.model : `${unit.model} (${told.join(", ")})`;
 };
 

@@ -1,0 +1,67 @@
+// The entries of a chassis that many designed: everyone is named, the numbered IICs are one entry, and the versions we do not hold are listed with their designers.
+import { cleanup, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { MemoryRouter } from "react-router";
+import { afterEach, describe, expect, it } from "vitest";
+import { OTHER_VERSION_PARTS, OTHER_VERSIONS } from "../../data/other-versions";
+import { UNIT_ROWS } from "./fan-lists";
+import { FAN_UNITS, designerLine, designersIn, groupFanUnits, optionLabel } from "./fan-units";
+import { versionPlace, versionsDigest, versionsKey } from "./other-versions";
+import type { VersionsDigest } from "./other-versions";
+import UnitPage from "./UnitPage";
+import VersionsPage from "./VersionsPage";
+
+afterEach(cleanup);
+const GROUPS = groupFanUnits(FAN_UNITS);
+const entry = (id: string) => GROUPS.find((group) => group.models.some((unit) => unit.id === id)) ?? expect.fail(`${id} is in no entry`);
+
+describe("an entry with several designers", () => {
+  it("names all of them, and whose the chosen model is", () => {
+    const group = entry("solaris7-1682");
+    expect(designersIn(group)).toEqual(expect.arrayContaining(["Wolfshadow", "cmstea0", "Prince"]));
+    const prince = group.models.find((unit) => unit.by === "Prince") ?? expect.fail("no UrbanMech by Prince");
+    expect(designerLine(prince, group)).toMatch(/^Designers: Wolfshadow, cmstea0, Prince.*\. This model: Prince$/);
+    expect(optionLabel(prince, group)).toContain("Prince");
+    render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${prince.id}`]}><UnitPage /></MemoryRouter>);
+    expect(document.body.textContent).toContain("Designers: Wolfshadow, cmstea0, Prince");
+    expect(UNIT_ROWS.find((row) => row.group.models.some((unit) => unit.id === prince.id))?.by).toContain("Wolfshadow, cmstea0, Prince");
+  });
+
+  it("says one designer once", () => {
+    const group = entry("solaris7-5119");
+    expect(designerLine(group.models[0], group)).toBe("Designer: Ryushiroi");
+  });
+});
+
+describe("the numbered versions of a IIC", () => {
+  it("are one entry, by tonnage, and the omni version has its own", () => {
+    const group = entry("solaris7-5119");
+    expect(group.models.map((unit) => [unit.id, unit.model, unit.mass])).toEqual([["solaris7-5119", "2", "30 t"], ["solaris7-6517", "3", "30 t"], ["solaris7-6784", "4", "30 t"]]);
+    expect(entry("tro42-pub-u2c-omni-prime")).not.toBe(group);
+    expect(GROUPS.filter((one) => / IIC \d+$/.test(one.chassis))).toEqual([]);
+  });
+});
+
+describe("the versions the app does not hold", () => {
+  it("are counted as the digests have them, and each has a place", () => {
+    const held = Object.assign({}, ...Array.from({ length: OTHER_VERSION_PARTS }, (_, part) => (JSON.parse(readFileSync(resolve(process.cwd(), `digests/list/versions-${String(part)}.json`), "utf8")) as { data: VersionsDigest }).data)) as VersionsDigest;
+    expect(Object.fromEntries(Object.entries(held).map(([key, rows]) => [key, rows.length]))).toEqual(Object.fromEntries(Object.entries(OTHER_VERSIONS).map(([key, [versions]]) => [key, versions])));
+    for (const row of Object.values(held).flat()) {
+      const { site, to, href } = versionPlace(row[2]);
+      expect([row[0], site !== "", (to ?? href) !== undefined]).toEqual([row[0], true, true]);
+    }
+    // Two spellings of one name (Shadow Hawk, Shadowhawk) are two entries with one list.
+    const keys = [...new Set(GROUPS.flatMap((group) => versionsKey(group) ?? []))];
+    expect(keys.sort(), "run docs/archive-org-archaeology/build-versions.mjs again: the fan units changed").toEqual(Object.keys(OTHER_VERSIONS).sort());
+    for (const key of keys) expect(versionsDigest(key)).toMatch(/^list\/versions-\d$/);
+  });
+
+  it("are listed with their designers", async () => {
+    render(<MemoryRouter initialEntries={["/battletech/fan-tros/units/versions?id=solaris7-1682&q=Breetai"]}><VersionsPage /></MemoryRouter>);
+    expect(await screen.findByText(/^1 version\b/)).toBeTruthy();
+    const row = document.querySelector("a.sr-row");
+    expect(row?.textContent).toBe('Urbanmech UM-80 Designer: Breetai · Solaris7 armory "Black Hawk Mechworks"');
+    expect(row?.getAttribute("href")).toContain("author=Breetai#armory-new-787");
+  });
+});

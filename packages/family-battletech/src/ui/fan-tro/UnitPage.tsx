@@ -13,10 +13,11 @@ import { TEAM_SAMPLES } from "../../data/team-samples";
 import { FAN_UNITS_PAGE, PRINT_PAGE } from "./archaeology";
 import { UnitLinks } from "./ChassisList";
 import { UNIT_ROWS } from "./fan-lists";
-import { UNKNOWN_DESIGNER, choiceWord, designArtBy, designerOf, entryName, optionLabel } from "./fan-units";
+import { UNKNOWN_DESIGNER, choiceWord, designArtBy, designerLine, designerOf, entryName, optionLabel } from "./fan-units";
 import type { FanUnit, PleiadesAnySpec } from "./fan-units";
 import ModelPicker from "./ModelPicker";
 import NotFound from "./NotFound";
+import { versionsHref, versionsKey, versionsWords } from "./other-versions";
 import { PleiadesDesign, PleiadesSource, WithPosts, pleiadesLine } from "./PleiadesParts";
 import RulesUsed, { rulesOfUnit } from "./RulesUsed";
 import { TeamUnit } from "./TeamParts";
@@ -183,8 +184,10 @@ export default function UnitPage() {
   const unit = group?.models.find((one) => one.id === id);
   if (group === undefined || unit === undefined) return <NotFound back={BACK} what="unit" />;
   const designer = designerOf(unit);
+  const designers = designerLine(unit, group);
   const art = designArtBy(unit.id);
   const name = entryName(group);
+  const versions = versionsKey(group);
   const shapes = unitShapes(unit.id);
   const shape = shapes.find((one) => one.name === shown) ?? shapes[0];
   const drawing = shape?.drawing;
@@ -238,7 +241,7 @@ export default function UnitPage() {
               <Link to={unit.also.about}>{unit.also.maker}</Link>
             </>
           )}
-          {designer !== undefined && `. Designer: ${designer}`}
+          {designers !== undefined && `. ${designers}`}
           {art !== undefined && `. Original design art: ${art}`}
         </>
       }
@@ -262,6 +265,11 @@ export default function UnitPage() {
       source={source}
     >
       <p className="ft-entry__meta">{wiringWords(unit.wiring)}</p>
+      {versions !== undefined && (
+        <p>
+          <Link to={versionsHref(unit.id)}>{versionsWords(versions)}</Link>
+        </p>
+      )}
       <div className={drawing === undefined ? undefined : own === undefined ? "ft-media" : "ft-media ft-media--team"}>
         {drawing !== undefined && (
           <figure className="ft-drawing">

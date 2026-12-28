@@ -33,6 +33,7 @@ const PAGES: Readonly<Record<string, number | typeof GAME | undefined>> = {
   [`${FAN}/creators/creator?id=pleiades`]: LIST,
   [`${FAN}/creators/creator?name=ketsuen%20ryu`]: LIST,
   [`${FAN}/creators/works?site=mordel&name=Thunder`]: LIST,
+  [`${FAN}/units/versions?id=solaris7-1682`]: LIST,
   [`${FAN}/units/mordel`]: undefined,
   [`${FAN}/archaeology/solaris7`]: undefined,
   "/battletech/about": undefined,

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import type { ChassisGroup } from "./chassis-groups";
-import { choiceWord, designerOf, entryName, optionLabel } from "./fan-units";
+import { choiceWord, designerLine, designerOf, entryName, optionLabel } from "./fan-units";
 import type { FanUnit } from "./fan-units";
 import ModelPicker from "./ModelPicker";
 import { WiringMark } from "./WiringMark";
@@ -47,7 +47,7 @@ function ChassisRow({ group, words }: { group: ChassisGroup<FanUnit>; words: rea
   const [picked, setPicked] = useState<string>();
   const asked = group.models.filter((one) => matchesUnit(one, words));
   const unit = group.models.find((one) => one.id === picked) ?? asked.find((one) => one.base !== true) ?? asked[0] ?? group.models[0];
-  const designer = designerOf(unit);
+  const designers = designerLine(unit, group);
   return (
     <li className="ft-chassis">
       <div>
@@ -64,7 +64,7 @@ function ChassisRow({ group, words }: { group: ChassisGroup<FanUnit>; words: rea
               <Link to={unit.also.about}>{unit.also.maker}</Link>
             </>
           )}
-          {designer !== undefined && `. Designer: ${designer}`}
+          {designers !== undefined && `. ${designers}`}
         </p>
       </div>
       {group.models.length > 1 && (

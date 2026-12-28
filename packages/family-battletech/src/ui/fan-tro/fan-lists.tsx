@@ -90,7 +90,7 @@ export const UNIT_ROWS: readonly UnitRow[] = groupFanUnits(FAN_UNITS)
     const makers = [...new Set(group.models.map((unit) => unit.maker))];
     const designers = [...new Set(group.models.flatMap((unit) => designersOf(unit)))];
     const models = group.models.filter((unit) => unit.base !== true).length;
-    const by = [...(models > 1 ? [`${String(models)} models`] : []), designers.length === 1 ? `${makers.join(", ")}: ${designers[0] ?? ""}` : makers.join(", ")].join(" · ");
+    const by = [...(models > 1 ? [`${String(models)} models`] : []), designers.length > 0 ? `${makers.join(", ")}: ${designers.slice(0, 3).join(", ")}${designers.length > 3 ? ` and ${String(designers.length - 3)} more` : ""}` : makers.join(", ")].join(" · ");
     return {
       id: group.key,
       group,

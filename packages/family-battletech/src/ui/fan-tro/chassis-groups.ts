@@ -27,7 +27,7 @@ export function groupByChassis<T>(items: readonly T[], keyOf: (item: T) => Chass
     const { chassis, type, mass, own } = keyOf(item);
     const key = [chassis.trim().toLowerCase(), type, mass, ...(own === undefined ? [] : [own])].join("|");
     const held = groups.get(key);
-    if (held === undefined) groups.set(key, { key, chassis, type, mass, models: [item] });
+    if (held === undefined) groups.set(key, { key, chassis, type, mass, ...(own === undefined ? {} : { own }), models: [item] });
     else held.models.push(item);
   }
   return [...groups.values()];

@@ -84,6 +84,7 @@ const PAGES = {
     anthology: "/fiction/anthology?id=pride-anthology",
     story: "/fiction/story?id=The%20old%20Solaris7%20%7C%20User%20T.L.B.%20%7C%20outlanders",
     unit: "/units/unit?id=pleiades-sparrow-spa-1g",
+    versions: "/units/versions?id=solaris7-1682",
     leadWithFiction: "/archaeology/site?id=prideanthology",
     site: "/archaeology/site?id=sampson",
     lead: "/archaeology/site?id=iscs",
