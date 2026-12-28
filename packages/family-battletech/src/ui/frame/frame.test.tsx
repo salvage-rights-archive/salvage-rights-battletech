@@ -9,6 +9,7 @@ import { AREAS, FAN_PARTS, areaOf } from "./areas";
 import BattletechFrame from "./BattletechFrame";
 import FrontPage from "./FrontPage";
 import RolePlayingPage from "./RolePlayingPage";
+import { SOLARIS7_TOOL } from "../../data/solaris7-writings";
 import RulesAreaPage from "./RulesAreaPage";
 import WorkshopPage from "./WorkshopPage";
 
@@ -20,7 +21,9 @@ afterEach(cleanup);
 /** Every page there is, of the section and of its games. */
 const PAGES = new Set([...manifest.routes.map((route) => `/battletech/${route.path}`), ...manifest.games.flatMap((game) => game.routes.map((route) => `/battletech/${game.id}/${route.path}`))]);
 const inRouter = (page: React.JSX.Element, at = "/battletech/home") => render(<MemoryRouter initialEntries={[at]}>{page}</MemoryRouter>);
-const leadNowhere = () => screen.getAllByRole("link").map((link) => link.getAttribute("href") ?? "").filter((href) => !PAGES.has(href.replace(/[?#].*$/, "")));
+/** The one link of the area pages that leaves the app. */
+const OUTSIDE: readonly string[] = [SOLARIS7_TOOL.read];
+const leadNowhere = () => screen.getAllByRole("link").map((link) => link.getAttribute("href") ?? "").filter((href) => !OUTSIDE.includes(href) && !PAGES.has(href.replace(/[?#].*$/, "")));
 
 describe("the areas", () => {
   it("lead to pages there are, each in its own area", () => {

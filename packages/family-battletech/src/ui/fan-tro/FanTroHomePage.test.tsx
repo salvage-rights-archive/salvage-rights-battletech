@@ -25,7 +25,7 @@ import type { PleiadesDigest } from "../../data/pleiades-fluff";
 import { PLEIADES_BOOKS, PLEIADES_EQUIPMENT, PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { PLEIADES_SUITS } from "../../data/pleiades-suits";
 import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_PAGES } from "../../data/solaris7-weapon-figures";
-import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
+import { SOLARIS7_TOOL, SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import manifest from "../../index";
@@ -113,6 +113,8 @@ describe("everything in the data is on a list", () => {
     const stories = writings.filter((work) => ["Novella", "Short Stories", "Story vault"].includes(work.kind ?? ""));
     expect(stories.length).toBeGreaterThan(50);
     expect(storyRows(writings).map((row) => row.href)).toEqual(stories.map((work) => work.read));
+    // A tool is no story: the Rules page links it.
+    expect(writings.filter((work) => work.kind === "Tool")).toEqual([expect.objectContaining(SOLARIS7_TOOL)]);
     for (const site of [...ARCHAEOLOGY_SITES, ...ARCHAEOLOGY_LEADS]) expect(tos(SITE_ROWS)).toContain(siteHref(site.id));
     // A live fiction site with no page of its own is linked itself.
     for (const site of FICTION_SITES) expect(SITE_ROWS.some((row) => row.href === site.url || row.id === site.id), site.id).toBe(true);

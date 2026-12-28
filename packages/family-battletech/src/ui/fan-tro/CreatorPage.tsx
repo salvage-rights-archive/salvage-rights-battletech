@@ -83,7 +83,7 @@ function OldSolaris7({ name }: { name: string }) {
   return (
     <>
       {works.length > 0 && (
-        <Fold title={`Stories and articles on the old Solaris7 (${String(works.length)})`}>
+        <Fold title={`Stories, articles and tools on the old Solaris7 (${String(works.length)})`}>
           <ul>
             {works.map((work, i) => (
               <li key={i}>

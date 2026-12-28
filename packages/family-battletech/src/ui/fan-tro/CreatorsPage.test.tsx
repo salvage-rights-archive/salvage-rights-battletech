@@ -44,7 +44,7 @@ describe("the list of creators", () => {
 describe("a creator's page", () => {
   it("gathers the units, the sites and what was written on the old Solaris7", async () => {
     open("James the Dark");
-    expect(await screen.findByText("Stories and articles on the old Solaris7 (30)", undefined, { timeout: 5000 })).toBeTruthy();
+    expect(await screen.findByText("Stories, articles and tools on the old Solaris7 (30)", undefined, { timeout: 5000 })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Units in the app" }).getAttribute("href")).toBe("/battletech/fan-tros/units?creator=James%20the%20Dark");
     cleanup();
     open("CJ_Keys");

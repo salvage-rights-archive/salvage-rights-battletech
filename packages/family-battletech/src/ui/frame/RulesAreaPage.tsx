@@ -1,5 +1,6 @@
 // The Rules: the play aids of the games, the rules of the team's own unit classes, and every other fan rule.
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
+import { SOLARIS7_TOOL } from "../../data/solaris7-writings";
 import { RULES_PAGE, ruleHref } from "../fan-tro/archaeology";
 import { HOUSE_RULES } from "../fan-tro/house-rules";
 import { HubPage } from "./HubPage";
@@ -8,11 +9,12 @@ import type { HubSection } from "./HubPage";
 const SECTIONS: readonly HubSection[] = [
   {
     name: "Play aids",
-    line: "Tables and dice for a game in progress.",
+    line: "Tables, dice and tools for the table.",
     links: [
       { name: "Alpha Strike play aids", to: "/battletech/alpha-strike/aids" },
       { name: "Alpha Strike battlefield rules", to: "/battletech/alpha-strike/battlefield" },
       { name: "Gothic rules reference", to: "/battletech/gothic/aids" },
+      { name: SOLARIS7_TOOL.title, to: SOLARIS7_TOOL.read, outside: true, note: `(fan-made, by ${SOLARIS7_TOOL.author}, in the Internet Archive)` },
     ],
   },
   {

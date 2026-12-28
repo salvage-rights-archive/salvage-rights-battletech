@@ -8,6 +8,7 @@ import type { Solaris7Writing } from "../../data/solaris7-writings";
 const OTHER = "Other";
 const KINDS: readonly { kind: string; title: string }[] = [
   { kind: "House Rules", title: "House rules" },
+  { kind: "Tool", title: "Tools" },
   { kind: "Article", title: "Articles" },
   { kind: "History", title: "History" },
   { kind: "Rant", title: "Rants" },
@@ -89,9 +90,9 @@ export default function Solaris7Writings() {
   const { data, problem, retry } = useDigest<readonly Solaris7Writing[]>(open ? SOLARIS7_WRITINGS_DIGEST : undefined);
   return (
     <section aria-labelledby="ft-solaris7-writings">
-      <h2 id="ft-solaris7-writings">{`Stories and articles from the old site (${String(SOLARIS7_WRITING_COUNT)})`}</h2>
+      <h2 id="ft-solaris7-writings">{`Stories, articles and tools from the old site (${String(SOLARIS7_WRITING_COUNT)})`}</h2>
       <p>
-        {`Players also posted stories, house rules, histories of their own Clans and nations, and rants. These are the works the site's own lists named. ${String(SOLARIS7_WRITINGS_TO_READ)} of them can still be read in the Internet Archive; of the others only the title was saved. Some stories have adult language.`}
+        {`Players also posted stories, house rules, histories of their own Clans and nations, rants, and a random unit generator. These are the works the site's own lists named. ${String(SOLARIS7_WRITINGS_TO_READ)} of them can still be read in the Internet Archive; of the others only the title was saved. Some stories have adult language.`}
       </p>
       <details
         className="ft-entry"

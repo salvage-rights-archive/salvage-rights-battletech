@@ -16,7 +16,7 @@ describe("the Solaris7 page's stories and articles", () => {
         <Solaris7Page />
       </MemoryRouter>,
     );
-    const section = screen.getByRole("region", { name: `Stories and articles from the old site (${String(SOLARIS7_WRITING_COUNT)})` });
+    const section = screen.getByRole("region", { name: `Stories, articles and tools from the old site (${String(SOLARIS7_WRITING_COUNT)})` });
     const toggle = within(section).getByText("Show the list").closest("details")!;
     toggle.open = true;
     fireEvent(toggle, new Event("toggle"));

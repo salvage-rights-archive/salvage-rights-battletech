@@ -139,7 +139,7 @@ export default function Solaris7Page() {
         <PagePart id="rules" name="Rules">
           <RulesUsed rules={HOUSE_RULES} />
         </PagePart>
-        <PagePart id="writings" name="Stories and articles">
+        <PagePart id="writings" name="Stories, articles and tools">
           <Solaris7Writings />
         </PagePart>
         <PagePart id="commands" name="Commands">

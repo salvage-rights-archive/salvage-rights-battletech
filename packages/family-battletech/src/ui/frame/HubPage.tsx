@@ -13,6 +13,10 @@ export interface HubSection {
 }
 /** A link of a panel, with the id of a small picture beside its name, or none. */
 export interface HubLink extends NavItem {
+  /** The address is on another site, and opens in a new tab. */
+  readonly outside?: boolean;
+  /** A few words after the link. */
+  readonly note?: string;
   readonly picture?: string | undefined;
 }
 
@@ -27,10 +31,17 @@ function Section({ name, line, picture, links }: HubSection) {
         <ul className={links.some((link) => link.picture !== undefined) ? "bt-hub__pictured" : undefined}>
           {links.map((link) => (
             <li key={link.name}>
-              <Link to={link.to}>
-                {link.picture !== undefined && <img src={battletechImage(link.picture).src} alt="" width={72} height={54} loading="lazy" />}
-                {link.name}
-              </Link>
+              {link.outside === true ? (
+                <a href={link.to} target="_blank" rel="noreferrer">
+                  {link.name}
+                </a>
+              ) : (
+                <Link to={link.to}>
+                  {link.picture !== undefined && <img src={battletechImage(link.picture).src} alt="" width={72} height={54} loading="lazy" />}
+                  {link.name}
+                </Link>
+              )}
+              {link.note !== undefined && ` ${link.note}`}
             </li>
           ))}
         </ul>
