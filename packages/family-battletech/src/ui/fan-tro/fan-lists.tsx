@@ -1,7 +1,7 @@
 // The rows of every Fan TROs list, each made from the data itself: a thing in the data is on its list, and a tile counts what its list holds.
 import { useDigest } from "@salvage-rights/shared";
 import type { ListRow } from "@salvage-rights/shared";
-import { SOLARIS7_SCENARIOS } from "../../data/solaris7-writings";
+import { SOLARIS7_CAMPAIGNS, SOLARIS7_SCENARIOS } from "../../data/solaris7-writings";
 import { ARCHAEOLOGY_LEADS } from "../../data/archaeology-leads";
 import type { ArchaeologyLead } from "../../data/archaeology-leads";
 import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
@@ -22,6 +22,8 @@ import { FANZINES } from "../../data/fanzines";
 import type { Fanzine, FanzineIssue } from "../../data/fanzines";
 import { familyState, itemWiring, wiringState } from "../../data/fan-tro-wiring";
 import { FICTION_SITES } from "../../data/fiction-sites";
+import { CAMPAIGN_LINES, otherWork } from "../../data/not-stories";
+import type { OtherWork } from "../../data/not-stories";
 import { peopleOf } from "../../data/people";
 import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { TEAM_SAMPLES } from "../../data/team-samples";
@@ -212,11 +214,29 @@ export const RULE_ROWS: readonly ListRow[] = [
   ...SALVAGE_RIGHTS_PUBLISHER.classes.map((type) => ({ id: type.id, name: type.name, meta: `Unit class: ${type.short} · ${TEAM}`, to: ruleHref(type.id), search: type.summary, values: { maker: [TEAM] } })),
 ];
 
-// Scenarios: battles of sites that are still online, in our words, and those of the old Solaris7, each at the Internet Archive's copy.
+// Scenarios: battles of sites that are still online, in our words, and those of the old Solaris7, each at the Internet Archive's copy. Campaigns too: three or more
+// battles that lead on, or the setting and the record of one that a group played.
 
+export const BATTLE = "Battles";
+export const CAMPAIGN = "Campaigns";
+const CAMPAIGNS = new Set([
+  "mercenarys-pride", "operation-red-array", "outworlds-renorsal", "outworlds-linden", "outworlds-interstellar-expeditions", "periphery-chasing-shadows",
+  "historias-first-contracts", "historias-davion-returns", "historias-exodus", "singapore-escorts", "singapore-raids", "singapore-hunts", "singapore-early",
+  "new-earth", "war-of-3039", "aldebaran", "betelgeuse-1", "betelgeuse-2", "betelgeuse-3", "eruptio-1", "eruptio-2", "eruptio-3", "booker",
+]);
 export const SCENARIO_ROWS: readonly ListRow[] = [
-  ...SITE_SCENARIOS.map(({ id, name, line, maker, parts }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker] } })),
-  ...SOLARIS7_SCENARIOS.map(({ title, author, read }) => ({ id: `solaris7 ${title}`, name: title, meta: `By ${author} · ${SOLARIS7}, in the Internet Archive`, href: read, values: { maker: [SOLARIS7] } })),
+  ...SITE_SCENARIOS.map(({ id, name, line, maker, parts }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker], kind: [CAMPAIGNS.has(id) ? CAMPAIGN : BATTLE] } })),
+  ...FICTION_SITES.flatMap((site) =>
+    site.works.filter((work) => otherWork(work[3]) === "Campaign").map(([title, credit, , url]) => ({
+      id: url,
+      name: title,
+      meta: [CAMPAIGN_LINES[url], peopleOf(credit).join(" and ") || site.title, ...(site.language === undefined ? [] : [`in ${site.language}`]), "on its own site"].filter((part) => part !== undefined).join(" · "),
+      href: url,
+      search: `${site.title} campaign`,
+      values: { maker: [site.title], kind: [CAMPAIGN] },
+    })),
+  ),
+  ...[...SOLARIS7_SCENARIOS.map((one) => ({ ...one, kind: BATTLE })), ...SOLARIS7_CAMPAIGNS.map((one) => ({ ...one, kind: CAMPAIGN }))].map(({ title, author, read, kind }) => ({ id: `solaris7 ${title}`, name: title, meta: `By ${author} · ${SOLARIS7}, in the Internet Archive`, href: read, values: { maker: [SOLARIS7], kind: [kind] } })),
 ];
 
 const zineSearch = ({ about, issues }: Fanzine): string => [about, ...issues.flatMap((issue) => [issue.name, ...(issue.contents ?? []).flatMap(([name, author]) => [name, author])])].join(" ");
@@ -252,6 +272,8 @@ const leadStanding = (lead: ArchaeologyLead): string => (lead.builtIn !== undefi
 /** The leads with nothing to play yet. */
 export const NOT_BUILT = ARCHAEOLOGY_LEADS.filter((lead) => leadStanding(lead) === FOUND);
 const LEAD_IDS = new Set(ARCHAEOLOGY_LEADS.map((lead) => lead.id));
+const SITE_KINDS: Readonly<Record<OtherWork | "Fiction", string>> = { Fiction: "Fiction", Campaign: "Campaigns", Rules: "Rules", Article: "Articles", Gallery: "Articles", Index: "Articles", Magazine: "Magazines", Book: "Books" };
+const unique = (words: readonly string[]): string[] => [...new Set(words)];
 const FICTION_IDS = new Set(FICTION_SITES.map((site) => site.id));
 /** A row of the list, with whether the site is still there: a filter, and a word to search for as much as the kinds of work on it. */
 const siteRow = (site: string, row: ListRow & { readonly values: Readonly<Record<string, readonly string[]>> }): ListRow => {
@@ -274,9 +296,10 @@ export const SITE_ROWS: readonly ListRow[] = [
   ...FICTION_SITES.filter((site) => !LEAD_IDS.has(site.id)).map((site) => siteRow(site.id, {
     id: `live ${site.id}`,
     name: site.title,
-    meta: `${siteStanding(site.id)} · ${count(site.works.length, "work", "works")} of fiction or lore`,
+    meta: `${siteStanding(site.id)} · ${count(site.works.length, "work", "works")} to read`,
     href: site.url,
-    values: { state: [LINKED], kind: ["Fiction"] },
+    search: site.works.map(([title]) => title).join(" "),
+    values: { state: [LINKED], kind: unique(site.works.map((work) => SITE_KINDS[otherWork(work[3]) ?? "Fiction"])) },
   })),
 ].sort(byName);
 

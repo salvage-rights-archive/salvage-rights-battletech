@@ -1,4 +1,4 @@
-// Fan fiction, anthologies, comics and lore: works on sites that are still online, each linked where it lives (we keep none of their text: owner ruling
+// Fan fiction, anthologies, and comics: works on sites that are still online, each linked where it lives (we keep none of their text: owner ruling
 // 2026-12-20, a live site should get the readers), and the stories of the old Solaris7 site. The list opens by title and can go by author.
 import { DigestStatus, ListPage, filterOptions, missingSiteUrl } from "@salvage-rights/shared";
 import { useMemo } from "react";
@@ -50,7 +50,7 @@ export default function LiveFictionPage() {
     <ListPage
       back={{ to: FAN_TRO_HOME, label: "Fan TROs" }}
       title="Fan fiction"
-      line="Stories, novels, comics and lore by BattleTech fans, each opened where it is kept. None is OFFICIAL."
+      line="Stories, novels and comics by BattleTech fans, each opened where it is kept. None is OFFICIAL."
       searchLabel="Search by title, author, kind or site"
       noun={["work", "works"]}
       rows={rows}

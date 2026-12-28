@@ -18,6 +18,7 @@ import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { FANZINES } from "../../data/fanzines";
 import { FICTION_SITES } from "../../data/fiction-sites";
+import { CAMPAIGN_LINES, NOT_STORIES, otherWork } from "../../data/not-stories";
 import { PLEIADES_AERO } from "../../data/pleiades-aero";
 import { PLEIADES_DESIGNS, pleiadesDesignId } from "../../data/pleiades-designs";
 import { PLEIADES_DIGEST, pleiadesPostUrl } from "../../data/pleiades-fluff";
@@ -25,7 +26,7 @@ import type { PleiadesDigest } from "../../data/pleiades-fluff";
 import { PLEIADES_BOOKS, PLEIADES_EQUIPMENT, PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { PLEIADES_SUITS } from "../../data/pleiades-suits";
 import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_PAGES } from "../../data/solaris7-weapon-figures";
-import { SOLARIS7_SCENARIOS, SOLARIS7_TOOLS, SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
+import { SOLARIS7_CAMPAIGNS, SOLARIS7_SCENARIOS, SOLARIS7_TOOLS, SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import manifest from "../../index";
@@ -104,7 +105,14 @@ describe("everything in the data is on a list", () => {
     for (const type of SALVAGE_RIGHTS_PUBLISHER.classes) expect(tos(RULE_ROWS)).toContain(ruleHref(type.id));
     // Every live work has its row, or is a book on its anthology's page.
     const books = FANZINES.filter((zine) => zine.anthology === true).flatMap((zine) => zine.issues.map((issue) => issue.url));
-    expect(new Set([...FICTION_ROWS.flatMap((row) => row.href ?? []), ...books])).toEqual(new Set(FICTION_SITES.flatMap((site) => site.works.map((work) => work[3]))));
+    const works = FICTION_SITES.flatMap((site) => site.works.map((work) => work[3]));
+    expect(new Set([...FICTION_ROWS.flatMap((row) => row.href ?? []), ...books])).toEqual(new Set(works.filter((url) => otherWork(url) === undefined)));
+    // What is no fiction is still a work of its site, and a campaign is on the Scenarios page.
+    for (const [url, kind] of Object.entries(NOT_STORIES)) {
+      expect(works, url).toContain(url);
+      expect(SCENARIO_ROWS.some((row) => row.href === url), url).toBe(kind === "Campaign");
+      expect(CAMPAIGN_LINES[url] !== undefined, url).toBe(kind === "Campaign");
+    }
     // Every story of an anthology or a magazine opens at the contents that name it.
     const inBooks = FANZINES.flatMap((zine) => zine.issues.flatMap((issue) => (issue.contents ?? []).filter((item) => item[2] === "Story").map(([title]) => `${title} ${fanzineHref(zine)}`)));
     expect(inBooks.length).toBeGreaterThan(50);
@@ -117,6 +125,7 @@ describe("everything in the data is on a list", () => {
     const filed = (kind: string) => writings.filter((work) => work.kind === kind).map(({ title, author, read }) => ({ title, author, read }));
     expect(filed("Tool")).toEqual(SOLARIS7_TOOLS);
     expect(filed("Scenario")).toEqual(SOLARIS7_SCENARIOS);
+    expect(filed("Campaign")).toEqual(SOLARIS7_CAMPAIGNS);
     for (const site of [...ARCHAEOLOGY_SITES, ...ARCHAEOLOGY_LEADS]) expect(tos(SITE_ROWS)).toContain(siteHref(site.id));
     // A live fiction site with no page of its own is linked itself.
     for (const site of FICTION_SITES) expect(SITE_ROWS.some((row) => row.href === site.url || row.id === site.id), site.id).toBe(true);

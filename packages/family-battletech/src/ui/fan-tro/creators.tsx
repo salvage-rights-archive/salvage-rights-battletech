@@ -6,6 +6,8 @@ import { ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { FANZINES } from "../../data/fanzines";
 import { FICTION_SITES } from "../../data/fiction-sites";
+import { otherWork } from "../../data/not-stories";
+import type { OtherWork } from "../../data/not-stories";
 import { AND_OTHERS, GROUPS, SITE_MAKERS, peopleOf } from "../../data/people";
 import { ON_SOLARIS7, SAME_PEOPLE, nameKeeper } from "../../data/same-person";
 import { SHARED_SITE_PEOPLE } from "../../data/shared-site-people";
@@ -135,13 +137,21 @@ interface FoundSite extends Omit<CreatorSite, "works" | "shared" | "kinds"> {
 }
 const LEAD_IDS = new Set(ARCHAEOLOGY_LEADS.map((lead) => lead.id));
 const FICTION = new Map(FICTION_SITES.map((site) => [site.id, site]));
-const fictionOf = (id: string): Counts => {
-  const works = FICTION.get(id)?.works.length ?? 0;
-  return works === 0 ? {} : { Fiction: works };
+const OTHER_KINDS: Readonly<Record<OtherWork, WorkKind>> = { Campaign: "Campaigns", Article: "Articles", Gallery: "Articles", Index: "Articles", Magazine: "Magazines", Book: "Books", Rules: "Rules" };
+/** What a work on a fiction site is: not all of them are fiction. */
+const kindOfWork = (url: string): WorkKind => {
+  const other = otherWork(url);
+  return other === undefined ? "Fiction" : OTHER_KINDS[other];
+};
+/** A lead's own counts with the works listed for reading: a campaign or a rule among those may be in its own counts already. */
+const withWorks = (counts: Counts, id: string): Counts => {
+  const listed: Counts = {};
+  for (const [, , , url] of FICTION.get(id)?.works ?? []) listed[kindOfWork(url)] = (listed[kindOfWork(url)] ?? 0) + 1;
+  return { ...counts, ...Object.fromEntries(Object.entries(listed).map(([kind, n]) => [kind, Math.max(n, counts[kind as WorkKind] ?? 0)])) };
 };
 const SITES: readonly FoundSite[] = [
   ...ARCHAEOLOGY_SITES.map((site) => ({ id: site.id, title: site.title, to: siteHref(site.id), counts: { Units: (site.designIds ?? []).length, Equipment: site.itemIds.length + (site.armor ?? []).length } })),
-  ...ARCHAEOLOGY_LEADS.map((lead) => ({ id: lead.id, title: lead.title, to: siteHref(lead.id), counts: { ...lead.counts, ...(lead.designs === undefined ? {} : { Units: Math.max(lead.designs.layouts, lead.counts.Units ?? 0) }), ...fictionOf(lead.id) } })),
+  ...ARCHAEOLOGY_LEADS.map((lead) => ({ id: lead.id, title: lead.title, to: siteHref(lead.id), counts: withWorks({ ...lead.counts, ...(lead.designs === undefined ? {} : { Units: Math.max(lead.designs.layouts, lead.counts.Units ?? 0) }) }, lead.id) })),
 ];
 // On a site that many share, each work is its designer's, and only what nobody signed stands under the site's own title.
 const signed = new Map<string, Counts>();
@@ -201,18 +211,19 @@ for (const type of SALVAGE_RIGHTS_PUBLISHER.classes) creator(TEAM).works.push({ 
 for (const one of SITE_SCENARIOS) for (const name of creditedOr(one.maker, one.site)) creatorOn(one.site, name).works.push({ title: one.name, kind: "Scenarios", place: one.site, to: scenarioHref(one.id) });
 const ANTHOLOGIES = new Set(FANZINES.filter((zine) => zine.anthology === true).map((zine) => zine.home?.url));
 for (const site of FICTION_SITES) {
+  const kinds = new Set(site.works.map((work) => kindOfWork(work[3])));
   const makers = new Map<string, number>();
   for (const [title, credit, , href] of site.works) {
     const named = peopleOf(credit);
     // A story whose writer the archive does not name is counted for the site.
     for (const name of named.length > 0 ? named : [TITLES.get(site.id) ?? site.title]) {
       const who = creatorOn(site.id, name, GROUPS.has(name) || named.length === 0);
-      who.works.push({ title, kind: "Fiction", place: site.id, href });
+      who.works.push({ title, kind: kindOfWork(href), place: site.id, href });
       makers.set(name, (makers.get(name) ?? 0) + 1);
     }
   }
   if (LEAD_IDS.has(site.id) || ANTHOLOGIES.has(site.url)) continue;
-  for (const [name, works] of makers) creatorOn(site.id, name).sites.push({ id: site.id, title: site.title, href: site.url, works, shared: false, kinds: ["Fiction"] });
+  for (const [name, works] of makers) creatorOn(site.id, name).sites.push({ id: site.id, title: site.title, href: site.url, works, shared: false, kinds: WORK_KINDS.filter((kind) => kinds.has(kind)) });
 }
 for (const zine of FANZINES) {
   const to = fanzineHref(zine);

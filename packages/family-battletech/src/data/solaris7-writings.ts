@@ -3,7 +3,7 @@
 export interface Solaris7Writing {
   readonly title: string;
   readonly author?: string;
-  /** The site's own category; "Story vault" is the collection it had before 2002. "Tool", "Scenario", "Equipment" and "About the author" are ours: the site filed those under its stories. */
+  /** The site's own category; "Story vault" is the collection it had before 2002. "Tool", "Scenario", "Campaign", "Equipment" and "About the author" are ours: the site filed those, and some articles and histories, under its stories. */
   readonly kind?: string;
   /** The day it was posted, YYYY-MM-DD. */
   readonly posted?: string;
@@ -14,9 +14,9 @@ export interface Solaris7Writing {
 }
 
 export const SOLARIS7_WRITINGS_DIGEST = "list/solaris7-writings";
-export const SOLARIS7_WRITING_COUNT = 1138;
+export const SOLARIS7_WRITING_COUNT = 1137;
 /** The stories among them (ui/fan-tro/fiction.ts). */
-export const SOLARIS7_STORY_COUNT = 856;
+export const SOLARIS7_STORY_COUNT = 825;
 /** The tools among them, for the Rules page (the test compares these two lists with the digest). */
 export const SOLARIS7_TOOLS = [
   { title: "3030 Random unit generator", author: "Lonely Coyote", read: "https://web.archive.org/web/20090103105509/http://www.solaris7.com/Fiction/FictionInfo.asp?ID=755" },
@@ -32,5 +32,7 @@ export const SOLARIS7_SCENARIOS = [
   { title: "Scenario: DC Riot Duty", author: "Nova Captain Daniel", read: "https://web.archive.org/web/20090103092622/http://www.solaris7.com/Fiction/FictionInfo.asp?ID=788" },
   { title: "Scenario: Snow Leopard", author: "User E.C.", read: "https://web.archive.org/web/20010505171120/http://www.solaris7.com/story/vault.asp?ID=429" },
 ] as const;
+/** The campaigns among them, for the same page. */
+export const SOLARIS7_CAMPAIGNS = [{ title: "Storytime! :) Quick-Refrence", author: "Lonely Coyote", read: "https://web.archive.org/web/20090103104622/http://www.solaris7.com/Fiction/FictionInfo.asp?ID=657" }] as const;
 /** Those with a page to read. */
-export const SOLARIS7_WRITINGS_TO_READ = 676;
+export const SOLARIS7_WRITINGS_TO_READ = 675;

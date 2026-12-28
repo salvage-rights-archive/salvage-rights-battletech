@@ -5,6 +5,7 @@ import type { ListRow, ListSort } from "@salvage-rights/shared";
 import { FANZINES } from "../../data/fanzines";
 import type { Fanzine } from "../../data/fanzines";
 import { FICTION_SITES, SOLARIS7_LORE } from "../../data/fiction-sites";
+import { otherWork } from "../../data/not-stories";
 import { peopleOf } from "../../data/people";
 import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
@@ -20,14 +21,13 @@ export const STORY = "Stories";
 export const NOVEL = "Novels and novellas";
 export const COMIC = "Comics";
 export const BOOK = "Anthologies and magazines";
-export const LORE = "Lore and articles";
-export const FICTION_KINDS: readonly string[] = [STORY, NOVEL, COMIC, BOOK, LORE];
+export const FICTION_KINDS: readonly string[] = [STORY, NOVEL, COMIC, BOOK];
 /** What a work is, from the words of its site: "Fan fiction novel", "Fan comic page". */
 function kindOf(words: string): string {
   if (/comic/i.test(words)) return COMIC;
   if (/novel/i.test(words)) return NOVEL;
-  if (/anthology|fanzine|magazine/i.test(words)) return BOOK;
-  return /sourcebook|history|article|newsletter|unit site|record sheet|wiki|thread|home page|^Fan blog post$/i.test(words) ? LORE : STORY;
+  if (/anthology|fanzine/i.test(words)) return BOOK;
+  return STORY;
 }
 
 export const ON_ITS_SITE = "On its own site";
@@ -74,11 +74,11 @@ const zineRows = (zine: Fanzine): ListRow[] => [
     (issue.contents ?? []).flatMap(([title, by, kind], n) => (kind === "Story" ? [row({ id: `${zine.id} ${String(i)} ${String(n)}`, title, credit: by, kind: STORY, notes: [`in ${issue.name}`], site: zine.title, read: ON_ITS_SITE, to: fanzineHref(zine) })] : [])),
   ),
 ];
-/** What needs no digest: the works of the sites, the anthologies and the stories in both kinds of magazine, and Solaris7's forum posts of lore. */
+/** What needs no digest: the works of the sites that are fiction, the anthologies and the stories in both kinds of magazine, and Solaris7's forum posts that tell one. */
 export const FICTION_ROWS: readonly ListRow[] = [
   ...FANZINES.flatMap(zineRows),
   ...FICTION_SITES.filter((site) => !isAnthologySite(site.url)).flatMap((site) =>
-    site.works.map(([title, credit, words, url]) => {
+    site.works.filter((work) => otherWork(work[3]) === undefined).map(([title, credit, words, url]) => {
       const english = site.language === undefined ? undefined : translated(url);
       return row({
         id: `${site.id} ${url}`,
@@ -93,7 +93,7 @@ export const FICTION_ROWS: readonly ListRow[] = [
       });
     }),
   ),
-  ...SOLARIS7_LORE.map(([title, author]) => row({ id: `lore ${title}`, title, credit: author, kind: LORE, site: "Solaris7 forum", read: SAVED_COPY, to: bayHref(author) })),
+  ...SOLARIS7_LORE.map(([title, author]) => row({ id: `lore ${title}`, title, credit: author, kind: STORY, site: "Solaris7 forum", read: SAVED_COPY, to: bayHref(author) })),
 ];
 
 /** The same with the chapters of a story in one row. */
@@ -135,8 +135,8 @@ export const wikiRows = (people: SharedWorks): ListRow[] => {
 export const useWiki = () => useDigest<SharedWorks>(WIKI_DIGEST);
 
 /** The stories of the old Solaris7 that can be read, and those of the wiki, a story in chapters once (the test compares both with the digests). */
-const SOLARIS7_TALES = 364;
-const WIKI_TALES = 426;
+const SOLARIS7_TALES = 337;
+const WIKI_TALES = 367;
 /** How many works the page lists. */
 export const FICTION_COUNT = FICTION_STORIES.length + SOLARIS7_TALES + WIKI_TALES;
 

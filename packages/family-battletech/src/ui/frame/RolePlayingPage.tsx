@@ -2,7 +2,7 @@
 import { RPG_EDITIONS } from "../../rpg/convert";
 import { ACES_CAMPAIGNS } from "../aces/routes";
 import { AS_CAMPAIGNS } from "../campaign/routes";
-import { PERSONNEL_PAGE } from "../fan-tro/archaeology";
+import { PERSONNEL_PAGE, SCENARIOS_PAGE } from "../fan-tro/archaeology";
 import { RPG_BASE, RPG_HOME, rpgBookHref } from "../rpg/routes";
 import { HubPage } from "./HubPage";
 import type { HubSection } from "./HubPage";
@@ -24,6 +24,8 @@ const SECTIONS: readonly HubSection[] = [
     links: [
       { name: "Alpha Strike campaigns", to: AS_CAMPAIGNS },
       { name: "Aces campaigns", to: ACES_CAMPAIGNS },
+      { name: "Fan campaigns", to: `${SCENARIOS_PAGE}?kind=Campaigns` },
+      { name: "3026: Outworlds Alliance", to: "https://secretsofbattletech.substack.com/p/3026-outworlds-alliance", outside: true, note: "a campaign briefing with characters, on its own site" },
     ],
   },
   { name: "Personnel gear", line: "What infantry, pilots and crews carry, from fans and from magazines.", picture: "aces-quartermaster", links: [{ name: "Weapons, armor and gear", to: PERSONNEL_PAGE }] },

@@ -22,7 +22,7 @@ afterEach(cleanup);
 const PAGES = new Set([...manifest.routes.map((route) => `/battletech/${route.path}`), ...manifest.games.flatMap((game) => game.routes.map((route) => `/battletech/${game.id}/${route.path}`))]);
 const inRouter = (page: React.JSX.Element, at = "/battletech/home") => render(<MemoryRouter initialEntries={[at]}>{page}</MemoryRouter>);
 /** The links of the area pages that leave the app. */
-const OUTSIDE: readonly string[] = SOLARIS7_TOOLS.map((tool) => tool.read);
+const OUTSIDE: readonly string[] = [...SOLARIS7_TOOLS.map((tool) => tool.read), "https://secretsofbattletech.substack.com/p/3026-outworlds-alliance"];
 const leadNowhere = () => screen.getAllByRole("link").map((link) => link.getAttribute("href") ?? "").filter((href) => !OUTSIDE.includes(href) && !PAGES.has(href.replace(/[?#].*$/, "")));
 
 describe("the areas", () => {

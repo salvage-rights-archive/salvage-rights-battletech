@@ -24,9 +24,9 @@ const digest = <T,>(id: string): T => (JSON.parse(readFileSync(`digests/${id}.js
 const KINDS = ["Units", "Equipment", "Rules", "Scenarios", "Campaigns", "Factions", "RPG", "Planets", "Fiction", "Articles", "Tools"] as const;
 type Kind = (typeof KINDS)[number];
 /** What a forum work is, by the first of its kinds that says so. The rest are units under another name. */
-const BAY_KINDS: Readonly<Record<string, Kind>> = { Equipment: "Equipment", Rules: "Rules", Scenario: "Scenarios", Campaign: "Campaigns", Faction: "Factions", "Mercenary unit": "Factions", NPCs: "RPG", Lore: "Fiction", Fiction: "Fiction", Crossover: "Fiction", Artwork: "Articles" };
+const BAY_KINDS: Readonly<Record<string, Kind>> = { Equipment: "Equipment", Rules: "Rules", Scenario: "Scenarios", Campaign: "Campaigns", Faction: "Factions", "Mercenary unit": "Factions", NPCs: "RPG", Lore: "Articles", Fiction: "Fiction", Crossover: "Articles", Artwork: "Articles" };
 /** What a work of the old Solaris7 is, by its category there. The rest are articles. */
-const WRITING_KINDS: Readonly<Record<string, Kind>> = { Novella: "Fiction", "Short Stories": "Fiction", "Story vault": "Fiction", "House Rules": "Rules", Tool: "Tools", Scenario: "Scenarios", Equipment: "Equipment" };
+const WRITING_KINDS: Readonly<Record<string, Kind>> = { Novella: "Fiction", "Short Stories": "Fiction", "Story vault": "Fiction", "House Rules": "Rules", Tool: "Tools", Scenario: "Scenarios", Campaign: "Campaigns", Equipment: "Equipment" };
 /** A note about the author is on their page, and is no work of theirs. */
 const ABOUT = "About the author";
 

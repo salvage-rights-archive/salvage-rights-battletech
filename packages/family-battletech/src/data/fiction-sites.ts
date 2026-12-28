@@ -315,15 +315,13 @@ const FOUND_SINCE: readonly LiveFictionSite[] = [
   ] },
 ];
 
-export const FICTION_SITES: readonly LiveFictionSite[] = [...LIVE_FICTION, ...FOUND_SINCE];
+/** The survey took one site for a comic: it shows painted miniatures. */
+const TITLES: Readonly<Record<string, string>> = { greggles: "Greggles: painted 'Mechs" };
+export const FICTION_SITES: readonly LiveFictionSite[] = [...LIVE_FICTION, ...FOUND_SINCE].map((site) => ({ ...site, title: TITLES[site.id] ?? site.title }));
 
-/** The stories and lore that players of the present Solaris7 posted on its forum, each on its writer's page here: [title, writer]. */
+/** The stories that players of the present Solaris7 posted on its forum, each on its writer's page here: [title, writer]. */
 export const SOLARIS7_LORE: readonly (readonly [title: string, author: string])[] = [
   ["Home Defense Meme", "Captain"],
-  ["AIs in the Battletech Universe", "lasergunner"],
-  ["The planet Inside", "LoneWolf"],
-  ["Battletech vs Robotech", "nightstalker666"],
   ["My (first) attempt at an alternate timeline", "Snowjeepney"],
-  ["Bolo fluff", "Thunder"],
   ["The Naming Of Warships", "Thunder"],
 ];

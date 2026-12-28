@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { FICTION_SITES } from "../../data/fiction-sites";
 import ArchaeologySitePage from "./ArchaeologySitePage";
 import { readFileSync } from "node:fs";
+import { SAME_PEOPLE } from "../../data/same-person";
 import { SOLARIS7_LORE } from "../../data/fiction-sites";
 import { SOLARIS7_STORY_COUNT } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
@@ -100,6 +101,8 @@ describe("Fan fiction on live sites", () => {
     expect(new Set(stories.map((story) => story.row.id)).size).toBe(stories.length);
     expect(new Set(rows.map((row) => row.id)).size).toBe(rows.length);
     const writers = new Set(rows.flatMap((row) => row.values?.["writer"] ?? []).map((name) => plainName(name) || name));
+    // Someone with another name on a site is under that name there.
+    for (const { name, on } of SAME_PEOPLE) if (Object.values(on).some((other) => writers.has(plainName(other) || other))) writers.add(plainName(name) || name);
     const lacking = CREATORS.filter((who) => who.counts.Fiction !== undefined && !writers.has(plainName(who.called) || who.called) && !writers.has(plainName(who.solaris7 ?? who.name)) && !who.sites.some((site) => FICTION_SITES.some((one) => one.id === site.id)));
     expect(lacking.map((who) => who.name)).toEqual([]);
     for (const [title, author] of SOLARIS7_LORE) {
