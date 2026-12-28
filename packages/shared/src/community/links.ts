@@ -52,6 +52,9 @@ export interface CommunityLink {
 /** An issue form the repository offers (`.github/ISSUE_TEMPLATE/<name>.yml`). */
 const issueForm = (name: string): string => `${REPO_URL}/issues/new?template=${name}.yml`;
 
+/** The form for a fan site we do not list, with what the reader searched for filled in. */
+export const missingSiteUrl = (sought: string): string => `${issueForm("missing-site")}${sought.trim() === "" ? "" : `&site=${encodeURIComponent(sought.trim())}`}`;
+
 /** The open issues carrying one label. */
 const openIssuesLabelled = (label: string): string => `${REPO_URL}/issues?q=${encodeURIComponent(`is:issue is:open label:${label}`)}`;
 

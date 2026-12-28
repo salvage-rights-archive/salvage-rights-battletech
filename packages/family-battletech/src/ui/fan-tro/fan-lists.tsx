@@ -16,6 +16,7 @@ import { HEAVY_METAL_GEAR, HEAVY_METAL_MAKER, SSW_LIST_MAKER, isSswItem } from "
 import { DAMAGE_INC, DAMAGE_INC_GEAR, DAMAGE_INC_ID, DAMAGE_INC_PAGE, GAUSS_BEAR, GAUSS_BEAR_GEAR, GAUSS_BEAR_ID, GAUSS_BEAR_PAGE } from "../../data/old-site-gear";
 import { SITE_RULES, rulePageOf, siteRules } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
+import { SITE_STATES, SITE_STATUS } from "../../data/site-status";
 import { DRAGONS_HOBBIES_UNITS } from "../../data/dragons-hobbies-units";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { FANZINES } from "../../data/fanzines";
@@ -31,7 +32,7 @@ import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
-import { SOLARIS7_HOME, creatorHref, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteState, unitHref } from "./archaeology";
+import { SOLARIS7_HOME, SOLARIS7_WORK_COUNT, creatorHref, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteStanding, siteState, unitHref } from "./archaeology";
 import { equipmentLine } from "./ArchaeologyEntries";
 import type { BrowseRow } from "./browse";
 import type { ChassisGroup } from "./chassis-groups";
@@ -277,27 +278,46 @@ const leadStanding = (lead: ArchaeologyLead): string => (lead.builtIn !== undefi
 /** The leads with nothing to play yet. */
 export const NOT_BUILT = ARCHAEOLOGY_LEADS.filter((lead) => leadStanding(lead) === FOUND);
 const LEAD_IDS = new Set(ARCHAEOLOGY_LEADS.map((lead) => lead.id));
+const FICTION_SITES = new Set(LIVE_FICTION.map((site) => site.id));
+/** A row of the list, with whether the site is still there: a filter, and a word to search for as much as the kinds of work on it. */
+const siteRow = (site: string, row: ListRow & { readonly values: Readonly<Record<string, readonly string[]>> }): ListRow => {
+  const status = [SITE_STATUS[site]?.state ?? "Live"];
+  return { ...row, search: [row.search, ...status, ...(row.values["kind"] ?? [])].filter((word) => word !== undefined).join(" "), values: { ...row.values, status } };
+};
+const byName = (a: ListRow, b: ListRow): number => a.name.localeCompare(b.name, "en", { ignorePunctuation: true, numeric: true });
+/** By name. */
 export const SITE_ROWS: readonly ListRow[] = [
-  { id: "solaris7", name: SOLARIS7_META.title, meta: `Dead site · ${count(SOLARIS7_AUTHORS.length, "author", "authors")}`, to: SOLARIS7_HOME, mark: <StateMark state={solaris7State()} />, values: { state: [IN_APP], kind: ["Units", "Equipment", "Rules", "Factions"] } },
-  ...ARCHAEOLOGY_SITES.map((site) => ({
+  siteRow("solaris7", { id: "solaris7", name: SOLARIS7_META.title, meta: `${siteStanding("solaris7")} · ${count(SOLARIS7_AUTHORS.length, "author", "authors")}`, to: SOLARIS7_HOME, mark: <StateMark state={solaris7State()} />, values: { state: [IN_APP], kind: ["Units", "Equipment", "Rules", "Factions"] } }),
+  ...ARCHAEOLOGY_SITES.map((site) => siteRow(site.id, {
     id: site.id,
     name: site.title,
-    meta: site.meta,
+    meta: `${siteStanding(site.id)} · ${site.meta}`,
     to: siteHref(site.id),
     mark: <StateMark state={siteState(site)} />,
     values: { state: [IN_APP], kind: [...((site.designIds ?? []).length > 0 ? ["Units"] : []), "Equipment"] },
   })),
-  ...[...ARCHAEOLOGY_LEADS]
-    .sort((a, b) => leadWorkCount(b) - leadWorkCount(a) || a.title.localeCompare(b.title))
-    .map((lead) => ({ id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable === undefined ? {} : { detail: "Its files can be imported" })} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: Object.keys(lead.counts) } })),
-  ...LIVE_FICTION.filter((site) => !LEAD_IDS.has(site.id)).map((site) => ({
+  ...ARCHAEOLOGY_LEADS.map((lead) => siteRow(lead.id, { id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable === undefined ? {} : { detail: "Its files can be imported" })} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: [...Object.keys(lead.counts), ...(FICTION_SITES.has(lead.id) ? ["Fiction"] : [])] } })),
+  ...LIVE_FICTION.filter((site) => !LEAD_IDS.has(site.id)).map((site) => siteRow(site.id, {
     id: `live ${site.id}`,
     name: site.title,
-    meta: `Online · ${count(site.works.length, "work", "works")} of fiction or lore`,
+    meta: `${siteStanding(site.id)} · ${count(site.works.length, "work", "works")} of fiction or lore`,
     href: site.url,
     values: { state: [LINKED], kind: ["Fiction"] },
   })),
-];
+].sort(byName);
+
+// What the list is sorted by, for a row's id.
+const siteOf = (row: ListRow): string => row.id.replace(/^live /, "");
+/** The last change we know of: what the site prints or, for a dead one that prints none, its last saved copy. */
+export const siteDate = (row: ListRow): string | undefined => SITE_STATUS[siteOf(row)]?.updated ?? SITE_STATUS[siteOf(row)]?.saved;
+const WORKS = new Map([
+  ...ARCHAEOLOGY_LEADS.map((lead) => [lead.id, leadWorkCount(lead)] as const),
+  ...LIVE_FICTION.filter((site) => !LEAD_IDS.has(site.id)).map((site) => [site.id, site.works.length] as const),
+  ...ARCHAEOLOGY_SITES.map((site) => [site.id, site.itemIds.length + (site.armor ?? []).length + (site.designIds ?? []).length] as const),
+  ["solaris7", SOLARIS7_WORK_COUNT] as const,
+]);
+export const siteWorks = (row: ListRow): number => WORKS.get(siteOf(row)) ?? 0;
+export const siteStateOrder = (row: ListRow): number => SITE_STATES.indexOf(SITE_STATUS[siteOf(row)]?.state ?? "Live");
 
 // Creators.
 

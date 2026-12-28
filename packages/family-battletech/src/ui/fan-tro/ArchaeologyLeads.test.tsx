@@ -52,7 +52,7 @@ describe("The sites found but not built yet", () => {
     }
     const lead = ARCHAEOLOGY_LEADS.find((one) => one.id === "kdbx2") as ArchaeologyLead;
     expect(designWords(lead)).toBe("163 layouts of 78 chassis");
-    expect(leadMeta(lead)).toBe("Offline · 78 works · Units 78 (163 layouts)");
+    expect(leadMeta(lead)).toBe("Dead · last update 2004 · 78 works · Units 78 (163 layouts)");
     show(ArchaeologySitePage, `/?id=${lead.id}`);
     expect(screen.getByText("Units: 78, 163 layouts of 78 chassis")).toBeTruthy();
   });
@@ -89,9 +89,9 @@ describe("The sites found but not built yet", () => {
     expect(screen.getByRole("status").textContent).toMatch(new RegExp(`^${String(NOT_BUILT.length)} sites\\.`));
     const rows = within(screen.getByRole("list", { name: "Recovered sites" })).getAllByRole("link");
     for (const row of rows) expect(within(row).getByRole("img", { name: /^Not in any game yet/ })).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Search by site or maker"), { target: { value: "puntonadir" } });
+    fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "puntonadir" } });
     expect(screen.getByRole("link", { name: /^Puntonadir/ }).getAttribute("href")).toBe(siteHref("puntonadir"));
-    fireEvent.change(screen.getByLabelText("Search by site or maker"), { target: { value: "" } });
+    fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Sites with"), { target: { value: "Maps" } });
     const withMaps = NOT_BUILT.filter((lead) => lead.counts.Maps !== undefined);
     expect(withMaps.length).toBeGreaterThan(3);

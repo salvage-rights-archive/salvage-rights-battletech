@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { EntryPage } from "./EntryPage";
 import { LauncherPage } from "./LauncherPage";
 import { ListPage, WIDE_ROWS } from "./ListPage";
-import { clampPage, filterOptions, filterRows, searchWords } from "./list-state";
-import type { ListRow } from "./list-state";
+import { clampPage, filterOptions, filterRows, searchWords, sortRows } from "./list-state";
+import type { ListRow, ListSort } from "./list-state";
 
 afterEach(cleanup);
 
@@ -47,6 +47,38 @@ describe("a list's rows and page", () => {
     expect(filterRows(ROWS, ["hidden"], { type: "Vehicle" })).toEqual([]);
     expect(filterRows(ROWS, [], { type: "Vehicle" })).toHaveLength(15);
     expect(FILTERS[0]?.options).toEqual([{ value: "'Mech", label: "'Mech (15)" }, { value: "Vehicle", label: "Vehicle (15)" }]);
+  });
+});
+
+describe("a list's orders", () => {
+  const row = (id: string, name: string, date?: string): ListRow => ({ id, name, meta: "", ...(date === undefined ? {} : { search: date }) });
+  const rows = [row("a", "Beta", "2008"), row("b", "alpha"), row("c", "“Gamma”", "2008-02"), row("d", "Alpha", "2008")];
+  const name: ListSort = { value: "name", label: "Name", by: (one) => one.name };
+  const newest: ListSort = { value: "newest", label: "Newest", by: (one) => one.search, down: true };
+  const ids = (sorts: readonly ListSort[]) => sortRows(rows, sorts).map((one) => one.id).join("");
+
+  it("puts level rows in the second order, and rows without a value last either way", () => {
+    expect(ids([name])).toBe("bdac");
+    expect(ids([newest, name])).toBe("cdab");
+    expect(ids([{ ...newest, down: false }, name])).toBe("dacb");
+  });
+
+  const shown = () => [...document.querySelectorAll(".sr-row__name")].map((node) => node.textContent);
+
+  it("keeps both orders in the address, and drops a second that became the first", () => {
+    render(
+      <MemoryRouter initialEntries={["/list"]}>
+        <ListPage back={{ to: "/", label: "Home" }} title="Units" line="" searchLabel="Search" noun={["unit", "units"]} rows={rows} sorts={[name, newest]} whenNone={(sought) => <p>{`Ask for ${sought}`}</p>} />
+      </MemoryRouter>,
+    );
+    expect(shown()).toEqual(["alpha", "Alpha", "Beta", "“Gamma”"]);
+    fireEvent.change(screen.getByLabelText("Then by"), { target: { value: "newest" } });
+    expect(shown()).toEqual(["Alpha", "alpha", "Beta", "“Gamma”"]);
+    fireEvent.change(screen.getByLabelText("Sort by"), { target: { value: "newest" } });
+    expect(screen.getByLabelText<HTMLSelectElement>("Then by").value).toBe("");
+    expect(shown()[0]).toBe("“Gamma”");
+    fireEvent.change(screen.getByLabelText("Search"), { target: { value: "zzz" } });
+    expect(screen.getByText("Ask for zzz")).toBeTruthy();
   });
 });
 

@@ -22,22 +22,23 @@ test("the Fan TROs open tile by tile, and an entry goes back to the list as it w
   test.setTimeout(90_000);
   await page.goto(`${FAN}/home`);
   await page.getByRole("link", { name: /^Recovered sites/ }).click();
+  await page.getByLabel("Search by name, content or status").fill("sampson");
   await page.getByRole("link", { name: /^Sampson Mechanized Industries/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: /^Sampson Mechanized Industries/ })).toBeVisible();
   await page.locator(".sr-back").click();
 
   // The sites found but not built yet have the orange mark, and a found site opens on its own page.
   await page.getByLabel("In the app").selectOption({ index: 3 });
-  await page.getByLabel("Search by site or maker").fill("cartography");
+  await page.getByLabel("Search by name, content or status").fill("cartography");
   const rows = page.getByRole("list", { name: "Recovered sites" });
   await expect(rows.getByRole("link")).toHaveCount(1);
   await expect(rows.getByRole("img", { name: /^Not in any game yet/ })).toHaveCount(1);
-  for (const label of ["In the app", "Search by site or maker"]) expect((await page.getByLabel(label).boundingBox())?.height ?? 0, label).toBeGreaterThanOrEqual(44);
+  for (const label of ["In the app", "Search by name, content or status"]) expect((await page.getByLabel(label).boundingBox())?.height ?? 0, label).toBeGreaterThanOrEqual(44);
   await rows.getByRole("link", { name: /^ISCS Map Archive/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "ISCS Map Archive" })).toBeVisible();
   expect((await page.getByRole("link", { name: "Original page" }).boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
   await page.locator(".sr-back").click();
-  await expect(page.getByLabel("Search by site or maker")).toHaveValue("cartography");
+  await expect(page.getByLabel("Search by name, content or status")).toHaveValue("cartography");
 
   // Solaris7 is one of the recovered sites, with no tile of its own.
   await page.goto(`${FAN}/home`);
@@ -47,6 +48,7 @@ test("the Fan TROs open tile by tile, and an entry goes back to the list as it w
   const tops = await page.getByRole("list", { name: "Fan TROs" }).getByRole("listitem").evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top)));
   expect([...new Set(tops)].map((top) => tops.filter((one) => one === top).length)).toEqual([5, 4]);
   await page.getByRole("link", { name: /^Recovered sites/ }).click();
+  await page.getByLabel("Search by name, content or status").fill("solaris7");
   await page.getByRole("list", { name: "Recovered sites" }).getByRole("link", { name: /^Solaris7/ }).click();
   await expect(page.getByRole("link", { name: "Recovered sites", exact: true }).first()).toBeVisible();
   await page.getByRole("link", { name: /^Thunder/ }).click();

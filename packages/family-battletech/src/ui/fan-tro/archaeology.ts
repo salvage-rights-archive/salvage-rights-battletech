@@ -8,6 +8,7 @@ import { SOLARIS7_BAYS } from "../../data/solaris7-bays";
 import type { Solaris7BayRow, Solaris7Work } from "../../data/solaris7-bays";
 import { ARCHAEOLOGY_EQUIPMENT } from "../../data/archaeology-tro";
 import { ARCHAEOLOGY_LEADS, LEAD_KINDS } from "../../data/archaeology-leads";
+import { SITE_STATUS } from "../../data/site-status";
 import type { ArchaeologyLead, LeadKind } from "../../data/archaeology-leads";
 
 export const FAN_TRO_HOME = "/battletech/fan-tros/home";
@@ -120,10 +121,22 @@ export function designWords({ designs }: ArchaeologyLead): string | undefined {
   return designs.chassis === undefined ? layouts : `${layouts} of ${String(designs.chassis)} chassis`;
 }
 
-/** "Offline · 120 works · Units 80 (163 layouts) · Rules 12", or the pages saved where the works are not yet counted by kind. */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2008-02-12" as "12 Feb 2008", and a date known only in part as far as it goes. */
+export function partDate(date: string): string {
+  const [year = "", month, day] = date.split("-");
+  return [day === undefined ? undefined : String(Number(day)), month === undefined ? undefined : MONTHS[Number(month) - 1], year].filter((part) => part !== undefined).join(" ");
+}
+/** "Dead · last update 12 Feb 2008": whether a site is still there, and its last known change. */
+export function siteStanding(id: string): string {
+  const { state, updated, saved } = SITE_STATUS[id] ?? { state: "Live" as const };
+  return [state, ...(updated !== undefined ? [`last update ${partDate(updated)}`] : saved !== undefined ? [`last saved ${partDate(saved)}`] : [])].join(" · ");
+}
+
+/** "Dead · last update 2004 · 120 works · Units 80 (163 layouts) · Rules 12", or the pages saved where the works are not yet counted by kind. */
 export function leadMeta(lead: ArchaeologyLead): string {
   const works = leadWorkCount(lead);
-  const where = lead.offline === true ? "Offline" : "Online";
+  const where = siteStanding(lead.id);
   if (works === 0) return `${where} · no works counted`;
   const top = leadKinds(lead).slice(0, 3);
   // The variants are named only where they are more than the titles already say.

@@ -33,6 +33,28 @@ export interface ListFilter {
   readonly options: readonly { readonly value: string; readonly label: string }[];
 }
 
+/** One way to put the rows in order. */
+export interface ListSort {
+  /** Its name in the address. */
+  readonly value: string;
+  readonly label: string;
+  /** What a row is sorted by. Rows without it come last, whichever way the order goes. */
+  readonly by: (row: ListRow) => string | number | undefined;
+  /** From the highest or the newest down. */
+  readonly down?: boolean;
+}
+
+function compareBy(sort: ListSort, a: ListRow, b: ListRow): number {
+  const [x, y] = [sort.by(a), sort.by(b)];
+  if (x === undefined || y === undefined) return (x === undefined ? 1 : 0) - (y === undefined ? 1 : 0);
+  const order = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "en", { ignorePunctuation: true, numeric: true, sensitivity: "base" });
+  return sort.down === true ? -order : order;
+}
+
+/** The rows in the first order, those that are level in it in the second, and the rest as they came. */
+export const sortRows = <T extends ListRow>(rows: readonly T[], sorts: readonly ListSort[]): T[] =>
+  [...rows].sort((a, b) => sorts.reduce((order, sort) => (order === 0 ? compareBy(sort, a, b) : order), 0));
+
 export const searchWords = (query: string): string[] => query.toLowerCase().split(/\s+/).filter((word) => word !== "");
 
 /** The rows that hold every word and are under every chosen filter. */

@@ -33,15 +33,18 @@ const opened = async (page: () => React.JSX.Element, at: string) => {
 const worksOf = async (digest: string) => (await loadDigest<Solaris7BayDigest>(digest)).bay.works;
 
 describe("The Archaeology-TRO", () => {
-  it("lists the sites with a page of their own first, each with its mark", () => {
-    show(SitesPage);
-    const links = within(screen.getByRole("list", { name: "Recovered sites" })).getAllByRole("link").slice(0, 3);
-    expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      "/battletech/fan-tros/archaeology/solaris7",
-      "/battletech/fan-tros/archaeology/site?id=sampson",
-      "/battletech/fan-tros/archaeology/site?id=pryderock",
-    ]);
-    expect(links.map((link) => within(link).getByRole("img").className)).toEqual(["ft-mark ft-mark--some", "ft-mark ft-mark--all", "ft-mark ft-mark--all"]);
+  it("lists the sites with a page of their own by name, each with its mark", () => {
+    for (const [name, href, mark] of [
+      ["Solaris7", "/battletech/fan-tros/archaeology/solaris7", "ft-mark ft-mark--some"],
+      ["Sampson Mechanized Industries", "/battletech/fan-tros/archaeology/site?id=sampson", "ft-mark ft-mark--all"],
+      ["Pryde Rock Industries", "/battletech/fan-tros/archaeology/site?id=pryderock", "ft-mark ft-mark--all"],
+    ] as const) {
+      show(SitesPage, `/?q=${encodeURIComponent(name)}`);
+      const link = within(screen.getByRole("list", { name: "Recovered sites" })).getAllByRole("link").find((one) => one.getAttribute("href") === href);
+      expect(link?.textContent, name).toContain(name);
+      expect(within(link as HTMLElement).getByRole("img").className, name).toBe(mark);
+      cleanup();
+    }
   });
 
   it("opens each site on its own page with only that site's provenance and rows", async () => {

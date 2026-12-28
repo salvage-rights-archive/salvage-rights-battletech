@@ -4,8 +4,8 @@ import { useId, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { useAddressSearch } from "./address-search";
-import { clampPage, filterRows, searchWords } from "./list-state";
-import type { BackLink, ListFilter, ListRow } from "./list-state";
+import { clampPage, filterRows, searchWords, sortRows } from "./list-state";
+import type { BackLink, ListFilter, ListRow, ListSort } from "./list-state";
 import { About, Back, useStartAtTop } from "./PageTop";
 import type { FromList } from "./PageTop";
 
@@ -33,6 +33,10 @@ interface Props {
   readonly noun: readonly [one: string, many: string];
   readonly rows: readonly ListRow[];
   readonly filters?: readonly ListFilter[];
+  /** The orders the reader can choose: the first is the one the list opens in. A second choice puts the rows that are level in the first in order. */
+  readonly sorts?: readonly ListSort[];
+  /** Shown when nothing matches: what the reader can do about the words they searched for. */
+  readonly whenNone?: (query: string) => ReactNode;
   /** A row's address where it depends on the words searched for, such as the model they name. */
   readonly toOf?: (row: ListRow, words: readonly string[]) => string | undefined;
   /** Above the rows: that more are loading, or why they are not here. */
@@ -68,7 +72,7 @@ function Row({ row, to, from }: { row: ListRow; to: string | undefined; from: Fr
   return <div className="sr-row">{text}</div>;
 }
 
-export function ListPage({ back, title, line, about, searchLabel, noun, rows, filters = [], toOf, status, actions }: Props) {
+export function ListPage({ back, title, line, about, searchLabel, noun, rows, filters = [], sorts = [], whenNone, toOf, status, actions }: Props) {
   useStartAtTop();
   const id = useId();
   const { pathname, search } = useLocation();
@@ -84,7 +88,9 @@ export function ListPage({ back, title, line, about, searchLabel, noun, rows, fi
       return [filter.id, filter.options.some((option) => option.value === value) ? value : ""];
     }),
   );
-  const found = filterRows(rows, words, chosen);
+  const first = sorts.find((sort) => sort.value === params.get("sort")) ?? sorts[0];
+  const then = sorts.find((sort) => sort.value === params.get("then") && sort !== first);
+  const found = sortRows(filterRows(rows, words, chosen), [first, then].filter((sort) => sort !== undefined));
   const pages = Math.max(1, Math.ceil(found.length / size));
   const page = clampPage(params.get("p"), pages);
   const shown = found.slice((page - 1) * size, page * size);
@@ -131,12 +137,53 @@ export function ListPage({ back, title, line, about, searchLabel, noun, rows, fi
             </select>
           </div>
         ))}
+        {first !== undefined && (
+          <>
+            <div className="sr-list__filter">
+              <label htmlFor={`${id}sort`}>Sort by</label>
+              <select
+                id={`${id}sort`}
+                value={first.value}
+                onChange={(event) => {
+                  const { value } = event.target;
+                  set({ sort: value === sorts[0]?.value ? "" : value, ...(value === then?.value ? { then: "" } : {}), p: "" });
+                }}
+              >
+                {sorts.map((sort) => (
+                  <option key={sort.value} value={sort.value}>
+                    {sort.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="sr-list__filter">
+              <label htmlFor={`${id}then`}>Then by</label>
+              <select
+                id={`${id}then`}
+                value={then?.value ?? ""}
+                onChange={(event) => {
+                  set({ then: event.target.value, p: "" });
+                }}
+              >
+                <option value="">Nothing more</option>
+                {sorts
+                  .filter((sort) => sort !== first)
+                  .map((sort) => (
+                    <option key={sort.value} value={sort.value}>
+                      {sort.label}
+                    </option>
+                  ))}
+              </select>
+            </div>
+          </>
+        )}
         {actions !== undefined && <div className="sr-list__actions">{actions}</div>}
       </div>
       {status}
       <p role="status" className="sr-list__count">
         {found.length === 0 ? `No ${noun[0]} matches.` : pages === 1 ? `${count}.` : `${count}. Page ${String(page)} of ${String(pages)}.`}
       </p>
+      {found.length === 0 && whenNone?.(query.trim())}
       {shown.length > 0 && (
         <ul className="sr-rows" aria-label={title}>
           {shown.map((row) => (
