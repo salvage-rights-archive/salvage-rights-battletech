@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import type { ChassisGroup } from "./chassis-groups";
 import { choiceWord, designerLine, designerOf, entryName, optionLabel } from "./fan-units";
+import { techInEntry } from "./mech-facts";
 import type { FanUnit } from "./fan-units";
 import ModelPicker from "./ModelPicker";
 import { WiringMark } from "./WiringMark";
@@ -56,7 +57,7 @@ function ChassisRow({ group, words }: { group: ChassisGroup<FanUnit>; words: rea
           <WiringMark wiring={unit.wiring} />
         </div>
         <p className="ft-entry__meta">
-          {`${group.mass}, from `}
+          {`${[group.mass, techInEntry(unit.id, group)].filter((text) => text !== undefined).join(", ")}, from `}
           <Link to={unit.about}>{unit.maker}</Link>
           {unit.also !== undefined && (
             <>

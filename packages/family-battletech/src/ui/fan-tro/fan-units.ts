@@ -207,11 +207,12 @@ const SOLARIS7_OMNI_OF = new Map<string, Solaris7OmniRow>(SOLARIS7_OMNIS.flatMap
 /** The Clans number the versions of a IIC: "UrbanMech IIC 3" is the third of the UrbanMech IIC, and no chassis of its own (owner's ruling, 2026-12-28). */
 const NUMBERED_IIC = /^(.+ IIC) (\d+)$/;
 /** Units whose site filed them under a name of their own, though they are versions of a chassis that has an entry: that chassis, and the model they are of it.
- * Same tonnage and tech base each time (28 December 2026). The unit keeps its printed name. */
+ * Same tonnage each time (28 December 2026). The unit keeps its printed name. */
 const VERSION_OF: Readonly<Record<string, readonly [chassis: string, model: string]>> = {
   "solaris7-11362": ["Archer IIC", "'D6-A'"],
   "solaris7-11363": ["Archer IIC", "'D6-B'"],
   "solaris7-12157": ["Devastator IIC", "Inevitable"],
+  "solaris7-bay-nb-ha-otoko-2": ["Ha Otoko", "2"], // Clan, where the HKO-1D is of mixed tech (owner's ruling, 2026-12-28).
   "solaris7-fighter-262": ["Nachtjager", "Strike-Fighter"],
   "solaris7-fighter-268": ["Nachtjager", "Strike-Fighter 2"], // The same hull with other weapons.
   "solaris7-2258-standard": ["Shadow Hawk", "SHD-2W"],
@@ -683,10 +684,15 @@ export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[
 /** What an entry is called: by its chassis where it has more than one model, by the unit's whole name where it has one. */
 export const entryName = (group: ChassisGroup<{ name: string }>): string => (group.models.length > 1 ? group.chassis : group.models[0].name);
 
+/** The people in a printed credit; the credit itself where it names a source and nobody in it ("Nuts and Bolts catalog"). */
+const creditedIn = (credit: string | undefined): readonly string[] => {
+  const people = peopleOf(credit);
+  return people.length > 0 || credit === undefined ? people : [/^(unnamed|not named)/i.test(credit) ? UNKNOWN_DESIGNER : credit];
+};
 /** Everyone who designed a model of the entry, in the order of its models, each once whatever the spelling. "unknown" comes last, where a model names nobody. */
 export function designersIn(group: ChassisGroup<FanUnit>): readonly string[] {
   const found = new Map<string, string>();
-  for (const name of group.models.flatMap((unit) => peopleOf(designerOf(unit)))) found.set(plainName(name) || name, found.get(plainName(name) || name) ?? name);
+  for (const name of group.models.flatMap((unit) => creditedIn(designerOf(unit)))) found.set(plainName(name) || name, found.get(plainName(name) || name) ?? name);
   const named = [...found.values()].filter((name) => name !== UNKNOWN_DESIGNER);
   return found.has(UNKNOWN_DESIGNER) ? [...named, UNKNOWN_DESIGNER] : named;
 }

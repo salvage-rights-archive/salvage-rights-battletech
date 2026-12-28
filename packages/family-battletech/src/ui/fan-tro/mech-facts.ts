@@ -31,6 +31,14 @@ for (const line of FAN_MECH_FACTS.split("\n")) {
 /** A model's layouts; the bare base of an Omni has none. */
 export const factsOf = (id: string): readonly MechFacts[] => FACTS.get(id) ?? [];
 
+const TECH_WORDS: Readonly<Record<string, string>> = { "inner-sphere": "Inner Sphere tech", clan: "Clan tech", mixed: "mixed tech" };
+/** A model's tech base in words, where the models of its entry differ in it; undefined where they are alike, or nobody has it. */
+export function techInEntry(id: string, group: UnitRow["group"]): string | undefined {
+  const techs = new Set(group.models.flatMap((unit) => factsOf(unit.id).map(({ tech }) => tech)).filter((tech) => tech !== undefined));
+  const [own] = factsOf(id);
+  return techs.size < 2 || own?.tech === undefined ? undefined : TECH_WORDS[own.tech];
+}
+
 const BY_ROW = new WeakMap<UnitRow["group"], readonly MechFacts[]>();
 /** Every layout of a chassis, model by model: the order all the filters and orders go by. A model without figures still has its place. */
 export function layoutsOfRow({ group }: UnitRow): readonly MechFacts[] {

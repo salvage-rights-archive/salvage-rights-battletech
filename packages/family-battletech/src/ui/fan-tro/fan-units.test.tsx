@@ -172,6 +172,7 @@ describe("the chassis rule", () => {
       ["Bishop", "'Mech", 2],
       ["Cavalier", "'Mech", 2],
       ["Sparrow", "'Mech", 2],
+      ["Atlas Killer", "'Mech", 2],
       ["Piranha IIC", "'Mech", 3],
       ["Hammerhands", "'Mech", 3],
       ["Huntsman", "'Mech", 3],

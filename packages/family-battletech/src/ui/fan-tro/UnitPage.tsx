@@ -13,6 +13,7 @@ import { TEAM_SAMPLES } from "../../data/team-samples";
 import { FAN_UNITS_PAGE, PRINT_PAGE } from "./archaeology";
 import { UnitLinks } from "./ChassisList";
 import { UNIT_ROWS } from "./fan-lists";
+import { techInEntry } from "./mech-facts";
 import { UNKNOWN_DESIGNER, choiceWord, designArtBy, designerLine, designerOf, entryName, optionLabel } from "./fan-units";
 import type { FanUnit, PleiadesAnySpec } from "./fan-units";
 import ModelPicker from "./ModelPicker";
@@ -200,6 +201,7 @@ export default function UnitPage() {
   const own = SALVAGE_RIGHTS_PUBLISHER.units.find((one) => one.id === sample?.unitId);
   const byShape = models.some((one) => one.shape === true);
   const { line = `${group.type}, ${group.mass}`, content, source } = told(unit, group.models, name);
+  const tech = techInEntry(unit.id, group);
   const rules = <RulesUsed rules={rulesOfUnit(unit)} />;
   // Beside a drawing there is room for the rules; under a story they stay last.
   const rulesBeside = drawing !== undefined && content === undefined && own === undefined;
@@ -245,7 +247,7 @@ export default function UnitPage() {
           {art !== undefined && `. Original design art: ${art}`}
         </>
       }
-      line={line}
+      line={tech === undefined ? line : `${line}, ${tech}`}
       actions={
         <>
           {group.models.length > 1 && (

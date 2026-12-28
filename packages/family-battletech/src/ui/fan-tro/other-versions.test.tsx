@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { OTHER_VERSION_PARTS, OTHER_VERSIONS } from "../../data/other-versions";
 import { UNIT_ROWS } from "./fan-lists";
+import { techInEntry } from "./mech-facts";
 import { FAN_UNITS, designerLine, designersIn, groupFanUnits, optionLabel } from "./fan-units";
 import { versionPlace, versionsDigest, versionsKey } from "./other-versions";
 import type { VersionsDigest } from "./other-versions";
@@ -21,11 +22,11 @@ describe("an entry with several designers", () => {
     const group = entry("solaris7-1682");
     expect(designersIn(group)).toEqual(expect.arrayContaining(["Wolfshadow", "cmstea0", "Prince"]));
     const prince = group.models.find((unit) => unit.by === "Prince") ?? expect.fail("no UrbanMech by Prince");
-    expect(designerLine(prince, group)).toMatch(/^Designers: Wolfshadow, cmstea0, Prince.*\. This model: Prince$/);
+    expect(designerLine(prince, group)).toMatch(/^Designers: Grey's Shadow, Wolfshadow, cmstea0, Prince.*\. This model: Prince$/);
     expect(optionLabel(prince, group)).toContain("Prince");
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${prince.id}`]}><UnitPage /></MemoryRouter>);
-    expect(document.body.textContent).toContain("Designers: Wolfshadow, cmstea0, Prince");
-    expect(UNIT_ROWS.find((row) => row.group.models.some((unit) => unit.id === prince.id))?.by).toContain("Wolfshadow, cmstea0, Prince");
+    expect(document.body.textContent).toContain("Designers: Grey's Shadow, Wolfshadow, cmstea0, Prince");
+    expect(UNIT_ROWS.find((row) => row.group.models.some((unit) => unit.id === prince.id))?.by).toContain("Grey's Shadow, Wolfshadow, cmstea0");
   });
 
   it("says one designer once", () => {
@@ -49,6 +50,8 @@ describe("the versions that a site filed under a name of their own", () => {
     ["Devastator IIC", "100 t", ["solaris7-2896", "solaris7-12154", "solaris7-12157"], ["Lars", "Havoc"]],
     ["Nachtjager", "100 t", ["solaris7-fighter-262", "solaris7-fighter-268"], ["Undertaker"]],
     ["Angel Flash", "100 t", ["bcg3025-angel-flash-type-1-afl-1", "bcg3025-angel-flash-type-2-afl-2"], ["Boomer"]],
+    ["Atlas Killer", "100 t", ["pleiades-atlas-killer-ask-1", "pleiades-atlas-killer-2"], []],
+    ["Ha Otoko", "65 t", ["solaris7-forum-ha-otoko-hko-1d", "solaris7-bay-nb-ha-otoko-2"], ["dethokay", "Nuts and Bolts catalog"]],
     ["Shadow Hawk", "55 t", ["solaris7-1451", "solaris7-2258-standard", "solaris7-2258-2w3"], ["OdMagnus", "Warlock"]],
   ])("are in the entry of the %s", (chassis, mass, ids, designers) => {
     const [group, ...more] = GROUPS.filter((one) => one.chassis === chassis && one.mass === mass);
@@ -57,8 +60,16 @@ describe("the versions that a site filed under a name of their own", () => {
     expect(group === undefined ? [] : designersIn(group)).toEqual(expect.arrayContaining(designers));
   });
 
+  it("say the tech base of each model where it differs", () => {
+    const group = entry("solaris7-bay-nb-ha-otoko-2");
+    expect(["solaris7-forum-ha-otoko-hko-1d", "solaris7-bay-nb-ha-otoko-2"].map((id) => techInEntry(id, group))).toEqual(["mixed tech", "Clan tech"]);
+    render(<MemoryRouter initialEntries={["/battletech/fan-tros/units/unit?id=solaris7-bay-nb-ha-otoko-2"]}><UnitPage /></MemoryRouter>);
+    expect(document.body.textContent).toContain("65 t, Clan tech");
+    expect(techInEntry("solaris7-5119", entry("solaris7-5119"))).toBeUndefined();
+  });
+
   it("leaves the pairs that only share a name apart", () => {
-    for (const [one, other] of [["Atlas Killer", "Atlas Killer 2"], ["Cross Bow", "Crossbow"], ["Ha Otoko", "Ha Otoko 2"], ["Light Bringer", "Lightbringer"], ["Widow-Maker", "Widowmaker"]]) {
+    for (const [one, other] of [["Cross Bow", "Crossbow"], ["Light Bringer", "Lightbringer"], ["Widow-Maker", "Widowmaker"]]) {
       expect(GROUPS.filter((group) => group.chassis === one || group.chassis === other).length, one).toBeGreaterThan(1);
     }
   });

@@ -376,7 +376,7 @@ export const PLEIADES_DESIGNS: readonly PleiadesSpec[] = [
     jump: 0, overview: `${CREDIT_NOTE} The sheet has no name on it: "first draft" is what the post calls it.`,
   },
   {
-    family: "mech", book: PLEIADES_ATLAS_KILLER_2, name: "Atlas Killer 2", chassis: "Atlas Killer 2", model: "", tons: 100, year: 2750, cost: 10_435_000, bv: 2282, armorFactor: 304, engine: 300,
+    family: "mech", book: PLEIADES_ATLAS_KILLER_2, name: "Atlas Killer 2", chassis: "Atlas Killer", model: "ASK-2", tons: 100, year: 2750, cost: 10_435_000, bv: 2282, armorFactor: 304, engine: 300,
     heatSinkType: "double", heatSinks: 14, sinksAt: [["LA", 1], ["RA", 1]],
     armor: { HD: 9, CT: { front: 50, rear: 11 }, LT: { front: 32, rear: 10 }, RT: { front: 32, rear: 10 }, LA: 33, RA: 33, LL: 42, RL: 42 },
     mounts: [
@@ -384,7 +384,7 @@ export const PLEIADES_DESIGNS: readonly PleiadesSpec[] = [
       ["ppc-is", "LT"], ["lrm-15-is", "LT"], ["ammo-lrm-15-is", "LT", 2], ["small-laser-is", "LT"], ["medium-laser-is", "LT", 1, true], ["case-is", "LT"],
       ["medium-laser-is", "LA", 2], ["medium-laser-is", "RA", 2],
     ],
-    jump: 3, jetsAt: [["CT", 1], ["LL", 1], ["RL", 1]], overview: CREDIT_NOTE,
+    jump: 3, jetsAt: [["CT", 1], ["LL", 1], ["RL", 1]], overview: `${CREDIT_NOTE} The post calls it "Atlas Killer 2"; the model number ASK-2 is ours, after the ASK-1.`,
   },
   {
     family: "mech", book: PLEIADES_GOTTERDAMMERUNG, name: "Gotterdammerung GDM-1", chassis: "Gotterdammerung", model: "GDM-1", tons: 85, year: 3132, cost: 20_872_193, bv: 3029, armorFactor: 263, techBase: "clan", engine: 340, engineType: "xl-clan",
