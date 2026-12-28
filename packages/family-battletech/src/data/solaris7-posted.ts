@@ -10,7 +10,7 @@ export const SOLARIS7_POSTED: readonly Solaris7PostedRow[] = [
   [["solaris7-3381","'Wallace's Widow' Highlander Mk III","HGN-732W3",90,"ketsuen ryu",["new-28"],1],"bm",101973],
   [["solaris7-file-acer938","Acer","",40,"",[],1],"bm",101974],
   [["solaris7-bay-achillobator","Achillobator","",15,"Luxan",[],0],"pm",599],
-  [["solaris7-file-advanced-ams-pod6708","Advanced AMS Pod","",20,"",[],1],"bm",103242],
+  [["solaris7-file-advanced-ams-pod6708","Advanced AMS Pod","",20,"CrazyShots",["new-1142"],1],"bm",103242],
   [["solaris7-article-adze","Adze","",40,"Lonely Coyote",[],1],"bm",101975],
   [["solaris7-8061","Aescylus","AY5-P",55,"Toodles",["new-1610"],1],"bm",101976],
   [["solaris7-7945","Aggresor","AGR-3M",25,"Toodles",["new-1610"],1],"bm",101977],

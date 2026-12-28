@@ -999,6 +999,8 @@ solaris7-2958,i,3067,1,4,0,2304,1
 solaris7-9114,i,,1,4,4,2452,1
 solaris7-16362,i,3075,1,4,0,2204,1
 solaris7-article-besshi-bsi-1,i,3060,6,2,0,,0
+solaris7-file-ams-pod6700,i,3060,3,1,0,489
+solaris7-file-clan-ams-pod6709,c,3067,3,1,1,689
 solaris7-file-bioroid4162,c,,3,6,0,579,1
 solaris7-eo-bsn-eo-ii,m,,3,6,3,1518
 solaris7-bay-nb-blodig-bjorn-prime,c,,1,4,4,2686,1
