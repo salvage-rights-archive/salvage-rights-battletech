@@ -1,20 +1,42 @@
-// One battle from a fan site, in our words (data/site-scenarios.ts), with the link to its page.
+// One battle from a fan site, in our words (data/site-scenarios.ts), with the link to its page. A campaign's or a tournament's own rules open here too.
 import { EntryPage } from "@salvage-rights/shared";
 import { Link, useSearchParams } from "react-router";
 import { ARCHAEOLOGY_LEADS } from "../../data/archaeology-leads";
+import { siteRules } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
-import { SCENARIOS_PAGE, siteHref } from "./archaeology";
+import { SCENARIOS_PAGE, SOLARIS7_HOME, siteHref } from "./archaeology";
 import { RuleList } from "./HexapodRules";
+import { HOUSE_CAMPAIGNS } from "./house-rules";
 import NotFound from "./NotFound";
+import SiteRulesText from "./SiteRulesText";
+import { ArmouryRpgRules, StablesRpgRules } from "./Solaris7CampaignRules";
 import { translated } from "./translate";
 import "../classic.scss";
 import "./fan-tro.scss";
 
 const BACK = { to: SCENARIOS_PAGE, label: "Fan scenarios" };
+const WRITE_UPS = { "armoury-rpg": ArmouryRpgRules, "stables-rpg": StablesRpgRules };
 
 export default function ScenarioPage() {
   const [params] = useSearchParams();
-  const scenario = SITE_SCENARIOS.find((one) => one.id === params.get("id"));
+  const id = params.get("id");
+  const game = siteRules(id);
+  if (game?.game !== undefined)
+    return (
+      <EntryPage back={BACK} title={game.name} by={<Link to={siteHref(game.id)}>{`From ${game.maker}`}</Link>} line={game.line}>
+        <SiteRulesText site={game} />
+      </EntryPage>
+    );
+  const campaign = HOUSE_CAMPAIGNS.find((one) => one.id === id);
+  if (campaign !== undefined) {
+    const WriteUp = WRITE_UPS[campaign.id];
+    return (
+      <EntryPage back={BACK} title={campaign.name} by={<Link to={SOLARIS7_HOME}>From the players of Solaris7</Link>} line={campaign.line}>
+        <WriteUp />
+      </EntryPage>
+    );
+  }
+  const scenario = SITE_SCENARIOS.find((one) => one.id === id);
   if (scenario === undefined) return <NotFound back={BACK} what="scenario" />;
   const { site, maker, name, line, url, language, pages, parts, ours } = scenario;
   const gone = ARCHAEOLOGY_LEADS.find((lead) => lead.id === site)?.offline === true;

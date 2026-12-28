@@ -29,6 +29,8 @@ export interface FanTroClass {
   readonly fluff: readonly string[];
   /** The construction and play rules of the class, as paragraphs. */
   readonly rules: readonly string[];
+  /** Other makers' rules for the same kind of unit: a title, a line in general terms and a link. Nothing here is built from them. */
+  readonly others?: readonly { readonly name: string; readonly by: string; readonly line: string; readonly url: string; readonly note?: string }[];
 }
 
 /** Somebody else's idea that a unit of ours is built on. */
@@ -117,6 +119,11 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         "Mode change: a scenario starts the unit in either mode. The change happens only on the ground, never in the air or while prone, and takes one full turn with no movement and no fire. During that turn the unit uses its old mode; at the end it is in the new mode in the same hex and facing. A forced landing leaves it in VTOL mode on the ground.",
         "Thin air (house rule): no VTOL flies in vacuum or trace atmosphere, and for rotors ground above about 8,000 metres counts as trace. In thin atmosphere (about 3,000 to 8,000 metres) a VTOL loses 2 Cruising MP (-4\" Move in Alpha Strike), as the published rules provide; flank is the new cruise x 1.5, rounded down. If fewer than 3 Cruising MP (6\") are left, it cannot take off, and one in the air must land at once. A VTOLAM that cannot fly cannot change to VTOL mode, and one forced to land changes back only on the ground as usual.",
         "Crew, heat and fire arcs: one crewman pilots and fights in both modes. The unit uses the BattleMech heat scale in both modes. In VTOL mode an attack reads the VTOL Hit Location Table and marks the side it strikes on the 'Mech sheet: a roll of 2 on the head, the front on a torso, a side on its arm, leg or side torso, the rear on a torso's rear armour, the rotor on the rotor box. Criticals follow the 'Mech rules in both modes, read for VTOL mode as a LAM's AirMech column. The torso does not twist in VTOL mode, and leg weapons fire aft.",
+      ],
+      // Links only. BishopSteiner asked that their work not be added here: a title, a general line and the note that says so, nothing more.
+      others: [
+        { name: "Locust VTOLAM concept", by: "BishopSteiner", line: "A fan's own take on the VTOLAM, on DeviantArt.", url: "https://www.deviantart.com/bishopsteiner/art/LOCUST-VTOLAM-concept-899660337", note: "This creator asked that their work not be added to our app, and out of respect for them we have not added it. We give only the link, so that the community knows about the work." },
+        { name: "The VTOLAM", by: "Professor Heyteen", line: "A fan's own take on the VTOLAM, on the Battletech Into The Future blog.", url: "https://battletechfuture.com/2024/05/28/the-vtolam/" },
       ],
     },
     {

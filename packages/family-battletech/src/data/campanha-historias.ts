@@ -13,6 +13,7 @@ const rule = (title: string, text: string, ours?: string): HexapodRule => ({ let
 
 export const CAMPANHA_HISTORIAS_RULES: SiteRules = {
   id: CAMPANHA_HISTORIAS_ID,
+  game: "Campaigns",
   maker: MAKER,
   name: "Campanha Battletech Histórias",
   line: "A mercenary campaign through the history of the Inner Sphere, one MechWarrior for each player.",

@@ -613,7 +613,7 @@ test("Tales From The Periphery, Campanha Histórias, the Singaporean blog and Or
   test.setTimeout(240_000);
   for (const [name, path] of [
     ["tales", "/archaeology/site?id=talesperiphery"],
-    ["tales-rules", "/rules/rule?id=talesperiphery"],
+    ["tales-rules", "/scenarios/scenario?id=talesperiphery"],
     ["crown", "/scenarios/scenario?id=periphery-crown-tourney"],
     ["assault", "/scenarios/scenario?id=periphery-assault"],
     ["historias", "/archaeology/site?id=campbthist"],
@@ -641,7 +641,7 @@ test("Outworlds Wastes, Operation Lancaster, Froggie and Open-TRO: site, league 
   test.setTimeout(240_000);
   for (const [name, path] of [
     ["wastes", "/archaeology/site?id=outworlds_wastes"],
-    ["wastes-rules", "/rules/rule?id=outworlds_wastes"],
+    ["wastes-rules", "/scenarios/scenario?id=outworlds_wastes"],
     ["renorsal", "/scenarios/scenario?id=outworlds-renorsal"],
     ["lancaster", "/archaeology/site?id=operation_lancaster"],
     ["froggie", "/archaeology/site?id=ajfroggie"],

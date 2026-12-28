@@ -18,6 +18,7 @@ const rule = (title: string, text: string, ours?: string): HexapodRule => ({ let
 
 export const TALES_PERIPHERY_RULES: SiteRules = {
   id: TALES_PERIPHERY_ID,
+  game: "Tournaments",
   maker: MAKER,
   name: "Crown Tourney and Periphery Assault",
   line: "Two tournament formats: one for Classic BattleTech, one for Alpha Strike.",

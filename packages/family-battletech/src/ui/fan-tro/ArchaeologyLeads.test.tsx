@@ -177,9 +177,9 @@ describe("The sites found but not built yet", () => {
       // A site that is gone links the saved copies of its pages.
       if (lead?.offline === true) for (const [, url] of site.pages) expect(url).toMatch(/^https:\/\/web\.archive\.org\//);
       show(ArchaeologySitePage, `/?id=${site.id}`);
-      expect(screen.getByRole("link", { name: site.rulePage === undefined ? "Its table rules" : `Rules: ${site.name}` }).getAttribute("href"), site.id).toMatch(new RegExp(`rule\\?id=${rulePageOf(site)}$`));
+      expect(screen.getByRole("link", { name: site.game === "Campaigns" ? `Campaign: ${site.name}` : site.game !== undefined ? `Tournaments: ${site.name}` : site.rulePage === undefined ? "Its table rules" : `Rules: ${site.name}` }).getAttribute("href"), site.id).toMatch(new RegExp(`${site.game === undefined ? "rule" : "scenario"}\\?id=${rulePageOf(site)}$`));
       cleanup();
-      show(RulePage, `/?id=${rulePageOf(site)}`);
+      show(site.game === undefined ? RulePage : ScenarioPage, `/?id=${rulePageOf(site)}`);
       expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(site.name);
       expect(screen.getByRole("link", { name: `From ${site.maker}` }).getAttribute("href")).toBe(siteHref(site.id));
       expect(screen.getAllByRole("link", { name: /: original page$/ })).toHaveLength(site.pages.length);

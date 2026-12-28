@@ -2,10 +2,10 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { ARMOURY_RPG, STABLES_MULTIPLIERS, STABLES_RPG } from "../../data/solaris7-campaigns";
-import RulePage from "./RulePage";
+import ScenarioPage from "./ScenarioPage";
 
 afterEach(cleanup);
-const open = (id: string) => render(<MemoryRouter initialEntries={[`/?id=${id}`]}><RulePage /></MemoryRouter>);
+const open = (id: string) => render(<MemoryRouter initialEntries={[`/?id=${id}`]}><ScenarioPage /></MemoryRouter>);
 
 describe("the campaign games of the old Solaris7 site", () => {
   it("have a multiplier table that favors the weaker pilot and gives 1 to equals", () => {
@@ -21,7 +21,7 @@ describe("the campaign games of the old Solaris7 site", () => {
     for (const { parts } of [ARMOURY_RPG, STABLES_RPG]) for (const { table } of parts) for (const row of table?.rows ?? []) expect(row).toHaveLength(table?.head.length ?? 0);
   });
 
-  it("open as rule pages, credit first, with the saved articles and the tables", () => {
+  it("open as campaign pages, credit first, with the saved articles and the tables", () => {
     open("armoury-rpg");
     expect(screen.getByRole("heading", { level: 1, name: "The Armoury RPG" })).toBeTruthy();
     expect(screen.getByText(/^The Armoury RPG is Ghast's/)).toBeTruthy();

@@ -14,7 +14,7 @@ import { CommandList, Fields } from "./ArchaeologyEntries";
 import { HOUSE_RULES } from "./house-rules";
 import { OwnersNote } from "./OwnersNote";
 import { BayEmblem, SiteEmblem, Tiles } from "./ArchaeologyTiles";
-import RulesUsed from "./RulesUsed";
+import RulesUsed, { HouseCampaigns } from "./RulesUsed";
 import Solaris7Weapons from "./Solaris7Weapons";
 import Solaris7Writings from "./Solaris7Writings";
 import { AUTHOR_KINDS, SOLARIS7_AUTHORS, SOLARIS7_LOOSE_COUNT, SOLARIS7_UNNAMED, authorHref, authorKinds, authorMeta, authorState, solaris7State } from "./solaris7-authors";
@@ -138,6 +138,7 @@ export default function Solaris7Page() {
         </PagePart>
         <PagePart id="rules" name="Rules">
           <RulesUsed rules={HOUSE_RULES} />
+          <HouseCampaigns />
         </PagePart>
         <PagePart id="writings" name="Stories, articles and tools">
           <Solaris7Writings />

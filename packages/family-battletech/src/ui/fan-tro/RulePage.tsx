@@ -6,15 +6,14 @@ import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import type { FanTroClass } from "../../data/fan-tro";
 import { ORION, ORION_SITE_ID } from "../../data/orion-gear";
 import { teamSamplesForUnit } from "../../data/team-samples";
-import { FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, SOLARIS7_HOME, creatorHref, siteHref, unitHref } from "./archaeology";
-import { siteRules } from "../../data/site-rules";
+import { FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, SOLARIS7_HOME, creatorHref, scenarioHref, siteHref, unitHref } from "./archaeology";
+import { rulePageOf, siteRules } from "../../data/site-rules";
 import ExtendableTurretRules from "./ExtendableTurretRules";
 import { TEAM } from "./fan-lists";
 import HexapodRules from "./HexapodRules";
-import { HOUSE_RULES } from "./house-rules";
+import { HOUSE_CAMPAIGNS, HOUSE_RULES } from "./house-rules";
 import NotFound from "./NotFound";
 import SiteRulesText from "./SiteRulesText";
-import { ArmouryRpgRules, StablesRpgRules } from "./Solaris7CampaignRules";
 import Solaris7MechRules from "./Solaris7MechRules";
 import Solaris7VehicleRules from "./Solaris7VehicleRules";
 import "../classic.scss";
@@ -26,8 +25,6 @@ const WRITE_UPS: Readonly<Record<(typeof HOUSE_RULES)[number]["id"], ComponentTy
   "extendable-turret": ExtendableTurretRules,
   "solaris7-mechs": Solaris7MechRules,
   "solaris7-vehicles": Solaris7VehicleRules,
-  "armoury-rpg": ArmouryRpgRules,
-  "stables-rpg": StablesRpgRules,
 };
 
 function ClassPage({ type }: { type: FanTroClass }) {
@@ -56,6 +53,23 @@ function ClassPage({ type }: { type: FanTroClass }) {
             </Link>
           ))}
       </p>
+      {type.others !== undefined && (
+        <section aria-label={`Other makers' ${type.name} rules`}>
+          <h2>{`Other makers' ${type.name} rules`}</h2>
+          <p>These are links only. Our units and builders use the rules above, not these.</p>
+          <ul>
+            {type.others.map(({ name, by, line, url, note }) => (
+              <li key={url}>
+                <a href={url} target="_blank" rel="noreferrer">
+                  {name}
+                </a>{" "}
+                {`by ${by}. ${line}`}
+                {note !== undefined && <p>{note}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </EntryPage>
   );
 }
@@ -70,6 +84,9 @@ export default function RulePage() {
   const type = SALVAGE_RIGHTS_PUBLISHER.classes.find((one) => one.id === id);
   if (type !== undefined) return <ClassPage type={type} />;
   const site = siteRules(id);
+  // A campaign or a tournament was listed here once: its page is under Fan scenarios.
+  const game = site?.game === undefined ? HOUSE_CAMPAIGNS.find((one) => one.id === id)?.id : rulePageOf(site);
+  if (game !== undefined) return <Navigate to={scenarioHref(game)} replace />;
   if (site !== undefined)
     return (
       <EntryPage back={BACK} title={site.name} by={<Link to={siteHref(site.id)}>{`From ${site.maker}`}</Link>} line={site.line}>

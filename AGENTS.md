@@ -137,6 +137,7 @@ The owner's rule, for every agent, script and scraper, and for a link you follow
 - A Fan-made item in its prototype years stays Fan-made. There are no Custom sublevels.
 - **Equipment is not a rule** (28 December 2026). A weapon, round or piece of gear goes under Fan equipment, with how it plays on its own
   page. The Fan rules hold only what fundamentally changes play.
+- **A campaign or a tournament is not a rule** (28 December 2026). A whole game to run goes under Fan scenarios and campaigns, with its own rules on its page there.
 - In the RPGs, fan gear has the standing Fan-made in every edition, hidden until the player turns fan content on.
 - An undated unit gets the earliest year all its gear was in production, unless its text points later.
 
@@ -147,6 +148,8 @@ The owner's rule, for every agent, script and scraper, and for a link you follow
 - **Dead site:** copy, credit and ship, with its first address and where we found it. Remove it if its maker asks.
 - **Live site:** a link and our own words, never their text. If its files can be imported, link and explain the import; do not build
   them. If it has text only, build from the figures with credit and a link.
+- **BishopSteiner: links only** (28 December 2026). This maker asked that their content not be added to the app. Give a title, a general line, the link and
+  the note that says why; build, copy, draw and import nothing of theirs.
 - A maker's printed terms win over all of this. Read the site's or book's terms before you build anything from it.
 - **A design a later edition cannot build** (a weight, body or part its book lacks) is not hidden there. It is apocryphal: not
   OFFICIAL, at the first rules level that reaches its parts (Licensed non-canon, or else Unlimited). Leave it out only of an

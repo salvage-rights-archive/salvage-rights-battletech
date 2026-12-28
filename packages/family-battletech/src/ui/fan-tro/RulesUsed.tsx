@@ -3,10 +3,10 @@ import { Link } from "react-router";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { TEAM_SAMPLES } from "../../data/team-samples";
-import { ruleHref, siteHref } from "./archaeology";
+import { ruleHref, scenarioHref, siteHref } from "./archaeology";
 import { SOLARIS7_MAKER } from "./fan-units";
 import type { FanUnit } from "./fan-units";
-import { HOUSE_RULES } from "./house-rules";
+import { HOUSE_CAMPAIGNS, HOUSE_RULES } from "./house-rules";
 
 interface UsedRule {
   readonly id: string;
@@ -14,9 +14,9 @@ interface UsedRule {
   readonly line: string;
 }
 const houseRule = (id: (typeof HOUSE_RULES)[number]["id"]): readonly UsedRule[] => HOUSE_RULES.filter((one) => one.id === id);
-/** The rules of a site; one written for certain units counts only for those. */
+/** The rules of a site; one written for certain units counts only for those, and a campaign or a tournament is no rule of a unit. */
 export const siteRulesUsed = (site: string | undefined, unitId?: string): readonly UsedRule[] =>
-  SITE_RULES.filter((one) => one.id === site && (one.units === undefined || (unitId !== undefined && one.units.includes(unitId)))).map((one) => ({ id: rulePageOf(one), name: one.name, line: one.line }));
+  SITE_RULES.filter((one) => one.id === site && one.game === undefined && (one.units === undefined || (unitId !== undefined && one.units.includes(unitId)))).map((one) => ({ id: rulePageOf(one), name: one.name, line: one.line }));
 
 /** A team unit's class, the house rules some Solaris7 designs need, or the table rules of the unit's own site. */
 export function rulesOfUnit(unit: FanUnit): readonly UsedRule[] {
@@ -37,6 +37,22 @@ export default function RulesUsed({ rules }: { rules: readonly UsedRule[] }) {
         {rules.map(({ id, name, line }) => (
           <li key={id}>
             <Link to={ruleHref(id)}>{name}</Link> <span>{line}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The campaign games of the old Solaris7, each a link to its page under Fan scenarios. */
+export function HouseCampaigns() {
+  return (
+    <section className="ft-rules-used" aria-label="Campaigns to run">
+      <h2>Campaigns</h2>
+      <ul>
+        {HOUSE_CAMPAIGNS.map(({ id, name, line }) => (
+          <li key={id}>
+            <Link to={scenarioHref(id)}>{name}</Link> <span>{line}</span>
           </li>
         ))}
       </ul>

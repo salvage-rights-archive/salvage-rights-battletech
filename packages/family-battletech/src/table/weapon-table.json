@@ -522,6 +522,7 @@
 "Sword of the Infidel PPC": [{"name":"Sword of the Infidel PPC","minimum":3,"short":6,"medium":12,"long":18,"damage":10,"heat":10,"type":"DE"}],
 "Sword of the Saracen ER PPC": [{"name":"Sword of the Saracen ER PPC","short":7,"medium":14,"long":23,"damage":10,"heat":15,"type":"DE"}],
 "Thermal Nuclear Fusion Cannon": [{"name":"Thermal Nuclear Fusion Cannon","short":1,"medium":18,"long":35,"damage":25,"heat":20,"type":"DE"}],
+"Thermal Nuclear Fusion Cannon (11 tons)": [{"name":"Thermal Nuclear Fusion Cannon (11 tons)","short":1,"medium":20,"long":40,"damage":25,"heat":20,"type":"DE"}],
 "Thumper Cannon": [{"name":"Thumper Cannon","minimum":3,"short":4,"medium":9,"long":14,"damage":5,"heat":5,"type":"DB, AE, F"}],
 "Thunderbolt (OS)": [{"name":"Thunderbolt (OS)","minimum":5,"short":6,"medium":12,"long":18,"damage":5,"heat":3,"type":"M, OS"}],
 "Thunderbolt 10": [{"name":"Thunderbolt 10","minimum":5,"short":6,"medium":12,"long":18,"damage":10,"heat":5,"type":"M"}],

@@ -44,7 +44,7 @@ import { kindOfChassis } from "./unit-homes";
 import type { UnitKind } from "./unit-homes";
 import { designArtBy, designerOf, FAN_UNITS, entryName, groupFanUnits } from "./fan-units";
 import type { FanUnit } from "./fan-units";
-import { HOUSE_RULES } from "./house-rules";
+import { HOUSE_CAMPAIGNS, HOUSE_RULES } from "./house-rules";
 import { GEAR_KINDS, PLEIADES_ROWS, amount, slotsText } from "./PleiadesParts";
 import { kindOfGear, weaponsOfAmmo } from "./gear-homes";
 import type { GearKind } from "./gear-homes";
@@ -233,15 +233,16 @@ export const useWeaponPages = (wanted = true) => useDigest<readonly Solaris7Weap
 export const RULE_ROWS: readonly ListRow[] = [
   ...HOUSE_RULES.map(({ id, name, line }) => ({ id, name, meta: line, to: ruleHref(id), values: { maker: [SOLARIS7] } })),
   { id: `solaris7-page-${String(EXPERIENCE_TABLE)}`, name: "MechWarrior experience table", meta: "Experience from battles, and what it buys. By a player of Solaris7.", to: gearHref(`solaris7-page-${String(EXPERIENCE_TABLE)}`), values: { maker: [SOLARIS7] } },
-  ...SITE_RULES.map((site) => ({ id: rulePageOf(site), name: site.name, meta: site.line, to: ruleHref(rulePageOf(site)), search: site.rules.map((one) => one.title).join(" "), values: { maker: [site.maker] } })),
-  ...SALVAGE_RIGHTS_PUBLISHER.classes.map((type) => ({ id: type.id, name: type.name, meta: `Unit class: ${type.short} · ${TEAM}`, to: ruleHref(type.id), search: type.summary, values: { maker: [TEAM] } })),
+  ...SITE_RULES.filter((site) => site.game === undefined).map((site) => ({ id: rulePageOf(site), name: site.name, meta: site.line, to: ruleHref(rulePageOf(site)), search: site.rules.map((one) => one.title).join(" "), values: { maker: [site.maker] } })),
+  ...SALVAGE_RIGHTS_PUBLISHER.classes.map((type) => ({ id: type.id, name: type.name, meta: `Unit class: ${type.short} · ${TEAM}`, to: ruleHref(type.id), search: [type.summary, ...(type.others ?? []).flatMap(({ name, by }) => [name, by])].join(" "), values: { maker: [TEAM] } })),
 ];
 
 // Scenarios: battles of sites that are still online, in our words, and those of the old Solaris7, each at the Internet Archive's copy. Campaigns too: three or more
-// battles that lead on, or the setting and the record of one that a group played.
+// battles that lead on, the setting and the record of one that a group played, or the rules to run one. A tournament's format is here too.
 
 export const BATTLE = "Battles";
 export const CAMPAIGN = "Campaigns";
+export const TOURNAMENT = "Tournaments";
 const CAMPAIGNS = new Set([
   "mercenarys-pride", "operation-red-array", "outworlds-renorsal", "outworlds-linden", "outworlds-interstellar-expeditions", "periphery-chasing-shadows",
   "historias-first-contracts", "historias-davion-returns", "historias-exodus", "singapore-escorts", "singapore-raids", "singapore-hunts", "singapore-early",
@@ -249,6 +250,8 @@ const CAMPAIGNS = new Set([
 ]);
 export const SCENARIO_ROWS: readonly ListRow[] = [
   ...SITE_SCENARIOS.map(({ id, name, line, maker, parts }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker], kind: [CAMPAIGNS.has(id) ? CAMPAIGN : BATTLE] } })),
+  ...SITE_RULES.flatMap((site) => (site.game === undefined ? [] : [{ id: rulePageOf(site), name: site.name, meta: `${site.line} · ${site.maker}`, to: scenarioHref(rulePageOf(site)), search: site.rules.map((one) => one.title).join(" "), values: { maker: [site.maker], kind: [site.game] } }])),
+  ...HOUSE_CAMPAIGNS.map(({ id, name, line }) => ({ id, name, meta: line, to: scenarioHref(id), values: { maker: [SOLARIS7], kind: [CAMPAIGN] } })),
   ...FICTION_SITES.flatMap((site) =>
     site.works.filter((work) => otherWork(work[3]) === "Campaign").map(([title, credit, , url]) => ({
       id: url,

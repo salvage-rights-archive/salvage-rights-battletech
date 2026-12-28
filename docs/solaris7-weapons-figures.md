@@ -146,7 +146,8 @@ out of the way of a Fan-made game. Each page's entry says why it is there. Their
 
 Every page with figures is now built.
 
-- **Ranges in meters** convert at 30 m a hex: the Thermal Nuclear Fusion Cannon's 25/550/1,050 m are 1/18/35 hexes, and
+- **Ranges in meters** convert at 30 m a hex: the Thermal Nuclear Fusion Cannon's 25/550/1,050 m are 1/18/35 hexes, the
+  30/600/1,200 m of its 11-ton posting (a row of its own since 2026-12-28) are 1/20/40, and
   the "Quick" Cannon's 100/550/800/1,200 m are a minimum of 3 and 18/27/40. The Quick Cannon's 9.5 damage is 10.
 - **The Artillery Laser** prints a range line of 28/0/0/33. We read it as a minimum of 28 and a reach of 33. As printed it
   goes in at Unlimited, at a Battle Value of 107: the method's 708 for the 5 hexes of its 33 it can fire in. Our balanced

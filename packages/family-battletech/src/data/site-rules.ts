@@ -18,6 +18,8 @@ export interface SiteRules {
   readonly id: string;
   /** The id of this page, on a second set of rules of one site. */
   readonly rulePage?: string;
+  /** What it is, where it is a whole game to run and not a rule: its page is then under Fan scenarios and campaigns. */
+  readonly game?: "Campaigns" | "Tournaments";
   /** The only units these rules are for, by id: the site's other units and its gear do not use them. Without it they are for all the site's units. */
   readonly units?: readonly string[];
   /** The digest with the whole text, word for word, where the site is gone and its maker's text is worth keeping: `rules` is then empty. */

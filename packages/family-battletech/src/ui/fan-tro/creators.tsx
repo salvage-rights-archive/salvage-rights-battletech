@@ -207,7 +207,7 @@ const creditedOr = (credit: string, site: string): readonly string[] => {
   // A credit that is only the site's name says no more than its makers do.
   return names.length === 1 && names[0] === credit && !drafts.has(plainName(credit)) && makersOf(site).length > 0 ? makersOf(site) : names;
 };
-for (const site of SITE_RULES) for (const name of creditedOr(site.maker, site.id)) creatorOn(site.id, name).works.push({ title: site.name, kind: "Rules", place: site.id, to: ruleHref(rulePageOf(site)) });
+for (const site of SITE_RULES) for (const name of creditedOr(site.maker, site.id)) creatorOn(site.id, name).works.push({ title: site.name, kind: site.game === undefined ? "Rules" : "Scenarios", place: site.id, to: (site.game === undefined ? ruleHref : scenarioHref)(rulePageOf(site)) });
 for (const item of TABLE_GEAR) for (const name of creditedOr(item.by ?? tableMaker(item), item.site)) creatorOn(item.site, name).works.push({ title: item.name, kind: "Equipment", place: item.site, to: gearHref(tableGearId(item)) });
 for (const type of SALVAGE_RIGHTS_PUBLISHER.classes) creator(TEAM).works.push({ title: type.name, kind: "Rules", place: HERE, to: ruleHref(type.id) });
 for (const one of SITE_SCENARIOS) for (const name of creditedOr(one.maker, one.site)) creatorOn(one.site, name).works.push({ title: one.name, kind: "Scenarios", place: one.site, to: scenarioHref(one.id) });

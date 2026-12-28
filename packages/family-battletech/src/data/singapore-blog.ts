@@ -13,6 +13,7 @@ const rule = (title: string, text: string, ours?: string): HexapodRule => ({ let
 
 export const SINGAPORE_BLOG_RULES: SiteRules = {
   id: SINGAPORE_BLOG_ID,
+  game: "Campaigns",
   maker: MAKER,
   name: "Mercenaries of the Tukayyid sector",
   line: "A mercenary campaign in 3049, with 48 pilot traits, by A Singaporean Battletech Blog.",

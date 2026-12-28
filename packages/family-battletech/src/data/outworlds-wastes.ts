@@ -14,6 +14,7 @@ const rule = (title: string, text: string, ours?: string): HexapodRule => ({ let
 
 export const OUTWORLDS_WASTES_RULES: SiteRules = {
   id: OUTWORLDS_WASTES_ID,
+  game: "Campaigns",
   maker: MAKER,
   name: "The Outworlds Wastes league",
   line: "A story league where you pay for repairs, pilots and new units in C-bills.",

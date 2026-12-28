@@ -17,7 +17,7 @@ import { DAMAGE_INC_GEAR, GAUSS_BEAR_GEAR } from "../../data/old-site-gear";
 import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { SITE_GEAR_NOTES, TABLE_GEAR, tableGearId } from "../../data/site-gear";
-import { SITE_RULES } from "../../data/site-rules";
+import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SOLARIS7_VEHICLE_GEAR, SOLARIS7_VEHICLE_GEAR_NOTES, SOLARIS7_VEHICLE_RULES } from "../../data/solaris7-vehicle-gear";
 import { FANZINES } from "../../data/fanzines";
 import { FICTION_SITES } from "../../data/fiction-sites";
@@ -34,7 +34,7 @@ import { SOLARIS7_CAMPAIGNS, SOLARIS7_SCENARIOS, SOLARIS7_TOOLS, SOLARIS7_WRITIN
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import manifest from "../../index";
-import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, creatorHref, fanzineHref, gearHref, makerHref, ruleHref, siteHref, unitHref } from "./archaeology";
+import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, SCENARIOS_PAGE, creatorHref, fanzineHref, gearHref, makerHref, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
 import CreatorPage from "./CreatorPage";
 import FanTroHomePage from "./FanTroHomePage";
 import { CREATOR_ROWS, creatorByName } from "./creators";
@@ -47,7 +47,9 @@ import FanUnitsPage from "./FanUnitsPage";
 import GearItemPage from "./GearItemPage";
 import GearPage from "./GearPage";
 import { GEAR_GROUPS } from "./gear-homes";
+import { HOUSE_CAMPAIGNS } from "./house-rules";
 import RulePage from "./RulePage";
+import ScenarioPage from "./ScenarioPage";
 import SearchPage from "./SearchPage";
 import { SOLARIS7_AUTHORS, authorHref } from "./solaris7-authors";
 import type { Solaris7WeaponPage } from "./Solaris7Weapons";
@@ -478,6 +480,35 @@ describe("rules, creators and the search", () => {
       }
       cleanup();
     }
+  });
+
+  it("lists a campaign or a tournament with the scenarios, not as a rule, and does not break its old link", () => {
+    const games = [...SITE_RULES.filter((site) => site.game !== undefined).map((site) => ({ id: rulePageOf(site), name: site.name })), ...HOUSE_CAMPAIGNS];
+    expect(games).toHaveLength(6);
+    expect(RULE_ROWS.filter((row) => games.some((game) => game.id === row.id) || /campaign|tournament/i.test(`${row.name} ${row.meta}`)).map((row) => row.id)).toEqual([]);
+    for (const { id, name } of games) {
+      expect(SCENARIO_ROWS.filter((row) => row.id === id).map((row) => row.to)).toEqual([scenarioHref(id)]);
+      render(
+        <MemoryRouter initialEntries={[ruleHref(id)]}>
+          <Routes>
+            <Route path={`${SCENARIOS_PAGE}/scenario`} element={<ScenarioPage />} />
+            <Route path="*" element={<RulePage />} />
+          </Routes>
+        </MemoryRouter>,
+      );
+      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(name);
+      cleanup();
+    }
+  });
+
+  it("links other makers' VTOLAM rules and finds them by name, with no unit of theirs in the app", () => {
+    show(RulePage, ruleHref("vtolam"));
+    const links = within(screen.getByRole("region", { name: "Other makers' VTOLAM rules" })).getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(links).toHaveLength(2);
+    expect(links.every((url) => url?.startsWith("https://") === true)).toBe(true);
+    expect(screen.getByText(/^This creator asked that their work not be added to our app/).closest("li")?.textContent).toContain("BishopSteiner");
+    expect(RULE_ROWS.find((row) => row.id === "vtolam")?.search).toContain("BishopSteiner");
+    expect(UNIT_ROWS.filter((row) => /bishop ?steiner/i.test(`${row.name} ${row.meta} ${row.search ?? ""}`))).toEqual([]);
   });
 
   it("lists no rebuilt design as a rule, finds it under Units by its designer, and does not break the old link", () => {
