@@ -225,6 +225,7 @@ export const ENGINE_MAPPING: EngineMapping[] = [
   { engineType: "large-light", tech: "inner-sphere", kind: "light", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
   { engineType: "large-xl", tech: "inner-sphere", kind: "xl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
   { engineType: "large-xl-clan", tech: "clan", kind: "xl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
+  { engineType: "twin-400-xl-clan", tech: "clan", kind: "xl", note: "two fan-made extralight engines, read as one large one", cite: T, checked: "page" },
   { engineType: "large-xxl", tech: "inner-sphere", kind: "xxl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
   { engineType: "large-xxl-clan", tech: "clan", kind: "xxl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
 ];

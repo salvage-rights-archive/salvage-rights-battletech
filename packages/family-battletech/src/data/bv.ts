@@ -157,7 +157,7 @@ export const GYRO_BV_MODIFIER: Sourced & { values: Record<string, number> } = {
 export const SUPERHEAVY_ENGINE_BV_MODIFIER: Sourced & { values: Record<string, number> } = {
   cite: { book: IO, page: 188 },
   checked: "page",
-  values: { standard: 1.0, light: 0.825, compact: 1.0, xl: 0.75, "xl-clan": 0.825, xxl: 0.5, "xxl-clan": 0.75 },
+  values: { standard: 1.0, light: 0.825, compact: 1.0, xl: 0.75, "xl-clan": 0.825, xxl: 0.5, "xxl-clan": 0.75, "twin-400-xl-clan": 0.825 },
 };
 
 /**

@@ -23,7 +23,7 @@ import { jumpPackMP } from "../../rules/bv1";
 import { ARMOR, ENGINE_TYPES } from "../../data/chassis";
 import { armorTypeAt, layout as buildLayout, locationName, mechTypeOf, patchworkActive, structurePoints, totalHeatSinks, walkMP, weights } from "../../rules/mech";
 import { configurationLevel } from "../../rules/omni";
-import { equipmentItems, jumpMP, heatSinkCapacity, mascOf, movementPenalty, penalisedMovement, stemOf, tidy, tsmOf } from "../../rules/walk";
+import { boosterMP, equipmentItems, jumpMP, heatSinkCapacity, mascOf, movementPenalty, penalisedMovement, stemOf, tidy, tsmOf } from "../../rules/walk";
 import type { Layout, LocationCode, MechRecord } from "../../rules/mech";
 import { lamModes, lamMovementLines } from "../../rules/lam-modes";
 import { quirkedHeat } from "../../rules/quirks";
@@ -171,6 +171,7 @@ export function sheetFacts(record: MechRecord, catalog: Catalog, options: { dazz
   const walk = walkMP(record);
   const jumpJets = jumpMP(equipmentItems(record, catalog).items, record);
   const penalty = movementPenalty(record, catalog);
+  const boosters = penalty.noJump ? 0 : boosterMP(equipmentItems(record, catalog).items);
   const moved = walk === null ? null : penalisedMovement(walk, penalty);
   const taken = (mp: number, by: number) => String(Math.max(0, mp - by));
   // The sheet brackets what MASC or a Supercharger (double the Walking MP; both, 2.5 times, rounded up: TO:AUE p. 157) and TSM (+1 Walking MP once the heat
@@ -301,7 +302,7 @@ export function sheetFacts(record: MechRecord, catalog: Catalog, options: { dazz
     run: moved === null ? DASH : String(moved.run),
     walkBest: moved !== null && walkMost > moved.walk ? String(walkMost) : undefined,
     runBest: moved !== null && runMost > moved.run ? String(runMost) : undefined,
-    jump: `${penalty.noJump ? "0" : taken(jumpJets, jumpJets > 0 ? penalty.jump : 0)}${jumpPackMP(record, catalog) > 0 ? ` (${String(jumpPackMP(record, catalog))} with the jump pack)` : ""}`,
+    jump: `${penalty.noJump ? "0" : taken(jumpJets, jumpJets > 0 ? penalty.jump : 0)}${jumpPackMP(record, catalog) > 0 ? ` (${String(jumpPackMP(record, catalog))} with the jump pack)` : ""}${boosters > jumpJets ? ` (${String(boosters)} with the boosters)` : ""}`,
     movementNote: [...(moved === null || record.configuration !== "quadvee" ? [] : [quadveeVehicleMode(record, moved.walk, moved.run)]), ...penalty.short].join("; ") || undefined,
     ...lamMovementFact(record, catalog),
     tons: String(record.tons),

@@ -172,6 +172,8 @@ export const ENGINE_COST: Sourced & { divisor: number; rows: Record<string, { pe
     large: { perRating: 10_000, cite: { book: TO, page: 219 } },
     "large-light": { perRating: 30_000, cite: { book: TO, page: 219 } },
     "large-xl": { perRating: 40_000, cite: { book: TO, page: 219 } },
+    // Two engines at the price of two; fan-made (data/chassis.ts).
+    "twin-400-xl-clan": { perRating: 40_000, assumed: true },
     "large-xl-clan": { perRating: 40_000, cite: { book: TO, page: 219 } },
     "large-xxl": { perRating: 200_000, cite: { book: TO, page: 219 } },
     "large-xxl-clan": { perRating: 200_000, cite: { book: TO, page: 219 } },

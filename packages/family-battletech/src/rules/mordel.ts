@@ -85,6 +85,7 @@ const ENGINE_WORDS: Record<string, Words> = {
   largelight: { is: "large-light" },
   largelightfusion: { is: "large-light" },
   largexl: { is: "large-xl", clan: "large-xl-clan" },
+  twin400xl: { is: "twin-400-xl-clan" }, // fan-made (data/chassis.ts)
   largexxl: { is: "large-xxl", clan: "large-xxl-clan" },
   largeice: { is: "large-ice" },
   largeinternalcombustion: { is: "large-ice" },

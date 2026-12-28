@@ -8,6 +8,7 @@ import type { UnitPilot } from "./unit-pilot";
 import {
   ARMOR,
   COCKPITS,
+  BEYOND_SUPERHEAVY,
   ENGINE_TYPES,
   ENGINE_WEIGHTS,
   GYROS,
@@ -429,7 +430,7 @@ export const slotsFor = (record: Pick<MechRecord, "tons">, standard: number): nu
 /** The Internal Structure row for a tonnage: the shared table, with the edition's own rows over it where its book prints any (BattleTech, Second
  * Edition's 60 and 65 ton legs, p. 38; Battledroids' 5-ton row, p. 24). An edition's row for a tonnage the shared table has not is the whole row. */
 export const structureRowOf = (tons: number, editionId?: string): StructureRow | undefined => {
-  const base = own(INTERNAL_STRUCTURE.rows, tons) ?? (tons > SUPERHEAVY.standardMaxTons ? own(SUPERHEAVY.structure.rows, tons) : undefined);
+  const base = own(INTERNAL_STRUCTURE.rows, tons) ?? (tons > SUPERHEAVY.standardMaxTons ? (own(SUPERHEAVY.structure.rows, tons) ?? own(BEYOND_SUPERHEAVY, tons)) : undefined);
   const mine = editionId === undefined ? undefined : own(rulesetOf(editionId).rules?.structure?.rows ?? {}, tons);
   if (mine === undefined) return base;
   return base === undefined ? (mine as StructureRow) : { ...base, ...mine };
@@ -454,6 +455,8 @@ export const customCombustion = (record: Pick<MechRecord, "unitType" | "chassis"
 export function freeHeatSinks(record: Pick<MechRecord, "unitType" | "chassis">): number {
   if (own(ENGINE_TYPES.types, record.chassis.engine.type)?.iceMech === true) return 0; // an internal combustion 'Mech adds all its heat sinks (Maximum Tech p. 64)
   if (customCombustion(record)) return 0;
+  const ownSinks = own(ENGINE_TYPES.types, record.chassis.engine.type)?.freeHeatSinks;
+  if (ownSinks !== undefined) return ownSinks;
   if (own(HEAT_SINKS.types, record.chassis.heatSinks.type)?.notInEngine) return 0; // a prototype double cannot sit in an engine (IO:AE p.65)
   const free = (primitiveRulesOf(record) ?? industrialRulesOf(record))?.freeHeatSinks;
   return free === undefined ? HEAT_SINK_RULES.freeWithEngine : (own(free, record.chassis.engine.type) ?? HEAT_SINK_RULES.freeWithEngine);

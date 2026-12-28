@@ -103,6 +103,10 @@ export const jumpMP = (items: Item[], record: MechRecord): number => {
   return record.configuration === SPACE_LAM ? Math.max(jets, walkMP(record) ?? 0) : jets;
 };
 
+/** The Jumping MP of its mechanical jump boosters, which each leg's mount carries; 0 without them. The longer of this and the jets' jump is the unit's (TO:AUE p. 105). */
+export const boosterMP = (items: Item[]): number =>
+  Math.max(0, ...items.filter((i) => stemOf(i.row.id) === "mechanical-jump-booster").map((i) => i.mount.amount ?? i.row.amount?.min ?? 0));
+
 // The myomer enhancements: the chassis names the myomer, and the record also carries TSM as its six mounts and MASC as a mount.
 const TSM_ROW = "tsm-is";
 const PROTOTYPE_TSM_ROW = "prototype-triple-strength-myomer-is";

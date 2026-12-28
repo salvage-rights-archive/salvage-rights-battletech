@@ -17,7 +17,7 @@ export interface LiveMechSite {
   readonly maker: string;
   /** The rules its designs were made for, where they are not Master Rules, Revised. */
   readonly edition?: string;
-  /** Its jokes, which we build at Unlimited. */
+  /** Its jokes, and designs past what any book allows, which we build at Unlimited. */
   readonly joke?: true;
   /** It is no longer online: its pages are the Internet Archive's copies. */
   readonly gone?: true;

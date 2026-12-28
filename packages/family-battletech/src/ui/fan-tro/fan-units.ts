@@ -34,6 +34,7 @@ import { SOLARIS7_FIGHTERS, SOLARIS7_OMNIS, SOLARIS7_PROTOS, SOLARIS7_SUITS, SOL
 import type { Solaris7OmniRow, Solaris7UnitRow } from "../../data/solaris7-units";
 import { SOLARIS7_SERVED, mordelPage, mordelRefImport } from "../../data/solaris7-mordel";
 import type { Solaris7Served } from "../../data/solaris7-mordel";
+import { REBUILT_SOLARIS7 } from "../../data/story-mechs";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import type { TeamSampleSpec } from "../../data/team-samples";
 import { AERO_EDITOR, AERO_SHEET, editorHref, sheetHref } from "../aero/routes";
@@ -240,6 +241,7 @@ function solaris7Unit(family: Solaris7Family, type: string, [id, printed, code, 
   const [, numbered = printed, number = code] = code === "" ? (NUMBERED_IIC.exec(printed) ?? []) : [];
   const [chassis, model] = VERSION_OF[id] ?? [numbered, number];
   const omni = SOLARIS7_OMNI_OF.get(id)?.[0];
+  const rebuilt = REBUILT_SOLARIS7[id];
   const query = omni === undefined ? `id=${encodeURIComponent(id)}` : `id=${encodeURIComponent(omni)}&c=${encodeURIComponent(id)}`;
   return {
     chassis,
@@ -260,6 +262,7 @@ function solaris7Unit(family: Solaris7Family, type: string, [id, printed, code, 
       { game: "Alpha Strike", wired: card === 1 },
     ],
     ...(omni === undefined ? {} : { omni }),
+    ...(rebuilt === undefined ? {} : { origin: rebuilt.page, gone: true, rebuilt: rebuilt.rebuilt }),
   };
 }
 /** One family's units. An Omni comes whole, at its first unit's place: its base, then every configuration, the Primary first. */

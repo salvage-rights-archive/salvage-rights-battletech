@@ -48,12 +48,13 @@ import type { AsWeaponRow, ConversionCite, DamageValue } from "../data/as-conver
 import { quirksFromClassic } from "./as-quirks";
 import { newAsUnit } from "./as-unit";
 import type { AsCard, AsDamage, AsMove, AsUnit } from "./as-unit";
-import type { Catalog } from "./catalog";
+import type { Catalog, EquipmentRow } from "./catalog";
+import { levelAtLeast } from "./levels";
 import { loadedAsOf, loadedShots } from "./megamek/munitions";
 import { mechTypeOf, walkMP } from "./mech";
 import type { MechRecord } from "./mech";
 import type { VehicleRecord } from "./vehicle/vehicle";
-import { armorPoints, equipmentItems, jumpMP, mascOf, movementPenalty, own, roundHalfUp, stemOf, tidy } from "./walk";
+import { armorPoints, boosterMP, equipmentItems, jumpMP, mascOf, movementPenalty, own, roundHalfUp, stemOf, tidy } from "./walk";
 import type { Item } from "./walk";
 
 /** One line of how a value was reached: which rule, the figures it used, and the page. */
@@ -130,6 +131,10 @@ export const LAM_BODY = "The Land-Air 'Mech body";
 /** A fan-made Land-Air 'Mech whose body the "as designed" house rule keeps under its older book (docs/house-rule-solaris7-mechs.md): the current book bars its parts, so it cannot be copied there, and its card is read from its own figures. */
 const keepsLamBody = (record: MechRecord) => (record.rulesLevel === "fan-made" || record.rulesLevel === "unlimited") && record.asDesigned?.kept?.includes(LAM_BODY) === true;
 
+/** Whether our reading for a fan-made design gives this item a Move: a mechanical jump booster. Its jump makes no heat (TO:AUE p. 192), so the movement heat leaves it out. */
+const countedBooster = (record: MechRecord, item: { row: EquipmentRow }): boolean =>
+  record.rulesLevel !== undefined && levelAtLeast(record.rulesLevel, "fan-made") && stemOf(item.row.id) === "mechanical-jump-booster";
+
 export function convertMovement(record: MechRecord, catalog: Catalog): Step<MovementResult> {
   const working: Working[] = [];
   const findings: Finding[] = [];
@@ -180,7 +185,7 @@ export function convertMovement(record: MechRecord, catalog: Catalog): Step<Move
   if (rounded !== ground) working.push({ step: "movement", rule: "Move rounds up to the next 2 inches", detail: `${String(ground)} to ${String(rounded)} in`, cite: MOVE.roundUpTo.cite });
   ground = rounded;
 
-  const unconverted = items.filter((i) => MOVE_EQUIPMENT.unconverted.includes(stemOf(i.row.id)));
+  const unconverted = items.filter((i) => MOVE_EQUIPMENT.unconverted.includes(stemOf(i.row.id)) && !countedBooster(record, i));
   if (unconverted.length > 0) {
     return fail({
       code: "jump-equipment",
@@ -190,7 +195,10 @@ export function convertMovement(record: MechRecord, catalog: Catalog): Step<Move
     });
   }
 
-  const jumpMPs = jumpMPOf(items, penalty, record);
+  // On a fan-made design a mechanical jump booster counts as the jump jets of its Jumping MP (ours: the book gives it no Move).
+  const boosterMPs = boosterMP(items.filter((i) => countedBooster(record, i)));
+  if (boosterMPs > 0) working.push({ step: "movement", rule: "mechanical jump boosters, read as jump jets on a fan-made design (ours)", detail: `${String(boosterMPs)} jump MP`, cite: ASC_PAGES.jump });
+  const jumpMPs = Math.max(jumpMPOf(items, penalty, record), boosterMPs);
   const umuMPs = items.filter((i) => MOVE_EQUIPMENT.umu.includes(stemOf(i.row.id))).length;
   const jump = jumpMPs * MOVE.inchesPerMP.value;
   const umu = umuMPs * MOVE.inchesPerMP.value;
@@ -292,7 +300,8 @@ export function convertStructure(record: MechRecord): Step<number> {
   if (!row) return fail("The table has no row for this engine in this technology base.");
 
   const range = superheavy ? STRUCTURE_TABLE.superheavyTons : STRUCTURE_TABLE.standardTons;
-  const column = (record.tons - range.from) / range.step;
+  // The table ends at 200 tons; a fan design past that reads the last column (ours).
+  const column = (Math.min(record.tons, range.to) - range.from) / range.step;
   const base = Number.isInteger(column) ? (superheavy ? row.superheavy : row.standard)[column] : undefined;
   if (base === undefined) return fail("The table has no column for this weight.", "tons");
 
@@ -723,7 +732,7 @@ export function convertMovementHeat(record: MechRecord, catalog: Catalog): Step<
   const type = convertType(record).value;
   if (type === null) return fail({ code: "unit-type", part: mechTypeOf(record).id, message: "The book has no Alpha Strike type for this kind of 'Mech, so its movement heat is not known.", cite: HEAT_PAGES.output });
   const { items } = equipmentItems(record, catalog);
-  const unconverted = items.filter((i) => MOVE_EQUIPMENT.unconverted.includes(stemOf(i.row.id)));
+  const unconverted = items.filter((i) => MOVE_EQUIPMENT.unconverted.includes(stemOf(i.row.id)) && !countedBooster(record, i));
   if (unconverted.length > 0) {
     return fail({ code: "jump-equipment", part: unconverted.map((i) => i.mount.name).join(", "), message: "The book counts jump jets only for the jumping Move, so the jumping heat of this unit is not known.", cite: ASC_PAGES.jump });
   }

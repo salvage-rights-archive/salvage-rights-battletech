@@ -51,7 +51,7 @@ interface Sourced {
 export type PartUnit = "mech" | "vehicle" | "aero";
 export interface PartFacts {
   techBase?: "inner-sphere" | "clan" | "both";
-  rulesLevel?: "standard" | "advanced" | "experimental";
+  rulesLevel?: "standard" | "advanced" | "experimental" | "fan-made" | "unlimited";
   /** The unit tonnages the part is for, where the book limits it (a superheavy 'Mech's parts: 105 to 200 tons; the tripod's standard cockpit, up to 100). */
   tonnage?: { min: number; max: number };
   introduced?: { is?: number; clan?: number; prototype?: ("is" | "clan")[] };
@@ -371,6 +371,8 @@ export interface EngineType extends PartFacts {
   factorChecked?: Checked;
   ct: number;
   side: number;
+  /** Heat sinks that come with it for no tonnage, where it is not the usual ten. */
+  freeHeatSinks?: number;
 }
 const P214: Cite = { book: "TechManual", page: 214 };
 /**
@@ -472,6 +474,12 @@ export const ENGINE_TYPES: Sourced & { types: Record<string, EngineType> } = {
     "large-xl-clan": LARGE_ENGINE("Large XL Fusion (Clan)", 0.5, 2, "clan", { clan: 2840 }),
     "large-xxl": LARGE_ENGINE("Large XXL Fusion", 1 / 3, 6, "inner-sphere", { is: 3057 }, XXL_HEAT),
     "large-xxl-clan": LARGE_ENGINE("Large XXL Fusion (Clan)", 1 / 3, 4, "clan", { clan: 2970 }, XXL_HEAT),
+    // Fan-made, for one 'Mech (the Ultimech of a Russian story, data/story-mechs.ts): its page prints "2 x 400XL" and no rule for them. Ours: both weigh, take slots and bring their ten free
+    // heat sinks in full, and share the work as one engine of the rating its speed needs, which is less than the 800 the two could give.
+    "twin-400-xl-clan": {
+      name: "Twin 400 XL Fusion (Clan, fan-made)", label: "Twin XL Engine", weightFactor: 0.5, weightTable: { 660: 53 }, ct: 12, side: 4, freeHeatSinks: 20, techBase: "clan", rulesLevel: "unlimited",
+      cite: { book: "Fan-made: Кошмар для водителя (a story)", page: 1 }, checked: "text",
+    },
     "large-ice": { ...LARGE_ENGINE("Large Internal Combustion", 2, 0, "both", { is: 2630, clan: 2630 }), iceMech: true },
     // The low-tech internal combustion engine of a BattleMech (Maximum Tech p. 64): twice the weight of the fusion engine of its rating, no extralight kind, no Clan use, no free heat sinks. Its own row, apart from the IndustrialMech engine of the same name.
     "ice-low-tech": { iceMech: true, name: "Internal Combustion (low-tech)", label: "I.C.E. Engine", weightFactor: 2, ct: 6, side: 0, techBase: "inner-sphere", onlyEditions: ["master-rules-revised"], cite: { book: "Maximum Tech, Revised", page: 64 }, checked: "page" },
@@ -1761,6 +1769,10 @@ export const SUPERHEAVY: SuperheavyRules = {
   },
   datesCite: { book: IO, page: 153 },
 };
+
+/** Fan-made: the structure points of a 'Mech heavier than the book's 200 tons, its table carried on at the same pace (30, 21, 16.5 and 21 percent of the tonnage). Only the one weight a fan
+ * design here has; the weight check still says that the book ends at 200. */
+export const BEYOND_SUPERHEAVY: Record<number, StructureRow> = { 220: { ct: 66, side: 46, arm: 36, leg: 46 } };
 
 /** The chassis part tables by the kind a list names them with (`engine:xl`): the one place a part is found by kind and key. */
 export const PART_TABLES: Record<"engine" | "gyro" | "cockpit" | "structure" | "armor" | "heatSink" | "myomer", { types: Record<string, PartFacts & { name: string; only?: string }> }> = {

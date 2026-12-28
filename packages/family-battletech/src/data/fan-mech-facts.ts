@@ -999,6 +999,7 @@ solaris7-2958,i,3067,1,4,0,2304,1
 solaris7-9114,i,,1,4,4,2452,1
 solaris7-16362,i,3075,1,4,0,2204,1
 solaris7-article-besshi-bsi-1,i,3060,6,2,0,,0
+solaris7-article-intrepid-ipd-45,m,3067,3,4,0,647,5
 solaris7-file-ams-pod6700,i,3060,3,1,0,489
 solaris7-file-clan-ams-pod6709,c,3067,3,1,1,689
 solaris7-file-bioroid4162,c,,3,6,0,579,1
@@ -2756,6 +2757,7 @@ btbooks-hellbringer-mk1-a,c,3060,1,5,0,2389,5
 btbooks-hellbringer-mk1-b,c,3060,1,5,0,2289,5
 btbooks-summoner-mk1-prime,c,3060,1,5,5,2506,6
 btbooks-summoner-mk1-d,c,3060,1,5,5,3056,5
+btbooks-ultimech,c,3052,6,3,0,4961,6
 cavalier-mshl-3f,i,3055,1,4,4,2004,5
 pirate-bj-1-ol-jackie,i,3025,0,4,3,825,5
 pride-lgb-7q-c-kit,c,3150,3,3,0,2131,2`;
