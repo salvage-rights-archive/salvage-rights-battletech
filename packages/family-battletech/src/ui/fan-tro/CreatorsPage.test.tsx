@@ -58,7 +58,7 @@ describe("a creator's page", () => {
 
   it("ties a creator's sites together where it is proven, and lists what they have on Mordel", async () => {
     open("Thunder");
-    expect(document.body.textContent).toContain("One creator on several sites: Eight designs");
+    expect(document.body.textContent).toContain("One person: Eight designs");
     const list = screen.getByRole("link", { name: "Mordel.net" }).getAttribute("href") ?? "";
     cleanup();
     render(<MemoryRouter initialEntries={[list]}><MakerWorksPage /></MemoryRouter>);

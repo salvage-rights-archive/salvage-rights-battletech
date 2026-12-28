@@ -146,6 +146,7 @@ export const SITE_MAKERS: Readonly<Record<string, readonly string[]>> = {
   "geo-toadsky": ["Toadsky"],
   greggles: ["Greggles"],
   henderson: ["CJ_Keys"],
+  "geo-tgsofgc": ["tgsofgc"],
   hexening: ["Mal-3"],
   jadefalcon_by: ["Krok", "Duke"],
   jeremylt: ["Jeremy L Thompson"],

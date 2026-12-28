@@ -3,7 +3,8 @@ import { ListPage, filterOptions } from "@salvage-rights/shared";
 import type { ListRow } from "@salvage-rights/shared";
 import { FAN_TRO_HOME } from "./archaeology";
 import { CREATOR_ROWS } from "./creators";
-import { EQUIPMENT_ROWS, FANZINE_ROWS, FICTION_ROWS, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, unitRowTo } from "./fan-lists";
+import { EQUIPMENT_ROWS, FANZINE_ROWS, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, unitRowTo } from "./fan-lists";
+import { FICTION_ROWS } from "./fiction";
 import "./fan-tro.scss";
 
 const LISTS: readonly (readonly [name: string, rows: readonly ListRow[]])[] = [

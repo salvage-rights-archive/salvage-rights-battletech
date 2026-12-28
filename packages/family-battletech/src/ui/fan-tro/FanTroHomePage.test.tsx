@@ -29,11 +29,12 @@ import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import manifest from "../../index";
-import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, creatorHref, gearHref, makerHref, ruleHref, siteHref, unitHref } from "./archaeology";
+import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, creatorHref, fanzineHref, gearHref, makerHref, ruleHref, siteHref, unitHref } from "./archaeology";
 import CreatorPage from "./CreatorPage";
 import FanTroHomePage from "./FanTroHomePage";
 import { CREATOR_ROWS, creatorByName } from "./creators";
-import { AMMO_WEAPONS, EQUIPMENT_ROWS, FICTION_ROWS, GEAR_COUNT, GEAR_ROWS, PILOT_SUIT, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, UNIT_TYPES, storyRows, unitRowTo, weaponRow } from "./fan-lists";
+import { AMMO_WEAPONS, EQUIPMENT_ROWS, GEAR_COUNT, GEAR_ROWS, PILOT_SUIT, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, UNIT_TYPES, unitRowTo, weaponRow } from "./fan-lists";
+import { FICTION_ROWS, storyRows } from "./fiction";
 import { factsOf, layoutsOfRow } from "./mech-facts";
 import { RULES_LEVELS } from "../../data/chassis";
 import { FAN_UNITS, choiceWord, entryName } from "./fan-units";
@@ -104,9 +105,12 @@ describe("everything in the data is on a list", () => {
     // Every live work has its row, or is a book on its anthology's page.
     const books = FANZINES.filter((zine) => zine.anthology === true).flatMap((zine) => zine.issues.map((issue) => issue.url));
     expect(new Set([...FICTION_ROWS.flatMap((row) => row.href ?? []), ...books])).toEqual(new Set(FICTION_SITES.flatMap((site) => site.works.map((work) => work[3]))));
-    expect(FICTION_ROWS.flatMap((row) => row.to ?? [])).toEqual(["/battletech/fan-tros/fiction/anthology?id=pride-anthology", "/battletech/fan-tros/fiction/anthology?id=outreach"]);
+    // Every story of an anthology or a magazine opens at the contents that name it.
+    const inBooks = FANZINES.flatMap((zine) => zine.issues.flatMap((issue) => (issue.contents ?? []).filter((item) => item[2] === "Story").map(([title]) => `${title} ${fanzineHref(zine)}`)));
+    expect(inBooks.length).toBeGreaterThan(50);
+    expect(FICTION_ROWS.map((row) => `${row.name} ${row.to ?? ""}`)).toEqual(expect.arrayContaining(inBooks));
     const writings = await loadDigest<readonly Solaris7Writing[]>(SOLARIS7_WRITINGS_DIGEST);
-    const stories = writings.filter((work) => work.read !== undefined && ["Novella", "Short Stories", "Story vault"].includes(work.kind ?? ""));
+    const stories = writings.filter((work) => ["Novella", "Short Stories", "Story vault"].includes(work.kind ?? ""));
     expect(stories.length).toBeGreaterThan(50);
     expect(storyRows(writings).map((row) => row.href)).toEqual(stories.map((work) => work.read));
     for (const site of [...ARCHAEOLOGY_SITES, ...ARCHAEOLOGY_LEADS]) expect(tos(SITE_ROWS)).toContain(siteHref(site.id));

@@ -13,6 +13,7 @@ import { FROGGIE, FROGGIE_GEAR, FROGGIE_ID, froggiePage } from "../../data/frogg
 import { HEAVY_METAL_GEAR, HEAVY_METAL_MAKER, SSW_LIST_MAKER, isSswItem } from "../../data/heavy-metal-gear";
 import { DAMAGE_INC, DAMAGE_INC_GEAR, DAMAGE_INC_ID, DAMAGE_INC_PAGE, GAUSS_BEAR, GAUSS_BEAR_GEAR, GAUSS_BEAR_ID, GAUSS_BEAR_PAGE } from "../../data/old-site-gear";
 import { SITE_RULES, rulePageOf, siteRules } from "../../data/site-rules";
+import { SHARED_SITE_PEOPLE } from "../../data/shared-site-people";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
 import { SITE_STATES, SITE_STATUS } from "../../data/site-status";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
@@ -25,8 +26,6 @@ import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import { SOLARIS7_META } from "../../data/solaris7-bays";
 import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_LOST, SOLARIS7_WEAPON_PAGES } from "../../data/solaris7-weapon-figures";
-import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
-import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
 import { SOLARIS7_HOME, SOLARIS7_WORK_COUNT, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteStanding, siteState, unitHref } from "./archaeology";
@@ -44,7 +43,6 @@ import { kindOfGear, weaponsOfAmmo } from "./gear-homes";
 import type { GearKind } from "./gear-homes";
 import { SOLARIS7_AUTHORS, authorOfArmory, plainName, solaris7State } from "./solaris7-authors";
 import { WEAPON_GROUPS } from "./Solaris7Weapons";
-import { translated } from "./translate";
 import type { Solaris7WeaponPage } from "./Solaris7Weapons";
 import { StateMark, WiringMark } from "./WiringMark";
 
@@ -217,44 +215,7 @@ export const RULE_ROWS: readonly ListRow[] = [
 
 export const SCENARIO_ROWS: readonly ListRow[] = SITE_SCENARIOS.map(({ id, name, line, maker, parts }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker] } }));
 
-// Fiction: anthologies, each with a page of its own; works on sites still online, linked where they live; and the old Solaris7 site's stories that the
-// Internet Archive still has.
-
 const zineSearch = ({ about, issues }: Fanzine): string => [about, ...issues.flatMap((issue) => [issue.name, ...(issue.contents ?? []).flatMap(([name, author]) => [name, author])])].join(" ");
-const ANTHOLOGIES = FANZINES.filter((zine) => zine.anthology === true);
-/** A site whose works are an anthology's issues: those are on the anthology's page. */
-const isAnthologySite = (url: string): boolean => ANTHOLOGIES.some((zine) => zine.home?.url === url);
-const ANTHOLOGY_ROWS: readonly ListRow[] = ANTHOLOGIES.map((zine) => ({
-  id: `anthology ${zine.id}`,
-  name: zine.title,
-  meta: `Anthology · ${count(zine.issues.length, "book", "books")} · ${zine.by}`,
-  to: fanzineHref(zine),
-  search: zineSearch(zine),
-  values: { site: [zine.title] },
-}));
-const LIVE_ROWS: readonly ListRow[] = FICTION_SITES.filter((site) => !isAnthologySite(site.url)).flatMap((site) =>
-  site.works.map(([title, credit, kind, url]) => {
-    const english = site.language === undefined ? undefined : translated(url);
-    return {
-      id: `${site.id} ${url}`,
-      name: title,
-      meta: [kind, ...(site.language === undefined ? [] : [`in ${site.language}`]), credit, site.title].filter((part) => part !== "").join(" · "),
-      href: url,
-      ...(english === undefined ? {} : { also: { label: "Translate", about: `${title}, in English by Google`, href: english } }),
-      values: { site: [site.title] },
-    };
-  }),
-);
-export const FICTION_ROWS: readonly ListRow[] = [...ANTHOLOGY_ROWS, ...LIVE_ROWS];
-const STORY_KINDS: Readonly<Record<string, string>> = { Novella: "Novella", "Short Stories": "Short story", "Story vault": "Story" };
-export const SOLARIS7_STORIES = "Solaris7 (saved copies)";
-export const storyRows = (works: readonly Solaris7Writing[]): ListRow[] =>
-  works.flatMap((work, i) => {
-    const kind = STORY_KINDS[work.kind ?? ""];
-    if (kind === undefined || work.read === undefined) return [];
-    return [{ id: `solaris7 ${String(i)}`, name: work.title, meta: [kind, ...(work.author === undefined ? [] : [work.author]), "Solaris7, saved copy"].join(" · "), href: work.read, search: work.blurb ?? "", values: { site: [SOLARIS7_STORIES] } }];
-  });
-export const useWritings = () => useDigest<readonly Solaris7Writing[]>(SOLARIS7_WRITINGS_DIGEST);
 
 // Fanzines: one row for each magazine; its articles and their authors are searched too.
 
@@ -305,7 +266,7 @@ export const SITE_ROWS: readonly ListRow[] = [
     mark: <StateMark state={siteState(site)} />,
     values: { state: [IN_APP], kind: [...((site.designIds ?? []).length > 0 ? ["Units"] : []), "Equipment"] },
   })),
-  ...ARCHAEOLOGY_LEADS.map((lead) => siteRow(lead.id, { id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable === undefined ? {} : { detail: "Its files can be imported" })} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: [...Object.keys(lead.counts), ...(FICTION_IDS.has(lead.id) ? ["Fiction"] : [])] } })),
+  ...ARCHAEOLOGY_LEADS.map((lead) => siteRow(lead.id, { id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable === undefined ? {} : { detail: "Its files can be imported" })} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: [...Object.keys(lead.counts), ...(FICTION_IDS.has(lead.id) || SHARED_SITE_PEOPLE[lead.id]?.kinds.includes("Fiction") === true ? ["Fiction"] : [])] } })),
   ...FICTION_SITES.filter((site) => !LEAD_IDS.has(site.id)).map((site) => siteRow(site.id, {
     id: `live ${site.id}`,
     name: site.title,

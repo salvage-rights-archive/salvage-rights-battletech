@@ -9,6 +9,8 @@ export interface SamePerson {
   /** What they are called on each site, by its id (data/archaeology-leads.ts, data/fiction-sites.ts, data/shared-site-people.ts, or Solaris7). */
   readonly on: Readonly<Record<string, string>>;
   readonly proof: string;
+  /** Other names of theirs on those sites. */
+  readonly aka?: readonly string[];
 }
 export const SAME_PEOPLE: readonly SamePerson[] = [
   { name: "Thunder", on: { [ON_SOLARIS7]: "Thunder", mordel: "Thunder" }, proof: "Eight designs of their Solaris7 lists are under the same name on Mordel." },
@@ -22,9 +24,27 @@ export const SAME_PEOPLE: readonly SamePerson[] = [
   { name: "The Nice Guy", on: { [ON_SOLARIS7]: "The_Nice_Guy", kdbx2: "The Nice Guy" }, proof: "The novel Across The Sea Of Stars is on the site and, chapter by chapter, on Solaris7." },
   { name: "Centurion13", on: { mordel: "Centurion13", battletechreader: "Centurion13" }, proof: "Their one design on Mordel, the Vulcan VLC-N3, is in the site's book." },
   { name: "Motown Scrapper", on: { mordel: "Motown Scrapper", dropship_irregulars: "Motown Scrapper" }, proof: "The Cheetah CHT-1RS-MS of the site belongs to the line of Cheetahs on Mordel." },
-  { name: "Jeremy L Thompson", on: { outworlds_wastes: "Jeremy L Thompson", jeremylt: "Jeremy L Thompson" }, proof: "The maker of both sites." },
+  { name: "Jeremy L Thompson", on: { outworlds_wastes: "Jeremy L Thompson", jeremylt: "Jeremy L Thompson", fanonwiki: "Jeremy L Thompson" }, proof: "The maker of both sites, and of Outworlds Wastes on the Fanon Wiki." },
   { name: "Armageddon Unlimited", on: { spawningpool: "Armageddon Unlimited", wolvesau: "Armageddon Unlimited" }, proof: "One club and its magazine." },
   { name: "MechForce Germany", on: { oldbattletech: "MechForce Germany", mechforce_germany: "MechForce Germany" }, proof: "One club." },
+  { name: "Blackstargate", on: { mordel: "Blackstargate", fanonwiki: "Blackstargate" }, proof: "The Fanon Wiki's page of their Worker Crab links the same unit under their name on Mordel." },
+  { name: "Anonymous ONI agent", on: { mordel: "Anonymous ONI agent", fanonwiki: "Anonymous ONI agent" }, proof: "The Riverjack is under the same name on Mordel and on the Fanon Wiki." },
+  { name: "Nightmare", on: { mordel: "Nightmare", sarna_designs: "Nightmare" }, proof: "The Brawler BR-1W is under the same name on Mordel and on the Sarna forums." },
+  { name: "tgsofgc", on: { "geo-tgsofgc": "tgsofgc", sarna_designs: "tgsofgc" }, proof: "The site's address is their name on the Sarna forums, and its title spells it out." },
+  { name: "Jason Weiser", on: { fanonwiki: "Jason Weiser", battletech_forum: "panzerfaust150" }, aka: ["panzerfaust150"], proof: "The Fanon Wiki and the credits of the FanPro Commandos' books give both names, Jason Weiser and panzerfaust150." },
+  { name: "JA Baker", on: { fanonwiki: "JA Baker" }, aka: ["Starbug"], proof: "The Fanon Wiki gives JA Baker and Starbug as one person." },
+  { name: "Daniel Morgan", on: { fanonwiki: "Daniel Morgan" }, aka: ["The MadScot"], proof: "The Fanon Wiki gives Daniel Morgan and The MadScot as one person." },
+  { name: "Steve Cross", on: { fanonwiki: "Steve Cross", battletechfanon_fandom: "Steve Cross" }, aka: ["marauder648"], proof: "The Delranes books are theirs on both wikis. The Fanon Wiki also gives their other name, marauder648." },
+  { name: "John Luther", on: { fanonwiki: "John Luther", battletechfanon_fandom: "John Luther" }, aka: ["Takiro"], proof: "The Shattered Dawn books are theirs on both wikis. The Fanon Wiki also gives their other name, Takiro." },
+  { name: "John Sisk", on: { fanonwiki: "John Sisk", battletechfanon_fandom: "John Sisk" }, aka: ["Kasaga"], proof: "The Terran Hegemony readout is theirs on both wikis. The Fanon Wiki also gives their other name, Kasaga." },
+  { name: "Riley Centrella", on: { fanonwiki: "Riley Centrella", battletechfanon_fandom: "Riley Centrella" }, proof: "The Magistracy readout of 3160 is theirs on both wikis, and Magistracy Monthly, which they publish, is under their name on the Fanon Wiki." },
+  { name: "Valles", on: { fanonwiki: "Valles", battletechfanon_fandom: "Valles" }, proof: "The readout of 3024 is theirs on both wikis." },
+  ...["drakensis", "Liam's Ghost", "Maingunnery", "Victor Shaw", "Worktroll", "Herbert A. Beas II"].map((name) => ({ name, on: { fanonwiki: name, battletechfanon_fandom: name }, proof: "The Fanon Wiki names them as the maker of what is on Fandom." })),
+  ...["Josh DeBoe", "Chris Hart", "Doug Buchanan"].map((name) => ({ name, on: { builtforwar: name, battletechfanon_fandom: name }, proof: "Built for War, on the site and on Fandom, is the same book." })),
+  { name: "Mal-3", on: { hexening: "Mal-3", fanonwiki: "Mal-3", battletechfanon_fandom: "Mal-3" }, proof: "The Hexening atlas is the same book on all three." },
+  { name: "Devin Ramsey", on: { operation_lancaster: "Devin Ramsey", fanonwiki: "Devin Ramsey" }, proof: "Operation Lancaster is the same book on both." },
+  { name: "Blacknova", on: { ourbattletech: "Blacknova", fanonwiki: "Blacknova" }, proof: "The Army Reports of 3025 are on both." },
+  { name: "Matthew Alexander", on: { ourbattletech: "Matthew Alexander", fanonwiki: "Matt Alexander" }, proof: "The Kapteyn Universe books are on both." },
   { name: "MechForce UK", on: { oldbattletech: "MechForce UK", mechforceuk: "MechForce UK" }, proof: "One club." },
 ];
 
@@ -44,7 +64,7 @@ const SHORT: Readonly<Record<string, string>> = {
   sarna_downloads_designs: "Sarna Downloads",
   fanonwiki: "Fanon Wiki",
   battletechfanon_fandom: "Fandom",
-  bg_battletech: "battletech.com",
+  battletech_forum: "battletech.com",
 };
 const plain = (text: string): string => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "") || text;
 const key = (site: string, name: string): string => `${site} ${plain(name)}`;

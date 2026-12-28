@@ -21,7 +21,7 @@ import type { Solaris7Author } from "./solaris7-authors";
 import { SHARED_SITES, sharedHref } from "./shared-sites";
 import { StateMark } from "./WiringMark";
 
-export const WORK_KINDS = [...LEAD_KINDS, "Planets", "Fiction", "Articles", "Magazines"] as const;
+export const WORK_KINDS = [...LEAD_KINDS, "Planets", "Fiction", "Books", "Articles", "Magazines"] as const;
 export type WorkKind = (typeof WORK_KINDS)[number];
 type Counts = Partial<Record<WorkKind, number>>;
 
@@ -223,7 +223,8 @@ for (const zine of FANZINES) {
   }
   for (const issue of zine.issues) for (const [title, by, kind] of issue.contents ?? []) for (const name of peopleOf(by)) creator(name).works.push({ title: `${title}, in ${issue.name}`, kind: kind === "Story" ? "Fiction" : "Articles", place: HERE, to });
 }
-// Last, so that the names above keep their plain form.
+// Last, so that the names above keep their plain form: nobody here is someone in a magazine for having the same name.
+for (const who of [...drafts.values()]) keep(HERE, who.name);
 for (const { id, title } of SHARED_SITES) {
   const { kinds, people } = SHARED_SITE_PEOPLE[id] ?? { kinds: [], people: [] };
   for (const [name, ...counts] of people) {
@@ -243,6 +244,7 @@ for (const { name, called } of drafts.values()) {
   const key = plainName(called) || called;
   CALLED.set(key, [...(CALLED.get(key) ?? []), name]);
 }
+const AKA = new Map(SAME_PEOPLE.map((one) => [one.name, [...Object.values(one.on), ...(one.aka ?? [])].join(" ")]));
 const PROOFS = new Map(SAME_PEOPLE.map((one) => [one.name, one.proof]));
 function finish({ named, held, chassis, makers, ...rest }: Draft): Creator {
   for (const work of rest.works) {
@@ -281,6 +283,7 @@ const WORDS: Readonly<Record<WorkKind, readonly [one: string, many: string]>> = 
   Tools: ["tool", "tools"],
   Planets: ["planet", "planets"],
   Fiction: ["story", "stories"],
+  Books: ["book", "books"],
   Articles: ["article or picture", "articles and pictures"],
   Magazines: ["magazine", "magazines"],
 };
@@ -341,7 +344,7 @@ export const CREATOR_ROWS: readonly ListRow[] = CREATORS.map((who) => ({
   meta: creatorMeta(who),
   to: pageOf(who),
   ...(who.author === undefined ? {} : { mark: <StateMark state={authorState(who.author)} /> }),
-  search: [...(who.author?.armories.map((row) => row[1]) ?? []), ...who.sites.map((site) => site.title), ...who.works.map((work) => work.title)].join(" "),
+  search: [AKA.get(who.name) ?? "", ...(who.author?.armories.map((row) => row[1]) ?? []), ...who.sites.map((site) => site.title), ...who.works.map((work) => work.title)].join(" "),
   values: { kind: WORK_KINDS.filter((kind) => who.counts[kind] !== undefined || who.sites.some((site) => site.kinds.includes(kind))), from: sourcesOf(who), who: [who.group ? GROUP : PERSON] },
 }));
 /** The page of a creator, by the name in this list. */

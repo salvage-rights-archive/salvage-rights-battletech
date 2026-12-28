@@ -43,6 +43,7 @@ function Works({ name, site, who }: { name: string; site: SharedSite; who: Creat
       status={data === undefined ? <DigestStatus what="the list of their works" problem={problem} retry={retry} /> : undefined}
       about={
         <>
+          {who.proof !== undefined && <p>{`One person: ${who.proof}`}</p>}
           {who.namesakes.length > 0 && <Namesakes who={who} />}
           {site.id === MORDEL ? (
           <p>From our saved copy of Mordel&apos;s list, so designs added there since are missing. Those that were first on Solaris7 are on this creator&apos;s Solaris7 page.</p>

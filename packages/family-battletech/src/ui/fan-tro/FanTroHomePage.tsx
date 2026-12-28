@@ -6,7 +6,8 @@ import { battletechImage } from "../../artwork/images";
 import { CREATORS_PAGE, FANZINES_PAGE, FAN_SEARCH_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, LIVE_FICTION_PAGE, PLANETS_PAGE, PRINT_PAGE, SCENARIOS_PAGE, SITES_PAGE } from "./archaeology";
 import { FAN_SYSTEM_COUNT } from "../../data/fan-planets";
 import { CREATOR_ROWS } from "./creators";
-import { FANZINE_ROWS, FICTION_ROWS, GEAR_COUNT, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS } from "./fan-lists";
+import { FANZINE_ROWS, GEAR_COUNT, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS } from "./fan-lists";
+import { FICTION_COUNT } from "./fiction";
 import { PRINT_ROWS } from "./print-files";
 import { MarkKey } from "./WiringMark";
 import "../classic.scss";
@@ -19,7 +20,7 @@ const TILES: readonly LauncherTile[] = [
   tile("gear", GEAR_PAGE, "Equipment", "fan-gear", GEAR_COUNT, "items"),
   tile("scenarios", SCENARIOS_PAGE, "Scenarios", "fan-scenarios", SCENARIO_ROWS.length, "battles"),
   tile("planets", PLANETS_PAGE, "Planets", "fan-planets", FAN_SYSTEM_COUNT, "star systems"),
-  tile("fiction", LIVE_FICTION_PAGE, "Fiction", "fan-fiction", FICTION_ROWS.length, "works and more"),
+  tile("fiction", LIVE_FICTION_PAGE, "Fiction", "fan-fiction", FICTION_COUNT, "works"),
   tile("fanzines", FANZINES_PAGE, "Fanzines", "fan-fanzines", FANZINE_ROWS.length, "magazines"),
   tile("sites", SITES_PAGE, "Recovered sites", "fan-sites", SITE_ROWS.length, "sites"),
   tile("creators", CREATORS_PAGE, "By creator", "fan-lore", CREATOR_ROWS.length, "makers"),

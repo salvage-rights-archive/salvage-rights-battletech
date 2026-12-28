@@ -14,7 +14,14 @@ const titles = process.argv[2] ?? join(root, "../salvage-rights-battletech-text-
 const out = join(root, "packages/family-battletech/src/data/shared-site-people.ts");
 const data = join(root, "packages/family-battletech/src/data");
 
-const KINDS = ["Units", "Equipment", "Rules", "Scenarios", "Campaigns", "Factions", "RPG", "Fiction", "Articles"];
+const KINDS = ["Units", "Equipment", "Rules", "Scenarios", "Campaigns", "Factions", "Maps", "RPG", "Tools", "Fiction", "Books", "Articles"];
+/** What the list calls some of them. */
+const KIND_OF = { "Technical readouts": "Books", Sourcebooks: "Books", Characters: "RPG", "Other pages": "Articles", "Video and sites": "Articles" };
+/** A site that the list and the app call differently. */
+const SITE_OF = { bg_battletech: "battletech_forum" };
+/** Two names of one person on one site, as the site itself says (same-person.ts has them too). */
+const ONE_PERSON = { fanonwiki: { Starbug: "JA Baker", panzerfaust150: "Jason Weiser", "The MadScot": "Daniel Morgan", Takiro: "John Luther" } };
+const WIKI = "https://battletechfanonwiki.miraheze.org/wiki/";
 /** Mordel's list comes in parts of this many designers' shares, so that nobody waits for all of it. */
 const MORDEL_PARTS = 32;
 const plain = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "") || text;
@@ -54,16 +61,31 @@ for (const line of gunzipSync(readFileSync(join(import.meta.dirname, "data/morde
   else mordel(designer, "Units", [name, type, tons, id]);
 }
 
-// The others: { makers: { name: [[title, kind], ...] } } on a site's line.
+// The others: { makers: { name: [[title, kind, where it says so], ...] } } on a site's line.
+/** "Book One" and "Book 1" are one page under two titles. */
+const titleKey = (title) => plain(title.replace(/\b(one|two|three|four|five)\b/gi, (word) => String(["one", "two", "three", "four", "five"].indexOf(word.toLowerCase()) + 1)));
 if (existsSync(titles)) {
-  for (const line of readFileSync(titles, "utf8").split("\n").filter((one) => one.trim() !== "")) {
-    const { id, makers } = JSON.parse(line);
-    if (makers === undefined) continue;
+  const lines = readFileSync(titles, "utf8").split("\n").filter((one) => one.trim() !== "").map((line) => JSON.parse(line)).filter((one) => one.makers !== undefined);
+  const wikiPeople = new Set(Object.keys(lines.find((one) => one.id === "fanonwiki")?.makers ?? {}).map(plain));
+  // The forum's topics of a kind: the rest of that board are questions and notices.
+  const topics = new Map(Object.entries(JSON.parse(readFileSync(join(root, "digests/lead/battletech-forum.json"), "utf8")).data).flatMap(([kind, list]) => (Array.isArray(list) ? list.map((title) => [plain(title), kind]) : [])));
+  for (const { id: listed, makers } of lines) {
+    const id = SITE_OF[listed] ?? listed;
     const add = site(id);
-    for (const [name, works] of Object.entries(makers)) {
-      for (const [title, kind = "Units"] of works) {
+    const seen = new Set();
+    for (const [printed, works] of Object.entries(makers)) {
+      const name = ONE_PERSON[id]?.[printed] ?? printed;
+      for (const [title, given = "Units", where = ""] of works) {
+        const kind = id === "battletech_forum" ? topics.get(plain(title)) : (KIND_OF[given] ?? given);
+        if (kind === undefined) continue;
         if (!KINDS.includes(kind)) throw new Error(`${id}: no kind "${kind}"`);
-        add(name, kind, kind === "Units" ? [title] : [title, kind]);
+        // The Fandom wiki's books are signed by what the Fanon Wiki says of them, which lists them itself.
+        if (id === "battletechfanon_fandom" && kind === "Books" && wikiPeople.has(plain(name))) continue;
+        const key = `${plain(name)} ${kind} ${titleKey(title)}`;
+        if (id === "fanonwiki" && seen.has(key)) continue;
+        seen.add(key);
+        const href = id === "fanonwiki" ? WIKI + encodeURIComponent(title.replaceAll(" ", "_")).replaceAll("%2F", "/").replaceAll("%3A", ":") : where.startsWith("https://") ? where : undefined;
+        add(name, kind, href !== undefined ? [title, kind, href] : kind === "Units" ? [title] : [title, kind]);
       }
     }
   }

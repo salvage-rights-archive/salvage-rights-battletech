@@ -1,0 +1,142 @@
+// The rows of the Fan fiction list: every story of a site, an anthology, a magazine or the old Solaris7, each once, under its writer.
+import { useDigest } from "@salvage-rights/shared";
+import type { ListRow, ListSort } from "@salvage-rights/shared";
+import { FANZINES } from "../../data/fanzines";
+import type { Fanzine } from "../../data/fanzines";
+import { FICTION_SITES, SOLARIS7_LORE } from "../../data/fiction-sites";
+import { peopleOf } from "../../data/people";
+import { SOLARIS7_STORY_COUNT, SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
+import type { Solaris7Writing } from "../../data/solaris7-writings";
+import { bayHref, fanzineHref } from "./archaeology";
+import { count } from "./fan-lists";
+import { SHARED_SITES, sharedWork } from "./shared-sites";
+import type { SharedWorks } from "./shared-sites";
+import { translated } from "./translate";
+
+export const STORY = "Stories";
+export const NOVEL = "Novels and novellas";
+export const COMIC = "Comics";
+export const BOOK = "Anthologies and magazines";
+export const LORE = "Lore and articles";
+export const FICTION_KINDS: readonly string[] = [STORY, NOVEL, COMIC, BOOK, LORE];
+/** What a work is, from the words of its site: "Fan fiction novel", "Fan comic page". */
+function kindOf(words: string): string {
+  if (/comic/i.test(words)) return COMIC;
+  if (/novel/i.test(words)) return NOVEL;
+  if (/anthology|fanzine|magazine/i.test(words)) return BOOK;
+  return /sourcebook|history|article|newsletter|unit site|record sheet|wiki|thread|home page|^Fan blog post$/i.test(words) ? LORE : STORY;
+}
+
+export const ON_ITS_SITE = "On its own site";
+export const SAVED_COPY = "Saved copy";
+export const TITLE_ONLY = "Only the title was saved";
+export const READING: readonly string[] = [ON_ITS_SITE, SAVED_COPY, TITLE_ONLY];
+const readingOf = (url: string): string => (url.startsWith("https://web.archive.org/") ? SAVED_COPY : ON_ITS_SITE);
+
+interface Work {
+  readonly id: string;
+  readonly title: string;
+  /** As its site prints it. */
+  readonly credit?: string;
+  readonly kind: string;
+  /** More to say of it, before its site. */
+  readonly notes?: readonly string[];
+  readonly site: string;
+  readonly read: string;
+  readonly to?: string;
+  readonly href?: string;
+  readonly also?: ListRow["also"];
+  readonly search?: string;
+}
+const row = ({ id, title, credit = "", kind, notes = [], site, read, to, href, also, search }: Work): ListRow => {
+  const writers = peopleOf(credit);
+  return {
+    id,
+    name: title,
+    meta: [writers.length > 0 ? writers.join(" and ") : "Writer not named", ...notes, site, ...(read === ON_ITS_SITE ? [] : [read.toLowerCase()])].join(" · "),
+    ...(to === undefined ? {} : { to }),
+    ...(href === undefined ? {} : { href }),
+    ...(also === undefined ? {} : { also }),
+    search: `${credit} ${kind} ${search ?? ""}`,
+    values: { kind: [kind], site: [site], read: [read], writer: writers },
+  };
+};
+
+const ANTHOLOGIES = FANZINES.filter((zine) => zine.anthology === true);
+/** A site whose works are an anthology's issues: those are the anthology's own row. */
+const isAnthologySite = (url: string): boolean => ANTHOLOGIES.some((zine) => zine.home?.url === url);
+const zineRows = (zine: Fanzine): ListRow[] => [
+  ...(zine.anthology === true ? [row({ id: `anthology ${zine.id}`, title: zine.title, credit: zine.by, kind: BOOK, notes: [count(zine.issues.length, "book", "books")], site: zine.title, read: ON_ITS_SITE, to: fanzineHref(zine), search: zine.about })] : []),
+  ...zine.issues.flatMap((issue, i) =>
+    (issue.contents ?? []).flatMap(([title, by, kind], n) => (kind === "Story" ? [row({ id: `${zine.id} ${String(i)} ${String(n)}`, title, credit: by, kind: STORY, notes: [`in ${issue.name}`], site: zine.title, read: ON_ITS_SITE, to: fanzineHref(zine) })] : [])),
+  ),
+];
+/** What needs no digest: the works of the sites, the anthologies and the stories in both kinds of magazine, and Solaris7's forum posts of lore. */
+export const FICTION_ROWS: readonly ListRow[] = [
+  ...FANZINES.flatMap(zineRows),
+  ...FICTION_SITES.filter((site) => !isAnthologySite(site.url)).flatMap((site) =>
+    site.works.map(([title, credit, words, url]) => {
+      const english = site.language === undefined ? undefined : translated(url);
+      return row({
+        id: `${site.id} ${url}`,
+        title,
+        credit,
+        kind: kindOf(words),
+        notes: site.language === undefined ? [] : [`in ${site.language}`],
+        site: site.title,
+        read: readingOf(url),
+        href: url,
+        ...(english === undefined ? {} : { also: { label: "Translate", about: `${title}, in English by Google`, href: english } }),
+      });
+    }),
+  ),
+  ...SOLARIS7_LORE.map(([title, author]) => row({ id: `lore ${title}`, title, credit: author, kind: LORE, site: "Solaris7 forum", read: SAVED_COPY, to: bayHref(author) })),
+];
+
+const STORY_KINDS: Readonly<Record<string, string>> = { Novella: NOVEL, "Short Stories": STORY, "Story vault": STORY };
+export const SOLARIS7_STORIES = "The old Solaris7";
+/** The old Solaris7's stories: those that the Internet Archive still has open there, and of the others we have the title. */
+export const storyRows = (works: readonly Solaris7Writing[]): ListRow[] =>
+  works.flatMap((work, i) => {
+    const kind = STORY_KINDS[work.kind ?? ""];
+    if (kind === undefined) return [];
+    const { title, author, read, blurb } = work;
+    return [row({ id: `solaris7 ${String(i)}`, title, ...(author === undefined ? {} : { credit: author }), kind, site: SOLARIS7_STORIES, read: read === undefined ? TITLE_ONLY : SAVED_COPY, ...(read === undefined ? {} : { href: read }), ...(blurb === undefined ? {} : { search: blurb }) })];
+  });
+export const useWritings = () => useDigest<readonly Solaris7Writing[]>(SOLARIS7_WRITINGS_DIGEST);
+
+/** The one site that many share whose stories say who wrote them. */
+const WIKI = SHARED_SITES.find((site) => site.id === "fanonwiki");
+export const WIKI_DIGEST = "list/makers-fanonwiki";
+export const wikiRows = (people: SharedWorks): ListRow[] => {
+  // A story by two writers is under each of them there, and is one story here.
+  const stories = new Map<string, { title: string; href: string | undefined; writers: string[] }>();
+  for (const [name, works] of Object.entries(people)) {
+    for (const { title, kind, href } of works.map(sharedWork)) {
+      if (kind !== "Fiction") continue;
+      const known = stories.get(title) ?? { title, href, writers: [] };
+      known.writers.push(name);
+      stories.set(title, known);
+    }
+  }
+  return [...stories.values()].map(({ title, href, writers }) => {
+    const one = row({ id: `wiki ${title}`, title, kind: STORY, site: WIKI?.title ?? "", read: ON_ITS_SITE, ...(href === undefined ? {} : { href }) });
+    return { ...one, meta: `${writers.join(" and ")} · ${WIKI?.title ?? ""}`, values: { ...one.values, writer: writers } };
+  });
+};
+export const useWiki = () => useDigest<SharedWorks>(WIKI_DIGEST);
+
+/** The wiki's stories, a story by two writers once (the test compares it with the digest). */
+const WIKI_STORIES = 504;
+/** How many works the page lists. */
+export const FICTION_COUNT = FICTION_ROWS.length + SOLARIS7_STORY_COUNT + WIKI_STORIES;
+
+const NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+/** "Part Two" comes after "Part One" and before "Part Three". */
+const inOrder = (title: string): string => title.replace(/\b(Part|Chapter|Book|Episode) (\w+)/gi, (all, word: string, n: string) => (NUMBERS.includes(n.toLowerCase()) ? `${word} ${String(NUMBERS.indexOf(n.toLowerCase()) + 1)}` : all));
+const byTitle = (one: ListRow): string => inOrder(one.name);
+export const FICTION_SORTS: readonly ListSort[] = [
+  { value: "title", label: "Title", by: byTitle },
+  { value: "author", label: "Author", by: (one) => (one.values?.["writer"]?.[0] === undefined ? undefined : `${one.values["writer"][0]} ${byTitle(one)}`) },
+  { value: "site", label: "Site", by: (one) => one.values?.["site"]?.[0] },
+];

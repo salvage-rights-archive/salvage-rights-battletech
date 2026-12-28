@@ -1,9 +1,11 @@
 // Fan fiction, anthologies, comics and lore: works on sites that are still online, each linked where it lives (we keep none of their text: owner ruling
-// 2026-12-20, a live site should get the readers), and the stories of the old Solaris7 site that the Internet Archive still has.
-import { DigestStatus, ListPage, filterOptions } from "@salvage-rights/shared";
+// 2026-12-20, a live site should get the readers), and the stories of the old Solaris7 site. The list opens by title and can go by author.
+import { DigestStatus, ListPage, filterOptions, missingSiteUrl } from "@salvage-rights/shared";
+import { useMemo } from "react";
+import { Link } from "react-router";
 import type { LiveFictionWork } from "../../data/live-fiction";
-import { FAN_TRO_HOME } from "./archaeology";
-import { FICTION_ROWS, storyRows, useWritings } from "./fan-lists";
+import { CREATORS_PAGE, FAN_TRO_HOME } from "./archaeology";
+import { FICTION_KINDS, FICTION_ROWS, FICTION_SORTS, READING, storyRows, useWiki, useWritings, wikiRows } from "./fiction";
 import { translated } from "./translate";
 import "../classic.scss";
 import "./fan-tro.scss";
@@ -26,25 +28,58 @@ export function LiveWork({ work: [title, credit, kind, url], language }: { work:
   );
 }
 
+function MissingStory({ sought }: { sought: string }) {
+  return (
+    <p>
+      {sought === "" ? "Do you know a story or a site we are missing? " : `Is “${sought}” missing here? `}
+      <a href={missingSiteUrl(sought)} target="_blank" rel="noreferrer">
+        Ask us to add it
+      </a>
+      . The form is on GitHub, needs a free account there, and is public.
+    </p>
+  );
+}
+
 export default function LiveFictionPage() {
-  const { data, problem, retry } = useWritings();
-  const rows = [...FICTION_ROWS, ...storyRows(data ?? [])];
+  const writings = useWritings();
+  const wiki = useWiki();
+  const rows = useMemo(() => [...FICTION_ROWS, ...storyRows(writings.data ?? []), ...wikiRows(wiki.data ?? {})], [writings.data, wiki.data]);
+  const loading = writings.data === undefined || wiki.data === undefined;
   return (
     <ListPage
       back={{ to: FAN_TRO_HOME, label: "Fan TROs" }}
       title="Fan fiction"
-      line="Stories, anthologies, comics and lore by BattleTech fans. A work opens where it is kept, in a new tab; an anthology shows its contents first. None is OFFICIAL."
+      line="Stories, novels, comics and lore by BattleTech fans, each opened where it is kept. None is OFFICIAL."
       searchLabel="Search by title, author, kind or site"
       noun={["work", "works"]}
       rows={rows}
-      filters={[{ id: "site", label: "Site", all: "All sites", options: filterOptions(rows, "site") }]}
-      status={data === undefined ? <DigestStatus what="the old Solaris7 site's stories" problem={problem} retry={retry} /> : undefined}
+      filters={[
+        { id: "kind", label: "Kind", all: "Every kind", options: filterOptions(rows, "kind", FICTION_KINDS) },
+        { id: "read", label: "Where to read", all: "Anywhere", options: filterOptions(rows, "read", READING) },
+        { id: "site", label: "Site", all: "All sites", options: filterOptions(rows, "site") },
+      ]}
+      sorts={FICTION_SORTS}
+      status={
+        loading ? (
+          <>
+            {writings.data === undefined && <DigestStatus what="the old Solaris7 site's stories" problem={writings.problem} retry={writings.retry} />}
+            {wiki.data === undefined && <DigestStatus what="the Fanon Wiki's stories" problem={wiki.problem} retry={wiki.retry} />}
+          </>
+        ) : undefined
+      }
+      whenNone={(sought) => (loading ? undefined : <MissingStory sought={sought} />)}
       about={
-        <p>
-          A work on a site that is still online is read there: we keep none of its text in the app. Where it is not in English,
-          Translate opens the same page through Google Translate, which gets the sense but not the style; it cannot open PDFs this way, and a few sites refuse it. Where a site is gone, its stories open at the Internet
-          Archive, those of Solaris7 too; some have adult language. Solaris7 stories of which only the title was saved are listed on the Solaris7 page.
-        </p>
+        <>
+          <p>
+            A work on a site that is still online is read there: we keep none of its text in the app. Where it is not in English,
+            Translate opens the same page through Google Translate, which gets the sense but not the style; it cannot open PDFs this way, and a few sites refuse it. Where a site is gone, its stories open at the Internet
+            Archive, those of the old Solaris7 too; some have adult language. Of some of those only the title was saved.
+          </p>
+          <p>
+            Everything someone wrote, here and elsewhere, is on their page in <Link to={CREATORS_PAGE}>By creator</Link>.
+          </p>
+          <MissingStory sought="" />
+        </>
       }
     />
   );

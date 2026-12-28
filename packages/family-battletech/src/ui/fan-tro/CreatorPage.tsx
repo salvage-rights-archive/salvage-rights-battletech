@@ -152,7 +152,7 @@ function Maker({ who }: { who: Creator }) {
       source={
         who.proof === undefined && who.namesakes.length === 0 ? undefined : (
           <>
-            {who.proof !== undefined && <p>{`One creator on several sites: ${who.proof}`}</p>}
+            {who.proof !== undefined && <p>{`One person: ${who.proof}`}</p>}
             {who.namesakes.length > 0 && <Namesakes who={who} />}
           </>
         )

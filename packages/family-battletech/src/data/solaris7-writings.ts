@@ -15,5 +15,7 @@ export interface Solaris7Writing {
 
 export const SOLARIS7_WRITINGS_DIGEST = "list/solaris7-writings";
 export const SOLARIS7_WRITING_COUNT = 1143;
+/** The stories among them (ui/fan-tro/fiction.ts). */
+export const SOLARIS7_STORY_COUNT = 895;
 /** Those with a page to read. */
 export const SOLARIS7_WRITINGS_TO_READ = 676;

@@ -1217,4 +1217,7 @@ export const REPEATED_UNITS: readonly (readonly [site: string, name: string, uni
   ["mordel","CJ_Keys",6],
   ["mordel","Fang",7],
   ["mordel","master arminas",8],
+  ["fanonwiki","Anonymous ONI agent",1],
+  ["fanonwiki","Blackstargate",1],
+  ["sarna_designs","Nightmare",1],
 ];

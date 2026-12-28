@@ -82,7 +82,7 @@ function index(): string {
   for (const site of SHARED_SITES) {
     for (const [name] of SHARED_SITE_PEOPLE[site.id]?.people ?? []) {
       const known = namesOf(site.id, name);
-      const units = (digest<SharedWorks>(sharedDigest(site.id, name))[name] ?? expect.fail(`${name} has no works of ${site.id}`)).filter((work) => work[1] === undefined || work[2] !== undefined);
+      const units = (digest<SharedWorks>(sharedDigest(site.id, name))[name] ?? expect.fail(`${name} has no works of ${site.id}`)).filter((work) => work[1] === undefined || work[1] === "Units" || typeof work[2] === "number");
       const repeated = units.filter(([title]) => plainName(title) !== "" && known.has(plainName(title))).length;
       if (repeated > 0) again.push(`  ${JSON.stringify([site.id, name, repeated])},`);
       for (const [title] of units) known.add(plainName(title));
@@ -138,10 +138,10 @@ describe("the creators", () => {
   });
 
   it("are one on several sites only where it is proven, and are told apart by the site otherwise", () => {
-    for (const { name, on, proof } of SAME_PEOPLE) {
+    for (const { name, on, proof, aka } of SAME_PEOPLE) {
       expect(proof.length, name).toBeGreaterThan(5);
       expect(creatorByName(name)?.proof, name).toBe(proof);
-      expect(Object.keys(on).length, name).toBeGreaterThan(1);
+      expect(Object.keys(on).length + (aka ?? []).length, name).toBeGreaterThan(1);
     }
     for (const who of CREATORS) {
       const sites = new Set([...who.places.map((place) => (place === "Solaris7" ? ON_SOLARIS7 : place)).filter((place) => place !== "here"), ...who.sites.map((site) => site.id)]);
@@ -163,6 +163,6 @@ describe("the creators", () => {
     expect(creatorByName("CJ_Keys")?.counts.Units).toBe((ARCHAEOLOGY_LEADS.find((lead) => lead.id === "henderson")?.designs?.layouts ?? 0) + 2);
     // Thunder's two saved lists have seven designs in common.
     expect(creatorByName("Thunder")?.counts.Units).toBeLessThan(250 + (SHARED_SITE_PEOPLE["mordel"]?.people.find(([name]) => name === "Thunder")?.[1] ?? 0));
-    expect(meta("Chris Hart")).toBe("shares in the 21 works of Built for War fan TRO");
+    expect(meta("Chris Hart")).toBe("1 book · shares in the 21 works of Built for War fan TRO");
   });
 });
