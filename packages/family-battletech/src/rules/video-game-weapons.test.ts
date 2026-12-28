@@ -1,8 +1,7 @@
-// The video games' weapons (data/video-game-weapons.ts) and the Enhanced LRT (Tactical Operations: Advanced Units and Equipment, the Enhanced LRM's entry).
+// The video games' weapon (data/video-game-weapons.ts) and the Enhanced LRT (Tactical Operations: Advanced Units and Equipment, the Enhanced LRM's entry).
 import { describe, expect, it } from "vitest";
 import { VIDEO_GAME_BV } from "../data/video-game-weapons";
 import { battleValue } from "./bv";
-import { battleValue1 } from "./bv1";
 import { loadCatalog } from "./catalog";
 import { priceOf } from "./cost";
 import { JBT_ITEMS } from "./builder-files/jbt-codes";
@@ -25,23 +24,12 @@ describe("the Enhanced LRT", () => {
   });
 });
 
-describe("the COIL beams and the PPC-X", () => {
-  it("are offered at Fan-made, with a credit and a price", () => {
+describe("the PPC-X", () => {
+  it("is offered at Fan-made, with a credit and a price", () => {
     for (const id of Object.keys(VIDEO_GAME_BV)) {
       const row = catalog.byId(id);
       expect([id, row?.rulesLevel, row?.credit === undefined, (row && priceOf(row)?.price) === undefined]).toEqual([id, "fan-made", false, false]);
     }
-  });
-  it("a COIL is worth more, and runs hotter, on a faster 'Mech, in both systems", () => {
-    // Walking 2, 3, 5 and 7: a run of 3, 5, 8 and 11, so +1, +2, +3 and +4.
-    for (const [walk, multiple] of [[2, 1], [3, 2], [5, 3], [7, 4]] as const) {
-      const now = battleValue(withWeapon("coil-l-is", walk), catalog);
-      const line = now?.offensive.weapons.find((w) => w.mountId === "w");
-      expect([walk, line?.unmodifiedBv, line?.heat]).toEqual([walk, 105 * multiple, 9 * multiple]);
-    }
-    const old = (walk: number) => battleValue1(withWeapon("coil-l-is", walk), catalog);
-    expect(JSON.stringify(old(7))).toContain("a COIL at a run of 11: x4");
-    expect(JSON.stringify(old(2))).not.toContain("a COIL at a run");
   });
   it("the PPC-X is worth the same on any 'Mech", () => {
     for (const walk of [2, 7]) expect(battleValue(withWeapon("ppc-x-is", walk), catalog)?.offensive.weapons.find((w) => w.mountId === "w")?.unmodifiedBv).toBe(180);

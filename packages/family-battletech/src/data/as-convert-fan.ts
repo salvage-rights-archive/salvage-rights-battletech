@@ -25,7 +25,7 @@ import {
 import { ASSAULT_GAUSS_ID, CLAN_2830_CITE, GAA_22_ID, HAAC_ID } from "./clan-2830";
 import { HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, IS_HEAVY_LASER_CITE, ONE_SHOT_THUNDERBOLT_CITE, RAIL_GUN_CITE, RECON_POD_CITE } from "./solaris7-mech-gear";
-import { COIL_CITE, PPC_X_CITE } from "./video-game-weapons";
+import { PPC_X_CITE } from "./video-game-weapons";
 import { LASER_CANNON_CITE } from "./orion-gear";
 import { DAMAGE_INC_CITE, GAUSS_BEAR_CITE } from "./old-site-gear";
 import { CB_PPC_CITE, COMPACT_LRM_CITE, COMPACT_LRM_SIZES, DEAD_EYE_CITE } from "./froggie-gear";
@@ -109,10 +109,7 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   ...COMPACT_LRM_SIZES.map((n): AsWeaponRow => fan("missile", `Compact LRM ${String(n)}`, 2 + (2 * n) / 5, [(n * 9) / 200, (n * 6) / 100, (n * 6) / 100, null], false, [], false, post(COMPACT_LRM_CITE.book))),
   // Orion Aerospace: the Laser Cannon's 15 at 8/17/25, with a minimum of 5 (Short x 0.58).
   fan("energy", "Laser Cannon", 16, [0.87, 1.5, 1.5, null], true, [], false, post(LASER_CANNON_CITE.book)),
-  // The video games' weapons: a COIL at its standing damage, the PPC-X's 15 at the 0.63 of a cluster weapon.
-  fan("energy", "COIL-S", 2, [0.3, null, null, null], true, [], false, post(COIL_CITE.book)),
-  fan("energy", "COIL-M", 4, [0.5, 0.5, null, null], true, [], false, post(COIL_CITE.book)),
-  fan("energy", "COIL-L", 9, [0.7, 0.7, null, null], true, [], false, post(COIL_CITE.book)),
+  // The video games' weapon: the PPC-X's 15 at the 0.63 of a cluster weapon.
   fan("energy", "PPC-X", 10, [0.945, 0.945, null, null], false, [], false, post(PPC_X_CITE.book)),
   // What players added by hand to the Heavy Metal programs (data/heavy-metal-gear.ts).
   ...HEAVY_METAL_AS_ROWS,
@@ -238,9 +235,6 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   { id: "dead-eye-large-laser-clan", tech: "clan", name: "Dead Eye Large Laser" },
   ...COMPACT_LRM_SIZES.map((n) => ({ id: `compact-lrm-${String(n)}-is`, tech: "is" as const, name: `Compact LRM ${String(n)}` })),
   { id: "laser-cannon-is", tech: "is", name: "Laser Cannon" },
-  { id: "coil-s-is", tech: "is", name: "COIL-S" },
-  { id: "coil-m-is", tech: "is", name: "COIL-M" },
-  { id: "coil-l-is", tech: "is", name: "COIL-L" },
   { id: "ppc-x-is", tech: "is", name: "PPC-X" },
   ...HEAVY_METAL_AS_ROW_OF,
   ...SOLARIS7_AS_ROW_OF,
