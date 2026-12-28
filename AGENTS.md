@@ -152,6 +152,13 @@ something major might have broken everything else. Every command below already t
 - An Omni has one edition. Where one configuration needs the current rules, all of them are built under those, and their
   notes say so.
 
+## Fan units: one entry for a chassis (28 December 2026)
+
+- Numbered versions of one 'Mech (UrbanMech IIC 2, 3 and 4) are one entry with each version under it, never entries of their own. They must
+  match in tonnage, and an omni version keeps its own entry. The entry names every designer.
+- After fan units are added or renamed, run `node docs/archive-org-archaeology/build-versions.mjs`, then `node check.mjs --write` in `digests/`: they
+  hold the lists of the other known versions of each official chassis.
+
 ## Combined Unit List: one name, one layout (22 December 2026)
 
 - Two designs of one chassis and model name are the same design only when their layouts agree: armor type, structure type,
