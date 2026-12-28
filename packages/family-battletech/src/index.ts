@@ -88,6 +88,7 @@ const fanTroRoutes: FamilyRoute[] = [
   { path: "planets", label: "BattleTech: Fan planets", section: "archive", load: () => import("./ui/fan-tro/PlanetsPage") },
   { path: "planets/system", label: "Fan TROs: one star system", section: "archive", load: () => import("./ui/fan-tro/StarSystemPage") },
   { path: "fiction", label: "BattleTech: Fan fiction", section: "archive", load: () => import("./ui/fan-tro/LiveFictionPage") },
+  { path: "fiction/story", label: "Fan TROs: one story in chapters", section: "archive", load: () => import("./ui/fan-tro/StoryPage") },
   { path: "fiction/anthology", label: "Fan TROs: one anthology", section: "archive", load: () => import("./ui/fan-tro/FanzinePage") },
   { path: "fanzines", label: "BattleTech: Fanzines", section: "archive", load: () => import("./ui/fan-tro/FanzinesPage") },
   { path: "fanzines/fanzine", label: "Fan TROs: one fanzine", section: "archive", load: () => import("./ui/fan-tro/FanzinePage") },

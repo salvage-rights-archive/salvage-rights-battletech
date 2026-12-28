@@ -25,7 +25,10 @@ const KINDS = ["Units", "Equipment", "Rules", "Scenarios", "Campaigns", "Faction
 type Kind = (typeof KINDS)[number];
 /** What a forum work is, by the first of its kinds that says so. The rest are units under another name. */
 const BAY_KINDS: Readonly<Record<string, Kind>> = { Equipment: "Equipment", Rules: "Rules", Scenario: "Scenarios", Campaign: "Campaigns", Faction: "Factions", "Mercenary unit": "Factions", NPCs: "RPG", Lore: "Fiction", Fiction: "Fiction", Crossover: "Fiction", Artwork: "Articles" };
-const STORIES = new Set(["Novella", "Short Stories", "Story vault"]);
+/** What a work of the old Solaris7 is, by its category there. The rest are articles. */
+const WRITING_KINDS: Readonly<Record<string, Kind>> = { Novella: "Fiction", "Short Stories": "Fiction", "Story vault": "Fiction", "House Rules": "Rules", Tool: "Tools", Scenario: "Scenarios", Equipment: "Equipment" };
+/** A note about the author is on their page, and is no work of theirs. */
+const ABOUT = "About the author";
 
 function index(): string {
   const people = new Map<string, { name: string; counts: Map<Kind, number>; writes: boolean }>();
@@ -66,7 +69,7 @@ function index(): string {
       if (kind !== "Units" || !names.has(plainName(work.title))) add(author.name, kind, 1);
     }
   }
-  for (const work of digest<readonly Solaris7Writing[]>("list/solaris7-writings")) for (const name of peopleOf(work.author)) add(name, STORIES.has(work.kind ?? "") ? "Fiction" : work.kind === "House Rules" ? "Rules" : work.kind === "Tool" ? "Tools" : "Articles", 1, true);
+  for (const work of digest<readonly Solaris7Writing[]>("list/solaris7-writings")) for (const name of peopleOf(work.author)) add(name, WRITING_KINDS[work.kind ?? ""] ?? "Articles", work.kind === ABOUT ? 0 : 1, true);
   for (const { player } of digest<readonly Solaris7Command[]>("list/solaris7-commands")) for (const name of peopleOf(player)) add(name, "Factions", 1, true);
   for (const planet of digest<readonly { kind: string; maker: string }[]>("list/fan-planets")) {
     if (planet.kind === "official") continue;

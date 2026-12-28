@@ -8,10 +8,12 @@ import { SOLARIS7_LORE } from "../../data/fiction-sites";
 import { SOLARIS7_STORY_COUNT } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { CREATORS } from "./creators";
-import { FICTION_COUNT, FICTION_ROWS, SOLARIS7_STORIES, TITLE_ONLY, WIKI_DIGEST, storyRows, wikiRows } from "./fiction";
+import { FICTION_COUNT, FICTION_ROWS, FICTION_STORIES, SOLARIS7_STORIES, TITLE_ONLY, WIKI_DIGEST, storyRows, wikiRows } from "./fiction";
 import type { SharedWorks } from "./shared-sites";
 import { plainName } from "./solaris7-authors";
 import LiveFictionPage from "./LiveFictionPage";
+import StoryPage from "./StoryPage";
+import { canRead, placeOf, storiesOf } from "./chapters";
 
 afterEach(cleanup);
 
@@ -38,7 +40,7 @@ describe("Fan fiction on live sites", () => {
 
   it("links each work on its own site, in a new tab, narrows the list by a search, and adds Solaris7's saved stories", async () => {
     show(<LiveFictionPage />);
-    expect(screen.getByText(new RegExp(`^${String(FICTION_ROWS.length)} works\\.`))).toBeTruthy();
+    expect(screen.getByText(new RegExp(`^${String(FICTION_STORIES.length)} works\\.`))).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Search by title, author, kind or site"), { target: { value: "dark falcons" } });
     const links = within(screen.getByRole("list", { name: "Fan fiction" })).getAllByRole("link");
     expect(links).toHaveLength(1);
@@ -48,10 +50,11 @@ describe("Fan fiction on live sites", () => {
       expect(screen.queryByText(/^Loading /)).toBeNull();
     });
     fireEvent.change(screen.getByLabelText("Site"), { target: { value: SOLARIS7_STORIES } });
-    for (const link of within(screen.getByRole("list", { name: "Fan fiction" })).getAllByRole("link")) expect(link.getAttribute("href")).toMatch(/web\.archive\.org/);
-    fireEvent.change(screen.getByLabelText("Where to read"), { target: { value: TITLE_ONLY } });
-    expect(screen.getByText(/^363 works\./)).toBeTruthy();
-    expect(within(screen.getByRole("list", { name: "Fan fiction" })).queryAllByRole("link")).toEqual([]);
+    // A story of one piece is at the Internet Archive; one in chapters has its own page, whichever of them are lost.
+    for (const link of within(screen.getByRole("list", { name: "Fan fiction" })).getAllByRole("link")) expect(link.getAttribute("href")).toMatch(/web\.archive\.org|fiction\/story\?id=/);
+    // Every row can be opened: a story of which nothing was saved is not listed.
+    const list = within(screen.getByRole("list", { name: "Fan fiction" }));
+    expect(list.getAllByRole("link")).toHaveLength(list.getAllByRole("listitem").length);
   });
 
   it("offers Google Translate beside a page that is not in English, and not beside an English work or a PDF", () => {
@@ -77,7 +80,7 @@ describe("Fan fiction on live sites", () => {
     });
     const search = screen.getByLabelText("Search by title, author, kind or site");
     fireEvent.change(search, { target: { value: "arrival, part unofficial" } });
-    expect(names()).toEqual(["Arrival, Part One", "Arrival, Part Two", "Arrival, Part Three", "Arrival, Part Four", "Arrival, Part Five"]);
+    expect(names()).toEqual(["Arrival"]);
     fireEvent.change(search, { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Sort by"), { target: { value: "author" } });
     const writers = [...document.querySelectorAll(".sr-row__meta")].map((node) => node.textContent.split(/ · | and /)[0] ?? "");
@@ -90,7 +93,11 @@ describe("Fan fiction on live sites", () => {
     const writings = digest<readonly Solaris7Writing[]>("list/solaris7-writings");
     expect(storyRows(writings)).toHaveLength(SOLARIS7_STORY_COUNT);
     const rows = [...FICTION_ROWS, ...storyRows(writings), ...wikiRows(digest<SharedWorks>(WIKI_DIGEST))];
-    expect(rows).toHaveLength(FICTION_COUNT);
+    const stories = storiesOf(rows);
+    expect(stories.filter(canRead)).toHaveLength(FICTION_COUNT);
+    // Every work is a story, or a chapter of one.
+    expect(stories.flatMap(({ row, chapters }) => (chapters.length > 0 ? chapters : [row]).map((one) => one.id)).sort()).toEqual(rows.map((row) => row.id).sort());
+    expect(new Set(stories.map((story) => story.row.id)).size).toBe(stories.length);
     expect(new Set(rows.map((row) => row.id)).size).toBe(rows.length);
     const writers = new Set(rows.flatMap((row) => row.values?.["writer"] ?? []).map((name) => plainName(name) || name));
     const lacking = CREATORS.filter((who) => who.counts.Fiction !== undefined && !writers.has(plainName(who.called) || who.called) && !writers.has(plainName(who.solaris7 ?? who.name)) && !who.sites.some((site) => FICTION_SITES.some((one) => one.id === site.id)));
@@ -99,6 +106,32 @@ describe("Fan fiction on live sites", () => {
       const { bay } = digest<{ bay: { works: readonly { title: string }[] } }>(`bay/${author.toLowerCase()}`);
       expect(bay.works.map((work) => work.title), author).toContain(title);
     }
+  });
+
+  it.each([
+    ["Outlanders, Ch 14", "Outlanders", 14],
+    ["The Glitch, Part 2 (an interlude)", "The Glitch", 2],
+    ["Meet the Jade Frogs (PART2)", "Meet the Jade Frogs", 2],
+    ["Terra or Bust - Chapter III", "Terra or Bust", 3],
+    ["ATSOS Chapter 9-Call of Battle", "Across The Sea of Stars", 9],
+    ["Money and the March,A Prolouge", "Money and the March", 0],
+  ])("knows %s as a chapter", (title, story, at) => {
+    expect(placeOf(title)).toMatchObject({ story, part: true });
+    expect(placeOf(title).at[0]).toBe(at);
+  });
+
+  it("makes no chapter of a title that only sounds like one", () => {
+    for (const title of ["The Partisans", "I, Kerensky", "MST3Kification: The Raid, Part 1", "Technical Readout: 3062 Orion Aerospace LTD"]) expect(placeOf(title).part, title).toBe(false);
+  });
+
+  it("opens a story at its chapters, in their order, and says which are lost", async () => {
+    const stories = storiesOf(storyRows(digest<readonly Solaris7Writing[]>("list/solaris7-writings")));
+    const story = stories.find((one) => one.row.name === "Clan Invasion");
+    show(<StoryPage />, `/?id=${encodeURIComponent(story?.row.id ?? "")}`);
+    const chapters = await screen.findByRole("list", { name: "Chapters" }, { timeout: 5000 });
+    expect(within(chapters).getAllByRole("listitem").map((one) => /Ch\.\d+/.exec(one.textContent)?.[0] ?? "")).toEqual([...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13].map((n) => `Ch.${String(n)}`), ""]);
+    expect(within(chapters).getAllByRole("link")).toHaveLength(5);
+    expect(within(chapters).getAllByText(TITLE_ONLY)).toHaveLength(8);
   });
 
   it("lists an anthology and each of its stories, all on its own page, and finds them by their author", () => {

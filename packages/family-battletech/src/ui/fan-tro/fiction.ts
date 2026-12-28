@@ -1,13 +1,16 @@
-// The rows of the Fan fiction list: every story of a site, an anthology, a magazine or the old Solaris7, each once, under its writer.
+// The rows of the Fan fiction list: every story of a site, an anthology, a magazine or the old Solaris7, each once, under its writer. chapters.ts makes the
+// chapters of one story one row.
 import { useDigest } from "@salvage-rights/shared";
 import type { ListRow, ListSort } from "@salvage-rights/shared";
 import { FANZINES } from "../../data/fanzines";
 import type { Fanzine } from "../../data/fanzines";
 import { FICTION_SITES, SOLARIS7_LORE } from "../../data/fiction-sites";
 import { peopleOf } from "../../data/people";
-import { SOLARIS7_STORY_COUNT, SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
+import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { bayHref, fanzineHref } from "./archaeology";
+import { canRead, storiesOf } from "./chapters";
+import type { Story } from "./chapters";
 import { count } from "./fan-lists";
 import { SHARED_SITES, sharedWork } from "./shared-sites";
 import type { SharedWorks } from "./shared-sites";
@@ -30,7 +33,7 @@ function kindOf(words: string): string {
 export const ON_ITS_SITE = "On its own site";
 export const SAVED_COPY = "Saved copy";
 export const TITLE_ONLY = "Only the title was saved";
-export const READING: readonly string[] = [ON_ITS_SITE, SAVED_COPY, TITLE_ONLY];
+export const READING: readonly string[] = [ON_ITS_SITE, SAVED_COPY];
 const readingOf = (url: string): string => (url.startsWith("https://web.archive.org/") ? SAVED_COPY : ON_ITS_SITE);
 
 interface Work {
@@ -93,6 +96,9 @@ export const FICTION_ROWS: readonly ListRow[] = [
   ...SOLARIS7_LORE.map(([title, author]) => row({ id: `lore ${title}`, title, credit: author, kind: LORE, site: "Solaris7 forum", read: SAVED_COPY, to: bayHref(author) })),
 ];
 
+/** The same with the chapters of a story in one row. */
+export const FICTION_STORIES = storiesOf(FICTION_ROWS);
+
 const STORY_KINDS: Readonly<Record<string, string>> = { Novella: NOVEL, "Short Stories": STORY, "Story vault": STORY };
 export const SOLARIS7_STORIES = "The old Solaris7";
 /** The old Solaris7's stories: those that the Internet Archive still has open there, and of the others we have the title. */
@@ -103,6 +109,8 @@ export const storyRows = (works: readonly Solaris7Writing[]): ListRow[] =>
     const { title, author, read, blurb } = work;
     return [row({ id: `solaris7 ${String(i)}`, title, ...(author === undefined ? {} : { credit: author }), kind, site: SOLARIS7_STORIES, read: read === undefined ? TITLE_ONLY : SAVED_COPY, ...(read === undefined ? {} : { href: read }), ...(blurb === undefined ? {} : { search: blurb }) })];
   });
+/** What the list shows of them: a story in chapters once, and none that is lost altogether. */
+export const solaris7Stories = (works: readonly Solaris7Writing[]): Story[] => storiesOf(storyRows(works)).filter(canRead);
 export const useWritings = () => useDigest<readonly Solaris7Writing[]>(SOLARIS7_WRITINGS_DIGEST);
 
 /** The one site that many share whose stories say who wrote them. */
@@ -126,10 +134,11 @@ export const wikiRows = (people: SharedWorks): ListRow[] => {
 };
 export const useWiki = () => useDigest<SharedWorks>(WIKI_DIGEST);
 
-/** The wiki's stories, a story by two writers once (the test compares it with the digest). */
-const WIKI_STORIES = 504;
+/** The stories of the old Solaris7 that can be read, and those of the wiki, a story in chapters once (the test compares both with the digests). */
+const SOLARIS7_TALES = 364;
+const WIKI_TALES = 426;
 /** How many works the page lists. */
-export const FICTION_COUNT = FICTION_ROWS.length + SOLARIS7_STORY_COUNT + WIKI_STORIES;
+export const FICTION_COUNT = FICTION_STORIES.length + SOLARIS7_TALES + WIKI_TALES;
 
 const NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 /** "Part Two" comes after "Part One" and before "Part Three". */

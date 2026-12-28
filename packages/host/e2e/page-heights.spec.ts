@@ -24,6 +24,7 @@ const PAGES: Readonly<Record<string, number | typeof GAME | undefined>> = {
   [`${FAN}/fiction`]: LIST,
   [`${FAN}/fanzines`]: LIST,
   [`${FAN}/fiction/anthology?id=pride-anthology`]: LIST,
+  [`${FAN}/fiction/story?id=The%20old%20Solaris7%20%7C%20User%20T.L.B.%20%7C%20outlanders`]: LIST,
   [`${FAN}/fanzines/fanzine?id=terra-post`]: LIST,
   [`${FAN}/fanzines/fanzine?id=future-wars`]: LIST,
   [`${FAN}/sites`]: LIST,

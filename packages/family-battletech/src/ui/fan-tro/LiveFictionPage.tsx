@@ -5,7 +5,8 @@ import { useMemo } from "react";
 import { Link } from "react-router";
 import type { LiveFictionWork } from "../../data/live-fiction";
 import { CREATORS_PAGE, FAN_TRO_HOME } from "./archaeology";
-import { FICTION_KINDS, FICTION_ROWS, FICTION_SORTS, READING, storyRows, useWiki, useWritings, wikiRows } from "./fiction";
+import { storiesOf } from "./chapters";
+import { FICTION_KINDS, FICTION_STORIES, FICTION_SORTS, READING, solaris7Stories, useWiki, useWritings, wikiRows } from "./fiction";
 import { translated } from "./translate";
 import "../classic.scss";
 import "./fan-tro.scss";
@@ -43,7 +44,7 @@ function MissingStory({ sought }: { sought: string }) {
 export default function LiveFictionPage() {
   const writings = useWritings();
   const wiki = useWiki();
-  const rows = useMemo(() => [...FICTION_ROWS, ...storyRows(writings.data ?? []), ...wikiRows(wiki.data ?? {})], [writings.data, wiki.data]);
+  const rows = useMemo(() => [...FICTION_STORIES, ...solaris7Stories(writings.data ?? []), ...storiesOf(wikiRows(wiki.data ?? {}))].map((story) => story.row), [writings.data, wiki.data]);
   const loading = writings.data === undefined || wiki.data === undefined;
   return (
     <ListPage
@@ -73,8 +74,9 @@ export default function LiveFictionPage() {
           <p>
             A work on a site that is still online is read there: we keep none of its text in the app. Where it is not in English,
             Translate opens the same page through Google Translate, which gets the sense but not the style; it cannot open PDFs this way, and a few sites refuse it. Where a site is gone, its stories open at the Internet
-            Archive, those of the old Solaris7 too; some have adult language. Of some of those only the title was saved.
+            Archive, those of the old Solaris7 too; some have adult language. A story of which only the title was saved is not on this list: its title is on its writer&apos;s page.
           </p>
+          <p>A story posted in chapters is one entry, which opens a page with its chapters. A search finds it by a chapter&apos;s title too.</p>
           <p>
             Everything someone wrote, here and elsewhere, is on their page in <Link to={CREATORS_PAGE}>By creator</Link>.
           </p>

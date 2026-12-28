@@ -69,6 +69,8 @@ function Works({ works }: { works: readonly CreatorWork[] }) {
     </ul>
   );
 }
+/** The kind of a note about a writer that they posted among their stories. */
+const ABOUT = "About the author";
 /** What a player wrote on the old Solaris7 and the commands they listed there. */
 function OldSolaris7({ name }: { name: string }) {
   const writings = useDigest<readonly Solaris7Writing[]>(SOLARIS7_WRITINGS_DIGEST);
@@ -78,10 +80,20 @@ function OldSolaris7({ name }: { name: string }) {
     return <DigestStatus what="the works on the old Solaris7" problem={problem} retry={retry} />;
   }
   const same = (one: string): boolean => (plainName(one) || one) === (plainName(name) || name);
-  const works = writings.data.filter((work) => peopleOf(work.author).some(same));
+  const all = writings.data.filter((work) => peopleOf(work.author).some(same));
+  const works = all.filter((work) => work.kind !== ABOUT);
   const theirs = commands.data.filter((command) => peopleOf(command.player).some(same));
   return (
     <>
+      {all.map((work, i) =>
+        work.kind === ABOUT && work.read !== undefined ? (
+          <p key={i}>
+            {"About the author, from the old Solaris7: "}
+            <a href={work.read} target="_blank" rel="noreferrer">{work.title}</a>
+            {" (in the Internet Archive)"}
+          </p>
+        ) : null,
+      )}
       {works.length > 0 && (
         <Fold title={`Stories, articles and tools on the old Solaris7 (${String(works.length)})`}>
           <ul>

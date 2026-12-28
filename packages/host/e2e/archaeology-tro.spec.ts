@@ -82,6 +82,7 @@ const PAGES = {
     team: "/creators/creator?id=team",
     fanzine: "/fanzines/fanzine?id=legionnaire",
     anthology: "/fiction/anthology?id=pride-anthology",
+    story: "/fiction/story?id=The%20old%20Solaris7%20%7C%20User%20T.L.B.%20%7C%20outlanders",
     unit: "/units/unit?id=pleiades-sparrow-spa-1g",
     leadWithFiction: "/archaeology/site?id=prideanthology",
     site: "/archaeology/site?id=sampson",

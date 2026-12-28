@@ -1,4 +1,4 @@
-// Battles to play from fan sites, each with who wrote it.
+// Battles to play from fan sites, each with who wrote it: ours in our words, those of the old Solaris7 as links.
 import { ListPage, filterOptions } from "@salvage-rights/shared";
 import { FAN_TRO_HOME } from "./archaeology";
 import { SCENARIO_ROWS } from "./fan-lists";
@@ -10,7 +10,7 @@ export default function ScenariosPage() {
     <ListPage
       back={{ to: FAN_TRO_HOME, label: "Fan TROs" }}
       title="Fan scenarios"
-      line="Battles to set up at the table, in our words, each with who wrote it and a link to its page. None of them is OFFICIAL."
+      line="Battles to set up at the table, each with who wrote it and a link to its page. None of them is OFFICIAL."
       searchLabel="Search by name or maker"
       noun={["scenario", "scenarios"]}
       rows={SCENARIO_ROWS}

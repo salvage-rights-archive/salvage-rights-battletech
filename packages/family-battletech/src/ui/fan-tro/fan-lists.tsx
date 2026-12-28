@@ -1,6 +1,7 @@
 // The rows of every Fan TROs list, each made from the data itself: a thing in the data is on its list, and a tile counts what its list holds.
 import { useDigest } from "@salvage-rights/shared";
 import type { ListRow } from "@salvage-rights/shared";
+import { SOLARIS7_SCENARIOS } from "../../data/solaris7-writings";
 import { ARCHAEOLOGY_LEADS } from "../../data/archaeology-leads";
 import type { ArchaeologyLead } from "../../data/archaeology-leads";
 import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
@@ -211,9 +212,12 @@ export const RULE_ROWS: readonly ListRow[] = [
   ...SALVAGE_RIGHTS_PUBLISHER.classes.map((type) => ({ id: type.id, name: type.name, meta: `Unit class: ${type.short} · ${TEAM}`, to: ruleHref(type.id), search: type.summary, values: { maker: [TEAM] } })),
 ];
 
-// Scenarios: battles of sites that are still online, in our words.
+// Scenarios: battles of sites that are still online, in our words, and those of the old Solaris7, each at the Internet Archive's copy.
 
-export const SCENARIO_ROWS: readonly ListRow[] = SITE_SCENARIOS.map(({ id, name, line, maker, parts }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker] } }));
+export const SCENARIO_ROWS: readonly ListRow[] = [
+  ...SITE_SCENARIOS.map(({ id, name, line, maker, parts }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker] } })),
+  ...SOLARIS7_SCENARIOS.map(({ title, author, read }) => ({ id: `solaris7 ${title}`, name: title, meta: `By ${author} · ${SOLARIS7}, in the Internet Archive`, href: read, values: { maker: [SOLARIS7] } })),
+];
 
 const zineSearch = ({ about, issues }: Fanzine): string => [about, ...issues.flatMap((issue) => [issue.name, ...(issue.contents ?? []).flatMap(([name, author]) => [name, author])])].join(" ");
 
