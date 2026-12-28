@@ -170,7 +170,7 @@ export default function PrintPage() {
               {(["mini", "display"] as const).map((size) => {
                 const { name, url } = printFile(row.file, size);
                 return (
-                  <a key={size} href={url} download aria-label={`${row.name}: ${SIZE_NAMES[size]}, ${String(row.heights[size])} mm tall, STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
+                  <a key={size} href={url} download aria-label={`${row.name}: ${SIZE_NAMES[size]}, ${String(row.heights[size])} mm tall, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
                     {SIZE_NAMES[size]} <span>{`${String(row.heights[size])} mm`}</span>
                   </a>
                 );
@@ -190,7 +190,7 @@ export default function PrintPage() {
         <summary>About these files</summary>
         <div className="sr-about__body">
           <p>
-            Each unit is the idea and original design of the person named with it. The 3D models are new work of the Salvage Rights Archive Team, as STL files. A mini
+            Each unit is the idea and original design of the person named with it. The 3D models are new work of the Salvage Rights Archive Team, as STL files, each in a small zip. A mini
             stands on a 32 mm hex base for the map, a display model on one of 116 mm. The heights include the base.
           </p>
           <p>The front edge of the base has the make and model, and the underside names the team and the unit&apos;s designer.</p>

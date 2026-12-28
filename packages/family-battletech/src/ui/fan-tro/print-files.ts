@@ -64,7 +64,7 @@ export function bytesOf(rows: readonly PrintRow[], choice: SizeChoice, sizes: Re
   return sum;
 }
 
-/** The name of the model itself, where it is published in a zip of its own. */
+/** The name of the model itself, which is published in a zip of its own. */
 const stlName = (name: string): string => name.replace(/\.zip$/, ".stl");
 
 /** The text file that goes in the zip: what each file is and whose design it was. */
@@ -96,7 +96,7 @@ export async function zipPrintFiles(rows: readonly PrintRow[], choice: SizeChoic
       const answer = await fetch(file.url, { credentials: "omit", signal: stop.signal });
       if (!answer.ok) throw new Error(`${file.name}: ${String(answer.status)}`);
       const bytes = new Uint8Array(await answer.arrayBuffer());
-      packed[at] = await packEntry(stlName(file.name), file.name.endsWith(".zip") ? await unpackOne(bytes) : bytes);
+      packed[at] = await packEntry(stlName(file.name), await unpackOne(bytes));
       stop.signal.throwIfAborted();
       done += 1;
       onDone(done);

@@ -6,13 +6,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { PRINT_ROWS, printNotes, sizesOf } from "./print-files";
 import PrintPage from "./PrintPage";
 import { MODEL_IDS, printFile, printModels } from "./unit-drawings";
+import { packEntry, zipOf } from "./zip";
 
 const SIZES = JSON.parse(readFileSync("digests/model/sizes.json", "utf8")) as { sizes: Record<string, number> };
 const saved: { name: string; blob: Blob }[] = [];
 let blobs: Blob[] = [];
 
-/** The site with the files; `stl` answers for a print file. */
-function site(stl: (signal: AbortSignal) => Promise<Response> = () => Promise.resolve(new Response("solid"))) {
+const oneModel = async () => new Response(await zipOf([await packEntry("a.stl", new TextEncoder().encode("solid"))]).arrayBuffer());
+
+/** The site with the files; `stl` answers for a print file, which is a zip with one model in it. */
+function site(stl: (signal: AbortSignal) => Promise<Response> = oneModel) {
   const asked: string[] = [];
   vi.stubGlobal("fetch", (url: string, { signal }: { signal: AbortSignal }) => {
     if (url.endsWith("sizes.json")) return Promise.resolve(Response.json(SIZES));
@@ -72,7 +75,7 @@ describe("the print files page", () => {
     expect(says()).toMatch(/^2 files ticked/);
     await user.click(screen.getByRole("button", { name: "Download zip" }));
     await waitFor(() => { expect(says()).toMatch(/^The zip is made, with 2 files/); });
-    expect(asked.sort()).toEqual(["cricket-display.stl", "cricket-mini.stl"]);
+    expect(asked.sort()).toEqual(["cricket-display.zip", "cricket-mini.zip"]);
     expect(saved.map(({ name }) => name)).toEqual(["salvage-rights-print-files.zip"]);
     const zip = Buffer.from(await (saved[0]?.blob ?? new Blob()).arrayBuffer()).toString("latin1");
     for (const name of ["READ ME.txt", "cricket-mini.stl", "cricket-display.stl"]) expect(zip).toContain(name);

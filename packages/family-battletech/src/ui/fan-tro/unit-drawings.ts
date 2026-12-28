@@ -587,12 +587,9 @@ export function unitModels(id: string): readonly { variant?: string; shape?: tru
   }));
 }
 
-/** The models of the units with a look of our own: each STL file is in a zip of its own, about a third of the size. */
-const ZIPPED = LOOK_IDS;
-
-/** One print file as it is published: its name in the digests' `model/` folder, and its address. */
+/** One print file as it is published, an STL in a zip of its own: its name in the digests' `model/` folder, and its address. */
 export const printFile = (file: string, size: PrintSize): { readonly name: string; readonly url: string } => {
-  const name = `${file}-${size}.${ZIPPED.has(file) ? "zip" : "stl"}`;
+  const name = `${file}-${size}.zip`;
   return { name, url: `${DIGESTS_URL}model/${name}` };
 };
 
