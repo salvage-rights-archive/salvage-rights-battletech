@@ -217,6 +217,21 @@ const VERSION_OF: Readonly<Record<string, readonly [chassis: string, model: stri
   "solaris7-fighter-268": ["Nachtjager", "Strike-Fighter 2"], // The same hull with other weapons.
   "solaris7-2258-standard": ["Shadow Hawk", "SHD-2W"],
   "solaris7-2258-2w3": ["Shadow Hawk", "SHD-2W3"],
+  // A number or letter after the name of an official 'Mech, vehicle or ship, at its tonnage. A II, III, IIC or 2C is a chassis of its own.
+  "solaris7-13702": ["Annihilator", "C3"],
+  "solaris7-2700": ["Quickdraw", "4W"],
+  "solaris7-452": ["Devastator", "DVS-11C"],
+  "solaris7-448": ["Sagittaire", "SGT-11C"],
+  "solaris7-3137": ["Pillager", "C"],
+  "solaris7-3465": ["Supernova", "W"],
+  "solaris7-bay-nb-king-crab-x": ["King Crab", "X"],
+  "solaris7-5984": ["Phoenix Hawk", "PHX-1X"],
+  "solaris7-8848": ["Pathfinder", "PTF-1K"],
+  "solaris7-8618": ["Lamia", "LMA-3 MKII"],
+  "solaris7-ship-1379": ["Behemoth CV", "II"],
+  "solaris7-ship-1378": ["Behemoth CV", "III"],
+  "clan2830-kanga-2": ["Kanga", "2"],
+  "bcg3025-griffin-type-12-grf-12": ["Griffin", "GRF-12"],
   "bcg3025-angel-flash-type-1-afl-1": ["Angel Flash", "AFL-1"],
   "bcg3025-angel-flash-type-2-afl-2": ["Angel Flash", "AFL-2"],
 };
@@ -323,15 +338,16 @@ const dragonsHobbiesUnits = (): FanUnit[] =>
 
 /** The vehicles of Technical Readout 2830 (rules/clan-2830.ts). A test holds every one to a complete card. */
 const clan2830Units = (): FanUnit[] =>
-  CLAN_2830_UNITS.map(([id, chassis, tons]) => {
+  CLAN_2830_UNITS.map(([id, printed, tons]) => {
     const query = `id=${encodeURIComponent(id)}`;
+    const [chassis, model] = VERSION_OF[id] ?? [printed, CLAN_2830_MODEL];
     return {
       chassis,
       type: "Vehicle",
       mass: massText(tons),
       id,
-      name: `${chassis} ${CLAN_2830_MODEL}`,
-      model: CLAN_2830_MODEL,
+      name: `${printed} ${CLAN_2830_MODEL}`,
+      model,
       maker: CLAN_2830,
       about: siteHref(CAVALIER_ID),
       by: CLAN_2830_AUTHOR,
