@@ -37,6 +37,8 @@ export const ruleHref = (id: string): string => `${RULES_PAGE}/rule?id=${encodeU
 export const fanzineHref = ({ id, anthology }: { readonly id: string; readonly anthology?: true }): string =>
   `${anthology === true ? `${LIVE_FICTION_PAGE}/anthology` : `${FANZINES_PAGE}/fanzine`}?id=${encodeURIComponent(id)}`;
 export const creatorHref = (id: "pleiades" | "team"): string => `${CREATORS_PAGE}/creator?id=${id}`;
+/** Everyone else's page, by name. */
+export const makerHref = (name: string): string => `${CREATORS_PAGE}/creator?name=${encodeURIComponent(name)}`;
 export const SOLARIS7_HOME = "/battletech/fan-tros/archaeology/solaris7";
 export const siteHref = (id: string): string => `/battletech/fan-tros/archaeology/site?id=${encodeURIComponent(id)}`;
 export const bayHref = (author: string): string => `${SOLARIS7_HOME}/bay?author=${encodeURIComponent(author)}`;

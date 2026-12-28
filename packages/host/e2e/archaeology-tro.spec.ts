@@ -77,6 +77,7 @@ const PAGES = {
   },
   entries: {
     creator: "/creators/creator?id=pleiades",
+    maker: "/creators/creator?name=James%20the%20Dark",
     team: "/creators/creator?id=team",
     fanzine: "/fanzines/fanzine?id=legionnaire",
     anthology: "/fiction/anthology?id=pride-anthology",

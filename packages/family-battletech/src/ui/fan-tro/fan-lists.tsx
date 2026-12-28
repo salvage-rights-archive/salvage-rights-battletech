@@ -5,9 +5,7 @@ import { ARCHAEOLOGY_LEADS } from "../../data/archaeology-leads";
 import type { ArchaeologyLead } from "../../data/archaeology-leads";
 import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { DARK_PHOENIX, DARK_PHOENIX_GEAR, DARK_PHOENIX_ID } from "../../data/dark-phoenix";
-import { ABER_TRO } from "../../data/aber-tro";
-import { BCG3025, BCG3025_ID } from "../../data/bcg3025";
-import { CAVALIER_ID, CLAN_2830, CLAN_2830_AUTHOR, CLAN_2830_GEAR } from "../../data/clan-2830";
+import { CAVALIER_ID, CLAN_2830, CLAN_2830_GEAR } from "../../data/clan-2830";
 import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_GEAR, DRAGONS_HOBBIES_ID } from "../../data/dragons-hobbies";
 import { VIDEO_GAMES, VIDEO_GAME_GEAR, videoGameThread } from "../../data/video-game-weapons";
 import { ORION, ORION_ADDENDUM, ORION_GEAR, ORION_SITE_ID } from "../../data/orion-gear";
@@ -17,13 +15,12 @@ import { DAMAGE_INC, DAMAGE_INC_GEAR, DAMAGE_INC_ID, DAMAGE_INC_PAGE, GAUSS_BEAR
 import { SITE_RULES, rulePageOf, siteRules } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
 import { SITE_STATES, SITE_STATUS } from "../../data/site-status";
-import { DRAGONS_HOBBIES_UNITS } from "../../data/dragons-hobbies-units";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { FANZINES } from "../../data/fanzines";
 import type { Fanzine, FanzineIssue } from "../../data/fanzines";
 import { familyState, itemWiring, wiringState } from "../../data/fan-tro-wiring";
 import { FICTION_SITES } from "../../data/fiction-sites";
-import { LIVE_MECH_SITES } from "../../data/live-mechs";
+import { peopleOf } from "../../data/people";
 import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import { SOLARIS7_META } from "../../data/solaris7-bays";
@@ -32,7 +29,7 @@ import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
-import { SOLARIS7_HOME, SOLARIS7_WORK_COUNT, creatorHref, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteStanding, siteState, unitHref } from "./archaeology";
+import { SOLARIS7_HOME, SOLARIS7_WORK_COUNT, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteStanding, siteState, unitHref } from "./archaeology";
 import { equipmentLine } from "./ArchaeologyEntries";
 import type { BrowseRow } from "./browse";
 import type { ChassisGroup } from "./chassis-groups";
@@ -45,7 +42,7 @@ import { HOUSE_RULES } from "./house-rules";
 import { GEAR_KINDS, PLEIADES_ROWS, amount, slotsText } from "./PleiadesParts";
 import { kindOfGear, weaponsOfAmmo } from "./gear-homes";
 import type { GearKind } from "./gear-homes";
-import { SOLARIS7_AUTHORS, authorHref, authorOfArmory, authorMeta, authorState, solaris7State } from "./solaris7-authors";
+import { SOLARIS7_AUTHORS, authorOfArmory, plainName, solaris7State } from "./solaris7-authors";
 import { WEAPON_GROUPS } from "./Solaris7Weapons";
 import { translated } from "./translate";
 import type { Solaris7WeaponPage } from "./Solaris7Weapons";
@@ -54,12 +51,24 @@ import { StateMark, WiringMark } from "./WiringMark";
 export const PLEIADES = "Pleiades Mechworks";
 export const TEAM = SALVAGE_RIGHTS_PUBLISHER.name;
 const SOLARIS7 = "Solaris7";
-const count = (n: number, one: string, many: string): string => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+export const count = (n: number, one: string, many: string): string => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 
 // Units: one row for each chassis (chassis-groups.ts).
 
 /** The types in the order the filter gives them. A test holds every unit to one of them. */
 export const UNIT_TYPES: readonly string[] = ["'Mech", "Vehicle", "Support vehicle", "Infantry", "Battle armor", "ProtoMech", "Transforming unit", "Aerospace fighter", "Conventional fighter", "Small craft", "DropShip", "JumpShip", "WarShip", "Space station"];
+
+const SPELLINGS = new Map<string, string>();
+/** The people a unit's credit names, each in one spelling: the first that a unit's page has. */
+export const designersOf = (unit: Pick<FanUnit, "by">): readonly string[] =>
+  peopleOf(unit.by).map((name) => {
+    const key = plainName(name) || name;
+    const known = SPELLINGS.get(key) ?? name;
+    SPELLINGS.set(key, known);
+    return known;
+  });
+/** How the units write a designer's name, which the Fan units page lists them by. */
+export const designerNamed = (name: string): string | undefined => SPELLINGS.get(plainName(name) || name);
 
 export interface UnitRow extends BrowseRow {
   readonly group: ChassisGroup<FanUnit>;
@@ -74,7 +83,7 @@ export const UNIT_ROWS: readonly UnitRow[] = groupFanUnits(FAN_UNITS)
   .sort((a, b) => a.chassis.localeCompare(b.chassis, "en", { numeric: true }))
   .map((group) => {
     const makers = [...new Set(group.models.map((unit) => unit.maker))];
-    const designers = [...new Set(group.models.flatMap((unit) => unit.by ?? []))];
+    const designers = [...new Set(group.models.flatMap((unit) => designersOf(unit)))];
     const models = group.models.filter((unit) => unit.base !== true).length;
     const by = [...(models > 1 ? [`${String(models)} models`] : []), designers.length === 1 ? `${makers.join(", ")}: ${designers[0] ?? ""}` : makers.join(", ")].join(" · ");
     return {
@@ -284,7 +293,7 @@ const siteRow = (site: string, row: ListRow & { readonly values: Readonly<Record
   const status = [SITE_STATUS[site]?.state ?? "Live"];
   return { ...row, search: [row.search, ...status, ...(row.values["kind"] ?? [])].filter((word) => word !== undefined).join(" "), values: { ...row.values, status } };
 };
-const byName = (a: ListRow, b: ListRow): number => a.name.localeCompare(b.name, "en", { ignorePunctuation: true, numeric: true });
+export const byName = (a: Pick<ListRow, "name">, b: Pick<ListRow, "name">): number => a.name.localeCompare(b.name, "en", { ignorePunctuation: true, numeric: true });
 /** By name. */
 export const SITE_ROWS: readonly ListRow[] = [
   siteRow("solaris7", { id: "solaris7", name: SOLARIS7_META.title, meta: `${siteStanding("solaris7")} · ${count(SOLARIS7_AUTHORS.length, "author", "authors")}`, to: SOLARIS7_HOME, mark: <StateMark state={solaris7State()} />, values: { state: [IN_APP], kind: ["Units", "Equipment", "Rules", "Factions"] } }),
@@ -318,26 +327,3 @@ const WORKS = new Map([
 ]);
 export const siteWorks = (row: ListRow): number => WORKS.get(siteOf(row)) ?? 0;
 export const siteStateOrder = (row: ListRow): number => SITE_STATES.indexOf(SITE_STATUS[siteOf(row)]?.state ?? "Live");
-
-// Creators.
-
-const chassisOf = (maker: string): string => count(UNIT_ROWS.filter((row) => row.values?.["maker"]?.includes(maker) === true).length, "chassis", "chassis");
-export const CREATOR_ROWS: readonly ListRow[] = [
-  { id: "pleiades", name: PLEIADES, meta: `${chassisOf(PLEIADES)}, ${count(PLEIADES_ROWS.length, "item", "items")} of equipment`, to: creatorHref("pleiades"), values: { from: ["Reddit posts"] } },
-  { id: "team", name: TEAM, meta: `${count(SALVAGE_RIGHTS_PUBLISHER.classes.length, "unit class", "unit classes")}, ${count(SALVAGE_RIGHTS_PUBLISHER.units.length, "unit", "units")}`, to: creatorHref("team"), values: { from: ["Our own team"] } },
-  ...ARCHAEOLOGY_SITES.map((site) => ({ id: `site ${site.id}`, name: site.title, meta: `Posted by ${site.postedBy}`, to: siteHref(site.id), values: { from: ["Recovered sites"] } })),
-  { id: `site ${CAVALIER_ID}`, name: CLAN_2830_AUTHOR, meta: `${CLAN_2830}: ${chassisOf(CLAN_2830)}`, to: siteHref(CAVALIER_ID), search: CLAN_2830, values: { from: ["Recovered sites"] } },
-  { id: `site ${CAVALIER_ID} aber-tro`, name: ABER_TRO, meta: `ABER TRO: ${chassisOf(ABER_TRO)}`, to: siteHref(CAVALIER_ID), search: "ABER TRO", values: { from: ["Recovered sites"] } },
-  { id: `site ${BCG3025_ID}`, name: BCG3025, meta: chassisOf(BCG3025), to: siteHref(BCG3025_ID), search: "Battle Commander Guide 3025 Japan", values: { from: ["Recovered sites"] } },
-  ...LIVE_MECH_SITES.map(({ id, maker }): ListRow => ({ id: `site ${id}`, name: maker, meta: chassisOf(maker), to: siteHref(id), values: { from: ["Recovered sites"] } })),
-  { id: `site ${DRAGONS_HOBBIES_ID}`, name: DRAGONS_HOBBIES, meta: `${chassisOf(DRAGONS_HOBBIES)} by ${count(new Set(DRAGONS_HOBBIES_UNITS.map((row) => row[4])).size, "designer", "designers")}`, to: siteHref(DRAGONS_HOBBIES_ID), search: [...new Set(DRAGONS_HOBBIES_UNITS.map((row) => row[4]))].join(" "), values: { from: ["Recovered sites"] } },
-  ...SOLARIS7_AUTHORS.map((author) => ({
-    id: `solaris7 ${author.name}`,
-    name: author.name,
-    meta: authorMeta(author),
-    to: authorHref(author.name),
-    mark: <StateMark state={authorState(author)} />,
-    search: author.armories.map((row) => row[1]).join(" "),
-    values: { from: [SOLARIS7] },
-  })),
-];

@@ -29,10 +29,11 @@ import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import manifest from "../../index";
-import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, creatorHref, gearHref, ruleHref, siteHref, unitHref } from "./archaeology";
+import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, creatorHref, gearHref, makerHref, ruleHref, siteHref, unitHref } from "./archaeology";
 import CreatorPage from "./CreatorPage";
 import FanTroHomePage from "./FanTroHomePage";
-import { AMMO_WEAPONS, CREATOR_ROWS, EQUIPMENT_ROWS, FICTION_ROWS, GEAR_COUNT, GEAR_ROWS, PILOT_SUIT, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, UNIT_TYPES, storyRows, unitRowTo, weaponRow } from "./fan-lists";
+import { CREATOR_ROWS, creatorByName } from "./creators";
+import { AMMO_WEAPONS, EQUIPMENT_ROWS, FICTION_ROWS, GEAR_COUNT, GEAR_ROWS, PILOT_SUIT, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, UNIT_TYPES, storyRows, unitRowTo, weaponRow } from "./fan-lists";
 import { factsOf, layoutsOfRow } from "./mech-facts";
 import { RULES_LEVELS } from "../../data/chassis";
 import { FAN_UNITS, choiceWord, entryName } from "./fan-units";
@@ -111,7 +112,12 @@ describe("everything in the data is on a list", () => {
     for (const site of [...ARCHAEOLOGY_SITES, ...ARCHAEOLOGY_LEADS]) expect(tos(SITE_ROWS)).toContain(siteHref(site.id));
     // A live fiction site with no page of its own is linked itself.
     for (const site of FICTION_SITES) expect(SITE_ROWS.some((row) => row.href === site.url || row.id === site.id), site.id).toBe(true);
-    for (const to of [creatorHref("pleiades"), creatorHref("team"), ...SOLARIS7_AUTHORS.map((author) => authorHref(author.name))]) expect(tos(CREATOR_ROWS)).toContain(to);
+    for (const to of [creatorHref("pleiades"), creatorHref("team")]) expect(tos(CREATOR_ROWS)).toContain(to);
+    // An author with more than their designs has a page that gathers it, with a link to the designs.
+    for (const author of SOLARIS7_AUTHORS) {
+      expect(creatorByName(author.name)?.author, author.name).toBe(author);
+      expect(tos(CREATOR_ROWS).some((to) => to === authorHref(author.name) || to === makerHref(author.name)), author.name).toBe(true);
+    }
     for (const rows of [RULE_ROWS, SCENARIO_ROWS, FICTION_ROWS, SITE_ROWS, CREATOR_ROWS]) expect(unique(rows)).toBe(true);
   });
 });
