@@ -22,7 +22,8 @@ describe("a drawn unit's picture", () => {
     vi.stubGlobal("fetch", fetched);
     const own = { picture: { dataUrl: "data:image/png;base64,AAAA" } };
     expect(await withDrawing("tro42-l2is-gremlin1", own)).toBe(own);
-    expect(await withDrawing("tro42-dsca-is-arbalest1", {})).toEqual({});
+    const undrawn = UNIT_ROWS.flatMap((row) => row.group.models).find(({ id }) => unitDrawing(id) === undefined);
+    expect(await withDrawing(undrawn?.id ?? "a unit with no drawing", {})).toEqual({});
     expect(fetched).not.toHaveBeenCalled();
     expect(await withDrawing("tro42-l2is-gremlin1", {})).toEqual({});
   });
