@@ -47,7 +47,7 @@ import { GEAR_KINDS, PLEIADES_ROWS, amount, slotsText } from "./PleiadesParts";
 import { kindOfGear, weaponsOfAmmo } from "./gear-homes";
 import type { GearKind } from "./gear-homes";
 import { SOLARIS7_AUTHORS, authorOfArmory, plainName, solaris7State } from "./solaris7-authors";
-import { WEAPON_GROUPS } from "./Solaris7Weapons";
+import { POSTED_AGAIN, WEAPON_GROUPS } from "./Solaris7Weapons";
 import type { Solaris7WeaponPage } from "./Solaris7Weapons";
 import { StateMark, WiringMark } from "./WiringMark";
 
@@ -183,10 +183,11 @@ for (const { row } of GEAR) {
 export const EQUIPMENT_ROWS: readonly GearRow[] = GEAR_ROWS.filter((row) => !AMMO_WEAPONS.has(row.id)).map((row) => ({ ...row, search: [row.search ?? "", ...(AMMO_NAMES.get(row.id) ?? [])].join(" ") }));
 /** Solaris7's experience table: a campaign rule posted among the weapons. */
 const EXPERIENCE_TABLE = 2094;
-/** The saved weapon pages with a thing on them. The rest keep only their reviews (they are on the Solaris7 page), and one is a rule. */
-export const isEquipmentPage = (page: Solaris7WeaponPage): boolean => page.status.kind !== "lost" && page.id !== EXPERIENCE_TABLE;
+/** The saved weapon pages with a thing on them. The rest keep only their reviews (they are on the Solaris7 page), one is a rule, and two
+ * are second postings, on the first one's page. */
+export const isEquipmentPage = (page: Solaris7WeaponPage): boolean => page.status.kind !== "lost" && page.id !== EXPERIENCE_TABLE && !POSTED_AGAIN.has(page.id);
 /** How many the page holds when the weapon pages are here too. */
-export const GEAR_COUNT = EQUIPMENT_ROWS.length + SOLARIS7_WEAPON_PAGES - SOLARIS7_WEAPON_LOST - 1;
+export const GEAR_COUNT = EQUIPMENT_ROWS.length + SOLARIS7_WEAPON_PAGES - SOLARIS7_WEAPON_LOST - POSTED_AGAIN.size - 1;
 export const GEAR_STATES: readonly string[] = WEAPON_GROUPS.map((group) => group.title);
 const WEAPON_ID = "solaris7-page-";
 export const weaponIdOf = (id: string | null): number | undefined => (id?.startsWith(WEAPON_ID) === true ? Number(id.slice(WEAPON_ID.length)) : undefined);

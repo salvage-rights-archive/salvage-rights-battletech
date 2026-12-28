@@ -280,7 +280,6 @@ export const GEAR_KIND_IDS = {
     "hm-claw-5-ton-clan",
     "solaris7-page-750",
     "solaris7-page-751",
-    "solaris7-page-752",
     "solaris7-page-766",
     "solaris7-page-1284",
     "solaris7-page-2007",
@@ -363,7 +362,6 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-1423",
     "solaris7-page-1430",
     "solaris7-page-1547",
-    "solaris7-page-1548",
   ],
   "Special rounds": [
     "ammo-gauss-rifle-penetrator-is",

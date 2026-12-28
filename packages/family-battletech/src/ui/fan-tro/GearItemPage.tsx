@@ -15,7 +15,7 @@ import { RolePlayingFigures, rolePlayingItem } from "./personnel";
 import { PleiadesItem, PleiadesSource, WithPosts } from "./PleiadesParts";
 import { PostFluff } from "./PostText";
 import RulesUsed, { siteRulesUsed } from "./RulesUsed";
-import { WeaponBody } from "./Solaris7Weapons";
+import { POSTED_AGAIN, WeaponBody } from "./Solaris7Weapons";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -38,7 +38,7 @@ function WeaponPage({ id }: { id: number }) {
   return (
     <EntryPage back={isEquipmentPage(page) ? BACK : RULES_BACK} title={name} by={<Link to={SOLARIS7_HOME}>From the old Solaris7 site</Link>} line={meta}>
       {personal === undefined ? (
-        <WeaponBody page={page} />
+        <WeaponBody page={page} pages={data} />
       ) : (
         <PageTabs label="Figures for">
           <PagePart id="role-playing" name="Role-playing">
@@ -46,7 +46,7 @@ function WeaponPage({ id }: { id: number }) {
           </PagePart>
           <PagePart id="board-game" name="Board game">
             <p>The unit builders do not offer it. These are the figures its Solaris7 page prints.</p>
-            <WeaponBody page={page} />
+            <WeaponBody page={page} pages={data} />
           </PagePart>
         </PageTabs>
       )}
@@ -92,6 +92,9 @@ export default function GearItemPage() {
   const { state } = useLocation() as { state: unknown };
   const id = params.get("id");
   const weapon = weaponIdOf(id);
+  // An old link to a second posting opens the first, which has both.
+  const first = weapon === undefined ? undefined : POSTED_AGAIN.get(weapon);
+  if (first !== undefined) return <Navigate to={gearHref(`solaris7-page-${String(first)}`)} replace state={state} />;
   if (weapon !== undefined) return <WeaponPage id={weapon} />;
   if (id === PILOT_SUIT) return <PilotSuitPage />;
   const gear = GEAR.find((one) => one.row.id === id);

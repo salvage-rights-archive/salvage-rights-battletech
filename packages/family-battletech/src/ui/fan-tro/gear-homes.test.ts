@@ -5,6 +5,7 @@ import { SHARED_GEAR } from "../../rpg/gear";
 import { AMMO_WEAPONS, EQUIPMENT_ROWS, GEAR, GEAR_COUNT, GEAR_ROWS, isEquipmentPage, weaponRow } from "./fan-lists";
 import { GEAR_GROUPS, PERSONNEL_KINDS } from "./gear-homes";
 import { PERSONNEL_ROWS, rolePlayingItem } from "./personnel";
+import { POSTED_AGAIN } from "./Solaris7Weapons";
 import type { Solaris7WeaponPage } from "./Solaris7Weapons";
 
 const pages = (JSON.parse(readFileSync("digests/list/solaris7-weapons.json", "utf8")) as { data: Solaris7WeaponPage[] }).data;
@@ -22,6 +23,16 @@ describe("the groups of the Fan equipment page", () => {
     expect(Object.values(GEAR_KIND_IDS).flat().filter((id) => !there.has(id))).toEqual([]);
     const kinds = new Set<string>(GEAR_GROUPS.flatMap((group) => group.kinds));
     expect(Object.keys(GEAR_KIND_IDS).filter((kind) => !kinds.has(kind))).toEqual([]);
+  });
+  it("lists a weapon posted twice with the same figures once", () => {
+    const figures = (page: Solaris7WeaponPage) => JSON.stringify([page.name?.toLowerCase(), page.unit, page.printed]);
+    const twice = pages.filter(isEquipmentPage).filter((page, i, all) => page.printed !== null && all.findIndex((one) => figures(one) === figures(page)) !== i);
+    expect(twice.map((page) => page.id)).toEqual([]);
+    for (const [again, first] of POSTED_AGAIN) {
+      const [second, one] = [again, first].map((id) => pages.find((page) => page.id === id)!);
+      expect([figures(second!), second!.status.row]).toEqual([figures(one!), one!.status.row]);
+      expect(rows.some((row) => row.id === `solaris7-page-${String(first)}`)).toBe(true);
+    }
   });
   it("puts plain ammunition on its weapon's page", () => {
     const listed = new Set(EQUIPMENT_ROWS.map((row) => row.id));

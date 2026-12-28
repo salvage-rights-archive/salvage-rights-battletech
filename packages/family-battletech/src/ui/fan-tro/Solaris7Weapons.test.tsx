@@ -11,7 +11,7 @@ configure({ defaultHidden: true });
 afterEach(cleanup);
 
 describe("the Solaris7 page's custom weaponry", () => {
-  it("lists every saved page once unfolded, the built ones with our rule and figures", async () => {
+  it("lists every saved weapon once unfolded, the built ones with our rule and figures", async () => {
     render(
       <MemoryRouter>
         <Solaris7Page />
@@ -22,8 +22,9 @@ describe("the Solaris7 page's custom weaponry", () => {
     toggle.open = true;
     fireEvent(toggle, new Event("toggle"));
     const built = await within(section).findByRole("region", { name: "Built" }, { timeout: 5000 });
-    expect(within(built).getByRole("heading", { level: 3 }).textContent).toBe(`Built (${String(SOLARIS7_WEAPON_BUILT - 49)})`);
-    expect(within(section).getByRole("heading", { name: "Built at Unlimited (49)" })).toBeTruthy();
+    // One of each group was posted twice, and is listed once.
+    expect(within(built).getByRole("heading", { level: 3 }).textContent).toBe(`Built (${String(SOLARIS7_WEAPON_BUILT - 50)})`);
+    expect(within(section).getByRole("heading", { name: "Built at Unlimited (48)" })).toBeTruthy();
     expect(within(section).getByRole("heading", { name: `Lost (${String(SOLARIS7_WEAPON_LOST)})` })).toBeTruthy();
     const lrm = within(built).getByText("Light LRM-20").closest("details")!;
     expect(lrm.textContent).toContain("Our rule:");

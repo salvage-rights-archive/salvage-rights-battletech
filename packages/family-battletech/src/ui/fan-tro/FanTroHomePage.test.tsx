@@ -387,6 +387,12 @@ describe("gear", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("'Lightning' PPC");
     expect(screen.getByRole("link", { name: "Saved page" }).getAttribute("href")).toMatch(/^https:\/\/web\.archive\.org\//);
     cleanup();
+    // Posted twice: the second page's link opens the first, with both write-ups.
+    await opened(GearItemPage, gearHref("solaris7-page-752"));
+    expect(screen.getByText(/similar to a sword hilt/)).toBeTruthy();
+    expect(screen.getByText(/one round for the blade projector to charge/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Second saved page" }).getAttribute("href")).toContain("ID=752");
+    cleanup();
     await opened(GearItemPage, gearHref("solaris7-page-999999"));
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Not found");
   });

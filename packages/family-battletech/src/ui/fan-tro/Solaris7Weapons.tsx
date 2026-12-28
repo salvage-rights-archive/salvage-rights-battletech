@@ -47,6 +47,13 @@ interface Figures {
   card?: readonly (number | null)[] | null;
 }
 
+/** Weapons posted twice with the same figures: the second page, and the first, whose entry has both. */
+export const POSTED_AGAIN: ReadonlyMap<number, number> = new Map([
+  [752, 751],
+  [1548, 1547],
+]);
+const secondPosting = (page: Solaris7WeaponPage, pages: readonly Solaris7WeaponPage[]): Solaris7WeaponPage | undefined => pages.find((one) => POSTED_AGAIN.get(one.id) === page.id);
+
 const atUnlimited = (page: Solaris7WeaponPage): boolean => page.status.level === "unlimited";
 export const WEAPON_GROUPS: readonly { id: string; title: string; blurb: string; pick: (page: Solaris7WeaponPage) => boolean }[] = [
   { id: "built", title: "Built", blurb: "In the game at Fan-made: Classic rows for 'Mechs, ProtoMechs, ships and fighters with Battle Value and price, and Alpha Strike rows where the game has a rule for them.", pick: (page) => page.status.kind === "built" && !atUnlimited(page) },
@@ -82,9 +89,10 @@ function FigureFields({ figures, noCard }: { figures: Figures; noCard?: string |
   );
 }
 
-/** What a saved page says, and what the team made of it. */
-export function WeaponBody({ page }: { page: Solaris7WeaponPage }) {
+/** What a saved page says, and what the team made of it. A weapon posted twice has its second page's text too. */
+export function WeaponBody({ page, pages }: { page: Solaris7WeaponPage; pages: readonly Solaris7WeaponPage[] }) {
   const { status, figures } = page;
+  const again = secondPosting(page, pages);
   const printed = page.printed;
   return (
     <>
@@ -172,11 +180,26 @@ export function WeaponBody({ page }: { page: Solaris7WeaponPage }) {
         {" · "}
         <span>{`Original address: ${page.original}`}</span>
       </p>
+      {again !== undefined && (
+        <>
+          <p>
+            <strong>Posted a second time, with the same figures: </strong>
+            {again.text}
+          </p>
+          <p className="ft-links">
+            <a href={again.archive} target="_blank" rel="noreferrer">
+              Second saved page
+            </a>
+            {" · "}
+            <span>{`Original address: ${again.original}`}</span>
+          </p>
+        </>
+      )}
     </>
   );
 }
 
-function WeaponEntry({ page }: { page: Solaris7WeaponPage }) {
+function WeaponEntry({ page, pages }: { page: Solaris7WeaponPage; pages: readonly Solaris7WeaponPage[] }) {
   return (
     <details className="ft-entry">
       <summary>
@@ -184,7 +207,7 @@ function WeaponEntry({ page }: { page: Solaris7WeaponPage }) {
         {page.unit !== null && <span className="ft-entry__meta">{` ${page.unit}`}</span>}
       </summary>
       <div className="ft-entry__body">
-        <WeaponBody page={page} />
+        <WeaponBody page={page} pages={pages} />
       </div>
     </details>
   );
@@ -207,13 +230,13 @@ function WeaponList() {
         {data === undefined
           ? open && <DigestStatus what="the list" problem={problem} retry={retry} />
           : WEAPON_GROUPS.map((group) => {
-              const pages = data.filter(group.pick);
+              const pages = data.filter((page) => group.pick(page) && !POSTED_AGAIN.has(page.id));
               return (
                 <section key={group.id} aria-label={group.title}>
                   <h3>{`${group.title} (${String(pages.length)})`}</h3>
                   <p>{group.blurb}</p>
                   {pages.map((page) => (
-                    <WeaponEntry key={page.id} page={page} />
+                    <WeaponEntry key={page.id} page={page} pages={data} />
                   ))}
                 </section>
               );
