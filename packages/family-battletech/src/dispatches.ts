@@ -9,7 +9,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-28",
     kind: "added",
     title: "Izzy193's COIL weapons and Assault Laser",
-    text: "Izzy193's three COILs and Assault Laser are in the builders as Fan-made gear, with a link to the topic on the BattleTech forums. These COILs do more damage the farther the target is. The COIL-S, COIL-M and COIL-L of the video game are out, because we have no source for them that we may use. A saved 'Mech that has one shows it as unknown.",
+    text: "Izzy193's three COILs and Assault Laser are in the builders as Fan-made gear, with a link to the topic on the BattleTech forums. These COILs do more damage the farther the target is. The video game's COIL-S, COIL-M and COIL-L stay beside them: those hit harder the faster their own 'Mech runs.",
   },
   {
     date: "2026-12-26",
@@ -356,8 +356,8 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-24",
     kind: "added",
-    title: "The PPC-X and Enhanced LRTs",
-    text: "A weapon from the video games is in the builders as Fan-made gear, with tabletop figures players worked out in a public thread: the PPC-X, which fires three bolts. The map board fires it at the figures shown, so work out the bolts yourself. The Enhanced LRT 5 to 20, the Enhanced LRM's underwater form, are there too, at Experimental. No book prints a Battle Value for them, so a design with one says so. Files from Jeff's BattleTech Tools bring all of them in.",
+    title: "COIL beams, the PPC-X and Enhanced LRTs",
+    text: "Two weapons from the video games are in the builders as Fan-made gear, with tabletop figures players worked out in public threads: the COIL-S, COIL-M and COIL-L, which hit harder the faster their 'Mech runs, and the PPC-X, which fires three bolts. A COIL's Battle Value follows its 'Mech's speed. The map board fires them at the figures shown, so work out the running damage and the bolts yourself. The Enhanced LRT 5 to 20, the Enhanced LRM's underwater form, are there too, at Experimental. No book prints a Battle Value for them, so a design with one says so. Files from Jeff's BattleTech Tools bring all of them in.",
   },
   {
     date: "2026-12-24",

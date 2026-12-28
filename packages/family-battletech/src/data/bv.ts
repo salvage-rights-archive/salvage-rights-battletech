@@ -15,7 +15,7 @@ import { HEDGEHOG_BV, HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { ANTI_AIR_LRM_CITE, CAPTAIN_RAILGUN_CITE, IS_HEAVY_LASER_CITE, RAIL_GUN_CITE, CLAN_ROTARY_CITE, ONE_SHOT_THUNDERBOLT_CITE, RECON_POD_CITE, SCABBARD_CITE, SOLARIS7_MECH_GEAR_BV, SUPPORT_MOUNT_CITE } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_CITE, SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
 import { IZZY193_BV, IZZY193_CITE } from "./izzy193-weapons";
-import { PPC_X_CITE, VIDEO_GAME_BV } from "./video-game-weapons";
+import { COIL_CITE, COIL_IDS, PPC_X_CITE, VIDEO_GAME_BV } from "./video-game-weapons";
 import { BLACK_KNIGHT_CITE, HAWKEYE_CITE, HAWKEYE_FACTOR, HAWKEYE_ID, LASER_CANNON_CITE, ORION_BV } from "./orion-gear";
 import { ADVANCED_AMS_IDS, DAMAGE_INC_BV, DAMAGE_INC_CITE, GAUSS_BEAR_BV, GAUSS_BEAR_CITE, GAUSS_BEAR_NO_BV } from "./old-site-gear";
 import { ATHENA_CITE, ATHENA_FACTOR, ATHENA_IDS, CB_PPC_CITE, COMPACT_LRM_CITE, COMPACT_LRM_SIZES, DEAD_EYE_CITE, FROGGIE_BV, SPEAR_FACTOR } from "./froggie-gear";
@@ -697,7 +697,8 @@ export const WEAPON_BV: BvGroup[] = [
     rows: Object.entries(DAMAGE_INC_BV).filter(([id]) => !(ADVANCED_AMS_IDS as readonly string[]).includes(id)).map(([id, v]): BvRow => [id, v.bv, v.ammoBv, { ...(id.startsWith("ultra-") ? { heat: "ultra" } : id.startsWith("streak-") ? { heat: "streak" } : {}), ...(id.includes("gauss") ? G : {}) }]),
   },
   { cite: GAUSS_BEAR_CITE, checked: "text", rows: Object.entries(GAUSS_BEAR_BV).filter(([id]) => id !== "improved-a-pods-clan").map(([id, v]): BvRow => [id, v.bv]) },
-  // The video games' weapons (data/video-game-weapons.ts).
+  // The video games' weapons (data/video-game-weapons.ts). A COIL's figure is multiplied by its 'Mech's speed (rules/bv.ts).
+  { cite: COIL_CITE, checked: "text", rows: COIL_IDS.map((id) => [id, VIDEO_GAME_BV[id] ?? 0]) },
   { cite: PPC_X_CITE, checked: "text", rows: [["ppc-x-is", VIDEO_GAME_BV["ppc-x-is"] ?? 0]] },
   { cite: IZZY193_CITE, checked: "text", rows: Object.entries(IZZY193_BV) },
   // What players added by hand to Heavy Metal Pro and Heavy Metal Vehicle (data/heavy-metal-gear.ts): the files' own figures.
