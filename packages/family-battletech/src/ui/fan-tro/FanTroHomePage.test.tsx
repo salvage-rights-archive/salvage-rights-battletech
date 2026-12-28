@@ -17,7 +17,7 @@ import { DAMAGE_INC_GEAR, GAUSS_BEAR_GEAR } from "../../data/old-site-gear";
 import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { FANZINES } from "../../data/fanzines";
-import { LIVE_FICTION } from "../../data/live-fiction";
+import { FICTION_SITES } from "../../data/fiction-sites";
 import { PLEIADES_AERO } from "../../data/pleiades-aero";
 import { PLEIADES_DESIGNS, pleiadesDesignId } from "../../data/pleiades-designs";
 import { PLEIADES_DIGEST, pleiadesPostUrl } from "../../data/pleiades-fluff";
@@ -102,7 +102,7 @@ describe("everything in the data is on a list", () => {
     for (const type of SALVAGE_RIGHTS_PUBLISHER.classes) expect(tos(RULE_ROWS)).toContain(ruleHref(type.id));
     // Every live work has its row, or is a book on its anthology's page.
     const books = FANZINES.filter((zine) => zine.anthology === true).flatMap((zine) => zine.issues.map((issue) => issue.url));
-    expect(new Set([...FICTION_ROWS.flatMap((row) => row.href ?? []), ...books])).toEqual(new Set(LIVE_FICTION.flatMap((site) => site.works.map((work) => work[3]))));
+    expect(new Set([...FICTION_ROWS.flatMap((row) => row.href ?? []), ...books])).toEqual(new Set(FICTION_SITES.flatMap((site) => site.works.map((work) => work[3]))));
     expect(FICTION_ROWS.flatMap((row) => row.to ?? [])).toEqual(["/battletech/fan-tros/fiction/anthology?id=pride-anthology", "/battletech/fan-tros/fiction/anthology?id=outreach"]);
     const writings = await loadDigest<readonly Solaris7Writing[]>(SOLARIS7_WRITINGS_DIGEST);
     const stories = writings.filter((work) => work.read !== undefined && ["Novella", "Short Stories", "Story vault"].includes(work.kind ?? ""));
@@ -110,7 +110,7 @@ describe("everything in the data is on a list", () => {
     expect(storyRows(writings).map((row) => row.href)).toEqual(stories.map((work) => work.read));
     for (const site of [...ARCHAEOLOGY_SITES, ...ARCHAEOLOGY_LEADS]) expect(tos(SITE_ROWS)).toContain(siteHref(site.id));
     // A live fiction site with no page of its own is linked itself.
-    for (const site of LIVE_FICTION) expect(SITE_ROWS.some((row) => row.href === site.url || row.id === site.id), site.id).toBe(true);
+    for (const site of FICTION_SITES) expect(SITE_ROWS.some((row) => row.href === site.url || row.id === site.id), site.id).toBe(true);
     for (const to of [creatorHref("pleiades"), creatorHref("team"), ...SOLARIS7_AUTHORS.map((author) => authorHref(author.name))]) expect(tos(CREATOR_ROWS)).toContain(to);
     for (const rows of [RULE_ROWS, SCENARIO_ROWS, FICTION_ROWS, SITE_ROWS, CREATOR_ROWS]) expect(unique(rows)).toBe(true);
   });

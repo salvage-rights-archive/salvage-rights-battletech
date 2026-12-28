@@ -11,7 +11,7 @@ import { ASSAULT_GAUSS_ID, CAVALIER_ID, CLAN_2830, CLAN_2830_UNITS, HAAC_ID } fr
 import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_ID, HEDGEHOG_ID } from "../../data/dragons-hobbies";
 import { DRAGONS_HOBBIES_UNITS } from "../../data/dragons-hobbies-units";
 import { BCG3025, BCG3025_ID, BCG3025_MECHS, BCG3025_VEHICLES } from "../../data/bcg3025";
-import { LIVE_FICTION } from "../../data/live-fiction";
+import { FICTION_SITES } from "../../data/fiction-sites";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
 import { FAN_UNITS_PAGE, LIVE_FICTION_PAGE, SITES_PAGE, bayHref, designWords, gearHref, leadDigest, leadKinds, leadMeta, leadState, leadWiring, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
@@ -94,8 +94,8 @@ export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead })
   const battles = SITE_SCENARIOS.filter((one) => one.site === lead.id).map(({ id, name }) => [`Scenario: ${name}`, scenarioHref(id)] as const);
   const built = [...(IN_THE_APP[lead.id] ?? unitLinks(lead.id)), ...SITE_RULES.filter((one) => one.id === lead.id).map((one) => [one.rulePage === undefined ? "Its table rules" : `Rules: ${one.name}`, ruleHref(rulePageOf(one))] as const), ...(battles.length > MANY ? [] : battles)];
   const { data: titles, problem, retry } = useDigest<Titles>(leadDigest(lead));
-  // Fiction on a site that is still online is linked there, not kept here.
-  const fiction = lead.offline === true ? undefined : LIVE_FICTION.find((site) => site.id === lead.id);
+  // Fiction is linked where it can be read, not kept here: on the site or, where that is gone, its saved copies.
+  const fiction = FICTION_SITES.find((site) => site.id === lead.id);
   return (
     <div className="sr-page ft-page">
       <BackToList to={SITES_PAGE} label="Recovered sites" />
@@ -218,10 +218,12 @@ export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead })
       </section>
       {fiction !== undefined && (
         <section aria-labelledby="ft-lead-fiction">
-          <h2 id="ft-lead-fiction">{`Read it on the site (${String(fiction.works.length)})`}</h2>
+          <h2 id="ft-lead-fiction">{`${lead.offline === true ? "Read its saved copies" : "Read it on the site"} (${String(fiction.works.length)})`}</h2>
           <p>
-            Fiction and lore from this site, linked where it lives: the site is still online, so we keep none of its text. Every site&apos;s is listed
-            in <Link to={LIVE_FICTION_PAGE}>Fan fiction</Link>.
+            {lead.offline === true
+              ? "Fiction from this site, linked to its saved copies at the Internet Archive: the site is gone. "
+              : "Fiction and lore from this site, linked where it lives: the site is still online, so we keep none of its text. "}
+            Every site&apos;s is listed in <Link to={LIVE_FICTION_PAGE}>Fan fiction</Link>.
           </p>
           <ul className="ft-live-works" aria-labelledby="ft-lead-fiction">
             {fiction.works.map((work) => (

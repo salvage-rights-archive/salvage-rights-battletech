@@ -42,8 +42,8 @@ export default function LiveFictionPage() {
       about={
         <p>
           A work on a site that is still online is read there: we keep none of its text in the app. Where it is not in English,
-          Translate opens the same page through Google Translate, which gets the sense but not the style; it cannot open PDFs this way, and a few sites refuse it. Solaris7 is gone, so its stories open at the Internet
-          Archive; some have adult language. Those of which only the title was saved are listed on the Solaris7 page.
+          Translate opens the same page through Google Translate, which gets the sense but not the style; it cannot open PDFs this way, and a few sites refuse it. Where a site is gone, its stories open at the Internet
+          Archive, those of Solaris7 too; some have adult language. Solaris7 stories of which only the title was saved are listed on the Solaris7 page.
         </p>
       }
     />

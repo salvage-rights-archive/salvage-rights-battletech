@@ -426,6 +426,8 @@ test("the Dragon's Hobbies designs open from their site's page, and Atlas7D says
   }
   await page.goto(`${FAN}/archaeology/site?id=dragonshobbies`);
   await page.getByRole("link", { name: "Its 61 'Mechs" }).click();
+  // The site's own page has a search box too: wait for the list before typing.
+  await expect(page.getByRole("heading", { level: 1, name: "Fan units" })).toBeVisible();
   await page.getByRole("searchbox").fill("gentle ben");
   await page.getByRole("list", { name: "Fan units" }).getByRole("link", { name: /^Gentle Ben/ }).click();
   await page.getByRole("link", { name: "Gentle Ben 101A: Record sheet" }).click();

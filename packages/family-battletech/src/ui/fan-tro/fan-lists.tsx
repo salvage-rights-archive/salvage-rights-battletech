@@ -22,7 +22,7 @@ import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { FANZINES } from "../../data/fanzines";
 import type { Fanzine, FanzineIssue } from "../../data/fanzines";
 import { familyState, itemWiring, wiringState } from "../../data/fan-tro-wiring";
-import { LIVE_FICTION } from "../../data/live-fiction";
+import { FICTION_SITES } from "../../data/fiction-sites";
 import { LIVE_MECH_SITES } from "../../data/live-mechs";
 import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { TEAM_SAMPLES } from "../../data/team-samples";
@@ -223,7 +223,7 @@ const ANTHOLOGY_ROWS: readonly ListRow[] = ANTHOLOGIES.map((zine) => ({
   search: zineSearch(zine),
   values: { site: [zine.title] },
 }));
-const LIVE_ROWS: readonly ListRow[] = LIVE_FICTION.filter((site) => !isAnthologySite(site.url)).flatMap((site) =>
+const LIVE_ROWS: readonly ListRow[] = FICTION_SITES.filter((site) => !isAnthologySite(site.url)).flatMap((site) =>
   site.works.map(([title, credit, kind, url]) => {
     const english = site.language === undefined ? undefined : translated(url);
     return {
@@ -278,7 +278,7 @@ const leadStanding = (lead: ArchaeologyLead): string => (lead.builtIn !== undefi
 /** The leads with nothing to play yet. */
 export const NOT_BUILT = ARCHAEOLOGY_LEADS.filter((lead) => leadStanding(lead) === FOUND);
 const LEAD_IDS = new Set(ARCHAEOLOGY_LEADS.map((lead) => lead.id));
-const FICTION_SITES = new Set(LIVE_FICTION.map((site) => site.id));
+const FICTION_IDS = new Set(FICTION_SITES.map((site) => site.id));
 /** A row of the list, with whether the site is still there: a filter, and a word to search for as much as the kinds of work on it. */
 const siteRow = (site: string, row: ListRow & { readonly values: Readonly<Record<string, readonly string[]>> }): ListRow => {
   const status = [SITE_STATUS[site]?.state ?? "Live"];
@@ -296,8 +296,8 @@ export const SITE_ROWS: readonly ListRow[] = [
     mark: <StateMark state={siteState(site)} />,
     values: { state: [IN_APP], kind: [...((site.designIds ?? []).length > 0 ? ["Units"] : []), "Equipment"] },
   })),
-  ...ARCHAEOLOGY_LEADS.map((lead) => siteRow(lead.id, { id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable === undefined ? {} : { detail: "Its files can be imported" })} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: [...Object.keys(lead.counts), ...(FICTION_SITES.has(lead.id) ? ["Fiction"] : [])] } })),
-  ...LIVE_FICTION.filter((site) => !LEAD_IDS.has(site.id)).map((site) => siteRow(site.id, {
+  ...ARCHAEOLOGY_LEADS.map((lead) => siteRow(lead.id, { id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable === undefined ? {} : { detail: "Its files can be imported" })} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: [...Object.keys(lead.counts), ...(FICTION_IDS.has(lead.id) ? ["Fiction"] : [])] } })),
+  ...FICTION_SITES.filter((site) => !LEAD_IDS.has(site.id)).map((site) => siteRow(site.id, {
     id: `live ${site.id}`,
     name: site.title,
     meta: `${siteStanding(site.id)} · ${count(site.works.length, "work", "works")} of fiction or lore`,
@@ -312,7 +312,7 @@ const siteOf = (row: ListRow): string => row.id.replace(/^live /, "");
 export const siteDate = (row: ListRow): string | undefined => SITE_STATUS[siteOf(row)]?.updated ?? SITE_STATUS[siteOf(row)]?.saved;
 const WORKS = new Map([
   ...ARCHAEOLOGY_LEADS.map((lead) => [lead.id, leadWorkCount(lead)] as const),
-  ...LIVE_FICTION.filter((site) => !LEAD_IDS.has(site.id)).map((site) => [site.id, site.works.length] as const),
+  ...FICTION_SITES.filter((site) => !LEAD_IDS.has(site.id)).map((site) => [site.id, site.works.length] as const),
   ...ARCHAEOLOGY_SITES.map((site) => [site.id, site.itemIds.length + (site.armor ?? []).length + (site.designIds ?? []).length] as const),
   ["solaris7", SOLARIS7_WORK_COUNT] as const,
 ]);

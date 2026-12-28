@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
-import { LIVE_FICTION } from "../../data/live-fiction";
+import { FICTION_SITES } from "../../data/fiction-sites";
 import ArchaeologySitePage from "./ArchaeologySitePage";
 import { SOLARIS7_STORIES } from "./fan-lists";
 import LiveFictionPage from "./LiveFictionPage";
@@ -11,12 +11,12 @@ afterEach(cleanup);
 const show = (page: React.JSX.Element, at = "/") => render(<MemoryRouter initialEntries={[at]}>{page}</MemoryRouter>);
 /** The anthologies have one row each, in place of a row for each issue. */
 const ANTHOLOGY_SITES = ["prideanthology", "outreach_fanzine"];
-const total = ANTHOLOGY_SITES.length + LIVE_FICTION.filter((site) => !ANTHOLOGY_SITES.includes(site.id)).reduce((n, site) => n + site.works.length, 0);
+const total = ANTHOLOGY_SITES.length + FICTION_SITES.filter((site) => !ANTHOLOGY_SITES.includes(site.id)).reduce((n, site) => n + site.works.length, 0);
 
 describe("Fan fiction on live sites", () => {
   it("holds titles, credits and live addresses only: every address is the web, no work is listed twice on a site, and no e-mail address", () => {
-    expect(LIVE_FICTION.length).toBeGreaterThan(0);
-    for (const site of LIVE_FICTION) {
+    expect(FICTION_SITES.length).toBeGreaterThan(0);
+    for (const site of FICTION_SITES) {
       expect(site.url, site.id).toMatch(/^https?:\/\//);
       expect(site.works.length, site.id).toBeGreaterThan(0);
       const urls = site.works.map((work) => work[3]);
@@ -26,8 +26,8 @@ describe("Fan fiction on live sites", () => {
         expect(title.length, url).toBeLessThanOrEqual(200);
       }
     }
-    expect(JSON.stringify(LIVE_FICTION)).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
-    expect(LIVE_FICTION.map((site) => site.id)).toContain("prideanthology");
+    expect(JSON.stringify(FICTION_SITES)).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+    expect(FICTION_SITES.map((site) => site.id)).toContain("prideanthology");
   });
 
   it("links each work on its own site, in a new tab, narrows the list by a search, and adds Solaris7's saved stories", async () => {
@@ -74,7 +74,7 @@ describe("Fan fiction on live sites", () => {
     show(<ArchaeologySitePage />, "/?id=prideanthology");
     const heading = await screen.findByRole("heading", { name: /^Read it on the site \(\d+\)$/ });
     const part = heading.closest("section") as HTMLElement;
-    const pride = LIVE_FICTION.find((site) => site.id === "prideanthology");
+    const pride = FICTION_SITES.find((site) => site.id === "prideanthology");
     expect(within(part).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["/battletech/fan-tros/fiction", ...(pride?.works.map((work) => work[3]) ?? [])]);
     await waitFor(() => {
       expect(screen.queryByText(/^Loading /)).toBeNull();
