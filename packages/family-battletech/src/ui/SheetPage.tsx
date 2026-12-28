@@ -75,7 +75,10 @@ function SheetLoader() {
           const team = teamSampleSpecOf(id);
           if (omni !== undefined) showOmni(omni.chassis, omni.configurationId);
           else if (spec?.family === "mech") setLoaded({ state: "ready", catalog, record: homebrewDesignOf(id, DEFAULT_EDITION, catalog) as MechRecord });
-          else if (team?.family === "mech" && team.recordSheet === true) setLoaded({ state: "ready", catalog, record: teamSampleRecordOf(id, DEFAULT_EDITION, catalog) as MechRecord });
+          else if (team?.family === "mech" && team.recordSheet === true) {
+            const record = await withDrawing(id, teamSampleRecordOf(id, DEFAULT_EDITION, catalog) as MechRecord);
+            if (live) setLoaded({ state: "ready", catalog, record });
+          }
           else {
             const omniMech = await fanOmniMechOf(id, catalog, loadDigest);
             const built = omniMech === undefined ? await fanMechOf(id, catalog, loadDigest) : undefined;

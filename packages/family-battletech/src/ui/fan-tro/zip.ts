@@ -69,3 +69,17 @@ export function zipOf(entries: readonly ZipEntry[], now = new Date()): Blob {
   const end = numbers([END, 4], [0, 2], [0, 2], [entries.length, 2], [entries.length, 2], [listed, 4], [offset, 4], [0, 2]);
   return new Blob([...files, ...list, end], { type: "application/zip" });
 }
+
+/** The first file in a zip, unpacked; for the print files that are published in a zip of their own. */
+export async function unpackOne(zip: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  const row = zip.length < 22 ? -1 : view.getUint32(zip.length - 6, true);
+  if (row < 0 || row + 46 > zip.length || view.getUint32(row, true) !== CENTRAL) throw new Error("Not a zip this can read");
+  const method = view.getUint16(row + 10, true);
+  const start = view.getUint32(row + 42, true);
+  const body = start + 30 + view.getUint16(start + 26, true) + view.getUint16(start + 28, true);
+  const packed = zip.slice(body, body + view.getUint32(row + 20, true));
+  const bytes = method === 0 ? packed : new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  if (crc32(bytes) !== view.getUint32(row + 16, true)) throw new Error("The file in the zip is damaged");
+  return bytes;
+}

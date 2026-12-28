@@ -1342,6 +1342,65 @@
   }
 }
 
+// The print files of a unit's shapes: a line for each, its name before its two files.
+.ft-shapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--sr-space-3);
+    max-width: none;
+    margin-bottom: var(--sr-space-2);
+  }
+
+  h3 {
+    flex: 0 0 9rem;
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// The figures of a unit of the team's own: many short lines, kept close, with the label beside the figure on a phone too.
+.ft-unit__told .ft-fields {
+  grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr);
+  gap: 2px var(--sr-space-3);
+
+  dd {
+    margin: 0;
+  }
+}
+
+@media (max-width: 44.99rem) {
+  .ft-unit__told .ft-fields {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--sr-space-1) var(--sr-space-2);
+  }
+}
+
+// A unit of the team's own: the picture with its credit under it, and the tabs beside it.
+@media (min-width: 45rem) {
+  .ft-media--team {
+    grid-template-rows: none;
+
+    .ft-drawing {
+      display: block;
+      margin: 0;
+    }
+
+    .ft-unit__told > :first-child {
+      margin-top: 0;
+    }
+  }
+}
+
 // The 3D print files: what goes in the zip, and the models to tick.
 .ft-print {
   &__zip {

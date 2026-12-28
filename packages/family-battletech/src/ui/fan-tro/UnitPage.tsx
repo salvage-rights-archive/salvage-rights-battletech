@@ -1,6 +1,6 @@
 // One chassis: its model to choose, the ways to open it, what its maker told of it, and where it came from.
 import { DigestStatus, EntryPage, imageAlt, useDigest } from "@salvage-rights/shared";
-import { Fragment, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { DRAGONS_TEETH, DRAGONS_TEETH_DIGEST } from "../../data/dragons-teeth-ships";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
@@ -19,8 +19,9 @@ import NotFound from "./NotFound";
 import { PleiadesDesign, PleiadesSource, WithPosts, pleiadesLine } from "./PleiadesParts";
 import RulesUsed, { rulesOfUnit } from "./RulesUsed";
 import { TeamUnit } from "./TeamParts";
+import { teamIdeaOf } from "./team-ideas";
 import { wiringWords } from "./WiringMark";
-import { unitDrawing, unitModels } from "./unit-drawings";
+import { isOurLook, unitModels, unitShapes } from "./unit-drawings";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -58,6 +59,21 @@ function SiteStory({ id, by, digest }: { id: string; by: string; digest: string 
   );
 }
 
+/** A name with the full stop of its sentence; one that ends in a stop of its own (User B.) takes no second. */
+const sentence = (name: string): string => (name.endsWith(".") ? name : `${name}.`);
+
+function Files({ files }: { files: readonly { size: string; url: string }[] }) {
+  return (
+    <p className="ft-links">
+      {files.map(({ size, url }) => (
+        <a key={url} className="bt-button bt-button--secondary" href={url} download>
+          {`${size} (${url.endsWith(".zip") ? "STL in a zip" : "STL"})`}
+        </a>
+      ))}
+    </p>
+  );
+}
+
 interface Told {
   readonly line?: string;
   readonly content?: ReactNode;
@@ -83,7 +99,6 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
   if (own !== undefined) {
     return {
       line: own.line,
-      content: <TeamUnit unit={own} />,
       source: (
         <>
           <p>{SALVAGE_RIGHTS_PUBLISHER.licence}</p>
@@ -141,6 +156,7 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
 export default function UnitPage() {
   const [params, setParams] = useSearchParams();
   const { state } = useLocation() as { state: unknown };
+  const [shown, setShown] = useState("");
   const id = params.get("id");
   const group = UNIT_ROWS.find((row) => row.group.models.some((unit) => unit.id === id))?.group;
   const unit = group?.models.find((one) => one.id === id);
@@ -148,12 +164,45 @@ export default function UnitPage() {
   const designer = designerOf(unit);
   const art = designArtBy(unit.id);
   const name = entryName(group);
-  const drawing = unitDrawing(unit.id);
-  const models = unitModels(unit.id);
+  const shapes = unitShapes(unit.id);
+  const shape = shapes.find((one) => one.name === shown) ?? shapes[0];
+  const drawing = shape?.drawing;
+  const sample = TEAM_SAMPLES.find((one) => one.id === unit.id);
+  // A unit of the team's that is listed once for each mode shows the print files of all its modes, this one's first.
+  const otherModes = sample === undefined ? [] : TEAM_SAMPLES.filter((one) => one !== sample && one.unitId === sample.unitId && one.model === sample.model);
+  const models = [...unitModels(unit.id), ...otherModes.flatMap((one) => unitModels(one.id).map((model) => ({ ...model, variant: one.mode, shape: true as const })))];
+  const firstShape = sample?.mode === "" || sample === undefined ? shapes[0]?.name : sample.mode;
+  const idea = teamIdeaOf(unit.id);
+  const own = SALVAGE_RIGHTS_PUBLISHER.units.find((one) => one.id === sample?.unitId);
+  const byShape = models.some((one) => one.shape === true);
   const { line = `${group.type}, ${group.mass}`, content, source } = told(unit, group.models, name);
   const rules = <RulesUsed rules={rulesOfUnit(unit)} />;
   // Beside a drawing there is room for the rules; under a story they stay last.
-  const rulesBeside = drawing !== undefined && content === undefined;
+  const rulesBeside = drawing !== undefined && content === undefined && own === undefined;
+  const print = models.length > 0 && (
+    <section aria-label="Print it in 3D">
+      <h2>Print it in 3D</h2>
+      {models.length === 1 ? (
+        <Files files={models[0]?.files ?? []} />
+      ) : (
+        <ul className="ft-shapes">
+          {models.map(({ variant, files }) => (
+            <li key={files[0]?.url}>
+              <h3>{variant ?? (byShape ? firstShape : unit.name)}</h3>
+              <Files files={files} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="ft-entry__meta">
+        {models.length > 1 && (byShape ? "One file for each shape of the same unit. " : "The second one changes only the look, so it has no sheet of its own. ")}
+        {idea !== undefined && `From an idea by ${sentence(idea.designer)} `}
+        {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${sentence(designer)} `}
+        {art !== undefined && `Original design art: ${art}. `}
+        {sample === undefined ? "New model" : "Unit design and model"}: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free. <Link to={PRINT_PAGE}>All 3D print files</Link>
+      </p>
+    </section>
+  );
   return (
     <EntryPage
       back={BACK}
@@ -192,15 +241,26 @@ export default function UnitPage() {
       source={source}
     >
       <p className="ft-entry__meta">{wiringWords(unit.wiring)}</p>
-      <div className={drawing === undefined ? undefined : "ft-media"}>
+      <div className={drawing === undefined ? undefined : own === undefined ? "ft-media" : "ft-media ft-media--team"}>
         {drawing !== undefined && (
           <figure className="ft-drawing">
             <img src={drawing.src} alt={imageAlt(drawing)} width={1024} height={1024} />
             <figcaption>
+              {shapes.length > 1 && (
+                <div role="group" aria-label="Shape shown" className="ft-choices ft-choices--minor">
+                  {shapes.map((one) => (
+                    <button key={one.name} type="button" aria-pressed={one === shape} onClick={() => { setShown(one.name); }}>
+                      {one.name}
+                    </button>
+                  ))}
+                </div>
+              )}
               <p>
-                {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
+                {sample !== undefined && `Unit design: ${unit.maker}${idea === undefined ? "" : `, from an idea by ${idea.designer}`.replace(/\.$/, "")}. `}
+                {designer !== undefined && designer !== UNKNOWN_DESIGNER && `${isOurLook(unit.id) ? "Unit design" : "Idea and original design"}: ${sentence(designer)} `}
+                {isOurLook(unit.id) && "This unit had no picture. The look is our own idea, worked out from its tonnage, its movement and its weapons. "}
                 {art !== undefined && `Original design art: ${art}. `}
-                {`New drawing: ${drawing.madeBy}, made from our own 3D model of the unit in our own pose, not from the original picture. Inked with ${drawing.tool ?? "no AI tool"}.`}
+                {`New drawing: ${drawing.madeBy}, made from our own 3D model of the unit in our own pose${sample === undefined && !isOurLook(unit.id) ? ", not from the original picture" : ""}. Inked with ${drawing.tool ?? "no AI tool"}.`}
               </p>
               {drawing.prompt !== undefined && (
                 <details>
@@ -212,33 +272,11 @@ export default function UnitPage() {
             </figcaption>
           </figure>
         )}
-        {models.length > 0 && (
-          <section aria-label="Print it in 3D">
-            <h2>Print it in 3D</h2>
-            {models.map(({ variant, files }) => (
-              <Fragment key={files[0]?.url}>
-                {variant !== undefined && <h3>{variant}</h3>}
-                <p className="ft-links">
-                  {files.map(({ size, url }) => (
-                    <a key={url} className="bt-button bt-button--secondary" href={url} download>
-                      {`${size} (STL)`}
-                    </a>
-                  ))}
-                </p>
-              </Fragment>
-            ))}
-            {models.length > 1 && <p className="ft-entry__meta">The second one changes only the look, so it has no sheet of its own.</p>}
-            <p className="ft-entry__meta">
-              {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${designer}. `}
-              {art !== undefined && `Original design art: ${art}. `}
-              New model: Salvage Rights Archive Team. Not test-printed yet. Print the mini in resin, and add supports under the arms, the guns and other parts that hang free. <Link to={PRINT_PAGE}>All 3D print files</Link>
-            </p>
-          </section>
-        )}
+        {own === undefined ? print : <TeamUnit unit={own} print={print} rules={rules} />}
         {rulesBeside && rules}
       </div>
       {content}
-      {!rulesBeside && rules}
+      {!rulesBeside && own === undefined && rules}
     </EntryPage>
   );
 }

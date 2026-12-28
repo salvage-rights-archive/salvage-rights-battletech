@@ -16,7 +16,7 @@ const DRAWN_BY_CODE = ["fan-print"];
 
 describe("the BattleTech image list", () => {
   it("has one entry for each picture file in the artwork folder, and none for a file that is not there", () => {
-    const files = readdirSync(folder).filter((name) => /\.(jpe?g|png|webp)$/i.test(name));
+    const files = readdirSync(folder, { recursive: true, encoding: "utf8" }).map((name) => name.replaceAll("\\", "/")).filter((name) => /\.(jpe?g|png|webp)$/i.test(name));
     expect(BATTLETECH_IMAGES.map((image) => image.file).sort()).toEqual(files.sort());
   });
 

@@ -1,4 +1,5 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import type { FamilyManifest, ImageCredit } from "@salvage-rights/shared";
@@ -80,6 +81,20 @@ describe("Images page", () => {
     expect(within(item).queryByText("Generated with")).toBeNull();
     expect(within(item).queryByText("Prompt")).toBeNull();
     expect(within(item).getByText("An artist, 2026-11-24")).toBeTruthy();
+  });
+
+  it("shows a long list a page at a time, and finds a picture on another page", async () => {
+    const many = Array.from({ length: 45 }, (_, n): ImageCredit => ({ ...picture, id: `many-${String(n)}`, title: `Picture number ${String(n)}` }));
+    renderImages([fixtureFamily("alpha", { name: "Alpha Family", images: many })]);
+    const user = userEvent.setup();
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(20);
+    await user.click(screen.getByRole("button", { name: "Next page" }));
+    expect(entry("Picture number 20")).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 3, name: "Picture number 0" })).toBeNull();
+    await user.type(screen.getByRole("searchbox"), "number 44");
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Picture number 44"]);
+    await user.type(screen.getByRole("searchbox"), " nowhere");
+    expect(screen.getByRole("status").textContent).toBe("No picture matches.");
   });
 
   it("carries no label or apology in its words", () => {

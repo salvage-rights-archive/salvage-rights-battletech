@@ -24,7 +24,7 @@ const catalog = await loadCatalog();
 
 describe("the Salvage Rights Archive Team's samples", () => {
   it("builds a Classic record for every mode in both current editions, at Fan-made level, with Conversion Gear on every transformable", () => {
-    expect(TEAM_SAMPLES).toHaveLength(19);
+    expect(TEAM_SAMPLES).toHaveLength(27);
     for (const editionId of CURRENT_EDITIONS) {
       for (const spec of TEAM_SAMPLES) {
         const record = teamSampleRecordOf(spec.id, editionId, catalog);
@@ -55,7 +55,7 @@ describe("the Salvage Rights Archive Team's samples", () => {
     expect(offersTeamSamples("bcr-tm")).toBe(true);
     expect(offersTeamSamples("master-rules-revised")).toBe(false);
     expect(offersTeamSamples("fourth-edition")).toBe(false);
-    expect(teamSampleListFor("total-warfare")).toHaveLength(18);
+    expect(teamSampleListFor("total-warfare")).toHaveLength(26);
     expect(teamSampleListFor("bcr-tm").map((row) => row.id)).toContain("team-gabion-gbn-2s");
     expect(teamSampleListFor("bcr-tm").map((row) => row.id)).toContain("team-buttress-bts-1-mech");
     expect(teamSampleListFor("total-warfare").map((row) => row.id)).not.toContain("team-redoubt-rdt-1-shuttle");
@@ -80,6 +80,20 @@ describe("the Salvage Rights Archive Team's samples", () => {
     expect(() => teamSampleRecordOf("team-gabion-gbn-2s", "fourth-edition", catalog)).toThrow();
   });
 
+  it("builds the versions the write-ups name: jet booster, Clan probe, backhoe and torpedoes", () => {
+    const mech = (id: string) => teamSampleRecordOf(id, "total-warfare", catalog) as MechRecord;
+    const names = (id: string) => teamSampleRecordOf(id, "total-warfare", catalog).mounts.map((mount) => mount.equipmentId);
+    expect(names("team-ravelin-rvl-1j-mech")).toContain("vtolam-jet-booster-is");
+    expect(names("team-ravelin-rvl-1j-mech").some((id) => id?.includes("machine-gun"))).toBe(false);
+    expect(names("team-bartizan-btz-1c-vtol")).toEqual(expect.arrayContaining(["active-probe-clan", "light-tag-clan"]));
+    expect(teamSampleRecordOf("team-bartizan-btz-1c-vtol", "total-warfare", catalog).techBase).toBe("mixed");
+    expect(mech("team-buttress-bts-1e-mech").arms).toEqual({ LA: { lowerArm: true, hand: false } });
+    // Torpedoes are one attack of their own and add nothing to the base values: those are the turret's two lasers.
+    const card = teamSampleCardOf("team-moat-dvb-1t-submarine", catalog).card;
+    expect(card.specials.map((special) => special.raw)).toEqual(expect.arrayContaining(["TOR1/1/0*", "TUR(1/1/0)"]));
+    expect(card.damage).toEqual({ s: { value: 1 }, m: { value: 1 }, l: null });
+  });
+
   it("marks the VTOLAM 'Mechs for their folded-rotor paper doll and keeps the Buttress center leg armored", () => {
     for (const id of ["team-ravelin-rvl-1-mech", "team-glacis-glc-1-mech"]) {
       expect((teamSampleRecordOf(id, "total-warfare", catalog) as MechRecord).paperDoll, id).toBe("vtolam");
@@ -100,7 +114,7 @@ describe("the Salvage Rights Archive Team's samples", () => {
 
   it("gives every mode sheet the armour points, weapons, ammunition and heat sinks of the build it belongs to", () => {
     const sheets = TEAM_SAMPLES.filter((spec) => spec.modeSheetOf !== undefined);
-    expect(sheets.map((spec) => spec.id).sort()).toEqual(["team-buttress-bts-1-vehicle", "team-glacis-glc-1-vtol", "team-ravelin-rvl-1-vtol", "team-redoubt-rdt-1-shuttle"]);
+    expect(sheets.map((spec) => spec.id).sort()).toEqual(["team-buttress-bts-1-vehicle", "team-buttress-bts-1e-vehicle", "team-glacis-glc-1-vtol", "team-ravelin-rvl-1-vtol", "team-ravelin-rvl-1j-vtol", "team-redoubt-rdt-1-shuttle"]);
     const isMech = (record: TeamSampleRecord): record is MechRecord => "chassis" in record;
     const weaponsOf = (record: TeamSampleRecord) => record.mounts.flatMap((mount) => (catalog.byId(mount.equipmentId ?? "")?.kind === "weapon" && !(mount.equipmentId ?? "").startsWith("shield-") ? [mount.equipmentId] : [])).sort(); // shields are the 'Mech's, stowed in flight
     const ammoTonsOf = (record: TeamSampleRecord) => record.mounts.reduce((sum, mount) => {
@@ -181,19 +195,19 @@ describe("the Salvage Rights Archive Team's samples", () => {
     }
   });
 
-  it("puts all nineteen team cards in a readable Alpha Strike force and its printed roster", () => {
+  it("puts all twenty-seven team cards in a readable Alpha Strike force and its printed roster", () => {
     const units = sampleUnits().filter((u) => u.id.startsWith("sample-team-"));
-    expect(units).toHaveLength(19);
+    expect(units).toHaveLength(27);
     const force = { ...newAsForce("team-force", "Team force"), members: units.map((u) => ({ unitId: u.id, skill: 4 })) };
     const roster = printRoster(force, new Map(units.map((u) => [u.id, u])));
-    expect(roster.rows).toHaveLength(19);
+    expect(roster.rows).toHaveLength(27);
     expect(roster.missing).toBe(0);
     expect(roster.total).toBeGreaterThan(0);
     expect(roster.rows.every((r) => r.unofficial)).toBe(true);
     expect(new Set(roster.rows.map((r) => r.title)).size).toBeGreaterThanOrEqual(15);
   });
 
-  it("sets up an Aces game with all nineteen team cards on a side", () => {
+  it("sets up an Aces game with all twenty-seven team cards on a side", () => {
     const units = sampleUnits();
     const team = units.filter((u) => u.id.startsWith("sample-team-"));
     const records = acesSamples("2026-01-01T00:00:00Z");
@@ -210,9 +224,9 @@ describe("the Salvage Rights Archive Team's samples", () => {
       commandCards: commands,
     });
     expect(isAcesGame(game)).toBe(true);
-    expect(game.sides.player.units).toHaveLength(19);
-    expect(game.sides.player.units.filter((u) => u.card.specials.some((s) => s.code === "CONV"))).toHaveLength(15);
-    expect(game.sides.player.units.map((u) => u.name).filter((name) => name.includes("mode")).length).toBe(14);
+    expect(game.sides.player.units).toHaveLength(27);
+    expect(game.sides.player.units.filter((u) => u.card.specials.some((s) => s.code === "CONV"))).toHaveLength(23);
+    expect(game.sides.player.units.map((u) => u.name).filter((name) => name.includes("mode")).length).toBe(22);
   });
 
   it("builds the Barbican as a 60-ton tandem-rotor VTOL transport with the thin-air house rule on its sheet and card", () => {

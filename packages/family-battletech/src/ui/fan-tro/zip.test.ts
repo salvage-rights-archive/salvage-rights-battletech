@@ -1,6 +1,6 @@
 import { crc32 as nodeCrc32, inflateRawSync } from "node:zlib";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { crc32, packEntry, zipOf } from "./zip";
+import { crc32, packEntry, unpackOne, zipOf } from "./zip";
 
 const text = (value: string) => new TextEncoder().encode(value);
 const FILES = [["READ ME.txt", "Notes\r\n"], ["Kämpfer-mini.stl", "solid ".repeat(5000)], ["empty.stl", ""]] as const;
@@ -46,5 +46,13 @@ describe("a zip made in the browser", () => {
     const zip = await make();
     expect(read(zip)).toEqual(FILES);
     expect(zip.length).toBeGreaterThan(30_000);
+  });
+
+  it("gives back the file of a zip with one in it, and refuses a damaged one", async () => {
+    const plain = new TextEncoder().encode("solid mini ".repeat(50));
+    const zip = new Uint8Array(await zipOf([await packEntry("a-mini.stl", plain)]).arrayBuffer());
+    expect(await unpackOne(zip)).toEqual(plain);
+    await expect(unpackOne(zip.slice(0, 60))).rejects.toThrow("Not a zip");
+    await expect(unpackOne(new Uint8Array(4))).rejects.toThrow("Not a zip");
   });
 });

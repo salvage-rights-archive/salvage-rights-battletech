@@ -304,7 +304,8 @@ export default function AsUnitPage() {
             const catalog = await loadCatalog();
             if (!live) return;
             if (team !== undefined) {
-              setLoaded({ state: "ready", storage, unit: teamSampleCardOf(id, catalog, DEFAULT_EDITION), isNew: true, review: true });
+              const unit = await withDrawing(id, teamSampleCardOf(id, catalog, DEFAULT_EDITION));
+              if (live) setLoaded({ state: "ready", storage, unit, isNew: true, review: true });
             } else {
               const record = homebrewDesignOf(id, DEFAULT_EDITION, catalog);
               const conversion = spec!.family === "vehicle" ? convertClassicVehicle(record as VehicleRecord, catalog) : convertClassicMech(record as MechRecord, catalog);

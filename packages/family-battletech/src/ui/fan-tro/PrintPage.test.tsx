@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PRINT_ROWS, printNotes, sizesOf } from "./print-files";
 import PrintPage from "./PrintPage";
-import { MODEL_IDS, printModels } from "./unit-drawings";
+import { MODEL_IDS, printFile, printModels } from "./unit-drawings";
 
 const SIZES = JSON.parse(readFileSync("digests/model/sizes.json", "utf8")) as { sizes: Record<string, number> };
 const saved: { name: string; blob: Blob }[] = [];
@@ -43,10 +43,11 @@ describe("the list of print files", () => {
     expect(new Set(PRINT_ROWS.map((row) => row.file))).toEqual(files);
     expect(PRINT_ROWS).toHaveLength(files.size);
     for (const row of PRINT_ROWS) {
-      expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters)$/);
+      expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters|Transforming units|Ships|Battle armor|ProtoMechs)$/);
       for (const size of sizesOf("both")) {
-        expect(SIZES.sizes[`${row.file}-${size}.stl`], row.file).toBeGreaterThan(0);
-        expect(existsSync(`digests/model/${row.file}-${size}.stl`), row.file).toBe(true);
+        const { name } = printFile(row.file, size);
+        expect(SIZES.sizes[name], row.file).toBeGreaterThan(0);
+        expect(existsSync(`digests/model/${name}`), row.file).toBe(true);
       }
     }
     expect(PRINT_ROWS.find((row) => row.file === "crockett2c")?.credit).toBe("Unit designer: unknown. Original design art: Paul Pounds.");

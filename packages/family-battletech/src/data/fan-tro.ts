@@ -305,8 +305,8 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         { label: "Armament", value: "2 medium lasers, 1 SRM-4, 1 machine gun" },
         { label: "Ammunition", value: "1 ton SRM-4 (25 shots), 0.5 ton machine gun (100 shots)" },
         { label: "Armour", value: "6.5 tons standard (104 points)" },
-        { label: "Battle Value", value: "VTOL 770; 'Mech 751" },
-        { label: "Cost", value: "3,341,520 C-bills" },
+        { label: "Battle Value", value: "VTOL 770, 'Mech 751; RVL-1J: VTOL 865, 'Mech 767" },
+        { label: "Cost", value: "3,341,520 C-bills; RVL-1J 6,060,145" },
         { label: "Manufacturer", value: "Halloran Rotorcraft, Skye" },
       ],
       sections: [
@@ -324,7 +324,7 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         },
         {
           heading: "Variants",
-          text: "Halloran has shown a jet-booster version to the Lyran procurement office, trading the machine gun and its ammunition for a booster in the center torso. No order has been placed.",
+          text: "Halloran has shown a jet-booster version to the Lyran procurement office, trading the machine gun and its ammunition for a booster in the center torso and half a ton of cargo. This RVL-1J has its own sheet and cards. No order has been placed.",
         },
         {
           heading: "Notable Crews",
@@ -498,8 +498,8 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         { label: "Armament", value: "2 medium lasers, 1 SRM-6, 1 TAG, 1 Beagle active probe" },
         { label: "Ammunition", value: "1 ton SRM-6 (15 shots)" },
         { label: "Armour", value: "8 tons standard (128 points)" },
-        { label: "Battle Value", value: "VTOL 767; WiGE 661" },
-        { label: "Cost", value: "VTOL 2,137,500; WiGE 2,186,250 C-bills" },
+        { label: "Battle Value", value: "VTOL 767, WiGE 661; BTZ-1C: VTOL 784, WiGE 674" },
+        { label: "Cost", value: "VTOL 2,137,500, WiGE 2,186,250 C-bills; BTZ-1C: VTOL 2,112,500, WiGE 2,158,750" },
         { label: "Manufacturer", value: "Halloran Rotorcraft, Skye" },
       ],
       sections: [
@@ -517,7 +517,7 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         },
         {
           heading: "Variants",
-          text: "A Clan-tech variant built for export to Hell's Horses swaps the Beagle and TAG for a Clan active probe and a light TAG, saving enough weight for a second ton of SRM ammunition.",
+          text: "The BTZ-1C, a Clan-tech variant built for export to Hell's Horses, swaps the Beagle and TAG for a Clan active probe and a light TAG, saving enough weight for a second ton of SRM ammunition.",
         },
         {
           heading: "Notable Crews",
@@ -550,8 +550,8 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         { label: "Equipment", value: "1 lift hoist (lifts up to 40 tons), 19-ton cargo bay" },
         { label: "Armour", value: "14 tons standard (224 points)" },
         { label: "Heat sinks", value: "10 single" },
-        { label: "Battle Value", value: "'Mech 1,135; vehicle 898" },
-        { label: "Cost", value: "21,164,700.01 C-bills" },
+        { label: "Battle Value", value: "'Mech 1,135, vehicle 898; BTS-1E: 'Mech 1,151, vehicle 895" },
+        { label: "Cost", value: "21,164,700.01 C-bills; BTS-1E 21,240,300.01" },
         { label: "Manufacturer", value: "Arcturan Heavy Vehicles, Arcturus" },
       ],
       sections: [
@@ -569,7 +569,7 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         },
         {
           heading: "Variants",
-          text: "A Buttress BTS-1E, with a backhoe in place of the two machine guns and their ammunition, is in trials with Lyran combat engineers.",
+          text: "A Buttress BTS-1E, with a backhoe in place of the left hand, the two machine guns, their ammunition and 3.5 tons of cargo, is in trials with Lyran combat engineers.",
         },
         {
           heading: "Notable Crews",
@@ -646,8 +646,8 @@ export const SALVAGE_RIGHTS_PUBLISHER: FanTroPublisher = {
         { label: "Armament", value: "2 medium lasers in the turret, 1 SRM-4, 1 LRM-5" },
         { label: "Ammunition", value: "1 ton SRM-4 (25 shots), 1 ton LRM-5 (24 shots)" },
         { label: "Armour", value: "8 tons standard (128 points)" },
-        { label: "Battle Value", value: "Hydrofoil 736; submarine 520 (each with the conversion gear's +10% modifier)" },
-        { label: "Cost", value: "Hydrofoil 940,625; submarine 1,075,000 C-bills" },
+        { label: "Battle Value", value: "Hydrofoil 736, submarine 520; DVB-1T: hydrofoil 539, submarine 403 (each with the conversion gear's +10% modifier)" },
+        { label: "Cost", value: "Hydrofoil 940,625; submarine 1,075,000 C-bills (the DVB-1T costs the same)" },
         { label: "Manufacturer", value: "Tethys Marine Works, Galatea" },
       ],
       sections: [

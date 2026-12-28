@@ -704,6 +704,16 @@ export const WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string }[] 
   }),
 ];
 
+/** Torpedo launchers use the left-most values of the LRM or SRM launcher of the same size and feed only the Torpedo (TOR) ability, never the base
+ * attack values (Alpha Strike Companion, p. 132, with the footnote errata v1.6 adds to the weapon tables). */
+export const TORPEDO_ROW_OF: Record<string, { tech: "is" | "clan"; name: string }> = Object.fromEntries(
+  (["is", "clan"] as const).flatMap((tech) => [
+    ...[2, 4, 6].map((n) => [`srt-${String(n)}-${tech}`, { tech, name: `SRM ${String(n)}` }] as const),
+    ...[5, 10, 15, 20].map((n) => [`lrt-${String(n)}-${tech}`, { tech, name: `LRM ${String(n)}` }] as const),
+  ]),
+);
+export const TORPEDO_CITE: AscCite = asc(132, "v1.6");
+
 /** Weapons the book does not add to the attack values: artillery is a special unit ability (p. 101); the melee items are part of the
  * Melee ability, whose list is on p. 127; the rest are abilities of their own (Narc, TSEMP, anti-missile systems, p. 117 and following). */
 export const WEAPONS_NOT_ADDED: { ids: string[]; why: "artillery" | "melee" | "ability"; ability: string; cite: AscCite }[] = [

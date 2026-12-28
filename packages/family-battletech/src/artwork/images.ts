@@ -68,6 +68,40 @@ import rpgDestiny from "./rpg-destiny.jpg";
 import gremlinGr1 from "./gremlin-gr1.png";
 import gremlinGr1a from "./gremlin-gr1a.png";
 import gremlinGrb from "./gremlin-grb.png";
+import gabionDrawing from "./gabion.png";
+import gabiondDrawing from "./gabiond.png";
+import dukeDrawing from "./duke.png";
+import mashDrawing from "./mash.png";
+import moatDrawing from "./moat.png";
+import moatsDrawing from "./moats.png";
+import moattDrawing from "./moatt.png";
+import moattsDrawing from "./moatts.png";
+import palisadeDrawing from "./palisade.png";
+import palisadewDrawing from "./palisadew.png";
+import bartizanDrawing from "./bartizan.png";
+import bartizanwDrawing from "./bartizanw.png";
+import bartizancDrawing from "./bartizanc.png";
+import bartizancwDrawing from "./bartizancw.png";
+import ravelinDrawing from "./ravelin.png";
+import ravelinvDrawing from "./ravelinv.png";
+import ravelinjDrawing from "./ravelinj.png";
+import ravelinjvDrawing from "./ravelinjv.png";
+import glacisDrawing from "./glacis.png";
+import glacisvDrawing from "./glacisv.png";
+import barbicanDrawing from "./barbican.png";
+import buttressDrawing from "./buttress.png";
+import buttressvDrawing from "./buttressv.png";
+import buttresseDrawing from "./buttresse.png";
+import buttressevDrawing from "./buttressev.png";
+import redoubtDrawing from "./redoubt.png";
+import redoubtsDrawing from "./redoubts.png";
+import perigrineDrawing from "./perigrine.png";
+import perigrinefDrawing from "./perigrinef.png";
+import perigrineaDrawing from "./perigrinea.png";
+import uberurbiefDrawing from "./uberurbief.png";
+import uberurbieaDrawing from "./uberurbiea.png";
+import racoflamfDrawing from "./racoflamf.png";
+import racoflamaDrawing from "./racoflama.png";
 import seekerDrawing from "./seeker.png";
 import flankerDrawing from "./flanker.png";
 import decoyDrawing from "./decoy.png";
@@ -295,6 +329,8 @@ import cricketDrawing from "./cricket.png";
 import dusterDrawing from "./duster.png";
 import slingshotDrawing from "./slingshot.png";
 
+import { LOOK_IMAGES } from "./looks";
+
 // Every picture in this folder has one entry here, and the test beside this file checks that none is missing. The
 // Images page (About) lists the entries; the alt text and the manifest's artwork are made from them. The notice that
 // goes with the files, and the terms of each tool, are in ./NOTICE.md.
@@ -322,6 +358,15 @@ const OUR_MODEL =
 /** An ink drawing of a fan unit, made from a view of the team's own posed 3D model. */
 const inkedModel = (entry: Entry): ImageCredit => ({ ...flux2Klein(entry), promptPicture: OUR_MODEL });
 const inkedModel27 = (entry: Entry): ImageCredit => ({ ...flux2Klein27(entry), promptPicture: OUR_MODEL });
+/** The same for a unit the team designed itself: no picture of it existed. */
+const OUR_OWN_UNIT =
+  "Step 1: this unit is our own design and had no picture. From its write-up and its weapons we built our own 3D model of it in code (three.js) and set its pose and angle ourselves. Step 2: we gave the tool a picture of our model and this prompt. \"This picture\" in it means the picture of our model.";
+/** An ink drawing of a unit of the team's own design. */
+const inkedOwnUnit = (entry: Entry): ImageCredit => ({ ...flux2Klein27(entry), promptPicture: OUR_OWN_UNIT });
+/** The same for another shape of a unit whose designer pictured one shape only. */
+const OUR_SHAPE =
+  "Step 1: its designer's picture shows this unit as a 'Mech only. We built our own 3D model of it in code (three.js), worked out ourselves how it folds into this shape, and set its pose and angle. Step 2: we gave the tool a picture of our model, not the designer's artwork, and this prompt. \"This picture\" in it means the picture of our model.";
+const inkedShape = (entry: Entry): ImageCredit => ({ ...flux2Klein27(entry), promptPicture: OUR_SHAPE });
 const flux3Klein = (entry: Entry): ImageCredit => ({ ...entry, madeBy: "Salvage Rights Archive Team", tool: "FLUX 3 Image Klein", made: "2026-12-26" });
 const freebuff = madeWith("Freebuff image generator", "2026-12-15");
 
@@ -3268,6 +3313,348 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
     prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking war machine with a tall box body, slotted grilles on both sides of the chest and one bright wedge window in the middle with exactly one short barrel in it. One square lamp box on the shoulder at the left, one short round periscope with two thin rods on top. The arm at the left points left and ends in exactly one short thick ringed barrel. The arm at the right points right and ends in exactly two thin barrels side by side. Long legs, smooth round calves, feet with wide pointed toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground.",
     note: "Idea and original design: Akula, on the Seeker SKR-3D's page in the DropShipCommand Tech Readout. The team built its own 3D model of it in a new pose, and the tool turned a view of that model into ink.",
   }),
+  inkedOwnUnit({
+    id: "gabion",
+    title: "Gabion GBN-2S drawing",
+    file: "gabion.png",
+    src: gabionDrawing,
+    alt: "An ink drawing of the Gabion GBN-2S: a heavy tracked artillery vehicle with a tall sloped turret and one long thick cannon with a wide muzzle. Sloped fenders, short skirt plates, round road wheels, tracks, two tow rings on the bow. The cannon points to the right and rests in a small two-legged frame on the bow. Round flat pads are folded up against the sides.",
+    appears: "The page of the Gabion GBN-2S among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A heavy tracked artillery vehicle with a tall sloped turret and exactly one long thick cannon with a wide muzzle. Sloped fenders, short skirt plates, round road wheels, tracks, two tow rings on the bow. The cannon points to the right and rests in a small two-legged frame on the bow. Round flat pads are folded up against the sides. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "gabiond",
+    title: "Gabion GBN-2S dug in drawing",
+    file: "gabiond.png",
+    src: gabiondDrawing,
+    alt: "An ink drawing of the Gabion GBN-2S dug in: a heavy tracked artillery vehicle with a tall sloped turret and one long thick cannon with a wide muzzle. Sloped fenders, short skirt plates, round road wheels, tracks, two tow rings on the bow. The cannon points steeply up to the right. Four hinged arms with round pads press on the ground around it.",
+    appears: "The page of the Gabion GBN-2S among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A heavy tracked artillery vehicle with a tall sloped turret and exactly one long thick cannon with a wide muzzle. Sloped fenders, short skirt plates, round road wheels, tracks, two tow rings on the bow. The cannon points steeply up to the right. Exactly four hinged arms with round pads press on the ground around it. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "duke",
+    title: "Duke DUK-1SR drawing",
+    file: "duke.png",
+    src: dukeDrawing,
+    alt: "An ink drawing of the Duke DUK-1SR: a battle tank with a low angular turret. In the front of the turret one long thick barrel with a wide muzzle and one short thinner barrel beside it. On the bow two boxes, each with four round tubes, one short ringed barrel between them and one very thin barrel on the bow tip. Square skirt plates along the side, round road wheels below them, tracks.",
+    appears: "The page of the Duke DUK-1SR among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A battle tank with a low angular turret. In the front of the turret exactly one long thick barrel with a wide muzzle and exactly one short thinner barrel beside it. On the bow two boxes, each with exactly four round tubes, one short ringed barrel between them and one very thin barrel on the bow tip. Square skirt plates along the side, round road wheels below them, tracks. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team, from the idea of Tigershark's Duke 01. No earlier picture was used. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "mash",
+    title: "MASH Truck Mk-IVSR drawing",
+    file: "mash.png",
+    src: mashDrawing,
+    alt: "An ink drawing of the MASH Truck Mk-IVSR: a big wheeled hospital truck, unarmed. A blunt armored cab with black windshield panes, a slatted grille behind a small bar, round headlamps. A high ribbed box body with square black windows, vents, and one round sign with a staff and a snake. Four big round roof vents in a row. Large treaded tires.",
+    appears: "The page of the MASH Truck Mk-IVSR among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A big wheeled hospital truck, unarmed. A blunt armored cab with black windshield panes, a slatted grille behind a small bar, round headlamps. A high ribbed box body with square black windows, vents, and one round sign with a staff and a snake. Four big round roof vents in a row. Large treaded tires. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team, from the idea of ammoman's MASH truck Mk-IV. No earlier picture was used. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "moat",
+    title: "Moat DVB-1 hydrofoil drawing",
+    file: "moat.png",
+    src: moatDrawing,
+    alt: "An ink drawing of the Moat DVB-1 hydrofoil: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round open tubes. It stands high above the ground on two flat foils with struts.",
+    appears: "The page of the Moat DVB-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with exactly two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round open tubes. It stands high above the ground on two flat foils with struts. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "moats",
+    title: "Moat DVB-1 submarine drawing",
+    file: "moats.png",
+    src: moatsDrawing,
+    alt: "An ink drawing of the Moat DVB-1 submarine: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round open tubes. Four short flat fins stick out from the sides of the hull.",
+    appears: "The page of the Moat DVB-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with exactly two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round open tubes. Four short flat fins stick out from the sides of the hull. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "moatt",
+    title: "Moat DVB-1T hydrofoil drawing",
+    file: "moatt.png",
+    src: moattDrawing,
+    alt: "An ink drawing of the Moat DVB-1T hydrofoil: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round tubes that hold blunt torpedo noses. It stands high above the ground on two flat foils with struts.",
+    appears: "The page of the Moat DVB-1T among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with exactly two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round tubes that hold blunt torpedo noses. It stands high above the ground on two flat foils with struts. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "moatts",
+    title: "Moat DVB-1T submarine drawing",
+    file: "moatts.png",
+    src: moattsDrawing,
+    alt: "An ink drawing of the Moat DVB-1T submarine: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round tubes that hold blunt torpedo noses. Four short flat fins stick out from the sides of the hull.",
+    appears: "The page of the Moat DVB-1T among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with exactly two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round tubes that hold blunt torpedo noses. Four short flat fins stick out from the sides of the hull. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "palisade",
+    title: "Palisade PLS-1 hovercraft drawing",
+    file: "palisade.png",
+    src: palisadeDrawing,
+    alt: "An ink drawing of the Palisade PLS-1 hovercraft: an armored hovercraft on a skirt of many bulging rubber segments. At the front one long thick barrel with a wide muzzle and one short thin barrel beside it. One box with four round tubes next to two black windshield panes. Two big round shrouded fans at the back, one flat panelled plate folded up along the side.",
+    appears: "The page of the Palisade PLS-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. An armored hovercraft on a skirt of many bulging rubber segments. At the front exactly one long thick barrel with a wide muzzle and exactly one short thin barrel beside it. One box with exactly four round tubes next to two black windshield panes. Two big round shrouded fans at the back, one flat panelled plate folded up along the side. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "palisadew",
+    title: "Palisade PLS-1 WiGE drawing",
+    file: "palisadew.png",
+    src: palisadewDrawing,
+    alt: "An ink drawing of the Palisade PLS-1 WiGE: an armored flying boat-shaped vehicle without wheels, with one flat panelled wing on the side with an upright end plate. At the front one long thick barrel with a wide muzzle and one short thin barrel beside it. One box with four round tubes next to two black windshield panes. Two big round shrouded fans at the back.",
+    appears: "The page of the Palisade PLS-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. An armored flying boat-shaped vehicle without wheels, with one flat panelled wing on the side with an upright end plate. At the front exactly one long thick barrel with a wide muzzle and exactly one short thin barrel beside it. One box with exactly four round tubes next to two black windshield panes. Two big round shrouded fans at the back. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "bartizan",
+    title: "Bartizan BTZ-1 VTOL drawing",
+    file: "bartizan.png",
+    src: bartizanDrawing,
+    alt: "An ink drawing of the Bartizan BTZ-1 VTOL: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small ball with a dark lens under the chin. A round fan set in the tail fin. Landing skids. One rotor with four flat blades. Under the stub wing at the left one box with six round tubes.",
+    appears: "The page of the Bartizan BTZ-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. Exactly one short barrel on each side of the nose. A small ball with a dark lens under the chin. A round fan set in the tail fin. Landing skids. One rotor with exactly four flat blades. Under the stub wing at the left one box with exactly six round tubes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "bartizanw",
+    title: "Bartizan BTZ-1 WiGE drawing",
+    file: "bartizanw.png",
+    src: bartizanwDrawing,
+    alt: "An ink drawing of the Bartizan BTZ-1 WiGE: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small ball with a dark lens under the chin. A round fan set in the tail fin. Landing skids. Two broad flat wings with upright end plates, no rotor blades.",
+    appears: "The page of the Bartizan BTZ-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. Exactly one short barrel on each side of the nose. A small ball with a dark lens under the chin. A round fan set in the tail fin. Landing skids. Two broad flat wings with upright end plates, no rotor blades. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. Parts the tool added that are not on the model were erased afterwards.",
+  }),
+  inkedOwnUnit({
+    id: "bartizanc",
+    title: "Bartizan BTZ-1C VTOL drawing",
+    file: "bartizanc.png",
+    src: bartizancDrawing,
+    alt: "An ink drawing of the Bartizan BTZ-1C VTOL: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small square box with two dark panes under the chin. A round fan set in the tail fin. Landing skids. One rotor with four flat blades. Under the stub wing at the left one box with six round tubes.",
+    appears: "The page of the Bartizan BTZ-1C among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. Exactly one short barrel on each side of the nose. A small square box with two dark panes under the chin. A round fan set in the tail fin. Landing skids. One rotor with exactly four flat blades. Under the stub wing at the left one box with exactly six round tubes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "bartizancw",
+    title: "Bartizan BTZ-1C WiGE drawing",
+    file: "bartizancw.png",
+    src: bartizancwDrawing,
+    alt: "An ink drawing of the Bartizan BTZ-1C WiGE: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small square box with two dark panes under the chin. A round fan set in the tail fin. Landing skids. Two broad flat wings with upright end plates, no rotor blades.",
+    appears: "The page of the Bartizan BTZ-1C among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. Exactly one short barrel on each side of the nose. A small square box with two dark panes under the chin. A round fan set in the tail fin. Landing skids. Two broad flat wings with upright end plates, no rotor blades. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. Parts the tool added that are not on the model were erased afterwards.",
+  }),
+  inkedOwnUnit({
+    id: "ravelin",
+    title: "Ravelin RVL-1 'Mech drawing",
+    file: "ravelin.png",
+    src: ravelinDrawing,
+    alt: "An ink drawing of the Ravelin RVL-1 'Mech: a light walking war machine with the smooth nose and black window panes of a helicopter as its body, on two long legs with ribbed round knees. Flat dark-tipped blades hang folded behind it. A round engine on each side of the roof. One box with four round tubes on the side at the left. Each arm is one housing with one short barrel. Three-toed feet.",
+    appears: "The page of the Ravelin RVL-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A light walking war machine with the smooth nose and black window panes of a helicopter as its body, on two long legs with ribbed round knees. Flat dark-tipped blades hang folded behind it. A round engine on each side of the roof. One box with exactly four round tubes on the side at the left. Each arm is one housing with exactly one short barrel. Three-toed feet. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "ravelinv",
+    title: "Ravelin RVL-1 VTOL drawing",
+    file: "ravelinv.png",
+    src: ravelinvDrawing,
+    alt: "An ink drawing of the Ravelin RVL-1 VTOL: a small armored helicopter with a big curved canopy of black panes in frames and one rotor with four flat blades. Two folded legs with flat feet lie back under it. A thin tail with a small tail rotor. One short barrel on each side.",
+    appears: "The page of the Ravelin RVL-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored helicopter with a big curved canopy of black panes in frames and one rotor with exactly four flat blades. Two folded legs with flat feet lie back under it. A thin tail with a small tail rotor. Exactly one short barrel on each side. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "ravelinj",
+    title: "Ravelin RVL-1J 'Mech drawing",
+    file: "ravelinj.png",
+    src: ravelinjDrawing,
+    alt: "An ink drawing of the Ravelin RVL-1J 'Mech: a light walking war machine with the smooth nose and black window panes of a helicopter as its body, on two long legs with ribbed round knees. Flat dark-tipped blades hang folded behind it. A round engine on each side of the roof. Seen from the side and behind. One round jet nozzle at the back of the body. The arm in front is one housing with one short barrel. Three-toed feet.",
+    appears: "The page of the Ravelin RVL-1J among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A light walking war machine with the smooth nose and black window panes of a helicopter as its body, on two long legs with ribbed round knees. Flat dark-tipped blades hang folded behind it. A round engine on each side of the roof. Seen from the side and behind. One round jet nozzle at the back of the body. The arm in front is one housing with exactly one short barrel. Three-toed feet. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "ravelinjv",
+    title: "Ravelin RVL-1J VTOL drawing",
+    file: "ravelinjv.png",
+    src: ravelinjvDrawing,
+    alt: "An ink drawing of the Ravelin RVL-1J VTOL: a small armored helicopter with a big curved canopy of black panes in frames and one rotor with four flat blades. Two folded legs with flat feet lie back under it. A thin tail with a small tail rotor. Seen from the side and behind. One round jet nozzle at the back of the body.",
+    appears: "The page of the Ravelin RVL-1J among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A small armored helicopter with a big curved canopy of black panes in frames and one rotor with exactly four flat blades. Two folded legs with flat feet lie back under it. A thin tail with a small tail rotor. Seen from the side and behind. One round jet nozzle at the back of the body. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "glacis",
+    title: "Glacis GLC-1 'Mech drawing",
+    file: "glacis.png",
+    src: glacisDrawing,
+    alt: "An ink drawing of the Glacis GLC-1 'Mech: a heavy walking war machine of layered, bevelled armor plates. A square cockpit window of four black panes in the chest. On the shoulder at the left one box with ten round tubes in two rows, on the shoulder at the right one small sensor with a dark round lens. Each arm is one thick barrel with an angular shield beside it. Flat dark-tipped blades hang folded behind the legs. Flared shins, wedge toes.",
+    appears: "The page of the Glacis GLC-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A heavy walking war machine of layered, bevelled armor plates. A square cockpit window of four black panes in the chest. On the shoulder at the left one box with exactly ten round tubes in two rows, on the shoulder at the right one small sensor with a dark round lens. Each arm is exactly one thick barrel with an angular shield beside it. Flat dark-tipped blades hang folded behind the legs. Flared shins, wedge toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "glacisv",
+    title: "Glacis GLC-1 VTOL drawing",
+    file: "glacisv.png",
+    src: glacisvDrawing,
+    alt: "An ink drawing of the Glacis GLC-1 VTOL: a heavy armored helicopter seen from the front. One rotor with four very long, broad, flat blades with solid black tips. A square cockpit with four black panes juts out in front. At the left one box with ten round tubes in two rows. At the right one thick barrel in an angular shield. A round engine on each side of the rotor. A long tail of layered armored blocks stretches out behind it, and there is nothing under the body.",
+    appears: "The page of the Glacis GLC-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A heavy armored helicopter seen from the front. One rotor with exactly four very long, broad, flat blades with solid black tips. A square cockpit with four black panes juts out in front. At the left one box with exactly ten round tubes in two rows. At the right one thick barrel in an angular shield. A round engine on each side of the rotor. A long tail of layered armored blocks stretches out behind it, and there is nothing under the body. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "barbican",
+    title: "Barbican BRB-1 drawing",
+    file: "barbican.png",
+    src: barbicanDrawing,
+    alt: "An ink drawing of the Barbican BRB-1: a long transport helicopter with two three-bladed rotors, one on a pylon at the front and one on a tall pylon at the back. A rounded nose with black window panes in frames, four round portholes along the side, a round engine on each side of the rear pylon, a long rounded fuel tank along the side, small double wheels. The rotor blades are very long and broad and end in solid black tips. One short barrel under the nose and two thin rods on its tip.",
+    appears: "The page of the Barbican BRB-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A long transport helicopter with exactly two three-bladed rotors, one on a pylon at the front and one on a tall pylon at the back. A rounded nose with black window panes in frames, exactly four round portholes along the side, a round engine on each side of the rear pylon, a long rounded fuel tank along the side, small double wheels. The rotor blades are very long and broad and end in solid black tips. Exactly one short barrel under the nose and two thin rods on its tip. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "buttress",
+    title: "Buttress BTS-1 'Mech drawing",
+    file: "buttress.png",
+    src: buttressDrawing,
+    alt: "An ink drawing of the Buttress BTS-1 'Mech: a walking recovery machine on three legs, of layered, bevelled armor plates. A square cab with two black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind the shoulder at the left. Each arm ends in a three-fingered claw and has one short barrel on top. A small track unit is fixed behind the shin at the right. Splayed toes.",
+    appears: "The page of the Buttress BTS-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking recovery machine on exactly three legs, of layered, bevelled armor plates. A square cab with two black windshield panes and exactly three round lamps on its roof. A short lattice crane with a hook rises behind the shoulder at the left. Each arm ends in a three-fingered claw and has exactly one short barrel on top. A small track unit is fixed behind the shin at the right. Splayed toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "buttressv",
+    title: "Buttress BTS-1 vehicle drawing",
+    file: "buttressv.png",
+    src: buttressvDrawing,
+    alt: "An ink drawing of the Buttress BTS-1 vehicle: a tracked recovery vehicle with a square cab with black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind it. A blade with three broad teeth on a round joint in front of the tracks. Two arms reach forward, each ends in a three-fingered claw and has one short barrel on top. Six round road wheels.",
+    appears: "The page of the Buttress BTS-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked recovery vehicle with a square cab with black windshield panes and exactly three round lamps on its roof. A short lattice crane with a hook rises behind it. A blade with three broad teeth on a round joint in front of the tracks. Two arms reach forward, each ends in a three-fingered claw and has exactly one short barrel on top. Six round road wheels. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "buttresse",
+    title: "Buttress BTS-1E 'Mech drawing",
+    file: "buttresse.png",
+    src: buttresseDrawing,
+    alt: "An ink drawing of the Buttress BTS-1E 'Mech: a walking recovery machine on three legs, of layered, bevelled armor plates. A square cab with two black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind the shoulder at the left. The arm at the left ends in a three-fingered claw, the arm at the right in a toothed digging bucket. Splayed toes.",
+    appears: "The page of the Buttress BTS-1E among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A walking recovery machine on exactly three legs, of layered, bevelled armor plates. A square cab with two black windshield panes and exactly three round lamps on its roof. A short lattice crane with a hook rises behind the shoulder at the left. The arm at the left ends in a three-fingered claw, the arm at the right in a toothed digging bucket. Splayed toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model. Parts the tool added that are not on the model were erased afterwards.",
+  }),
+  inkedOwnUnit({
+    id: "buttressev",
+    title: "Buttress BTS-1E vehicle drawing",
+    file: "buttressev.png",
+    src: buttressevDrawing,
+    alt: "An ink drawing of the Buttress BTS-1E vehicle: a tracked recovery vehicle with a square cab with black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind it. A blade with three broad teeth on a round joint in front of the tracks. Two arms reach forward: the one at the left ends in a three-fingered claw, the one at the right in a toothed digging bucket. Each has one short barrel on top. Six round road wheels.",
+    appears: "The page of the Buttress BTS-1E among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A tracked recovery vehicle with a square cab with black windshield panes and exactly three round lamps on its roof. A short lattice crane with a hook rises behind it. A blade with three broad teeth on a round joint in front of the tracks. Two arms reach forward: the one at the left ends in a three-fingered claw, the one at the right in a toothed digging bucket. Each has exactly one short barrel on top. Six round road wheels. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "redoubt",
+    title: "Redoubt RDT-1 'Mech drawing",
+    file: "redoubt.png",
+    src: redoubtDrawing,
+    alt: "An ink drawing of the Redoubt RDT-1 'Mech: a massive walking war machine of layered, bevelled armor plates on two pillar legs. On the shoulder at the left one huge thick cannon with a wide muzzle that points up to the right. A small low cockpit with a band of black panes on top. A tall slatted grille in the chest. One short barrel on each forearm. Flat panelled wings are folded behind it. Broad splayed toes.",
+    appears: "The page of the Redoubt RDT-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A massive walking war machine of layered, bevelled armor plates on two pillar legs. On the shoulder at the left exactly one huge thick cannon with a wide muzzle that points up to the right. A small low cockpit with a band of black panes on top. A tall slatted grille in the chest. Exactly one short barrel on each forearm. Flat panelled wings are folded behind it. Broad splayed toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "redoubts",
+    title: "Redoubt RDT-1 shuttle drawing",
+    file: "redoubts.png",
+    src: redoubtsDrawing,
+    alt: "An ink drawing of the Redoubt RDT-1 shuttle: a heavy armored space shuttle. One huge thick cannon with a wide muzzle under the nose and one short thin barrel on each side of the nose. A sloped cockpit with black panes. One broad panelled wing with an upright end plate, two slanted tail fins, one thin aerial.",
+    appears: "The page of the Redoubt RDT-1 among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A heavy armored space shuttle. Exactly one huge thick cannon with a wide muzzle under the nose and exactly one short thin barrel on each side of the nose. A sloped cockpit with black panes. One broad panelled wing with an upright end plate, exactly two slanted tail fins, one thin aerial. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team. No earlier picture of it exists. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "perigrine",
+    title: "Perigrine Falcon PGFL-1SR 'Mech drawing",
+    file: "perigrine.png",
+    src: perigrineDrawing,
+    alt: "An ink drawing of the Perigrine Falcon PGFL-1SR 'Mech: a lean walking war machine like a bird of prey, of layered, bevelled armor plates. A pointed aircraft nose with a black glass canopy lies folded down over its chest. A small crested head with a black visor. Behind its back two wings of long flat feathers. One short ringed barrel on each side of the chest and one ringed barrel on each forearm. Long flared shins, clawed toes.",
+    appears: "The page of the Perigrine Falcon PGFL-1SR among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A lean walking war machine like a bird of prey, of layered, bevelled armor plates. A pointed aircraft nose with a black glass canopy lies folded down over its chest. A small crested head with a black visor. Behind its back two wings of long flat feathers. Exactly one short ringed barrel on each side of the chest and exactly one ringed barrel on each forearm. Long flared shins, clawed toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team, from the idea of User B.'s Perigrine Falcon PGFL-1. No earlier picture was used. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedOwnUnit({
+    id: "perigrinef",
+    title: "Perigrine Falcon PGFL-1SR fighter drawing",
+    file: "perigrinef.png",
+    src: perigrinefDrawing,
+    alt: "An ink drawing of the Perigrine Falcon PGFL-1SR fighter: a sharp fighter aircraft with a long pointed nose and a black canopy in a frame. Two broad panelled wings that end in long flat feathers. Two slanted tail fins, one small dome on the back. One ringed barrel over each wing root and one ringed barrel under the body.",
+    appears: "The page of the Perigrine Falcon PGFL-1SR among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A sharp fighter aircraft with a long pointed nose and a black canopy in a frame. Two broad panelled wings that end in long flat feathers. Exactly two slanted tail fins, one small dome on the back. Exactly one ringed barrel over each wing root and one ringed barrel under the body. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team, from the idea of User B.'s Perigrine Falcon PGFL-1. No earlier picture was used. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedOwnUnit({
+    id: "perigrinea",
+    title: "Perigrine Falcon PGFL-1SR AirMech drawing",
+    file: "perigrinea.png",
+    src: perigrineaDrawing,
+    alt: "An ink drawing of the Perigrine Falcon PGFL-1SR AirMech: a sharp fighter aircraft with a long pointed nose and a black canopy that stands on two long armored legs with clawed feet. A broad wing that ends in long flat feathers. Two slanted tail fins. Two arms hang under the body, each with one ringed barrel.",
+    appears: "The page of the Perigrine Falcon PGFL-1SR among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A sharp fighter aircraft with a long pointed nose and a black canopy that stands on two long armored legs with clawed feet. A broad wing that ends in long flat feathers. Exactly two slanted tail fins. Two arms hang under the body, each with exactly one ringed barrel. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper.",
+    note: "Unit design: Salvage Rights Archive Team, from the idea of User B.'s Perigrine Falcon PGFL-1. No earlier picture was used. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink. The black shadow on the ground was added afterwards, from the same model.",
+  }),
+  inkedShape({
+    id: "uberurbief",
+    title: "UberUrbie UM-Q-R99-LAM fighter drawing",
+    file: "uberurbief.png",
+    src: uberurbiefDrawing,
+    alt: "An ink drawing of the UberUrbie UM-Q-R99-LAM fighter: a flying machine with a round boiler of a body whose flat domed roof is its nose, with a ring of small windows round it. Short wings with upright tips and two slanted tail fins. Four short folded mechanical legs with broad flat feet at the back. In the gun box at one side one long thick barrel, in the gun box at the other side one short thin barrel.",
+    appears: "The page of the UberUrbie UM-Q-R99-LAM among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A flying machine with a round boiler of a body whose flat domed roof is its nose, with a ring of small windows round it. Short wings with upright tips and two slanted tail fins. Four short folded mechanical legs with broad flat feet at the back. In the gun box at one side exactly one long thick barrel, in the gun box at the other side exactly one short thin barrel. Around the machine there is only empty white paper.",
+    note: "Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture shows the 'Mech only. How it looks in this shape is ours. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedShape({
+    id: "uberurbiea",
+    title: "UberUrbie UM-Q-R99-LAM AirMech drawing",
+    file: "uberurbiea.png",
+    src: uberurbieaDrawing,
+    alt: "An ink drawing of the UberUrbie UM-Q-R99-LAM AirMech: a machine with a round boiler of a body and a ring of small windows under a domed roof, on four short bent legs with broad feet. A long wing with an upright tip on each side, a riveted belt, a round lamp in the front. In the gun box at the left one long thick barrel, in the gun box at the right one short thin barrel.",
+    appears: "The page of the UberUrbie UM-Q-R99-LAM among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A machine with a round boiler of a body and a ring of small windows under a domed roof, on exactly four short bent legs with broad feet. A long wing with an upright tip on each side, a riveted belt, a round lamp in the front. In the gun box at the left exactly one long thick barrel, in the gun box at the right exactly one short thin barrel. Around the machine there is only empty white paper.",
+    note: "Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture shows the 'Mech only. How it looks in this shape is ours. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedShape({
+    id: "racoflamf",
+    title: "UberUrbie UM-Q-R99R-LAM fighter drawing",
+    file: "racoflamf.png",
+    src: racoflamfDrawing,
+    alt: "An ink drawing of the UberUrbie UM-Q-R99R-LAM fighter: a flying machine with a round boiler of a body whose flat domed roof is its nose, with a ring of small windows round it. Short wings with upright tips and two slanted tail fins. Four short folded mechanical legs with broad flat feet at the back. In the gun box at one side one thick bundle of six thin barrels, in the gun box at the other side one short barrel.",
+    appears: "The page of the UberUrbie UM-Q-R99R-LAM among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A flying machine with a round boiler of a body whose flat domed roof is its nose, with a ring of small windows round it. Short wings with upright tips and two slanted tail fins. Four short folded mechanical legs with broad flat feet at the back. In the gun box at one side exactly one thick bundle of six thin barrels, in the gun box at the other side exactly one short barrel. Around the machine there is only empty white paper.",
+    note: "Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture shows the 'Mech only. How it looks in this shape is ours. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  inkedShape({
+    id: "racoflama",
+    title: "UberUrbie UM-Q-R99R-LAM AirMech drawing",
+    file: "racoflama.png",
+    src: racoflamaDrawing,
+    alt: "An ink drawing of the UberUrbie UM-Q-R99R-LAM AirMech: a machine with a round boiler of a body and a ring of small windows under a domed roof, on four short bent legs with broad feet. A long wing with an upright tip on each side, a riveted belt, a round lamp in the front. In the gun box at the left one thick bundle of six thin barrels, in the gun box at the right one short barrel.",
+    appears: "The page of the UberUrbie UM-Q-R99R-LAM among the fan units.",
+    prompt: "Turn this picture into a black ink line drawing on plain white paper, in the style of a 1980s military technical manual. Keep the machine's design exactly: same number and shape of guns, same head, arms, legs and feet, nothing added or removed. Clean outlines, heavier outer contour, sparse parallel hatching, panel lines. Pure black and white, no color, no background, no text. Trace the picture line for line: same outline, same pose, same size, same place on the page. A machine with a round boiler of a body and a ring of small windows under a domed roof, on exactly four short bent legs with broad feet. A long wing with an upright tip on each side, a riveted belt, a round lamp in the front. In the gun box at the left exactly one thick bundle of six thin barrels, in the gun box at the right exactly one short barrel. Around the machine there is only empty white paper.",
+    note: "Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture shows the 'Mech only. How it looks in this shape is ours. The team built its own 3D model of it in a pose of its own, and the tool turned a view of that model into ink.",
+  }),
+  // Fan units that had no picture, drawn from a look of our own.
+  ...LOOK_IMAGES,
 ];
 
 const BY_ID = new Map(BATTLETECH_IMAGES.map((image) => [image.id, image]));

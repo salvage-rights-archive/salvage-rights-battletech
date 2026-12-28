@@ -19,6 +19,10 @@ export const TEAM_SAMPLE_BOOK = "Salvage Rights Archive Team: Fan TROs";
 export const TEAM_SAMPLE_CREDIT = "Salvage Rights Archive Team (Salvage Rights Archive Team: Fan TROs). Fan-made sample; never OFFICIAL.";
 
 export interface TeamSampleBase {
+  /** Inner Sphere where none is named. */
+  techBase?: "mixed";
+  /** True for a version of another sample that only the two current editions offer. */
+  currentOnly?: true;
   /** The Classic record id and the Alpha Strike preview id. */
   id: string;
   /** The entry in data/fan-tro.ts this variant belongs to. */
@@ -50,6 +54,8 @@ export interface TeamMechSpec extends TeamSampleBase {
   engineType?: "standard" | "xl";
   gyro?: string;
   cockpit?: string;
+  /** An arm whose hand another item replaces. */
+  noHand?: "LA" | "RA";
   /** The paper-doll variant for a VTOLAM 'Mech: its biped with the folded rotor across its back. */
   paperDoll?: "vtolam";
   heatSinks: number;
@@ -101,7 +107,7 @@ export type TeamSampleSpec = TeamMechSpec | TeamVehicleSpec | TeamAeroSpec;
 
 const GEAR = "conversion-gear-is";
 
-export const TEAM_SAMPLES: readonly TeamSampleSpec[] = [
+const FIRST_MODELS: readonly TeamSampleSpec[] = [
   // ---- Gabion GBN-2S: tracked emplacement vehicle, 80 tons ------------------------------------------------
   {
     family: "vehicle", id: "team-gabion-gbn-2s", unitId: "gabion-gbn-2s", mode: "", name: "Gabion GBN-2S", chassis: "Gabion", model: "GBN-2S",
@@ -319,6 +325,56 @@ export const TEAM_SAMPLES: readonly TeamSampleSpec[] = [
   },
 ];
 
+/** Another version of a first model, in one of its modes: the same unit but for what `change` names. */
+function version<F extends TeamSampleSpec["family"]>(family: F, id: string, change: Partial<Extract<TeamSampleSpec, { family: F }>> & { id: string; model: string }): TeamSampleSpec {
+  const first = FIRST_MODELS.find((one): one is Extract<TeamSampleSpec, { family: F }> => one.id === id && one.family === family);
+  if (first === undefined) throw new Error(`${id}: no first model of the team's`);
+  return { ...first, name: `${first.chassis} ${change.model}`, currentOnly: true, ...change };
+}
+
+const TORPEDO_BOAT: TeamVehicleSpec["mounts"] = [
+  ["medium-laser-is", "t"], ["medium-laser-is", "t"], ["srt-4-is", "f"], ["lrt-5-is", "f"],
+  ["ammo-srt-4-is", "body", 1], ["ammo-lrt-5-is", "body", 1], [GEAR, "body", 5],
+];
+const CLAN_EYES: TeamVehicleSpec["mounts"] = [
+  ["medium-laser-is", "f"], ["medium-laser-is", "f"], ["srm-6-is", "f"], ["light-tag-clan", "f"],
+  ["active-probe-clan", "body", undefined], ["ammo-srm-6-is", "body", 2], [GEAR, "body", 5],
+];
+
+/** The versions the write-ups name and that have been built (data/fan-tro.ts, "Variants"). */
+const VERSIONS: readonly TeamSampleSpec[] = [
+  // The jet booster needs half a ton; the other half ton that the machine gun and its ammunition leave is cargo.
+  version("vehicle", "team-ravelin-rvl-1-vtol", {
+    id: "team-ravelin-rvl-1j-vtol", model: "RVL-1J", modeSheetOf: "team-ravelin-rvl-1j-mech",
+    mounts: [["medium-laser-is", "f"], ["medium-laser-is", "f"], ["srm-4-is", "f"], ["ammo-srm-4-is", "body", 1], [GEAR, "body", 15], ["vtol-jet-booster-is", "body"], ["cargo-standard-is", "body", 0.5]],
+  }),
+  version("mech", "team-ravelin-rvl-1-mech", {
+    id: "team-ravelin-rvl-1j-mech", model: "RVL-1J",
+    mounts: [["medium-laser-is", "LA"], ["medium-laser-is", "RA"], ["srm-4-is", "RT"], ["ammo-srm-4-is", "LT"], ["vtolam-jet-booster-is", "CT"], ["cargo-standard-is", "RT", 1, undefined, 0.5], [GEAR, "CT", 1, undefined, 15]],
+  }),
+  version("vehicle", "team-bartizan-btz-1-vtol", { id: "team-bartizan-btz-1c-vtol", model: "BTZ-1C", techBase: "mixed", mounts: CLAN_EYES }),
+  version("vehicle", "team-bartizan-btz-1-wige", { id: "team-bartizan-btz-1c-wige", model: "BTZ-1C", techBase: "mixed", mounts: CLAN_EYES }),
+  // The backhoe takes the left hand's place. It weighs 5 tons, the two machine guns and their ammunition 1.5: the other 3.5 come out of the cargo.
+  version("mech", "team-buttress-bts-1-mech", {
+    id: "team-buttress-bts-1e-mech", model: "BTS-1E", noHand: "LA",
+    mounts: [
+      ["backhoe-is", "LA", 1, undefined, undefined, 3], ["medium-laser-is", "LA", 1, undefined, undefined, 9], ["medium-laser-is", "RA", 1, undefined, undefined, 4],
+      ["lift-hoist-is", "RT", 1, undefined, undefined, 4], [GEAR, "LL", 1, undefined, 5, 4],
+      ["tracks-is", "LL", 1, undefined, undefined, 5], ["tracks-is", "RL", 1, undefined, undefined, 5], ["tracks-is", "CL", 1, undefined, undefined, 5],
+      ["cargo-standard-is", "CT", 1, undefined, 2, 10], ["cargo-standard-is", "LT", 1, undefined, 6, 4], ["cargo-standard-is", "RT", 1, undefined, 5, 7],
+      ["cargo-standard-is", "RA", 1, undefined, 2.5, 5],
+    ],
+  }),
+  version("vehicle", "team-buttress-bts-1-vehicle", {
+    id: "team-buttress-bts-1e-vehicle", model: "BTS-1E", modeSheetOf: "team-buttress-bts-1e-mech",
+    mounts: [["medium-laser-is", "f"], ["medium-laser-is", "f"], ["backhoe-is", "f"], ["lift-hoist-is", "body", undefined], ["cargo-standard-is", "body", 15.5], [GEAR, "body", 5]],
+  }),
+  version("vehicle", "team-moat-dvb-1-hydrofoil", { id: "team-moat-dvb-1t-hydrofoil", model: "DVB-1T", mounts: TORPEDO_BOAT }),
+  version("vehicle", "team-moat-dvb-1-submarine", { id: "team-moat-dvb-1t-submarine", model: "DVB-1T", mounts: TORPEDO_BOAT }),
+];
+
+export const TEAM_SAMPLES: readonly TeamSampleSpec[] = [...FIRST_MODELS, ...VERSIONS];
+
 export const teamSampleSpecOf = (id: string): TeamSampleSpec | undefined => TEAM_SAMPLES.find((one) => one.id === id);
 
 export const teamSamplesForUnit = (unitId: string): readonly TeamSampleSpec[] => TEAM_SAMPLES.filter((one) => one.unitId === unitId);
@@ -342,7 +398,7 @@ export const offersTeamSamples = (editionId: string): boolean => CURRENT_EDITION
 /** Whether an edition offers one sample spec, by its record id. */
 export const offersTeamSample = (id: string, editionId: string): boolean => {
   const spec = teamSampleSpecOf(id);
-  return spec !== undefined && teamSampleOfferedIn(spec.unitId, editionId);
+  return spec !== undefined && (spec.currentOnly === true ? CURRENT_EDITIONS.includes(editionId) : teamSampleOfferedIn(spec.unitId, editionId));
 };
 
 // A known slip on a sample sheet, shown beside it in the list; none at present.
@@ -351,7 +407,7 @@ const TEAM_SAMPLE_SLIPS: Readonly<Record<string, readonly string[]>> = {
 
 /** The ready-made list rows an edition shows: each sample it offers that has a Classic 'Mech or vehicle record. */
 export function teamSampleListFor(editionId: string): readonly ReadyMadeDesign[] {
-  return TEAM_SAMPLES.filter((spec): spec is TeamMechSpec | TeamVehicleSpec => spec.family !== "aero" && teamSampleOfferedIn(spec.unitId, editionId)).map((spec) => {
+  return TEAM_SAMPLES.filter((spec): spec is TeamMechSpec | TeamVehicleSpec => spec.family !== "aero" && offersTeamSample(spec.id, editionId)).map((spec) => {
     const slips = TEAM_SAMPLE_SLIPS[spec.id];
     return {
       id: spec.id,

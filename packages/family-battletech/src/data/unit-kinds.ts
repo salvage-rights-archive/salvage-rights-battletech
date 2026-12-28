@@ -123,7 +123,9 @@ export const UNIT_KIND_IDS = {
   ],
   QuadVees: [
     "team-buttress-bts-1-mech",
+    "team-buttress-bts-1e-mech",
     "team-buttress-bts-1-vehicle",
+    "team-buttress-bts-1e-vehicle",
   ],
   VTOLs: [
     "pleiades-lugger-repair-vtol",
@@ -140,7 +142,9 @@ export const UNIT_KIND_IDS = {
     "tro42-vehicles-blackmamba1",
     "tro42-vehicles-flail1",
     "team-bartizan-btz-1-vtol",
+    "team-bartizan-btz-1c-vtol",
     "team-bartizan-btz-1-wige",
+    "team-bartizan-btz-1c-wige",
     "team-barbican-brb-1",
     "solaris7-vehicle-844-lsv-5a",
     "solaris7-vehicle-735",
@@ -200,7 +204,9 @@ export const UNIT_KIND_IDS = {
   Subsurface: [
     "tro42-dsca-is-barracuda1",
     "team-moat-dvb-1-hydrofoil",
+    "team-moat-dvb-1t-hydrofoil",
     "team-moat-dvb-1-submarine",
+    "team-moat-dvb-1t-submarine",
     "solaris7-vehicle-455",
     "solaris7-bay-support-akula",
     "solaris7-vehicle-1111",
@@ -231,7 +237,9 @@ export const UNIT_KIND_IDS = {
   ],
   "VTOLAMs and SLAMs": [
     "team-ravelin-rvl-1-vtol",
+    "team-ravelin-rvl-1j-vtol",
     "team-ravelin-rvl-1-mech",
+    "team-ravelin-rvl-1j-mech",
     "team-redoubt-rdt-1-shuttle",
     "team-redoubt-rdt-1-mech",
     "team-glacis-glc-1-vtol",
