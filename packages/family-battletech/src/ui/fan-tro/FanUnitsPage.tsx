@@ -34,6 +34,7 @@ export default function FanUnitsPage() {
       filters={FILTERS}
       sorts={MECH_SORTS}
       filtersOf="BattleMechs"
+      everyGroup
       toOf={rowTo}
       pictureOf={pictureOf}
       about={

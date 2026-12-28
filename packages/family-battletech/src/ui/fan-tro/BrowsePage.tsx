@@ -12,6 +12,8 @@ import "./fan-tro.scss";
 
 const ROWS_SHOWN = 10;
 const NAMES_SHOWN = 24;
+/** The address's word for every group at once. */
+const EVERY = "all";
 const number = (n: number): string => n.toLocaleString("en-US");
 
 interface Props<Row extends BrowseRow> {
@@ -25,6 +27,8 @@ interface Props<Row extends BrowseRow> {
   /** The one kind that has the filters and the orders. Absent: every kind. */
   readonly filtersOf?: string;
   readonly page: string;
+  /** It has a button for every group at once. */
+  readonly everyGroup?: boolean;
   /** The browse modes it has. Absent: all three. */
   readonly modes?: readonly Mode[];
   /** Where a row leads. `fits` tells whether the layout with this place in the filters' order is what the filters ask for. */
@@ -140,7 +144,7 @@ function Pager({ page, pages, turn }: { page: number; pages: number; turn: (to: 
   );
 }
 
-export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups, noun, searchLabel, filters, sorts = [], filtersOf, page: home, modes = ["type", "source", "creator"], toOf, loading, pictureOf, about }: Props<Row>) {
+export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups, noun, searchLabel, filters, sorts = [], filtersOf, everyGroup = false, page: home, modes = ["type", "source", "creator"], toOf, loading, pictureOf, about }: Props<Row>) {
   const id = useId();
   const { pathname, search } = useLocation();
   const { params, text, set } = useAddressSearch();
@@ -176,7 +180,8 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
   const askedKind = there.flatMap((group) => group.kinds).find((kind) => kind === params.get("kind"));
   const askedGroup = there.find(({ name }) => name === (askedKind === undefined ? params.get("group") : there.find((one) => one.kinds.includes(askedKind))?.name));
   // Words are looked for in every group until one is chosen. Without either, the list opens on its first kind.
-  const start = mode === "type" && words.length === 0 && type === "" ? there[0] : undefined;
+  const every = everyGroup && params.get("group") === EVERY;
+  const start = !every && mode === "type" && words.length === 0 && type === "" ? there[0] : undefined;
   const group = askedGroup ?? start;
   const kind = askedKind ?? (words.length === 0 && mode === "type" ? group?.kinds[0] : undefined);
   const filtering = !picking && (filtersOf === undefined || filtersOf === kind);
@@ -300,9 +305,9 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
             <Choices
               label="Group"
               buttons={wide}
-              choices={there.map(({ name, kinds: own }) => ({ value: name, name, count: countOf(own) }))}
-              chosen={group?.name ?? ""}
-              {...(words.length > 0 ? { all: "All groups" } : {})}
+              choices={[...(everyGroup ? [{ value: EVERY, name: "All", count: matching.length }] : []), ...there.map(({ name, kinds: own }) => ({ value: name, name, count: countOf(own) }))]}
+              chosen={group?.name ?? (everyGroup ? EVERY : "")}
+              {...(words.length > 0 && !everyGroup ? { all: "All groups" } : {})}
               onChoose={(to) => { set({ group: to, kind: "", ...unasked, p: "" }); }}
             />
           )}
@@ -324,7 +329,7 @@ export default function BrowsePage<Row extends BrowseRow>({ title, rows, groups,
           <div className="sr-list__search">
             <label htmlFor={id}>{picking ? `Search the ${NAMES[mode].many}` : searchLabel}</label>
             {/* Words are looked for in every group: a choice made before is let go. */}
-            <input id={id} type="search" autoComplete="off" value={text} onChange={(event) => { set({ q: event.target.value, p: "", ...(mode === "type" ? { group: "", kind: "", ...unasked } : {}) }); }} />
+            <input id={id} type="search" autoComplete="off" value={text} onChange={(event) => { set({ q: event.target.value, p: "", ...(mode === "type" ? { group: every ? EVERY : "", kind: "", ...unasked } : {}) }); }} />
           </div>
           {mode !== "type" && !picking && (
             <>
