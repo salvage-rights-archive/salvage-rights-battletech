@@ -9,6 +9,7 @@ import { PLEIADES_AERO } from "../../data/pleiades-aero";
 import { PLEIADES_DESIGNS, pleiadesDesignId } from "../../data/pleiades-designs";
 import { PLEIADES_SUITS } from "../../data/pleiades-suits";
 import { STORY_UNITS } from "../../data/sarna-stories";
+import { OTHER_STORY_UNITS } from "../../data/story-mechs";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import { FAN_UNITS_PAGE, PRINT_PAGE } from "./archaeology";
 import { UnitLinks } from "./ChassisList";
@@ -116,17 +117,18 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
       ),
     };
   }
-  const held = STORY_UNITS.find((one) => one.story === unit.origin);
+  const held = [...STORY_UNITS, ...OTHER_STORY_UNITS].find((one) => one.story === unit.origin);
   if (held !== undefined) {
+    const zipped = held.story.endsWith(".zip");
     return {
       source: (
         <>
           {unit.rebuilt !== undefined && <p>{unit.rebuilt}</p>}
-          <p>{`Its record sheet is inside a fan fiction story, in a zip on Sarna.net: read it there.${unit.rebuilt === undefined ? " We built it from that sheet." : ""}`}</p>
+          <p>{`${zipped ? "Its record sheet is inside a fan fiction story, in a zip on Sarna.net: read it there." : "It comes from inside a fan fiction story: read that at its own place."}${unit.rebuilt === undefined ? " We built it from that sheet." : ""}`}</p>
           <p>{held.first}</p>
           <p className="ft-links">
             <a className="bt-button bt-button--secondary" href={held.story} target="_blank" rel="noreferrer">
-              The story (zip)
+              {zipped ? "The story (zip)" : "The story"}
             </a>
             <Link className="bt-button bt-button--secondary" to={unit.about}>
               {`${unit.maker}: all its work`}

@@ -185,7 +185,3 @@ export const STORY_UNITS: readonly StoryUnit[] = [
   mysteryMech(2, "Archer Variant", 11623, onPri("February 3, 2004")),
   mysteryMech(3, "Mystery Mech 3", 11624, onPri("February 3, 2004")),
 ];
-/** The story of the old Solaris7 that holds units; they were taken from it with the others of that site. */
-export const SOLARIS7_STORY_UNITS: readonly StoryUnit[] = [
-  { story: "https://web.archive.org/web/20090103111104/http://www.solaris7.com/Fiction/FictionInfo.asp?ID=667", name: "Besshi BSI-1, with the Hercules and the J-27A beside it", unit: "solaris7-article-besshi-bsi-1", first: "First posted, as far as we know, on Solaris7, on May 2, 2006." },
-];

@@ -4,7 +4,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { FICTION_SITES } from "../../data/fiction-sites";
 import ArchaeologySitePage from "./ArchaeologySitePage";
 import { readFileSync } from "node:fs";
-import { SOLARIS7_STORY_UNITS, SARNA_STORY_FIGHTERS, SARNA_STORY_MECHS, SARNA_STORY_SHIPS, SARNA_STORY_SUITS, SARNA_STORY_VEHICLES, STORY_UNITS } from "../../data/sarna-stories";
+import { SARNA_STORY_FIGHTERS, SARNA_STORY_MECHS, SARNA_STORY_SHIPS, SARNA_STORY_SUITS, SARNA_STORY_VEHICLES, STORY_UNITS } from "../../data/sarna-stories";
+import { OTHER_STORY_UNITS } from "../../data/story-mechs";
 import { SAME_PEOPLE } from "../../data/same-person";
 import { SOLARIS7_LORE } from "../../data/fiction-sites";
 import { SOLARIS7_STORY_COUNT } from "../../data/solaris7-writings";
@@ -150,7 +151,7 @@ describe("Fan fiction on live sites", () => {
       expect((held.unit === undefined) !== (held.mordel === undefined), held.name).toBe(true);
     }
     const saved = storyRows(digest<readonly Solaris7Writing[]>("list/solaris7-writings"));
-    for (const held of SOLARIS7_STORY_UNITS) expect(saved.find((row) => row.href === held.story)?.meta, held.story).toContain(`has the record sheet of the ${held.name}`);
+    for (const held of OTHER_STORY_UNITS) expect([...FICTION_ROWS, ...saved].find((row) => row.href === held.story)?.meta, held.story).toContain(`has the record sheet of the ${held.name}`);
     const built = [...SARNA_STORY_MECHS.map((one) => one[5]), ...SARNA_STORY_VEHICLES.map((one) => one[5]), ...SARNA_STORY_FIGHTERS.map((one) => one.page), ...SARNA_STORY_SHIPS.map((one) => one.from?.page), ...SARNA_STORY_SUITS.map((one) => one.page)];
     expect([...new Set(built)].sort()).toEqual(STORY_UNITS.filter((one) => one.unit !== undefined).map((one) => one.story).sort());
   });

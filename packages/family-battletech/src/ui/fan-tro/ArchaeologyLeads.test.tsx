@@ -67,7 +67,7 @@ describe("The sites found but not built yet", () => {
   });
 
   it("marks every site with the orange X, from the wiring code, but for those that are built, and turns it yellow or green when games are added", () => {
-    expect(ARCHAEOLOGY_LEADS.filter((lead) => leadState(lead) !== "none").map((lead) => [lead.id, leadState(lead)])).toEqual([["dragons-teeth", "all"], ["dragonshobbies", "all"], ["fanonwiki", "some"], ["battletechfuture", "all"], ["prideanthology", "all"], ["bcg3025", "all"], ["cavalier_cavalry", "all"], ["comstar_home_blog", "all"], ["aanhet", "all"], ["damageinc", "some"], ["marauder", "some"], ["gaussbear", "some"], ["ajfroggie", "all"], ["henderson", "some"], ["mex", "some"], ["oldbattletech", "all"], ["reggnet_darkphoenix", "some"], ["btbooks_ru", "all"], ["tro42", "all"], ["sarna_downloads_designs", "all"]]);
+    expect(ARCHAEOLOGY_LEADS.filter((lead) => leadState(lead) !== "none").map((lead) => [lead.id, leadState(lead)])).toEqual([["dragons-teeth", "all"], ["dragonshobbies", "all"], ["fanonwiki", "some"], ["battletechfuture", "all"], ["prideanthology", "all"], ["piratepoint", "all"], ["bcg3025", "all"], ["cavalier_cavalry", "all"], ["comstar_home_blog", "all"], ["aanhet", "all"], ["damageinc", "some"], ["marauder", "some"], ["gaussbear", "some"], ["ajfroggie", "all"], ["henderson", "some"], ["mex", "some"], ["oldbattletech", "all"], ["reggnet_darkphoenix", "some"], ["btbooks_ru", "all"], ["tro42", "all"], ["sarna_downloads_designs", "all"]]);
     const sample = NOT_BUILT[0] as ArchaeologyLead;
     expect(leadState({ ...sample, builtIn: ["Classic"] })).toBe("some");
     expect(leadState({ ...sample, builtIn: ["Classic", "Alpha Strike"] })).toBe("all");
@@ -140,7 +140,7 @@ describe("The sites found but not built yet", () => {
     expect(hrefOf("Whiplash, from Solaris7 armories")).toBe(`${units}/unit?id=solaris7-file-whiplash3317-omni`);
     cleanup();
     show(ArchaeologySitePage, "/?id=btbooks_ru");
-    expect(screen.getAllByRole("link", { name: /^\d+ of its / }).map((link) => link.textContent)).toEqual(["46 of its 'Mechs, in 51 layouts", "13 of its vehicles", "11 of its support vehicles", "16 of its battle armor suits", "9 of its aerospace fighters", "3 of its WarShips"]);
+    expect(screen.getAllByRole("link", { name: /^\d+ of its / }).map((link) => link.textContent)).toEqual(["53 of its 'Mechs, in 58 layouts", "13 of its vehicles", "11 of its support vehicles", "16 of its battle armor suits", "9 of its aerospace fighters", "3 of its WarShips"]);
   });
 
   it("links the pages that give Atlas7D's files, and says how to import them", () => {

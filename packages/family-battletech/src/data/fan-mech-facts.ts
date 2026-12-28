@@ -2748,4 +2748,14 @@ sarna-warbow-prime,i,3067,1,3,0,1954,3
 sarna-warbow-a,i,3067,1,3,0,1934,2
 sarna-warbow-b,i,3067,1,3,0,2206,6
 sarna-warbow-c,i,3067,1,3,0,1643,6
-sarna-wvl-2e,i,2750,1,6,0,768,5`;
+sarna-wvl-2e,i,2750,1,6,0,768,5
+btbooks-arc-2r-m,m,3060,3,4,0,2104,1
+btbooks-executioner-mk1-a,c,3060,1,4,4,3363,1
+btbooks-hellbringer-mk1-prime,c,3060,1,5,0,3039,5
+btbooks-hellbringer-mk1-a,c,3060,1,5,0,2389,5
+btbooks-hellbringer-mk1-b,c,3060,1,5,0,2289,5
+btbooks-summoner-mk1-prime,c,3060,1,5,5,2506,6
+btbooks-summoner-mk1-d,c,3060,1,5,5,3056,5
+cavalier-mshl-3f,i,3055,1,4,4,2004,5
+pirate-bj-1-ol-jackie,i,3025,0,4,3,825,5
+pride-lgb-7q-c-kit,c,3150,3,3,0,2131,2`;

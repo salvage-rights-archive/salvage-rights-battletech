@@ -9,7 +9,8 @@ import { otherWork } from "../../data/not-stories";
 import { peopleOf } from "../../data/people";
 import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
-import { SOLARIS7_STORY_UNITS, STORY_UNITS } from "../../data/sarna-stories";
+import { STORY_UNITS } from "../../data/sarna-stories";
+import { OTHER_STORY_UNITS } from "../../data/story-mechs";
 import { mordelPage } from "../../data/solaris7-mordel";
 import { bayHref, fanzineHref, unitHref } from "./archaeology";
 import { canRead, storiesOf } from "./chapters";
@@ -40,7 +41,7 @@ const readingOf = (url: string): string => (url.startsWith("https://web.archive.
 
 /** A story that is also the write-up of a unit. */
 export const WITH_UNIT = "With a unit's record sheet";
-const UNIT_OF = new Map([...STORY_UNITS, ...SOLARIS7_STORY_UNITS].map((one) => [one.story, one]));
+const UNIT_OF = new Map([...STORY_UNITS, ...OTHER_STORY_UNITS].map((one) => [one.story, one]));
 
 interface Work {
   readonly id: string;
