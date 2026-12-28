@@ -185,6 +185,7 @@ export const DAMAGE_INC_RULES: SiteRules = {
 export const GAUSS_BEAR_RULES: SiteRules = {
   id: GAUSS_BEAR_ID,
   maker: GAUSS_BEAR,
+  tool: true,
   name: "Random Taurian 'Mechs",
   line: "Dice tables for what a unit of the Taurian Concordat drives.",
   credit: `These are the Gauss Bear's, whose author lets anyone use them with credit. ${gone}`,

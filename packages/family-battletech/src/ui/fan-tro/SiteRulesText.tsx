@@ -9,7 +9,7 @@ export default function SiteRulesText({ site }: { site: SiteRules }) {
   const english = site.language === undefined || first === undefined ? undefined : translated(first[1]);
   return (
     <section className="ft-house-rule" aria-labelledby="ft-site-rules">
-      <h2 id="ft-site-rules">{site.copy === undefined ? "The rules, in our words" : "The rules, word for word"}</h2>
+      <h2 id="ft-site-rules">{site.tool ? "The tables, in our words" : site.copy === undefined ? "The rules, in our words" : "The rules, word for word"}</h2>
       <p>
         <strong>{site.credit}</strong>
       </p>

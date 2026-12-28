@@ -16,7 +16,7 @@ interface UsedRule {
 const houseRule = (id: (typeof HOUSE_RULES)[number]["id"]): readonly UsedRule[] => HOUSE_RULES.filter((one) => one.id === id);
 /** The rules of a site; one written for certain units counts only for those, and a campaign or a tournament is no rule of a unit. */
 export const siteRulesUsed = (site: string | undefined, unitId?: string): readonly UsedRule[] =>
-  SITE_RULES.filter((one) => one.id === site && one.game === undefined && (one.units === undefined || (unitId !== undefined && one.units.includes(unitId)))).map((one) => ({ id: rulePageOf(one), name: one.name, line: one.line }));
+  SITE_RULES.filter((one) => one.id === site && one.game === undefined && one.tool === undefined && (one.units === undefined || (unitId !== undefined && one.units.includes(unitId)))).map((one) => ({ id: rulePageOf(one), name: one.name, line: one.line }));
 
 /** A team unit's class, the house rules some Solaris7 designs need, or the table rules of the unit's own site. */
 export function rulesOfUnit(unit: FanUnit): readonly UsedRule[] {

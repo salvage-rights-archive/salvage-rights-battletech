@@ -138,6 +138,8 @@ The owner's rule, for every agent, script and scraper, and for a link you follow
 - A Fan-made item in its prototype years stays Fan-made. There are no Custom sublevels.
 - **Equipment is not a rule** (28 December 2026). A weapon, round or piece of gear goes under Fan equipment, with how it plays on its own
   page. The Fan rules hold only what fundamentally changes play.
+- **A random table or generator is not a rule either** (28 December 2026). It is a tool: `tool: true` in `data/site-rules.ts` puts it
+  under Rules, Play aids.
 - **A campaign or a tournament is not a rule** (28 December 2026). A whole game to run goes under Fan scenarios and campaigns, with its own rules on its page there.
 - In the RPGs, fan gear has the standing Fan-made in every edition, hidden until the player turns fan content on.
 - An undated unit gets the earliest year all its gear was in production, unless its text points later.

@@ -1,5 +1,6 @@
 // The Rules: the play aids of the games, the rules of the team's own unit classes, and every other fan rule.
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
+import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SOLARIS7_TOOLS } from "../../data/solaris7-writings";
 import { RULES_PAGE, ruleHref } from "../fan-tro/archaeology";
 import { HOUSE_RULES } from "../fan-tro/house-rules";
@@ -14,6 +15,7 @@ const SECTIONS: readonly HubSection[] = [
       { name: "Alpha Strike play aids", to: "/battletech/alpha-strike/aids" },
       { name: "Alpha Strike battlefield rules", to: "/battletech/alpha-strike/battlefield" },
       { name: "Gothic rules reference", to: "/battletech/gothic/aids" },
+      ...SITE_RULES.filter((site) => site.tool).map((site) => ({ name: site.name, to: ruleHref(rulePageOf(site)), note: `(fan-made, from ${site.maker})` })),
       ...SOLARIS7_TOOLS.map(({ title, author, read }) => ({ name: title, to: read, outside: true, note: `(fan-made, by ${author}, in the Internet Archive)` })),
     ],
   },

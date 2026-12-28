@@ -20,6 +20,8 @@ export interface SiteRules {
   readonly rulePage?: string;
   /** What it is, where it is a whole game to run and not a rule: its page is then under Fan scenarios and campaigns. */
   readonly game?: "Campaigns" | "Tournaments";
+  /** It is a tool to roll with, such as a table of random 'Mechs, and not a rule: its page is then among the play aids. */
+  readonly tool?: true;
   /** The only units these rules are for, by id: the site's other units and its gear do not use them. Without it they are for all the site's units. */
   readonly units?: readonly string[];
   /** The digest with the whole text, word for word, where the site is gone and its maker's text is worth keeping: `rules` is then empty. */
@@ -211,15 +213,13 @@ export const SITE_RULES: readonly SiteRules[] = [
     id: "comstar_home_blog",
     maker: "Stuart Marsh, the ComStar blog",
     name: "Infantry, morale and gun buildings",
-    line: "House rules for foot soldiers, nerve, turrets on buildings and a random mercenary company.",
+    line: "House rules for foot soldiers, nerve and turrets on buildings.",
     credit: `These are house rules of Stuart Marsh from the ComStar blog. ${online} Only the outline is here; the pages have every table, and two larger systems that we only link: moves on a strategic map, and Mercenary Company 3.0, a campaign.`,
     pages: [
       ["Infantry Operations 2.0", `${COMSTAR}2025/12/29/infantry-operations-2-0/`],
       ["Infantry Operations, with carriers for each squad", `${COMSTAR}2022/05/30/infantry-operations/`],
       ["Morale", `${COMSTAR}2026/10/26/morale/`],
       ["Building Mounted Weaponry and Battle Value", `${COMSTAR}building-mounted-weaponry-and-battle-value/`],
-      ["Mercenary Force Generator", `${COMSTAR}2025/09/21/mercenary-force-generator/`],
-      ["Weather for tracks, and how to write one", `${COMSTAR}tracks/`],
       ["Strategic Movement System", `${COMSTAR}2025/08/28/strategic-movement-system/`],
       ["BattleTech: Mercenary Company 3.0", `${COMSTAR}battletech-mercenary-company-3-0/`],
     ],
@@ -236,6 +236,21 @@ export const SITE_RULES: readonly SiteRules[] = [
       rule("Gun buildings: battle value, defense", "For each hex: armor times 2.5, plus CF times 0.25 for a light building, 0.5 medium, 1 heavy or 1.5 hardened, plus defensive gear. Halve the sum."),
       rule("Gun buildings: battle value, weapons", "Add up the weapons, at half for a fixed mount, three quarters for one that covers half the circle and full for a turret. Ammunition counts for no more than its weapon. Take a fifth of the sum and add it to the defense."),
       rule("Gun buildings: far-off power", "Guns fed by generators elsewhere are worth a quarter of that with one generator, half with two, three quarters with three, 0.9 with four and all of it with five."),
+    ],
+  },
+  {
+    id: "comstar_home_blog",
+    rulePage: "comstar-tools",
+    tool: true,
+    maker: "Stuart Marsh, the ComStar blog",
+    name: "Random mercenary company and weather",
+    line: "Dice for the 'Mechs of a mercenary company and for the weather of a battle.",
+    credit: `These are by Stuart Marsh, from the ComStar blog. ${online} Only the outline is here; the pages have every table.`,
+    pages: [
+      ["Mercenary Force Generator", `${COMSTAR}2025/09/21/mercenary-force-generator/`],
+      ["Weather for tracks, and how to write one", `${COMSTAR}tracks/`],
+    ],
+    rules: [
       rule("Weather for a battle", "Roll 2D6. Light: 2 to 7 light rain, 8 or 9 with a light gale, 10 light fog or snow, 11 light hail. Heavy: heavy rain, with a moderate gale, heavy fog or moderate snow, heavy hail or sleet. A 12 rolls on the next worse table.", "The page leaves out a 7. We count it as rain."),
       rule("A random mercenary company", "Start with 60 million C-bills in the Succession Wars and Dark Age, 90 million in other eras, and spend at most 90% on twelve 'Mechs. Roll 2D6 for each: 4 or more finds a light one, 5 a medium, 6 a heavy, 8 an assault, 3 harder for Clan or advanced technology and 2 harder from another faction's list. If you miss, roll one of that weight on a random table."),
     ],

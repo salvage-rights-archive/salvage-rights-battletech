@@ -45,6 +45,7 @@ import { factsOf, layoutsOfRow } from "./mech-facts";
 import { RULES_LEVELS } from "../../data/chassis";
 import { FAN_UNITS, choiceWord, entryName } from "./fan-units";
 import FanUnitsPage from "./FanUnitsPage";
+import RulesAreaPage from "../frame/RulesAreaPage";
 import GearItemPage from "./GearItemPage";
 import GearPage from "./GearPage";
 import { GEAR_GROUPS } from "./gear-homes";
@@ -500,6 +501,15 @@ describe("rules, creators and the search", () => {
       expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(name);
       cleanup();
     }
+  });
+
+  it("lists a random table with the play aids, not as a rule", () => {
+    const tools = SITE_RULES.filter((site) => site.tool);
+    expect(tools.map(rulePageOf)).toEqual(["gaussbear", "comstar-tools"]);
+    expect(RULE_ROWS.filter((row) => tools.some((tool) => rulePageOf(tool) === row.id) || /random/i.test(`${row.name} ${row.meta}`)).map((row) => row.id)).toEqual([]);
+    render(createElement(MemoryRouter, null, createElement(RulesAreaPage)));
+    const aids = screen.getByRole("region", { name: "Play aids" });
+    for (const tool of tools) expect(within(aids).getByRole("link", { name: tool.name }).getAttribute("href")).toBe(ruleHref(rulePageOf(tool)));
   });
 
   it("links other makers' VTOLAM rules and finds them by name, with no unit of theirs in the app", () => {

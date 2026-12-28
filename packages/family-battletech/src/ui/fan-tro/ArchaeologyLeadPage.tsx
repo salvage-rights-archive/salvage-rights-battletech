@@ -95,7 +95,7 @@ export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead })
   ];
   const battles = SITE_SCENARIOS.filter((one) => one.site === lead.id).map(({ id, name }) => [`Scenario: ${name}`, scenarioHref(id)] as const);
   const gearMakers = [...new Set(TABLE_GEAR.filter((one) => one.site === lead.id).map(tableMaker))];
-  const built = [...(IN_THE_APP[lead.id] ?? unitLinks(lead.id)), ...SITE_RULES.filter((one) => one.id === lead.id).map((one) => one.game === undefined ? ([one.rulePage === undefined ? "Its table rules" : `Rules: ${one.name}`, ruleHref(rulePageOf(one))] as const) : ([`${one.game === "Campaigns" ? "Campaign" : "Tournaments"}: ${one.name}`, scenarioHref(rulePageOf(one))] as const)), ...gearMakers.map((maker) => [`Equipment: ${maker}`, `${GEAR_PAGE}?maker=${encodeURIComponent(maker)}`] as const), ...(battles.length > MANY ? [] : battles)];
+  const built = [...(IN_THE_APP[lead.id] ?? unitLinks(lead.id)), ...SITE_RULES.filter((one) => one.id === lead.id).map((one) => one.game === undefined ? ([one.tool ? `Play aid: ${one.name}` : one.rulePage === undefined ? "Its table rules" : `Rules: ${one.name}`, ruleHref(rulePageOf(one))] as const) : ([`${one.game === "Campaigns" ? "Campaign" : "Tournaments"}: ${one.name}`, scenarioHref(rulePageOf(one))] as const)), ...gearMakers.map((maker) => [`Equipment: ${maker}`, `${GEAR_PAGE}?maker=${encodeURIComponent(maker)}`] as const), ...(battles.length > MANY ? [] : battles)];
   const { data: titles, problem, retry } = useDigest<Titles>(leadDigest(lead));
   // Fiction is linked where it can be read, not kept here: on the site or, where that is gone, its saved copies.
   const fiction = FICTION_SITES.find((site) => site.id === lead.id);

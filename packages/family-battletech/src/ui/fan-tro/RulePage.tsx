@@ -6,6 +6,7 @@ import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import type { FanTroClass } from "../../data/fan-tro";
 import { ORION, ORION_SITE_ID } from "../../data/orion-gear";
 import { teamSamplesForUnit } from "../../data/team-samples";
+import { RULES_AREA_PAGE } from "../frame/areas";
 import { FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, SOLARIS7_HOME, creatorHref, scenarioHref, siteHref, unitHref } from "./archaeology";
 import { rulePageOf, siteRules } from "../../data/site-rules";
 import ExtendableTurretRules from "./ExtendableTurretRules";
@@ -20,6 +21,7 @@ import "../classic.scss";
 import "./fan-tro.scss";
 
 const BACK = { to: RULES_PAGE, label: "Fan rules" };
+const AIDS_BACK = { to: RULES_AREA_PAGE, label: "Play aids" };
 const WRITE_UPS: Readonly<Record<(typeof HOUSE_RULES)[number]["id"], ComponentType<{ top?: boolean }>>> = {
   hexapod: HexapodRules,
   "extendable-turret": ExtendableTurretRules,
@@ -89,7 +91,7 @@ export default function RulePage() {
   if (game !== undefined) return <Navigate to={scenarioHref(game)} replace />;
   if (site !== undefined)
     return (
-      <EntryPage back={BACK} title={site.name} by={<Link to={siteHref(site.id)}>{`From ${site.maker}`}</Link>} line={site.line}>
+      <EntryPage back={site.tool ? AIDS_BACK : BACK} title={site.name} by={<Link to={siteHref(site.id)}>{`From ${site.maker}`}</Link>} line={site.line}>
         <SiteRulesText site={site} />
       </EntryPage>
     );
