@@ -64,8 +64,8 @@ export default function SitesPage() {
         <>
           <p>Open a site to see who posted its work, when, and what was saved. Archived for provenance: the rules, designs and text remain their authors&apos;.</p>
           <p>
-            Live: online and changed since the start of 2025, or still kept up. Stale: online, with nothing new since. Dead: gone, and only saved copies are left. We looked in December 2026. The last update is the newest date a site prints; where a
-            dead site prints none, we give the day of its last saved copy, and a site with neither has no date and is sorted last.
+            Live: online and changed since the start of 2025, or still kept up. Stale: online, with nothing new since. Dead: gone, and only saved copies are left. We looked in December 2026. The last update is the newest date a site or its files give; where a
+            dead site gives none, we give the day of its last saved copy, and a site with neither has no date and is sorted last.
           </p>
           <p>{`Not built yet: ${totalLine(leadTotals(NOT_BUILT))}`}</p>
           <MissingSite sought="" />

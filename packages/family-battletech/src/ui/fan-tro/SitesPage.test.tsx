@@ -30,7 +30,8 @@ describe("the status of a site", () => {
     expect([partDate("2008"), partDate("2008-02"), partDate("2008-02-05")]).toEqual(["2008", "Feb 2008", "5 Feb 2008"]);
     expect(siteStanding("kdbx2")).toBe("Dead · last update 2004");
     expect(siteStanding("dbx")).toBe("Dead · last saved 30 Mar 2002");
-    expect(siteStanding("bcg3025")).toBe("Stale");
+    expect(siteStanding("bcg3025")).toBe("Stale · last update 26 Feb 2019");
+    expect(siteStanding("sorrowclown")).toBe("Stale");
   });
 });
 
