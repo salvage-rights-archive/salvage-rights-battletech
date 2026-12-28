@@ -285,7 +285,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-24",
     kind: "added",
     title: "Streak MRMs, pulse PPCs and more from two lost sites",
-    text: "Twenty pieces of equipment from two fan sites that are gone from the web are in the builders as Fan-made gear. Damage Inc. gives an Ultra Gauss Cannon, Ultra Caseless autocannons, Streak MRMs, pulse PPCs and two anti-missile systems that also fire at 'Mechs. The Gauss Bear gives the Clans a continuous wave laser, a small PPC, an anti-personnel maser and four more. The pages print no Battle Value or price, so those are ours. Both sites have a page of table rules too, from vibro-hatchets to self-sealing armor.",
+    text: "Twenty pieces of equipment from two fan sites that are gone from the web are in the builders as Fan-made gear. Damage Inc. gives an Ultra Gauss Cannon, Ultra Caseless autocannons, Streak MRMs, pulse PPCs and two anti-missile systems that also fire at 'Mechs. The Gauss Bear gives the Clans a continuous wave laser, a small PPC, an anti-personnel maser and four more. The pages print no Battle Value or price, so those are ours. Both sites have gear for the table too, from vibro-hatchets to self-sealing armor.",
   },
   {
     date: "2026-12-24",
@@ -303,7 +303,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-24",
     kind: "added",
     title: "A Laser Cannon and more from Orion Aerospace",
-    text: "Three items of Johannes Mohr's fan book Technical Readout 3062 Addendum are in the builders as Fan-made gear: the Laser Cannon, the Hawkeye FCS for missile launchers and the Black Knight EWS, an ECM suite that reaches 9 hexes. The book prints no Battle Values, so those are ours. Its heavy missiles and sights are under Fan rules. The book is still online, and each item links it.",
+    text: "Three items of Johannes Mohr's fan book Technical Readout 3062 Addendum are in the builders as Fan-made gear: the Laser Cannon, the Hawkeye FCS for missile launchers and the Black Knight EWS, an ECM suite that reaches 9 hexes. The book prints no Battle Values, so those are ours. Its heavy missiles and sights are under Fan equipment too, for the table. The book is still online, and each item links it.",
   },
   {
     date: "2026-12-24",
@@ -339,7 +339,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-24",
     kind: "added",
     title: "Froggie's BattleTech Page: missiles, MechBall and 75 design files",
-    text: "Froggie's page has been online since the AeroTech 2 days. Its house rules are now under Fan rules: fighter missiles and chaff, refueling, armed JumpShips, capital weapons on DropShips, and MechBall, which is football with 'Mechs. We link its 74 'Mech files and one WarShip for you to import, and we built three more 'Mechs it gives as text only.",
+    text: "Froggie's page has been online since the AeroTech 2 days. Its house rules are now under Fan rules: firing a fighter's missiles, refueling, armed JumpShips, capital weapons on DropShips, and MechBall, which is football with 'Mechs. The missiles themselves are under Fan equipment. We link its 74 'Mech files and one WarShip for you to import, and we built three more 'Mechs it gives as text only.",
   },
   {
     date: "2026-12-24",
@@ -471,7 +471,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-23",
     kind: "added",
     title: "61 'Mechs from Dragon's Hobbies",
-    text: "The BattleTech pages of the Dragon's Hobbies web site have 61 'Mechs by ten players, from the 10-ton Whisper to the 100-ton Stone Rhino. All are now under Fan units with a record sheet and an Alpha Strike card, and each names its designer and links its page, which is still online. 57 come to the very Battle Value their pages print; the other four are within 24 points. New with them is Dave Wright's Hedgehog, a pod that races over the ground to its target. Its rules, and the site's hit charts and physical attacks, are under Fan rules.",
+    text: "The BattleTech pages of the Dragon's Hobbies web site have 61 'Mechs by ten players, from the 10-ton Whisper to the 100-ton Stone Rhino. All are now under Fan units with a record sheet and an Alpha Strike card, and each names its designer and links its page, which is still online. 57 come to the very Battle Value their pages print; the other four are within 24 points. New with them is Dave Wright's Hedgehog, a pod that races over the ground to its target. It is under Fan equipment, and the site's hit charts and physical attacks are under Fan rules.",
   },
   {
     date: "2026-12-23",

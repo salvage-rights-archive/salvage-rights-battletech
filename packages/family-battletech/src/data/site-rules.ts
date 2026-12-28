@@ -7,7 +7,6 @@ import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_ID, DRAGONS_HOBBIES_RULES, DRAGONS_HOB
 import type { HexapodRule } from "./hexapod";
 import { GAUSS_BEAR_CARD_RULES } from "./gauss-bear-cards";
 import { DAMAGE_INC_RULES, GAUSS_BEAR_RULES } from "./old-site-gear";
-import { ORION_RULES } from "./orion-gear";
 import { OUTWORLDS_WASTES_RULES } from "./outworlds-wastes";
 import { MECHWORLD_RULES } from "./mechworld";
 import { QUAD_LAM_SITE_RULES } from "./quad-lam";
@@ -48,7 +47,6 @@ export const SITE_RULES: readonly SiteRules[] = [
   CAMPANHA_HISTORIAS_RULES,
   SINGAPORE_BLOG_RULES,
   MECHWORLD_RULES,
-  ORION_RULES,
   FROGGIE_RULES,
   DAMAGE_INC_RULES,
   GAUSS_BEAR_RULES,
@@ -72,8 +70,8 @@ export const SITE_RULES: readonly SiteRules[] = [
   {
     id: DRAGONS_HOBBIES_ID,
     maker: DRAGONS_HOBBIES,
-    name: "The Hedgehog, hit charts and physical attacks",
-    line: "Table rules of the Dragon's Hobbies site, by Dave Wright and Nathaniel Dragon.",
+    name: "Hit charts and physical attacks",
+    line: "Table rules of the Dragon's Hobbies site, by Nathaniel Dragon.",
     credit: DRAGONS_HOBBIES_RULES_CREDIT,
     pages: DRAGONS_HOBBIES_RULE_PAGES,
     rules: DRAGONS_HOBBIES_RULES,
@@ -81,19 +79,14 @@ export const SITE_RULES: readonly SiteRules[] = [
   {
     id: DARK_PHOENIX_ID,
     maker: DARK_PHOENIX,
-    name: "The C4 network and the Dark Phoenix table rules",
-    line: "New gear and rule changes of a 1998 play group, by The Neon Samurai.",
-    credit: `These are the table rules and new weapons of the Dark Phoenix, a play group's own unit, by The Neon Samurai (1998). ${online}`,
+    name: "The Dark Phoenix table rules",
+    line: "Rule changes of a 1998 play group, by The Neon Samurai.",
+    credit: `These are the table rules of the Dark Phoenix, a play group's own unit, by The Neon Samurai (1998). ${online}`,
     pages: [
       ["Rules variations", `${DARK_PHOENIX_URL}rules.htm`],
       ["New weapons", `${DARK_PHOENIX_URL}weapons.htm`],
     ],
     rules: [
-      rule(
-        "The C4 system",
-        "A better copy of the C3. The command computer weighs 4 tons, takes 2 slots and serves up to five slaves; a slave weighs 1 ton, is built into the cockpit and takes no slot. A unit fires as if from the range of the nearest unit of its network that sees the target, but never past its own weapon's longest range. A Guardian ECM or a Watchdog does not disturb it; an Angel ECM does. A command computer may be the slave of another, so one network can hold 36 units.",
-        "Both parts are in the 'Mech and vehicle builders as Fan-made gear. The page gives no year or price: the year, 3055, is ours, and the prices are those of the C3 computers. They add no Battle Value.",
-      ),
       rule(
         "Inferno mines",
         "Say when you lay them whether they are fired by hand or by weight. One fired by hand goes off once, whenever its owner likes; one fired by weight can go off three times. A 'Mech that is hit gains 10 heat at once and burns for ten turns, during which attacks made with infrared sensors get a -2 modifier. More mines lengthen the fire but add no heat. Unarmored infantry and vehicles are destroyed.",

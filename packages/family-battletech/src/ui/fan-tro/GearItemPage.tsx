@@ -1,14 +1,15 @@
 // One piece of fan-made gear: what its maker printed, its figures in our games, and where it came from.
 import { DigestStatus, EntryPage } from "@salvage-rights/shared";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
-import { C4_CITE } from "../../data/dark-phoenix";
 import { HEAVY_METAL_MAKER, SSW_LIST_MAKER } from "../../data/heavy-metal-gear";
 import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
+import { SITE_GEAR_NOTES } from "../../data/site-gear";
+import type { GearNote, TableGear } from "../../data/site-gear";
 import { siteRules } from "../../data/site-rules";
 import { PagePart, PageTabs } from "../frame/PageTabs";
 import { GEAR_PAGE, RULES_PAGE, SOLARIS7_HOME, creatorHref, gearHref, siteHref } from "./archaeology";
 import { EquipmentBody, EquipmentEntry } from "./ArchaeologyEntries";
-import { AMMO_WEAPONS, GEAR, GEAR_ROWS, PILOT_SUIT, PLEIADES, SOLARIS7, isEquipmentPage, useWeaponPages, weaponIdOf, weaponRow } from "./fan-lists";
+import { AMMO_WEAPONS, GEAR, GEAR_ROWS, PILOT_SUIT, PLEIADES, SOLARIS7, isEquipmentPage, useWeaponPages, tableGear, tableMaker, weaponIdOf, weaponRow } from "./fan-lists";
 import type { Gear } from "./fan-lists";
 import NotFound from "./NotFound";
 import { RolePlayingFigures, rolePlayingItem } from "./personnel";
@@ -73,6 +74,44 @@ function PilotSuitPage() {
   );
 }
 
+function HowItPlays({ note }: { note: Pick<GearNote, "text" | "ours"> | undefined }) {
+  if (note === undefined) return null;
+  return (
+    <section aria-label="How it plays">
+      <h2>How it plays</h2>
+      <p>{note.text}</p>
+      {note.ours !== undefined && <p className="ft-rules__ours">{`Our part: ${note.ours}`}</p>}
+    </section>
+  );
+}
+
+/** An item that no builder offers. */
+function TableItemPage({ item }: { item: TableGear }) {
+  const maker = tableMaker(item);
+  return (
+    <EntryPage
+      back={BACK}
+      title={item.name}
+      by={item.by === undefined ? `From ${maker}` : `By ${item.by}, from ${maker}`}
+      line={`${item.kind}, ${item.figure.charAt(0).toLowerCase()}${item.figure.slice(1)}`}
+      source={
+        <p className="ft-links">
+          <Link className="bt-button bt-button--secondary" to={siteHref(item.site)}>
+            {"The site's page"}
+          </Link>
+          <a className="bt-button bt-button--secondary" href={item.page} target="_blank" rel="noreferrer">
+            Where its figures are from
+          </a>
+        </p>
+      }
+    >
+      <HowItPlays note={item} />
+      <p>The unit builders do not offer it: use it at the table. The wording is ours. It is not OFFICIAL.</p>
+      <RulesUsed rules={siteRulesUsed(item.site)} />
+    </EntryPage>
+  );
+}
+
 /** The ammunition of a weapon, on the weapon's page: it has no row of its own on the list. */
 function Ammunition({ of: { row: weapon } }: { of: Gear }) {
   const rounds = GEAR.filter(({ row }) => AMMO_WEAPONS.get(row.id) === weapon.id);
@@ -97,6 +136,8 @@ export default function GearItemPage() {
   if (first !== undefined) return <Navigate to={gearHref(`solaris7-page-${String(first)}`)} replace state={state} />;
   if (weapon !== undefined) return <WeaponPage id={weapon} />;
   if (id === PILOT_SUIT) return <PilotSuitPage />;
+  const table = tableGear(id);
+  if (table !== undefined) return <TableItemPage item={table} />;
   const gear = GEAR.find((one) => one.row.id === id);
   if (gear === undefined) return <NotFound back={BACK} what="item" />;
   // An old link to plain ammunition opens its weapon.
@@ -106,7 +147,7 @@ export default function GearItemPage() {
   const line = GEAR_ROWS.find((one) => one.id === row.id)?.meta ?? "";
   // Its site is still online: the item links its own page there.
   const rules = siteRules(site);
-  const page = rules?.pages[row.cite.book === C4_CITE.book ? 1 : 0]?.[1];
+  const page = SITE_GEAR_NOTES.find((one) => one.ids.includes(row.id))?.page ?? rules?.pages[0]?.[1];
   if (own !== undefined) {
     return (
       <EntryPage
@@ -128,6 +169,7 @@ export default function GearItemPage() {
         }
       >
         <EquipmentBody row={row} />
+        <HowItPlays note={note} />
         <Ammunition of={gear} />
         <RulesUsed rules={siteRulesUsed(site)} />
       </EntryPage>
@@ -137,13 +179,7 @@ export default function GearItemPage() {
     return (
       <EntryPage back={BACK} title={row.name} by={<Link to={SOLARIS7_HOME}>From the old Solaris7 site</Link>} line={line} source={<p>{row.credit}</p>}>
         <EquipmentBody row={row} />
-        {note !== undefined && (
-          <section aria-label="How it plays">
-            <h2>How it plays</h2>
-            <p>{note.text}</p>
-            <p className="ft-rules__ours">{`Our part: ${note.ours}`}</p>
-          </section>
-        )}
+        <HowItPlays note={note} />
         <Ammunition of={gear} />
       </EntryPage>
     );
@@ -199,6 +235,7 @@ export default function GearItemPage() {
       }
     >
       <EquipmentBody row={row} />
+      <HowItPlays note={note} />
       <Ammunition of={gear} />
       <RulesUsed rules={siteRulesUsed(site)} />
     </EntryPage>

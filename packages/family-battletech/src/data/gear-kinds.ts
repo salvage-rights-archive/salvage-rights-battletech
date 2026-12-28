@@ -267,6 +267,7 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2173",
   ],
   Artillery: [
+    "naval-gun-16-inch-is",
     "hm-357mm-howitzer-clan",
     "hm-grenade-launcher-is",
     "solaris7-page-635",
@@ -394,6 +395,7 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2618",
   ],
   "Defensive systems": [
+    "vehicle-environmental-sealing-is",
     "blue-saviour-dispersion-field-is",
     "assault-smoke-launcher-is",
     "stealth-cloak-is",
@@ -441,6 +443,7 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2642",
   ],
   "ECM and probes": [
+    "advanced-optical-probe-is",
     "recon-pod-is",
     "personal-ecm-suite-is",
     "black-knight-ews-is",
@@ -518,6 +521,7 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2206",
   ],
   "Field gear and lights": [
+    "luxury-passenger-bay-is",
     "hm-emergency-lights-is",
     "hm-extinguisher-is",
     "hm-infield-repair-kit-clan",

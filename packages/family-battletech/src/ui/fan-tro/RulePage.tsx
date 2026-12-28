@@ -4,8 +4,9 @@ import type { ComponentType } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import type { FanTroClass } from "../../data/fan-tro";
+import { ORION, ORION_SITE_ID } from "../../data/orion-gear";
 import { teamSamplesForUnit } from "../../data/team-samples";
-import { FAN_UNITS_PAGE, RULES_PAGE, SOLARIS7_HOME, creatorHref, siteHref, unitHref } from "./archaeology";
+import { FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, SOLARIS7_HOME, creatorHref, siteHref, unitHref } from "./archaeology";
 import { siteRules } from "../../data/site-rules";
 import ExtendableTurretRules from "./ExtendableTurretRules";
 import { TEAM } from "./fan-lists";
@@ -64,6 +65,8 @@ export default function RulePage() {
   const id = params.get("id");
   // Rebuilt designs were listed here once. They are units: an old link goes to the team's units.
   if (id === "rebuilt-designs") return <Navigate to={`${FAN_UNITS_PAGE}?maker=${encodeURIComponent(TEAM)}`} replace />;
+  // So was this book, whose missiles and sights are equipment.
+  if (id === ORION_SITE_ID) return <Navigate to={`${GEAR_PAGE}?maker=${encodeURIComponent(ORION)}`} replace />;
   const type = SALVAGE_RIGHTS_PUBLISHER.classes.find((one) => one.id === id);
   if (type !== undefined) return <ClassPage type={type} />;
   const site = siteRules(id);

@@ -16,6 +16,9 @@ import { HEAVY_METAL_GEAR } from "../../data/heavy-metal-gear";
 import { DAMAGE_INC_GEAR, GAUSS_BEAR_GEAR } from "../../data/old-site-gear";
 import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
+import { SITE_GEAR_NOTES, TABLE_GEAR, tableGearId } from "../../data/site-gear";
+import { SITE_RULES } from "../../data/site-rules";
+import { SOLARIS7_VEHICLE_GEAR, SOLARIS7_VEHICLE_GEAR_NOTES, SOLARIS7_VEHICLE_RULES } from "../../data/solaris7-vehicle-gear";
 import { FANZINES } from "../../data/fanzines";
 import { FICTION_SITES } from "../../data/fiction-sites";
 import { CAMPAIGN_LINES, NOT_STORIES, otherWork } from "../../data/not-stories";
@@ -93,8 +96,8 @@ describe("everything in the data is on a list", () => {
   });
 
   it("gear: every Pleiades and recovered row, and every saved Solaris7 weapon page", async () => {
-    const ids = [...PLEIADES_EQUIPMENT, ...ARCHAEOLOGY_EQUIPMENT, ...DRAGONS_HOBBIES_GEAR, ...CLAN_2830_GEAR, ...DARK_PHOENIX_GEAR, ...VIDEO_GAME_GEAR, ...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...ORION_GEAR, ...SOLARIS7_MECH_GEAR, ...HEAVY_METAL_GEAR].flatMap((group) => group.items.map((item) => item.id));
-    expect(GEAR_ROWS.map((row) => row.id).sort()).toEqual([...ids, PILOT_SUIT].sort());
+    const ids = [...PLEIADES_EQUIPMENT, ...ARCHAEOLOGY_EQUIPMENT, ...DRAGONS_HOBBIES_GEAR, ...CLAN_2830_GEAR, ...DARK_PHOENIX_GEAR, ...VIDEO_GAME_GEAR, ...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...ORION_GEAR, ...SOLARIS7_MECH_GEAR, ...SOLARIS7_VEHICLE_GEAR, ...HEAVY_METAL_GEAR].flatMap((group) => group.items.map((item) => item.id));
+    expect(GEAR_ROWS.map((row) => row.id).sort()).toEqual([...ids, ...TABLE_GEAR.map(tableGearId), PILOT_SUIT].sort());
     const pages = await loadDigest<readonly Solaris7WeaponPage[]>(SOLARIS7_WEAPONS_DIGEST);
     expect(pages).toHaveLength(SOLARIS7_WEAPON_PAGES);
     const rows = pages.map(weaponRow);
@@ -434,6 +437,22 @@ describe("gear", () => {
     show(RulePage, ruleHref("solaris7-mechs"));
     expect(screen.queryByText("Railgun")).toBeNull();
     expect(screen.getByRole("link", { name: "Fan equipment" })).toBeTruthy();
+  });
+
+  it("equipment is no rule: each item of a site has its own page with how it plays", async () => {
+    const titles = new Set([...SITE_RULES.flatMap((site) => site.rules), ...SOLARIS7_VEHICLE_RULES].map((rule) => rule.title));
+    expect([...SITE_GEAR_NOTES, ...TABLE_GEAR].filter((item) => titles.has(item.name)).map((item) => item.name)).toEqual([]);
+    expect(SOLARIS7_VEHICLE_RULES.map((rule) => rule.title)).toEqual(["As designed"]);
+    const pages: (readonly [string, string])[] = [
+      ...[...SITE_GEAR_NOTES, ...SOLARIS7_VEHICLE_GEAR_NOTES].flatMap((note) => note.ids.map((id) => [id, note.text] as const)),
+      ...TABLE_GEAR.map((item) => [tableGearId(item), item.text] as const),
+    ];
+    for (const [id, text] of pages) {
+      expect(EQUIPMENT_ROWS.filter((row) => row.id === id), id).toHaveLength(1);
+      await opened(GearItemPage, gearHref(id));
+      expect(within(screen.getByRole("region", { name: "How it plays" })).getByText(text), id).toBeTruthy();
+      cleanup();
+    }
   });
 });
 

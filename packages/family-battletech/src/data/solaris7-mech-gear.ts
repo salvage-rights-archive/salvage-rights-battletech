@@ -5,6 +5,7 @@ import type { Cite } from "./chassis";
 import { SPACE_LAM_CITE, SPACE_LAM_FUEL, SPACE_LAM_RULES, SPACE_LAM_YEAR } from "./space-lam";
 import type { EquipmentGroup } from "../rules/catalog";
 import type { HexapodRule } from "./hexapod";
+import type { GearNote } from "./site-gear";
 
 const book = (what: string): Cite => ({ book: `Solaris7: ${what}; written out by the Salvage Rights Archive Team`, page: 1 });
 export const CLAN_ROTARY_CITE = book("Clan Rotary AC/10 and AC/20, from the site's own weapon list");
@@ -61,15 +62,8 @@ export const SOLARIS7_MECH_RULES: readonly HexapodRule[] = [
   ...SPACE_LAM_RULES,
 ];
 
-/** How an item plays and what of it is ours, on its page under Fan equipment (ui/fan-tro/GearItemPage.tsx). An item is no rule: it is not on the Fan rules page. */
-export interface Solaris7GearNote {
-  readonly ids: readonly string[];
-  /** Its designer, where the old site names one. */
-  readonly by?: string;
-  readonly text: string;
-  readonly ours: string;
-}
-export const SOLARIS7_MECH_GEAR_NOTES: readonly Solaris7GearNote[] = [
+/** How each item plays, on its page under Fan equipment (ui/fan-tro/GearItemPage.tsx). An item is no rule: it is not on the Fan rules page. */
+export const SOLARIS7_MECH_GEAR_NOTES: readonly GearNote[] = [
   {
     ids: ["rotary-ac-10-clan"],
     text: "14 tons, 7 slots, heat 3 and damage 10 for each shot, range 6/12/18, 10 shots to a ton. It fires one to six shots a turn and jams as the other rotary autocannons do.",

@@ -29,7 +29,9 @@ import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { TEAM_SAMPLES } from "../../data/team-samples";
 import { SOLARIS7_META } from "../../data/solaris7-bays";
 import { SOLARIS7_MECH_GEAR, SOLARIS7_MECH_GEAR_NOTES } from "../../data/solaris7-mech-gear";
-import type { Solaris7GearNote } from "../../data/solaris7-mech-gear";
+import { SOLARIS7_VEHICLE_GEAR, SOLARIS7_VEHICLE_GEAR_NOTES } from "../../data/solaris7-vehicle-gear";
+import { SITE_GEAR_NOTES, TABLE_GEAR, tableGearId } from "../../data/site-gear";
+import type { GearNote, TableGear } from "../../data/site-gear";
 import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_LOST, SOLARIS7_WEAPON_PAGES } from "../../data/solaris7-weapon-figures";
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
@@ -118,6 +120,8 @@ export function unitRowTo(row: ListRow, words: readonly string[], wanted?: (unit
 // Gear: the catalog rows of the makers and the recovered sites, then the old Solaris7 site's weapon pages, which are fetched.
 
 const BUILT = "Built";
+/** The state of an item that no builder offers. */
+export const FOR_TABLE = "For the table";
 export const PILOT_SUIT = "pilot-suit-interface";
 export interface Gear {
   readonly row: EquipmentRow;
@@ -126,11 +130,12 @@ export interface Gear {
   readonly site?: string;
   /** The page or public thread its figures are from, where the item links one of its own. */
   readonly page?: string;
-  /** How it plays and whose it is, for an item of the old Solaris7 site. */
-  readonly note?: Solaris7GearNote;
+  /** How it plays and whose it is, where the catalog's own note is not all of it. */
+  readonly note?: GearNote;
 }
 const siteRows = new Map(expand(ARCHAEOLOGY_EQUIPMENT).map((row) => [row.id, row]));
-export const GEAR: readonly Gear[] = [
+const NOTES = new Map([...SOLARIS7_MECH_GEAR_NOTES, ...SOLARIS7_VEHICLE_GEAR_NOTES, ...SITE_GEAR_NOTES].flatMap((note) => note.ids.map((id) => [id, note] as const)));
+const MADE: readonly Gear[] = [
   ...PLEIADES_ROWS.map((row) => ({ row, maker: PLEIADES })),
   ...ARCHAEOLOGY_SITES.flatMap((site) =>
     site.itemIds.flatMap((id) => {
@@ -146,13 +151,20 @@ export const GEAR: readonly Gear[] = [
   ...expand(DAMAGE_INC_GEAR).map((row) => ({ row, maker: DAMAGE_INC, site: DAMAGE_INC_ID, page: DAMAGE_INC_PAGE })),
   ...expand(GAUSS_BEAR_GEAR).map((row) => ({ row, maker: GAUSS_BEAR, site: GAUSS_BEAR_ID, page: GAUSS_BEAR_PAGE })),
   ...expand(ORION_GEAR).map((row) => ({ row, maker: ORION, site: ORION_SITE_ID, page: ORION_ADDENDUM })),
-  ...expand(SOLARIS7_MECH_GEAR).map((row) => ({ row, maker: SOLARIS7, note: SOLARIS7_MECH_GEAR_NOTES.find((one) => one.ids.includes(row.id)) })),
+  ...expand([...SOLARIS7_MECH_GEAR, ...SOLARIS7_VEHICLE_GEAR]).map((row) => ({ row, maker: SOLARIS7 })),
   ...expand(HEAVY_METAL_GEAR).map((row) => ({ row, maker: isSswItem(row.id) ? SSW_LIST_MAKER : HEAVY_METAL_MAKER })),
 ];
+export const GEAR: readonly Gear[] = MADE.map((one) => {
+  const note = NOTES.get(one.row.id);
+  return note === undefined ? one : { ...one, note };
+});
 /** Told apart where both tech bases have an item of one name. */
 const techOf = (row: EquipmentRow): string => (GEAR.some((one) => one.row !== row && one.row.name === row.name && one.row.techBase !== row.techBase) ? `, ${row.techBase === "clan" ? "Clan" : "Inner Sphere"}` : "");
 /** Players' files and lists that name nobody. */
 const NO_CREATOR: readonly string[] = [HEAVY_METAL_MAKER, SSW_LIST_MAKER, VIDEO_GAMES];
+/** Who a table item is listed under: the maker of its site's other gear, or of its site's rules. */
+export const tableMaker = ({ site }: TableGear): string => GEAR.find((one) => one.site === site)?.maker ?? siteRules(site)?.maker ?? "";
+export const tableGear = (id: string | null): TableGear | undefined => TABLE_GEAR.find((one) => tableGearId(one) === id);
 export interface GearRow extends BrowseRow {
   readonly kind: GearKind;
 }
@@ -160,7 +172,7 @@ export const GEAR_ROWS: readonly GearRow[] = [
   ...GEAR.map(({ row, maker, site, note }) => ({
     kind: kindOfGear(row.id),
     makers: [maker],
-    designers: maker === SOLARIS7 ? (note?.by === undefined ? [] : [note.by]) : NO_CREATOR.includes(maker) ? [] : [maker],
+    designers: note?.by !== undefined ? [note.by] : maker === SOLARIS7 ? [] : NO_CREATOR.includes(maker) ? [] : [maker],
     figure: `${amount(row.tons)}, ${slotsText(row.slots)}`,
     by: `${maker}${note?.by === undefined ? "" : `: ${note.by}`}${techOf(row)}`,
     id: row.id,
@@ -170,6 +182,11 @@ export const GEAR_ROWS: readonly GearRow[] = [
     mark: <WiringMark wiring={site === undefined || siteRules(site) !== undefined ? itemWiring(row.id, row.units) : rowWiring(row.id)} />,
     values: { maker: [maker], state: [row.rulesLevel === "unlimited" ? "Built at Unlimited" : BUILT] },
   })),
+  ...TABLE_GEAR.map((item) => {
+    const maker = tableMaker(item);
+    const id = tableGearId(item);
+    return { kind: item.kind, makers: [maker], designers: [item.by ?? maker], figure: item.figure, by: item.by === undefined ? maker : `${maker}: ${item.by}`, id, name: item.name, meta: `${item.kind}, for the table · ${maker}`, to: gearHref(id), values: { maker: [maker], state: [FOR_TABLE] } };
+  }),
   { kind: kindOfGear(PILOT_SUIT), makers: [PLEIADES], designers: [PLEIADES], figure: "Cockpit", by: PLEIADES, id: PILOT_SUIT, name: "Pilot Suit Interface", meta: `Cockpit · ${PLEIADES}`, to: gearHref(PILOT_SUIT), search: PLEIADES_PILOT_SUIT, values: { maker: [PLEIADES], state: [BUILT] } },
 ];
 /** The weapon each plain ammunition is for. It has no row of its own on the Fan equipment page: its weapon's page has it. */
@@ -188,7 +205,7 @@ const EXPERIENCE_TABLE = 2094;
 export const isEquipmentPage = (page: Solaris7WeaponPage): boolean => page.status.kind !== "lost" && page.id !== EXPERIENCE_TABLE && !POSTED_AGAIN.has(page.id);
 /** How many the page holds when the weapon pages are here too. */
 export const GEAR_COUNT = EQUIPMENT_ROWS.length + SOLARIS7_WEAPON_PAGES - SOLARIS7_WEAPON_LOST - POSTED_AGAIN.size - 1;
-export const GEAR_STATES: readonly string[] = WEAPON_GROUPS.map((group) => group.title);
+export const GEAR_STATES: readonly string[] = [...WEAPON_GROUPS.map((group) => group.title), FOR_TABLE];
 const WEAPON_ID = "solaris7-page-";
 export const weaponIdOf = (id: string | null): number | undefined => (id?.startsWith(WEAPON_ID) === true ? Number(id.slice(WEAPON_ID.length)) : undefined);
 export const weaponRow = (page: Solaris7WeaponPage): GearRow => {

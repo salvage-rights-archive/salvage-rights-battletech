@@ -12,13 +12,15 @@ import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_ID, HEDGEHOG_ID } from "../../data/dra
 import { DRAGONS_HOBBIES_UNITS } from "../../data/dragons-hobbies-units";
 import { BCG3025, BCG3025_ID, BCG3025_MECHS, BCG3025_VEHICLES } from "../../data/bcg3025";
 import { FICTION_SITES } from "../../data/fiction-sites";
+import { TABLE_GEAR } from "../../data/site-gear";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
-import { FAN_UNITS_PAGE, LIVE_FICTION_PAGE, SITES_PAGE, bayHref, designWords, gearHref, leadDigest, leadKinds, leadMeta, leadState, leadWiring, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
+import { FAN_UNITS_PAGE, GEAR_PAGE, LIVE_FICTION_PAGE, SITES_PAGE, bayHref, designWords, gearHref, leadDigest, leadKinds, leadMeta, leadState, leadWiring, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
 import { LiveWork } from "./LiveFictionPage";
 import { Fields } from "./ArchaeologyEntries";
 import type { Field } from "./ArchaeologyEntries";
 import { BayEmblem } from "./ArchaeologyTiles";
+import { tableMaker } from "./fan-lists";
 import { FAN_UNITS } from "./fan-units";
 import TitleGroups from "./TitleGroups";
 import { StateMark, wiringWords } from "./WiringMark";
@@ -92,7 +94,8 @@ export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead })
     { label: "In our games", value: lead.book !== undefined ? "A link only: the book may not be passed on in any other form." : lead.importable === undefined ? wiringWords(leadWiring(lead)) : lead.builtIn === undefined ? "Not kept here: its files can be imported." : "Some are built in, and some are files you can import." },
   ];
   const battles = SITE_SCENARIOS.filter((one) => one.site === lead.id).map(({ id, name }) => [`Scenario: ${name}`, scenarioHref(id)] as const);
-  const built = [...(IN_THE_APP[lead.id] ?? unitLinks(lead.id)), ...SITE_RULES.filter((one) => one.id === lead.id).map((one) => [one.rulePage === undefined ? "Its table rules" : `Rules: ${one.name}`, ruleHref(rulePageOf(one))] as const), ...(battles.length > MANY ? [] : battles)];
+  const gearMakers = [...new Set(TABLE_GEAR.filter((one) => one.site === lead.id).map(tableMaker))];
+  const built = [...(IN_THE_APP[lead.id] ?? unitLinks(lead.id)), ...SITE_RULES.filter((one) => one.id === lead.id).map((one) => [one.rulePage === undefined ? "Its table rules" : `Rules: ${one.name}`, ruleHref(rulePageOf(one))] as const), ...gearMakers.map((maker) => [`Equipment: ${maker}`, `${GEAR_PAGE}?maker=${encodeURIComponent(maker)}`] as const), ...(battles.length > MANY ? [] : battles)];
   const { data: titles, problem, retry } = useDigest<Titles>(leadDigest(lead));
   // Fiction is linked where it can be read, not kept here: on the site or, where that is gone, its saved copies.
   const fiction = FICTION_SITES.find((site) => site.id === lead.id);

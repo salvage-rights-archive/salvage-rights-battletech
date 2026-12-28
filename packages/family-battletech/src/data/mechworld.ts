@@ -6,8 +6,8 @@ import type { SiteScenario } from "./site-scenarios";
 
 export const MECHWORLD_ID = "mechworld";
 const MAKER = "Mechworld";
-const SITE = "http://battletech.hagelpilot.de/";
-const DOWNLOADS = `${SITE}?display=cms&subdisplay=display&CMS_Id=1`;
+export const MECHWORLD_SITE = "http://battletech.hagelpilot.de/";
+const DOWNLOADS = `${MECHWORLD_SITE}?display=cms&subdisplay=display&CMS_Id=1`;
 
 const rule = (title: string, text: string, ours?: string): HexapodRule => ({ letter: "", title, text, ...(ours === undefined ? {} : { ours }) });
 
@@ -18,8 +18,8 @@ export const MECHWORLD_RULES: SiteRules = {
   line: "Work for APCs, MASH trucks, bridgelayers, coolant trucks and engineers, with salvage and duel rules, by the German league Mechworld.",
   credit: "These are the house rules of Mechworld, a German league, for the Master Rules, Revised. The league calls them suggestions: what the players agree on at the table comes first. The site is still online, so the wording here is ours, from the German, and its pages are linked below. You play these at the table: the map board does not use them.",
   pages: [
-    ["Rules for 3025, in German", `${SITE}?display=public&subdisplay=rules&T_Id=1&index=no`],
-    ["Rules for 3067, in German", `${SITE}?display=public&subdisplay=rules&T_Id=6&index=no`],
+    ["Rules for 3025, in German", `${MECHWORLD_SITE}?display=public&subdisplay=rules&T_Id=1&index=no`],
+    ["Rules for 3067, in German", `${MECHWORLD_SITE}?display=public&subdisplay=rules&T_Id=6&index=no`],
   ],
   rules: [
     rule("Destroyed, wrecked or salvage", "Destroyed units leave the board and nobody gets them: a 'Mech with no structure left in the center torso or with three engine hits, or a vehicle with no structure left in a location (a VTOL's rotor does not count). A wreck leaves the board too, but is salvage: a 'Mech without a cockpit or a head, or one that can neither stand up nor shoot lying down, a vehicle whose crew was killed, or a hovercraft or VTOL stopped over water."),
@@ -44,7 +44,6 @@ export const MECHWORLD_RULES: SiteRules = {
     rule("Heavy lifter: fuel and fire", "Up to turn 10 it can land and take off straight up. From 11 to 15 only one of the two. From 16 to 20 it can use a strip for both, or land straight down and stay. From 21 to 30 it can only land on a strip and stay; dropping troops still works. In flight it is seen by all and hit at +2. While it unloads it is immobile, and on 5 or 6 on 1D6 a hit strikes the troops instead."),
     rule("Zellbrigen in 3067", "Only 'Mechs are bound, unless you agree on more. The winner of a 2D6 roll challenges first, aloud, not by shooting. You may refuse another weight class while others are free. In a duel: no help from outside, no physical attack while a weapon still works, no aiming at the head, no shots at the unconscious, no area weapons and no flight. Three turns out of sight end it."),
     rule("Hegira and dezgra", "Offer a helpless foe, without weapons, ammunition or a leg, the way out. The 'Mech goes with them unless you claimed it as isorla in the challenge. Whoever breaks a duel is dezgra, and everyone may shoot at them, their own side too. A second offense, or any use of TAG, C3 or area weapons, opens the battle to all."),
-    rule("Arrow IV duel missile, 3067", "Clan only, in full tons, and only in a duel. It is fired directly: 7, 14 and 21 hexes, minimum 3, 10 heat. It hits with two shells of 10 points each. ECM, TAG, Narc and targeting computers do nothing for it or against it. Its Battle Value is that of standard ammunition."),
   ],
 };
 

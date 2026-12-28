@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GEAR_KIND_IDS } from "../../data/gear-kinds";
 import { SHARED_GEAR } from "../../rpg/gear";
-import { AMMO_WEAPONS, EQUIPMENT_ROWS, GEAR, GEAR_COUNT, GEAR_ROWS, isEquipmentPage, weaponRow } from "./fan-lists";
+import { AMMO_WEAPONS, EQUIPMENT_ROWS, GEAR, GEAR_COUNT, GEAR_ROWS, isEquipmentPage, tableGear, weaponRow } from "./fan-lists";
 import { GEAR_GROUPS, PERSONNEL_KINDS } from "./gear-homes";
 import { PERSONNEL_ROWS, rolePlayingItem } from "./personnel";
 import { POSTED_AGAIN } from "./Solaris7Weapons";
@@ -46,7 +46,7 @@ describe("the Personnel gear page", () => {
     expect(PERSONNEL_ROWS).toHaveLength(SHARED_GEAR.length);
     expect(PERSONNEL_ROWS.filter((row) => !(PERSONNEL_KINDS as readonly string[]).includes(row.kind)).map((row) => row.id)).toEqual([]);
   });
-  it("has role-playing figures for each fan-made one but the cockpit", () => {
-    expect(rows.filter((row) => PERSONNEL_KINDS.includes(row.kind) && rolePlayingItem(row.id) === undefined).map((row) => row.id)).toEqual([]);
+  it("has role-playing figures for each fan-made one but the cockpit and what is for the table", () => {
+    expect(rows.filter((row) => PERSONNEL_KINDS.includes(row.kind) && rolePlayingItem(row.id) === undefined && tableGear(row.id) === undefined).map((row) => row.id)).toEqual([]);
   });
 });

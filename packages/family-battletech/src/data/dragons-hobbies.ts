@@ -39,20 +39,13 @@ export const DRAGONS_HOBBIES_GEAR: EquipmentGroup[] = TECHS.flatMap((tech): Equi
 ]);
 
 export const DRAGONS_HOBBIES_RULES_CREDIT =
-  "These are table rules from BattleTechnical on the Dragon's Hobbies web site. The Hedgehog is Dave Wright's; Nathaniel Dragon helped with it and wrote the hit charts and the physical attacks reference. The site is still online, so the wording here is ours and the pages are linked below. You roll these at the table: the map board does not use them.";
+  "These are table rules from BattleTechnical on the Dragon's Hobbies web site. Nathaniel Dragon wrote them. The site is still online, so the wording here is ours and the pages are linked below. You roll these at the table: the map board does not use them.";
 /** Each page of rules, on the site. */
 export const DRAGONS_HOBBIES_RULE_PAGES: readonly (readonly [name: string, url: string])[] = [
-  ["Hedgehog", `${DRAGONS_HOBBIES_URL}variant/hedgehog.html`],
   ["Hit charts", `${DRAGONS_HOBBIES_URL}variant/hitchart.html`],
   ["Physical attacks", `${DRAGONS_HOBBIES_URL}variant/physical.html`],
 ];
 export const DRAGONS_HOBBIES_RULES: readonly HexapodRule[] = [
-  {
-    letter: "",
-    title: "Hedgehog Remote Detonation System",
-    text: "A launcher that sends a pod racing over the ground to its target. 3.5 tons, no heat, range 2/4/6, 10 points of damage on the Kick table, 2 pods to a ton. It goes in a leg or the center torso. Roll to hit with the Piloting Skill in place of Gunnery, with the usual modifiers and +1 for each level of hill the pod crosses. The pod may be sent in any direction, so it can hit a target behind its 'Mech.",
-    ours: "The page gives no slots, heat or year. The slots (2) and the heat (0) are those of the two designs that carry it. So is the Battle Value, worked back from what their pages print. The year, 3055, is ours.",
-  },
   {
     letter: "",
     title: "Hit chart: punches",

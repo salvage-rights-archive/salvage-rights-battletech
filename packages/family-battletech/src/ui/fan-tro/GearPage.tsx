@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { DigestStatus } from "@salvage-rights/shared";
 import { GEAR_PAGE } from "./archaeology";
 import BrowsePage from "./BrowsePage";
-import { EQUIPMENT_ROWS, GEAR_STATES, isEquipmentPage, useWeaponPages, weaponRow } from "./fan-lists";
+import { EQUIPMENT_ROWS, FOR_TABLE, GEAR_STATES, isEquipmentPage, useWeaponPages, weaponRow } from "./fan-lists";
 import { GEAR_GROUPS } from "./gear-homes";
 import { WEAPON_GROUPS } from "./Solaris7Weapons";
 import { MarkKey } from "./WiringMark";
@@ -30,6 +30,10 @@ export default function GearPage() {
             Unlimited where it is a joke or unbalanced. Solaris7&apos;s pages are sorted by what we made of them:
           </p>
           <ul>
+            <li>
+              <strong>{`${FOR_TABLE}: `}</strong>
+              Gear of other sites that the builders do not offer. Its page says how it plays.
+            </li>
             {WEAPON_GROUPS.filter((group) => group.id !== "lost").map((group) => (
               <li key={group.id}>
                 <strong>{`${group.title}: `}</strong>
