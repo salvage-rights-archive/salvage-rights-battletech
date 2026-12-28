@@ -206,9 +206,23 @@ const SOLARIS7_PAGES = { ...PAGES, aero: { editor: AERO_EDITOR, sheet: AERO_SHEE
 const SOLARIS7_OMNI_OF = new Map<string, Solaris7OmniRow>(SOLARIS7_OMNIS.flatMap((row) => row[2].map((id) => [id, row] as const)));
 /** The Clans number the versions of a IIC: "UrbanMech IIC 3" is the third of the UrbanMech IIC, and no chassis of its own (owner's ruling, 2026-12-28). */
 const NUMBERED_IIC = /^(.+ IIC) (\d+)$/;
+/** Units whose site filed them under a name of their own, though they are versions of a chassis that has an entry: that chassis, and the model they are of it.
+ * Same tonnage and tech base each time (28 December 2026). The unit keeps its printed name. */
+const VERSION_OF: Readonly<Record<string, readonly [chassis: string, model: string]>> = {
+  "solaris7-11362": ["Archer IIC", "'D6-A'"],
+  "solaris7-11363": ["Archer IIC", "'D6-B'"],
+  "solaris7-12157": ["Devastator IIC", "Inevitable"],
+  "solaris7-fighter-262": ["Nachtjager", "Strike-Fighter"],
+  "solaris7-fighter-268": ["Nachtjager", "Strike-Fighter 2"], // The same hull with other weapons.
+  "solaris7-2258-standard": ["Shadow Hawk", "SHD-2W"],
+  "solaris7-2258-2w3": ["Shadow Hawk", "SHD-2W3"],
+  "bcg3025-angel-flash-type-1-afl-1": ["Angel Flash", "AFL-1"],
+  "bcg3025-angel-flash-type-2-afl-2": ["Angel Flash", "AFL-2"],
+};
 function solaris7Unit(family: Solaris7Family, type: string, [id, printed, code, tons, by, armories, card, kind]: Solaris7UnitRow): FanUnit {
   const name = `${printed} ${code}`.trim();
-  const [, chassis = printed, model = code] = code === "" ? (NUMBERED_IIC.exec(printed) ?? []) : [];
+  const [, numbered = printed, number = code] = code === "" ? (NUMBERED_IIC.exec(printed) ?? []) : [];
+  const [chassis, model] = VERSION_OF[id] ?? [numbered, number];
   const omni = SOLARIS7_OMNI_OF.get(id)?.[0];
   const query = omni === undefined ? `id=${encodeURIComponent(id)}` : `id=${encodeURIComponent(omni)}&c=${encodeURIComponent(id)}`;
   return {
@@ -383,14 +397,15 @@ const oldSiteShips = (): FanUnit[] =>
 const bcg3025Units = (): FanUnit[] => {
   const unit =
     (type: "'Mech" | "Vehicle", { editor, sheet }: { readonly editor: string; readonly sheet: string }) =>
-    ([id, chassis, model, tons, page, by, , options]: Bcg3025Row): FanUnit => {
+    ([id, printed, code, tons, page, by, , options]: Bcg3025Row): FanUnit => {
       const query = `id=${encodeURIComponent(id)}`;
+      const [chassis, model] = VERSION_OF[id] ?? [printed, code];
       return {
         chassis,
         type,
         mass: massText(tons),
         id,
-        name: `${chassis} ${model}`.trim(),
+        name: `${printed} ${code}`.trim(),
         model: modelOf({ model, name: chassis }),
         maker: BCG3025,
         about: siteHref(BCG3025_ID),

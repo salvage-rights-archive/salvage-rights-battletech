@@ -43,6 +43,27 @@ describe("the numbered versions of a IIC", () => {
   });
 });
 
+describe("the versions that a site filed under a name of their own", () => {
+  it.each([
+    ["Archer IIC", "70 t", ["solaris7-1512", "solaris7-11362", "solaris7-11363"], ["Feor", "Shuriken"]],
+    ["Devastator IIC", "100 t", ["solaris7-2896", "solaris7-12154", "solaris7-12157"], ["Lars", "Havoc"]],
+    ["Nachtjager", "100 t", ["solaris7-fighter-262", "solaris7-fighter-268"], ["Undertaker"]],
+    ["Angel Flash", "100 t", ["bcg3025-angel-flash-type-1-afl-1", "bcg3025-angel-flash-type-2-afl-2"], ["Boomer"]],
+    ["Shadow Hawk", "55 t", ["solaris7-1451", "solaris7-2258-standard", "solaris7-2258-2w3"], ["OdMagnus", "Warlock"]],
+  ])("are in the entry of the %s", (chassis, mass, ids, designers) => {
+    const [group, ...more] = GROUPS.filter((one) => one.chassis === chassis && one.mass === mass);
+    expect(more).toEqual([]);
+    expect(group?.models.map((unit) => unit.id)).toEqual(expect.arrayContaining(ids));
+    expect(group === undefined ? [] : designersIn(group)).toEqual(expect.arrayContaining(designers));
+  });
+
+  it("leaves the pairs that only share a name apart", () => {
+    for (const [one, other] of [["Atlas Killer", "Atlas Killer 2"], ["Cross Bow", "Crossbow"], ["Ha Otoko", "Ha Otoko 2"], ["Light Bringer", "Lightbringer"], ["Widow-Maker", "Widowmaker"]]) {
+      expect(GROUPS.filter((group) => group.chassis === one || group.chassis === other).length, one).toBeGreaterThan(1);
+    }
+  });
+});
+
 describe("the versions the app does not hold", () => {
   it("are counted as the digests have them, and each has a place", () => {
     const held = Object.assign({}, ...Array.from({ length: OTHER_VERSION_PARTS }, (_, part) => (JSON.parse(readFileSync(resolve(process.cwd(), `digests/list/versions-${String(part)}.json`), "utf8")) as { data: VersionsDigest }).data)) as VersionsDigest;
@@ -51,7 +72,7 @@ describe("the versions the app does not hold", () => {
       const { site, to, href } = versionPlace(row[2]);
       expect([row[0], site !== "", (to ?? href) !== undefined]).toEqual([row[0], true, true]);
     }
-    // Two spellings of one name (Shadow Hawk, Shadowhawk) are two entries with one list.
+    // Two spellings of one name (Cross Bow, Crossbow) are two entries with one list.
     const keys = [...new Set(GROUPS.flatMap((group) => versionsKey(group) ?? []))];
     expect(keys.sort(), "run docs/archive-org-archaeology/build-versions.mjs again: the fan units changed").toEqual(Object.keys(OTHER_VERSIONS).sort());
     for (const key of keys) expect(versionsDigest(key)).toMatch(/^list\/versions-\d$/);

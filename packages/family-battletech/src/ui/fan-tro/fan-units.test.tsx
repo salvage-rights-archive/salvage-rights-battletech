@@ -305,6 +305,7 @@ describe("the chassis rule", () => {
       ["Warmaster", "'Mech", 2],
       ["Barracuda", "'Mech", 2],
       ["Braveheart", "'Mech", 2],
+      ["Angel Flash", "'Mech", 2],
       ["T10 Main Battle Tank", "Vehicle", 2],
       ["Carrion Medium Tank", "Vehicle", 2],
       ["Dollhouse Heavy Support Vehicle", "Vehicle", 2],
