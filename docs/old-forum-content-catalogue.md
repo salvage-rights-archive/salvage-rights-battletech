@@ -1377,10 +1377,6 @@ Listing snapshots: 86 topics across 3 pages. Starter names and reply counts come
 | 85 | Clan Invasion: Barcelona | strategoslevel3 | 0 | [topic 72816](https://www.battletech.com/forums/index.php/topic,72816.0.html) |
 | 86 | Dark Age Scenario - Showdown on Callison | GreekFire | 0 | [topic 72710](https://www.battletech.com/forums/index.php/topic,72710.0.html) |
 
-Saved sample thread:
-
-- **Solaris 7 Training Track (Age of War to IlClan)** — starter **AlphaMirage**; date 2025-09-16; [topic 89459](https://www.battletech.com/forums/index.php/topic,89459.0.html) — excerpt: "Backstory - There are few other worlds that can boast about being mentioned so often in the Inner Sphere's history. Thus it is appropriate that Solaris VII of all places should continue to prove itself the mentor of future heroes and graveyard of ones long past. From the Age of War to the modern ilClan there is also something to be found on 'The Game World.' Thus I will post a Campaign Track incorporating all aspects of Battlemech Combat. From basic maneuver to advanced techniques only useful in narrow niches. Thes..." — permission: not granted.
-
 ### Solaris7 scenario threads
 
 - **Scenerio idea box** — 27-post idea box. First idea: protect a DropShip that is preparing to take off; attackers are aerospace fighters. (27 posts) — creator: **Thunder**; date: 2018-07-09; source: [Solaris7](http://solaris7.com/thread/scenerio-idea-box/) — permission: not granted.
