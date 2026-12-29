@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Nine 'Mechs and a fighter from Spanish fanzines",
+    text: "The Spanish forum Punto Nadir makes the magazines Perditecnia and Solaris CPP, and saved the arena news of the lost Solaris7.net. Their own designs are now under Fan units: the Behemoth, Bushman, Dragón Ejecutor, Yokozuna, Malleus II, Sidewinder, Undertaker, four-legged Sirocco and Highlander HGN-LAO, and the Syren fighter.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Four official support vehicles, ready-made",
     text: "The CellCo Ranger and the Raptor, the Crimson Streak racer and the CS535 hover car of Technical Readout: Vehicle Annex are on the Classic home's Support vehicles page, under Ready-made, with record sheets. Mordel.net lists no support vehicles, so the app holds them itself.",
   },

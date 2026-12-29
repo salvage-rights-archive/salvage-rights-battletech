@@ -62,6 +62,7 @@ const PRINTED: Readonly<Record<string, number>> = { "froggie-hbk-6g": 1283, "fro
   "tro42-pub-uberurbie": 535, "tro42-pub-rac-of-lam1": 719, "tro42-pub-urb-lite": 133, "tro42-pub-umr2-omni-prime": 874, "tro42-pub-umr2-omni-a": 900, "tro42-pub-umr2-omni-b": 801,
   "tro42-pub-umr2-omni-c": 946, "tro42-pub-umr2-omni-d": 947, "tro42-pub-u2c-omni-prime": 1245, "tro42-pub-u2c-omni-a": 1429, "tro42-pub-u2c-omni-b": 1309, "tro42-pub-u2c-omni-c": 1523,
   "tro42-pub-u2c-omni-d": 1535, "tro42-industries-osiris": 889,
+  "puntonadir-dragon-ejecutor-drg-ent1": 1557, "puntonadir-yokozuna-ykz-a-01": 1094,
 };
 
 /** All the unit files are in one large digest: read once, not once for every 'Mech. */

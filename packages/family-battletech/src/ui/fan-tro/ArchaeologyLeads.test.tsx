@@ -67,7 +67,7 @@ describe("The sites found but not built yet", () => {
   });
 
   it("marks every site with the orange X, from the wiring code, but for those that are built, and turns it yellow or green when games are added", () => {
-    expect(ARCHAEOLOGY_LEADS.filter((lead) => leadState(lead) !== "none").map((lead) => [lead.id, leadState(lead)])).toEqual([["dragons-teeth", "all"], ["dragonshobbies", "all"], ["fanonwiki", "some"], ["battletechfuture", "all"], ["prideanthology", "all"], ["piratepoint", "all"], ["bcg3025", "all"], ["magistracy", "all"], ["cavalier_cavalry", "all"], ["comstar_home_blog", "all"], ["aanhet", "all"], ["damageinc", "some"], ["marauder", "some"], ["gaussbear", "some"], ["ajfroggie", "all"], ["henderson", "some"], ["mex", "some"], ["oldbattletech", "all"], ["reggnet_darkphoenix", "some"], ["btbooks_ru", "all"], ["tro42", "all"], ["sarna_downloads_designs", "all"], ["mordel_forum", "all"]]);
+    expect(ARCHAEOLOGY_LEADS.filter((lead) => leadState(lead) !== "none").map((lead) => [lead.id, leadState(lead)])).toEqual([["dragons-teeth", "all"], ["dragonshobbies", "all"], ["fanonwiki", "some"], ["battletechfuture", "all"], ["prideanthology", "all"], ["piratepoint", "all"], ["bcg3025", "all"], ["magistracy", "all"], ["cavalier_cavalry", "all"], ["comstar_home_blog", "all"], ["aanhet", "all"], ["damageinc", "some"], ["marauder", "some"], ["gaussbear", "some"], ["ajfroggie", "all"], ["henderson", "some"], ["mex", "some"], ["oldbattletech", "all"], ["puntonadir", "all"], ["reggnet_darkphoenix", "some"], ["btbooks_ru", "all"], ["tro42", "all"], ["sarna_downloads_designs", "all"], ["mordel_forum", "all"]]);
     const sample = NOT_BUILT[0] as ArchaeologyLead;
     expect(leadState({ ...sample, builtIn: ["Classic"] })).toBe("some");
     expect(leadState({ ...sample, builtIn: ["Classic", "Alpha Strike"] })).toBe("all");
@@ -89,8 +89,8 @@ describe("The sites found but not built yet", () => {
     expect(screen.getByRole("status").textContent).toMatch(new RegExp(`^${String(NOT_BUILT.length)} sites\\.`));
     const rows = within(screen.getByRole("list", { name: "Recovered sites" })).getAllByRole("link");
     for (const row of rows) expect(within(row).getByRole("img", { name: /^Not in any game yet/ })).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "puntonadir" } });
-    expect(screen.getByRole("link", { name: /^Puntonadir/ }).getAttribute("href")).toBe(siteHref("puntonadir"));
+    fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "Borsuczy" } });
+    expect(screen.getByRole("link", { name: /^Borsuczy/ }).getAttribute("href")).toBe(siteHref("psbwar"));
     fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Sites with"), { target: { value: "Maps" } });
     const withMaps = NOT_BUILT.filter((lead) => lead.counts.Maps !== undefined);

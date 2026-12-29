@@ -3034,4 +3034,13 @@ magistracy-3160-new-dawn-nd-rr4,i,3086,1,4,0,1711,1
 magistracy-3160-new-dawn-nd-rr5,i,3089,2,4,0,1708,1
 magistracy-3160-new-dawn-nd-rrds,m,3102,3,4,0,2380,1
 magistracy-3160-reaver-rr-s7r,i,3073,3,4,0,1583,1
-magistracy-3160-locura-prw-lca,m,3123,3,3,0,1924,2`;
+magistracy-3160-locura-prw-lca,m,3123,3,3,0,1924,2
+puntonadir-undertaker-undtkr-s,i,3047,0,3,0,1721,6
+puntonadir-sirocco-src-1b,i,3047,0,3,0,1857,2
+puntonadir-highlander-hgn-lao,i,3042,1,3,3,2032,3
+puntonadir-behemoth-bhm-7j,i,2772,0,3,3,1777,6
+puntonadir-bushman-bsm-2h,i,2492,0,5,3,1082,5
+puntonadir-dragon-ejecutor-drg-ent1,i,3040,1,5,5,1557,5
+puntonadir-yokozuna-ykz-a-01,i,3034,0,5,0,1094,5
+puntonadir-malleus-ii-mls-2c,i,3056,1,5,5,1146,1
+puntonadir-sidewinder-prime,c,3048,1,4,4,3073,3`;
