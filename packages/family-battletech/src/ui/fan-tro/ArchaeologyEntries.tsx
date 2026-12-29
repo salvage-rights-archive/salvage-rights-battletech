@@ -38,8 +38,10 @@ export interface Field {
   readonly value: string;
 }
 
-const amount = (value: number | string): string => (typeof value === "number" ? `${String(value)} t` : value);
-const slotsText = (slots: number | string): string => (typeof slots === "number" ? `${String(slots)} ${slots === 1 ? "slot" : "slots"}` : slots);
+const FORMULA_MASS: Readonly<Record<string, string>> = { "ceil-tons-15": "1 t for each 15 t of 'Mech, rounded up" };
+const FORMULA_SLOTS: Readonly<Record<string, string>> = { "ceil-tons-15": "1 slot for each 15 t of 'Mech, rounded up" };
+export const amount = (value: number | string): string => (typeof value === "number" ? `${String(value)} t` : FORMULA_MASS[value] ?? value);
+export const slotsText = (slots: number | string): string => (typeof slots === "number" ? `${String(slots)} ${slots === 1 ? "slot" : "slots"}` : FORMULA_SLOTS[slots] ?? slots);
 const rulesLevelText = (row: EquipmentRow): string => (row.rulesLevel === "unlimited" ? "Unlimited (highest level)" : "Fan-made (custom)");
 
 export function Fields({ fields }: { fields: readonly Field[] }) {

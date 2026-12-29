@@ -3,7 +3,7 @@
 // ammunition is valued by the kilogram with the fractions kept. The speed and defensive tables are p. 153, the weapon and equipment tables pp. 156-158 and the skill multipliers p. 158 (the 5 column, for
 // a ProtoMech pilot has no Piloting Skill). Every table is in data/bv1.ts; this shares with Battle Value 2 (rules/protomech/rating.ts) only the record and the result's shape. Nothing throws: an item the
 // tables print no figure for is left out and listed in `unvalued`. Where the page leaves a step open the reading taken is marked "our reading of p. N" at the line.
-import { ARTEMIS, BV1_BOOK, DEFENSIVE_MOVEMENT_FACTOR, NO_BV_OF_THEIR_OWN, PROTO_DEFENSIVE, REAR_FACTOR, TAG_ARROW, VEHICLE_DEFENSIVE_STEMS, bv1Entry, protoLauncherBv } from "../../data/bv1";
+import { ARTEMIS, BV1_BOOK, DEFENSIVE_MOVEMENT_FACTOR, NO_BV_OF_THEIR_OWN, PROTO_DEFENSIVE, REAR_FACTOR, TAG_ARROW, VEHICLE_DEFENSIVE_STEMS, bv1Entry, protoLauncherBv, tagArrowPoints } from "../../data/bv1";
 import type { PilotSkills } from "../bv";
 import { movementModifier, skillMultiplier1, speedFactor1 } from "../bv1";
 import type { Catalog } from "../catalog";
@@ -58,7 +58,7 @@ export function protoBattleValue1(record: ProtoRecord, catalog: Catalog, pilot: 
       continue;
     }
     if (TAG_ARROW.tagIds.includes(row.id)) {
-      noBv.push(`${name} (no BV of its own; with Arrow IV and homing missiles it adds ${String(TAG_ARROW.points)} to the final BV, p. ${String(TAG_ARROW.page)})`);
+      noBv.push(`${name} (no BV of its own; with Arrow IV and homing missiles it adds ${String(tagArrowPoints(row.id))} to the final BV, p. ${String(TAG_ARROW.page)})`);
       continue;
     }
     const entry = bv1Entry(row.id);

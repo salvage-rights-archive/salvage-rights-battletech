@@ -14,6 +14,7 @@ import { DARK_PHOENIX_GEAR } from "../data/dark-phoenix";
 import { CLAN_2830_GEAR } from "../data/clan-2830";
 import { DRAGONS_HOBBIES_GEAR } from "../data/dragons-hobbies";
 import { IZZY193_GEAR } from "../data/izzy193-weapons";
+import { MORDEL_FORUM_GEAR } from "../data/mordel-forum-gear";
 import { VIDEO_GAME_GEAR } from "../data/video-game-weapons";
 import { ORION_GEAR } from "../data/orion-gear";
 import { FROGGIE_GEAR } from "../data/froggie-gear";
@@ -31,7 +32,7 @@ import { bipedRecord, mount } from "./fixtures";
 import type { LocationCode, MechRecord, Mount } from "./mech";
 import { stemOf } from "./walk";
 
-const catalog = createCatalog(expand([...WEAPONS, ...AMMUNITION, ...OTHER, ...GOTHIC_EQUIPMENT, ...PLEIADES_EQUIPMENT, ...TRANSFORMABLE_EQUIPMENT, ...EXTENDABLE_TURRET_EQUIPMENT, ...SOLARIS7_VEHICLE_GEAR, ...SOLARIS7_MECH_GEAR, ...DRAGONS_HOBBIES_GEAR, ...VIDEO_GAME_GEAR, ...IZZY193_GEAR, ...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...ORION_GEAR, ...CLAN_2830_GEAR, ...DARK_PHOENIX_GEAR, ...SOLARIS7_WEAPONS, ...HEAVY_METAL_GEAR, ...ARCHAEOLOGY_EQUIPMENT]));
+const catalog = createCatalog(expand([...WEAPONS, ...AMMUNITION, ...OTHER, ...GOTHIC_EQUIPMENT, ...PLEIADES_EQUIPMENT, ...TRANSFORMABLE_EQUIPMENT, ...EXTENDABLE_TURRET_EQUIPMENT, ...SOLARIS7_VEHICLE_GEAR, ...SOLARIS7_MECH_GEAR, ...DRAGONS_HOBBIES_GEAR, ...VIDEO_GAME_GEAR, ...IZZY193_GEAR, ...MORDEL_FORUM_GEAR, ...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...ORION_GEAR, ...CLAN_2830_GEAR, ...DARK_PHOENIX_GEAR, ...SOLARIS7_WEAPONS, ...HEAVY_METAL_GEAR, ...ARCHAEOLOGY_EQUIPMENT]));
 
 let n = 0;
 /** A mount of a catalog row; the placement does not matter to Battle Value, only the location does. */

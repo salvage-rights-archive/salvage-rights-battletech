@@ -103,6 +103,8 @@ export const UNIT_KIND_IDS = {
     "solaris7-vehicle-article-j-27a-tractor",
     "solaris7-vehicle-1852-stag-02-1",
     "solaris7-vehicle-1852-stag-02-2",
+    "mordel-forum-kanga-mk-ii",
+    "mordel-forum-priest-m17",
   ],
   IndustrialMechs: [
     "pleiades-glassfish-gfh",
@@ -177,6 +179,7 @@ export const UNIT_KIND_IDS = {
     "solaris7-bay-nb-buzzer-lsv-5a",
     "solaris7-vehicle-844-lsv-5b",
     "solaris7-vehicle-844-lsv-5c",
+    "mordel-forum-kickapoo",
   ],
   WiGEs: [
     "pleiades-dart-sct",

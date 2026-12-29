@@ -143,6 +143,7 @@ export const SITE_STATUS: Readonly<Record<string, SiteStatus>> = {
   "mechworld": { state: "Stale", updated: "2017-02-01" },
   "mercs_star_jp": { state: "Dead", updated: "2004-07-25" },
   "mex": { state: "Stale", updated: "1995-10-09" },
+  "mordel_forum": { state: "Live" },
   "oldbattletech": { state: "Live", updated: "2025-03-16" },
   "olenegorsk": { state: "Stale", updated: "2004" },
   "operation_lancaster": { state: "Stale", updated: "2023-03-31" },

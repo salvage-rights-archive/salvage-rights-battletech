@@ -19,6 +19,7 @@ import { HEDGEHOG_CITE, HEDGEHOG_ID, HEDGEHOG_PRICE } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, RAIL_GUN_CITE } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_CITE, SOLARIS7_WEAPON_PRICES } from "./solaris7-weapon-figures";
 import { IZZY193_CITE, IZZY193_PRICES } from "./izzy193-weapons";
+import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE, PICK_CITE, TALL_ENGINE_CITE, VGMS_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, COIL_PRICES, PPC_X_CITE, PPC_X_PRICES } from "./video-game-weapons";
 import { BLACK_KNIGHT_CITE, HAWKEYE_CITE, LASER_CANNON_CITE } from "./orion-gear";
 import { DAMAGE_INC_CITE, DAMAGE_INC_PRICES, GAUSS_BEAR_CITE, GAUSS_BEAR_PRICES } from "./old-site-gear";
@@ -175,6 +176,10 @@ export const ENGINE_COST: Sourced & { divisor: number; rows: Record<string, { pe
     "large-xl": { perRating: 40_000, cite: { book: TO, page: 219 } },
     // Two engines at the price of two; fan-made (data/chassis.ts).
     "twin-400-xl-clan": { perRating: 40_000, assumed: true },
+    // Fan-made tall engines (data/chassis.ts): Tall costs as a standard engine, LTF as a light engine, XLT as an XL engine.
+    tall: { perRating: 5_000, cite: TALL_ENGINE_CITE },
+    ltf: { perRating: 15_000, cite: TALL_ENGINE_CITE },
+    xlt: { perRating: 20_000, cite: TALL_ENGINE_CITE },
     "large-xl-clan": { perRating: 40_000, cite: { book: TO, page: 219 } },
     "large-xxl": { perRating: 200_000, cite: { book: TO, page: 219 } },
     "large-xxl-clan": { perRating: 200_000, cite: { book: TO, page: 219 } },
@@ -712,6 +717,14 @@ export const EQUIPMENT_COST: PriceGroup[] = [
   { cite: COIL_CITE, checked: "text", prices: COIL_PRICES },
   { cite: PPC_X_CITE, checked: "text", prices: PPC_X_PRICES },
   { cite: IZZY193_CITE, checked: "text", prices: IZZY193_PRICES },
+  // Mordel's Bar & Grill forum (data/mordel-forum-gear.ts): the topics' prices where printed, ours otherwise; the Pick is priced like a sword.
+  { cite: BEAM_CANNON_CITE, checked: "text", prices: { "beam-cannon": 200_000 } },
+  { cite: GAU_88A_CITE, checked: "text", prices: { "gau-88a-avenger": 100_000 } },
+  { cite: BOLTER_CITE, checked: "text", prices: { "bolter-boiler": 0, "bolter-light": 113_000, "bolter-medium": 125_000, "bolter-heavy": 140_000 } },
+  { cite: HEAVY_TAG_CITE, checked: "text", prices: { "heavy-tag": 125_000, "improved-heavy-tag": 175_000 } },
+  { cite: PICK_CITE, checked: "text", prices: { pick: { perTon: 10_000 } } },
+  { cite: DRAGONFIRE_CITE, checked: "text", prices: { dragonfire: 60_000 } },
+  { cite: VGMS_CITE, checked: "text", prices: { vgms: 300_000 } },
   {
     // The old Solaris7 site's Custom Weaponry (data/solaris7-weapon-figures.ts): a page's own price where it prints one, else ours, scaled from the canon weapon it is most like (docs/solaris7-weapons-figures.md).
     cite: SOLARIS7_WEAPONS_CITE,

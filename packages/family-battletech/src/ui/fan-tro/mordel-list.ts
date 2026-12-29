@@ -94,7 +94,23 @@ export const mordelListOld = (list: MordelList, now = Date.now()): boolean => no
 export const mordelUnitPage = (row: Pick<MordelListRow, "unitType" | "id">): string => `https://www.mordel.net/tro.php?a=vt&ut=${row.unitType}&id=${String(row.id)}`;
 /** Our import page, which asks for the player's key and loads the design from mordel.net. */
 export const mordelImportHref = (row: Pick<MordelListRow, "unitType" | "id">): string => `/battletech/classic/import?ref=${encodeURIComponent(`${row.unitType} ${String(row.id)}`)}`;
-export const mulPage = (mulId: number): string => `https://masterunitlist.info/Unit/Details/${String(mulId)}`;
+/** A design's page on the new Master Unit List, whose address is a slug made from its name. */
+export const mulPage = (name: string): string => {
+  const slug = name
+    .replace(/[đĐ]/g, "d")
+    .replace(/[øØ]/g, "o")
+    .replace(/ß/g, "ss")
+    .replace(/[æÆ]/g, "ae")
+    .replace(/[œŒ]/g, "oe")
+    .replace(/[łŁ]/g, "l")
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/['’‘"“”()[\]{}.+×/]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `https://masterunitlist.battletech.com/units/${slug}`;
+};
 
 /** Official: mordel.net marks the design canon, or knows its Master Unit List number. */
 export const mordelOfficial = (row: Pick<MordelListRow, "canon" | "mulId">): boolean => row.canon === true || row.mulId !== undefined;

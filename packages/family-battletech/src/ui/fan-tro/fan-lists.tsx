@@ -9,6 +9,7 @@ import { DARK_PHOENIX, DARK_PHOENIX_GEAR, DARK_PHOENIX_ID } from "../../data/dar
 import { CAVALIER_ID, CLAN_2830, CLAN_2830_GEAR } from "../../data/clan-2830";
 import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_GEAR, DRAGONS_HOBBIES_ID } from "../../data/dragons-hobbies";
 import { IZZY193, IZZY193_GEAR, IZZY193_THREAD } from "../../data/izzy193-weapons";
+import { MORDEL_FORUM, MORDEL_FORUM_GEAR, mordelForumThread } from "../../data/mordel-forum-gear";
 import { VIDEO_GAMES, VIDEO_GAME_GEAR, videoGameThread } from "../../data/video-game-weapons";
 import { ORION, ORION_ADDENDUM, ORION_GEAR, ORION_SITE_ID } from "../../data/orion-gear";
 import { FROGGIE, FROGGIE_GEAR, FROGGIE_ID, froggiePage } from "../../data/froggie-gear";
@@ -37,7 +38,7 @@ import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_LOST, SOLARIS7_WEAPON_PAGES } 
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
 import { SOLARIS7_HOME, SOLARIS7_WORK_COUNT, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteStanding, siteState, unitHref } from "./archaeology";
-import { equipmentLine } from "./ArchaeologyEntries";
+import { amount, equipmentLine, slotsText } from "./ArchaeologyEntries";
 import type { BrowseRow } from "./browse";
 import type { ChassisGroup } from "./chassis-groups";
 import { matchesUnit } from "./ChassisList";
@@ -46,7 +47,7 @@ import type { UnitKind } from "./unit-homes";
 import { designArtBy, designerOf, FAN_UNITS, entryName, groupFanUnits } from "./fan-units";
 import type { FanUnit } from "./fan-units";
 import { HOUSE_CAMPAIGNS, HOUSE_RULES } from "./house-rules";
-import { GEAR_KINDS, PLEIADES_ROWS, amount, slotsText } from "./PleiadesParts";
+import { GEAR_KINDS, PLEIADES_ROWS } from "./PleiadesParts";
 import { kindOfGear, weaponsOfAmmo } from "./gear-homes";
 import type { GearKind } from "./gear-homes";
 import { SOLARIS7_AUTHORS, authorOfArmory, plainName, solaris7State } from "./solaris7-authors";
@@ -149,6 +150,7 @@ const MADE: readonly Gear[] = [
   ...expand(DARK_PHOENIX_GEAR).map((row) => ({ row, maker: DARK_PHOENIX, site: DARK_PHOENIX_ID })),
   ...expand(VIDEO_GAME_GEAR).map((row) => ({ row, maker: VIDEO_GAMES, page: videoGameThread(row.id) })),
   ...expand(IZZY193_GEAR).map((row) => ({ row, maker: IZZY193, page: IZZY193_THREAD })),
+  ...expand(MORDEL_FORUM_GEAR).map((row) => ({ row, maker: MORDEL_FORUM, page: mordelForumThread(row.id) })),
   ...expand(FROGGIE_GEAR).map((row) => ({ row, maker: FROGGIE, site: FROGGIE_ID, page: froggiePage(row.id) })),
   ...expand(DAMAGE_INC_GEAR).map((row) => ({ row, maker: DAMAGE_INC, site: DAMAGE_INC_ID, page: DAMAGE_INC_PAGE })),
   ...expand(GAUSS_BEAR_GEAR).map((row) => ({ row, maker: GAUSS_BEAR, site: GAUSS_BEAR_ID, page: GAUSS_BEAR_PAGE })),

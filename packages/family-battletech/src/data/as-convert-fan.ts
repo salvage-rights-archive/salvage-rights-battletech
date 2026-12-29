@@ -26,6 +26,7 @@ import { ASSAULT_GAUSS_ID, CLAN_2830_CITE, GAA_22_ID, HAAC_ID } from "./clan-283
 import { HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, IS_HEAVY_LASER_CITE, ONE_SHOT_THUNDERBOLT_CITE, RAIL_GUN_CITE, RECON_POD_CITE } from "./solaris7-mech-gear";
 import { IZZY193_CITE } from "./izzy193-weapons";
+import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, PPC_X_CITE } from "./video-game-weapons";
 import { LASER_CANNON_CITE } from "./orion-gear";
 import { DAMAGE_INC_CITE, GAUSS_BEAR_CITE } from "./old-site-gear";
@@ -63,6 +64,8 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   fan("energy", "Block Clearer Ultra-Heavy Flamer", 24, [2, 2, null, null], false, ["Heat"]),
   // Ultra PPC: 50 damage at 10/30/75, so every bracket, a quarter of it (5 x 0.25); 25 heat a shot, a quarter of it.
   fan("energy", "Ultra PPC", 6.25, [1.25, 1.25, 1.25, 1.25], true, []),
+  // Beam Cannon: 3 damage at 7/14/21, heat 7.
+  fan("energy", "Beam Cannon", 7, [0.3, 0.3, 0.3, null], true, [], false, post(BEAM_CANNON_CITE.book)),
   // Mech Busters: 15 damage, minimum 1, 2/6/18 (Short x 11/12); 30 damage, minimum 2, 3/8/22 (Short x 0.83, as the Gauss Rifle).
   fan("ballistic", "Light Mech Buster Assault Cannon", 8, [1.375, 1.5, 1.5, null], true, []),
   fan("ballistic", "Heavy Mech Buster Assault Cannon", 15, [2.49, 3, 3, null], true, []),
@@ -97,6 +100,13 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   fan("ballistic", "Ultra Caseless AC/5", 2, [0.5625, 0.75, 0.75, null], true, [], false, post(DAMAGE_INC_CITE.book)),
   fan("ballistic", "Ultra Caseless AC/10", 6, [1.5, 1.5, null, null], true, [], false, post(DAMAGE_INC_CITE.book)),
   fan("ballistic", "Ultra Caseless AC/20", 14, [3, 3, null, null], true, [], false, post(DAMAGE_INC_CITE.book)),
+  // Mordel forum: Gau-88A (4 damage at 6/12/18), and the Bolters (3, 5 and 7 damage, no heat as a heat sink).
+  fan("ballistic", "Gau-88A Avenger", 6, [0.4, 0.4, 0.4, null], true, [], false, post(GAU_88A_CITE.book)),
+  fan("ballistic", "Bolter Light", 0, [0.3, 0.3, null, null], false, [], false, post(BOLTER_CITE.book)),
+  fan("ballistic", "Bolter Medium", 0, [0.5, 0.5, null, null], false, [], false, post(BOLTER_CITE.book)),
+  fan("ballistic", "Bolter Heavy", 0, [0.7, 0.7, null, null], false, [], false, post(BOLTER_CITE.book)),
+  // Dragonfire: 8 damage at most (SRM 4's 0.6), range 4/8/12, heat 8, and it adds heat to the target.
+  fan("missile", "Dragonfire", 8, [0.6, 0.6, null, null], false, ["Heat"], false, post(DRAGONFIRE_CITE.book)),
   ...([[10, 4], [20, 6], [30, 10], [40, 12]] as const).map(([n, heat]): AsWeaponRow => fan("missile", `Streak MRM ${String(n)}`, heat, [n / 10, n / 10, null, null], false, [], false, post(DAMAGE_INC_CITE.book))),
   fan("energy", "Pulse PPC", 8, [0.99, 1.32, null, null], true, [], false, post(DAMAGE_INC_CITE.book)),
   fan("energy", "ER Pulse PPC", 13, [1.32, 1.32, 1.32, null], true, [], false, post(DAMAGE_INC_CITE.book)),
@@ -172,6 +182,7 @@ export const FAN_EQUIPMENT_SPECIALS: FanEquipmentSpecial[] = [
   { codes: ["JHS"], ids: ["sr1-heat-sink-is"], because: "SR-1 heat sinks it can jettison", cite: post(PLEIADES_SR1), counted: true },
   { codes: ["HRR"], ids: ["rac-10-is"], because: "the recoil of its Rotary Autocannon/10", cite: post(PLEIADES_AUTOCANNONS) },
   { codes: ["SRR"], ids: ["rac-20-is"], because: "the recoil of its Rotary Autocannon/20", cite: post(PLEIADES_AUTOCANNONS) },
+  { codes: ["TAG"], ids: ["heavy-tag-is", "improved-heavy-tag-is"], because: "a Heavy TAG or Improved Heavy TAG", cite: post(HEAVY_TAG_CITE.book) },
 ];
 
 /** Ground-effect jump jets (rules/as-convert-fan-gear.ts): the page lets a 'Mech of up to 75 tons move up to triple its Jumping MP along the ground. */
@@ -190,7 +201,13 @@ export function fanAmmoIds(weaponId: string): string[] {
   if (weaponId === "gauss-rifle-is") return ["ammo-gauss-rifle-penetrator-is"]; // the Penetrator round of a Solaris7 article
   const [, improved, bore] = /^(improved-)?ac-(2|5|10|12|20)-is$/.exec(weaponId) ?? [];
   if (bore === undefined) return [];
-  return [...(improved === undefined ? [] : [`ammo-ac-${bore}-is`, `ammo-ac-${bore}-half-is`]), `ammo-boosted-ac-${bore}-is`];
+  const standard = improved === undefined;
+  return [
+    ...(standard ? [] : [`ammo-ac-${bore}-is`, `ammo-ac-${bore}-half-is`]),
+    `ammo-boosted-ac-${bore}-is`,
+    ...(standard ? [`ammo-long-range-ac-${bore}-is`] : []),
+    ...(standard && bore !== "20" ? [`ammo-hibf-ac-${bore}-is`] : []),
+  ];
 }
 
 /** Which row each fan-made catalog weapon uses: one of ours, or for Pleiades' improved weapons the standard weapon's row in the book. */
@@ -252,6 +269,12 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   { id: "coil-medium-is", tech: "is", name: "COIL-M (Izzy193)" },
   { id: "coil-heavy-is", tech: "is", name: "COIL-H (Izzy193)" },
   { id: "silk-road-assault-laser-is", tech: "is", name: "Assault Laser (Izzy193)" },
+  { id: "beam-cannon-is", tech: "is", name: "Beam Cannon" },
+  { id: "gau-88a-avenger-is", tech: "is", name: "Gau-88A Avenger" },
+  { id: "bolter-light-is", tech: "is", name: "Bolter Light" },
+  { id: "bolter-medium-is", tech: "is", name: "Bolter Medium" },
+  { id: "bolter-heavy-is", tech: "is", name: "Bolter Heavy" },
+  { id: "dragonfire-is", tech: "is", name: "Dragonfire" },
   ...HEAVY_METAL_AS_ROW_OF,
   ...SOLARIS7_AS_ROW_OF,
 ];

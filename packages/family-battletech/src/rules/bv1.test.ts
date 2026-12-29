@@ -403,6 +403,17 @@ describe("Review focus 5: the items valued as a share of what they link (pp. 157
     expect(tagged.additions?.map((a) => a.points)).toContain(200);
     expect(without.additions?.map((a) => a.points) ?? []).not.toContain(200);
   });
+  it("adds 225 for a Heavy TAG and 250 for an Improved Heavy TAG in place of the standard 200 with Arrow IV and homing missiles", () => {
+    const arrow = [at("arrow", "arrow-iv-is", "RT"), at("hom", "ammo-arrow-iv-homing-is", "LT")];
+    const without = battleValue1(standard(arrow, {}, { heatSinks: { type: "single", count: 20 } }), catalog);
+    for (const [id, points] of [["heavy-tag-is", 225], ["improved-heavy-tag-is", 250]] as const) {
+      const tagged = battleValue1(standard([...arrow, at("tag", id, "HD")], { rulesLevel: "fan-made" }, { heatSinks: { type: "single", count: 20 } }), catalog);
+      expect(tagged.baseBv - without.baseBv).toBe(points);
+      expect(tagged.additions?.map((a) => a.points)).toEqual([points]);
+      expect(tagged.zeroByRule.find((z) => z.mountId === "tag")?.why).toContain(String(points));
+      expect(tagged.unvalued).toEqual([]);
+    }
+  });
 });
 
 describe("Review focus 6: an item with no BV1 figure marks the total incomplete and is named", () => {

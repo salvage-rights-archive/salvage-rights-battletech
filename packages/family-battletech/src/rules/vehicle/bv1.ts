@@ -24,6 +24,8 @@ import {
   bv1Entry,
   launcherOfOneShot,
   isArtemisAmmo,
+  tagArrowOf,
+  tagArrowPoints,
   BV1_LEVEL_THREE,
   BV1_PAGES,
   bv1LevelThreeBook,
@@ -172,7 +174,7 @@ export function vehicleBattleValue1(record: VehicleRecord, catalog: Catalog, pil
       continue;
     }
     if (book.tagIds.includes(row.id)) {
-      noBv.push(`${named(mount, row)} (no BV of its own; with Arrow IV and homing missiles it adds ${String(TAG_ARROW.points)} to the final BV, p. ${String(page(TAG_ARROW.page))})`);
+      noBv.push(`${named(mount, row)} (no BV of its own; with Arrow IV and homing missiles it adds ${String(tagArrowPoints(row.id))} to the final BV, p. ${String(page(TAG_ARROW.page))})`);
       continue;
     }
     const entry = bv1Entry(row.id, record.editionId);
@@ -267,7 +269,8 @@ export function vehicleBattleValue1(record: VehicleRecord, catalog: Catalog, pil
   }
   const arrow = weapons.some((w) => stemOf(w.id) === TAG_ARROW.arrowStem);
   const homing = itemList.some((i) => i.facts.row?.kind === "ammunition" && stemOf(i.facts.row.id) === TAG_ARROW.homingAmmoStem);
-  if (arrow && homing && itemList.some((i) => i.facts.row !== undefined && book.tagIds.includes(i.facts.row.id))) additions.push({ label: `Arrow IV with homing missiles and a TAG (note A, p. ${String(page(TAG_ARROW.page))})`, points: TAG_ARROW.points });
+  const tag = tagArrowOf(itemList.map((i) => i.facts.row?.id), book.tagIds);
+  if (arrow && homing && tag !== undefined) additions.push({ label: `Arrow IV with homing missiles and a TAG (note A, p. ${String(page(TAG_ARROW.page))})`, points: tag.points });
   for (const a of additions) lines.push({ label: a.label, value: a.points });
   const baseBv = roundHalfUp(defensive + offensive + additions.reduce((s, a) => s + a.points, 0));
   // The skill multiplier comes last, on the rounded Battle Value (our reading of p. 158, as for a 'Mech). A vehicle crew has the Gunnery and Piloting (driving) skills the table is indexed by

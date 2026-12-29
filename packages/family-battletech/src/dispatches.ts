@@ -6,6 +6,12 @@ import type { Dispatch } from "@salvage-rights/shared";
  */
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
+    date: "2026-12-29",
+    kind: "added",
+    title: "Equipment from Mordel's Bar & Grill forum",
+    text: "Forum equipment with complete figures is in the builders as Fan-made gear, with links to its topics: the Beam Cannon, the Gau-88A Avenger and its rounds, the Light, Medium and Heavy Bolters with their boiler and steel bolts, Heavy TAG and Improved Heavy TAG, HIBF and Long Range autocannon rounds, the Tracker iNARC pod, the Pick, the Dragonfire and its rounds, and Vagabond's Guided Missile System. So are Vagabond's three Tall engines and three of Kraken's vehicles, the Kanga MK II, the Kickapoo and the Priest M-17. The Bolters take heat away rather than make it; the builders print 0 heat and the note gives the real figure.",
+  },
+  {
     date: "2026-12-28",
     kind: "added",
     title: "Izzy193's COIL weapons and Assault Laser",

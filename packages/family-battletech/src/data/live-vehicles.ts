@@ -8,6 +8,8 @@ import { TRO42_VEHICLES, TRO42_VEHICLES_WITHOUT_CARD } from "./tro42-vehicles";
 export const LIVE_VEHICLES_DIGEST = "site/live-vehicles";
 export const LIVE_VEHICLES_SITE: LiveMechSite = { id: "comstar_home_blog", maker: "ComStar blog", edition: "total-warfare" };
 export const LIVE_VEHICLES_PAGE = "https://comstar.home.blog/2022/05/30/infantry-operations/";
+/** The topics of the Mordel's Bar & Grill forum that give these vehicles. */
+export const MORDEL_FORUM_SITE: LiveMechSite = { id: "mordel_forum", maker: "Mordel's Bar & Grill forum" };
 
 /** Those with no complete Alpha Strike card: a trailer that cannot move by itself, and a layout with mines, one with one-shot SRM 2s, and one with torpedoes. */
 export const LIVE_VEHICLES_WITHOUT_CARD: ReadonlySet<string> = new Set(["comstar-field-gun-trailer-ac10", "btbooks-lionheart-b", ...TRO42_VEHICLES_WITHOUT_CARD]);
@@ -17,6 +19,7 @@ const SPW_PAGE = "https://comstar.home.blog/2023/03/01/airbase-assault/";
 const SPW_VARIANT = "The blog describes this variant in a sentence and prints no sheet for it.";
 
 const thread = (id: number): string => `http://forums.btbooks.ru/viewtopic.php?t=${String(id)}`;
+const forum = (id: number): string => `https://www.mordel.net/barandgrill.php?redirect=viewtopic&t=${String(id)}`;
 
 const LIONHEART = "Its page names no year, so ours is a guess. Its page makes it an OmniVehicle. The book fixes one turret weight for all configurations of one, and with that five of these eight would be up to a ton too heavy; so each is built here as a vehicle of its own, with a turret of its own weight.";
 
@@ -62,4 +65,7 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ["btbooks-new-tank", "New Tank", "", 5, "New Tank is all the name its page gives it. It names no year either.", thread(8353), "Fulcrum"],
   ...TRO42_VEHICLES,
   ...SARNA_STORY_VEHICLES,
+  ["mordel-forum-kanga-mk-ii", "Kanga", "MK II", 50, "Its page gives no place for its jump jets; we put them in the motive system, as Level Three asks. Its sheet prints a cost of 3,417,000 C-bills; ours counts its jump jets at no price, so it comes to 2,697,000.", forum(10090), "Kraken", MORDEL_FORUM_SITE],
+  ["mordel-forum-kickapoo", "Kickapoo", "", 30, "Its page lists an engine and shielding of 3.38 and 1.69 tons; counted once, as the rules round them, they come to 5.06 tons, so 0.01 tons are free. We put its mast mount and probe on the rotor.", forum(10042), "Kraken", MORDEL_FORUM_SITE],
+  ["mordel-forum-priest-m17", "Priest", "M-17", 45, undefined, forum(10089), "Kraken", MORDEL_FORUM_SITE],
 ];

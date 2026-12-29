@@ -13,7 +13,7 @@ import { itemWiring } from "../../data/fan-tro-wiring";
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
 import { PagePart, PageTabs } from "../frame/PageTabs";
-import { Fields } from "./ArchaeologyEntries";
+import { Fields, amount, slotsText } from "./ArchaeologyEntries";
 import type { PleiadesAnySpec as AnySpec } from "./fan-units";
 import { wiringWords } from "./WiringMark";
 import { Paragraphs, PostFluff } from "./PostText";
@@ -43,8 +43,6 @@ export const GEAR_KINDS: Readonly<Record<EquipmentRow["kind"], string>> = {
 
 const MOTIVES: Readonly<Record<string, string>> = { tracked: "Tracked", wheeled: "Wheeled", hover: "Hover", vtol: "VTOL", wige: "WiGE" };
 const motiveLabel = (motive: string): string => MOTIVES[motive] ?? motive;
-export const amount = (value: number | string): string => (typeof value === "number" ? `${String(value)} t` : value);
-export const slotsText = (slots: number | string): string => (typeof slots === "number" ? `${String(slots)} ${slots === 1 ? "slot" : "slots"}` : slots);
 const points = (armor: Readonly<Record<string, number>>): number => Object.values(armor).reduce((sum, value) => sum + value, 0);
 
 function mechKind(spec: PleiadesMechSpec): string {

@@ -16,6 +16,7 @@ import { HEXAPOD_CITE } from "./hexapod";
 import { QUAD_LAM_CITE, QUAD_LAM_NAME } from "./quad-lam";
 import { SPACE_LAM_CITE, SPACE_LAM_NAME, SPACE_LAM_YEAR } from "./space-lam";
 import { NARROW_HULLS, NARROW_HULL_CITE } from "./narrow-hull";
+import { TALL_ENGINE_CITE } from "./mordel-forum-gear";
 import type { GameId } from "./rulesets";
 import type { UnitId } from "./units";
 
@@ -24,7 +25,7 @@ import type { UnitId } from "./units";
 const WITH_GOTHIC: GameId[] = ["classic", "gothic"];
 
 export interface Cite {
-  book: "TechManual" | "Interstellar Operations: Alternate Eras" | "Tactical Operations: Advanced Units and Equipment" | "Campaign Operations" | "BattleTech Core Rulebook" | "Maximum Tech, Revised" | "A Time of War" | "A Time of War Companion" | "Handbook: House Liao" | `BattleTechnology Issue ${string}` | `Pleiades Mechworks: ${string}` | `Solaris7: ${string}` | `Dragon's Hobbies: ${string}` | `Technical Readout 2830, by ${string}` | `ReggNet Dark Phoenix: ${string}` | "BattleTech forums: A Hare-Brained Weapon (COIL beams on the tabletop)" | "r/battletech: the PPC-X on the tabletop" | "BattleTech forums: COIL Weapons And Assault Lasers (Izzy193)" | `Froggie's BattleTech Page: ${string}` | `Damage Inc.: ${string}` | `The Gauss Bear: ${string}` | "Heavy Metal Pro and Heavy Metal Vehicle design files, items added by hand" | "Custom Equipment, a weapons list for Solaris Skunk Werks" | `Orion Aerospace TRO 3062 Addendum: ${string}` | `Archaeology-TRO: ${string}` | `Fan-made: ${string}` | `Stardate Vol. 3 No. ${number}`;
+  book: "TechManual" | "Interstellar Operations: Alternate Eras" | "Tactical Operations: Advanced Units and Equipment" | "Campaign Operations" | "BattleTech Core Rulebook" | "Maximum Tech, Revised" | "A Time of War" | "A Time of War Companion" | "Handbook: House Liao" | `BattleTechnology Issue ${string}` | `Pleiades Mechworks: ${string}` | `Solaris7: ${string}` | `Dragon's Hobbies: ${string}` | `Technical Readout 2830, by ${string}` | `ReggNet Dark Phoenix: ${string}` | "BattleTech forums: A Hare-Brained Weapon (COIL beams on the tabletop)" | "r/battletech: the PPC-X on the tabletop" | "BattleTech forums: COIL Weapons And Assault Lasers (Izzy193)" | `Froggie's BattleTech Page: ${string}` | `Damage Inc.: ${string}` | `The Gauss Bear: ${string}` | "Heavy Metal Pro and Heavy Metal Vehicle design files, items added by hand" | "Custom Equipment, a weapons list for Solaris Skunk Werks" | `Orion Aerospace TRO 3062 Addendum: ${string}` | `Mordel's Bar & Grill forum: ${string}` | `Archaeology-TRO: ${string}` | `Fan-made: ${string}` | `Stardate Vol. 3 No. ${number}`;
   page: number;
 }
 export type Checked = "page" | "text";
@@ -479,6 +480,25 @@ export const ENGINE_TYPES: Sourced & { types: Record<string, EngineType> } = {
     "twin-400-xl-clan": {
       name: "Twin 400 XL Fusion (Clan, fan-made)", label: "Twin XL Engine", weightFactor: 0.5, weightTable: { 660: 53 }, ct: 12, side: 4, freeHeatSinks: 20, techBase: "clan", rulesLevel: "unlimited",
       cite: { book: "Fan-made: Кошмар для водителя (a story)", page: 1 }, checked: "text",
+    },
+    // Fan-made tall engines, from a Mordel's Bar & Grill forum topic of 11 November 2023, topic 16039 (Mordel's Bar & Grill forum: Tech Concept:
+    // Tall Fusion Engine (Vagabond)), read by hand on 28 December 2026. The weight factors, slots and costs are the topic's. No production
+    // year or engine Battle Value modifier is printed: we set no date, and count Tall as a standard engine, and LTF and XLT as a light
+    // engine for Battle Value: like it, they live through the loss of a side torso (our reading).
+    tall: {
+      name: "Tall Fusion", label: "Tall Engine", weightFactor: 1.32, factorCite: TALL_ENGINE_CITE, factorChecked: "text", ct: 6, side: 0,
+      techBase: "inner-sphere", rulesLevel: "fan-made", cite: TALL_ENGINE_CITE, checked: "text",
+      rules: "Impractical design: 132 percent of a standard engine's weight and the same cost as one. No production year is printed. The Battle Value modifier (standard engine) is ours.", rulesCite: TALL_ENGINE_CITE,
+    },
+    ltf: {
+      name: "LTF Fusion", label: "LTF Engine", weightFactor: 0.99, factorCite: TALL_ENGINE_CITE, factorChecked: "text", ct: 8, side: 1,
+      techBase: "inner-sphere", rulesLevel: "fan-made", cite: TALL_ENGINE_CITE, checked: "text",
+      rules: "Impractical design: 99 percent of a standard engine's weight and the same cost as a light engine. No production year is printed. The Battle Value modifier (light engine) is ours.", rulesCite: TALL_ENGINE_CITE,
+    },
+    xlt: {
+      name: "XLT Fusion", label: "XLT Engine", weightFactor: 0.66, factorCite: TALL_ENGINE_CITE, factorChecked: "text", ct: 8, side: 2,
+      techBase: "inner-sphere", rulesLevel: "fan-made", cite: TALL_ENGINE_CITE, checked: "text",
+      rules: "66 percent of a standard engine's weight and the same cost as an XL engine. No production year is printed. With two slots in each side torso it lives through the loss of one. The Battle Value modifier (light engine) is ours.", rulesCite: TALL_ENGINE_CITE,
     },
     "large-ice": { ...LARGE_ENGINE("Large Internal Combustion", 2, 0, "both", { is: 2630, clan: 2630 }), iceMech: true },
     // The low-tech internal combustion engine of a BattleMech (Maximum Tech p. 64): twice the weight of the fusion engine of its rating, no extralight kind, no Clan use, no free heat sinks. Its own row, apart from the IndustrialMech engine of the same name.

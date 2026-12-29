@@ -16,6 +16,7 @@ import { HEDGEHOG_BV, HEDGEHOG_ID } from "./dragons-hobbies";
 import { SOLARIS7_MECH_GEAR_BV } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
 import { IZZY193_BV } from "./izzy193-weapons";
+import { MORDEL_FORUM_BV, MORDEL_FORUM_INERT_AMMO, PICK_FACTOR, mordelForumAmmoBv1 } from "./mordel-forum-gear";
 import { VIDEO_GAME_BV } from "./video-game-weapons";
 import { HAWKEYE_FACTOR, HAWKEYE_ID, ORION_BV } from "./orion-gear";
 import { DAMAGE_INC_BV, GAUSS_BEAR_BV, GAUSS_BEAR_NO_BV } from "./old-site-gear";
@@ -36,7 +37,7 @@ export const DEFENSIVE = {
   /** Each armor point counts this many. */
   armorFactor: 2,
   /** Each internal structure point counts this many, by engine type (p. 152). An engine type not here has no printed rate. */
-  structureFactor: { standard: 1.5, xl: 0.75, light: 1.125, "xl-clan": 1.125 } as Record<string, number>, // Maximum Tech's large and XXL engines are BV1_LEVEL_THREE.engineMultipliers
+  structureFactor: { standard: 1.5, xl: 0.75, light: 1.125, "xl-clan": 1.125, tall: 1.5, ltf: 1.125, xlt: 1.125 } as Record<string, number>, // Maximum Tech's large and XXL engines are BV1_LEVEL_THREE.engineMultipliers; fan-made tall engines count as standard, light and light: with two side slots an XLT lives through the loss of a side torso (our reading)
   /** Points off for each ton of explosive ammunition (p. 153), and the tons a Gauss rifle counts as. */
   explosivePerTon: 20,
   gaussTons: 1,
@@ -68,7 +69,7 @@ export const MOVEMENT_HEAT = { page: 21, walking: 1, running: 2, jumpPerHex: 1, 
 /** The Gauss rifles of data/heavy-metal-gear.ts, by stem. */
 const HEAVY_METAL_GAUSS = HEAVY_METAL_INVENTIONS.filter((one) => one.gauss).map((one) => one.id.replace(/-(is|clan)$/, ""));
 /** Ammunition that is not explosive for the Defensive Battle Rating: Gauss rifle ammunition does not explode (p. 137), the rifle itself counts as a ton instead (p. 153). */
-export const INERT_AMMO = { page: 137, stems: ["ammo-gauss-rifle", "ammo-heavy-gauss-rifle", "ammo-light-gauss-rifle", "ammo-gauss-rifle-penetrator", "ammo-ultra-gauss-cannon", ...HEAVY_METAL_GAUSS.map((stem) => `ammo-${stem}`)] };
+export const INERT_AMMO = { page: 137, stems: ["ammo-gauss-rifle", "ammo-heavy-gauss-rifle", "ammo-light-gauss-rifle", "ammo-gauss-rifle-penetrator", "ammo-ultra-gauss-cannon", ...MORDEL_FORUM_INERT_AMMO, ...HEAVY_METAL_GAUSS.map((stem) => `ammo-${stem}`)] };
 export const GAUSS = { page: 153, stems: ["gauss-rifle", "heavy-gauss-rifle", "light-gauss-rifle", "ultra-gauss-cannon", ...HEAVY_METAL_GAUSS] };
 /** CASE: the rows that protect a location's explosive ammunition (p. 153). */
 export const CASE_STEMS = ["case"];
@@ -127,16 +128,31 @@ export const C3 = {
 export const ARTEMIS = { page: 157, factor: 1.2, ids: ["artemis-iv-is", "artemis-iv-clan", ...ATHENA_IDS, HAWKEYE_ID] as string[], launchers: /^((compact-)?lrm|srm)-\d+(-os)?-(is|clan)$/ };
 /** What a fire control system of `ARTEMIS.ids` multiplies its launcher by: the fan-made Hawkeye (data/orion-gear.ts) as much as an Artemis V. */
 export const artemisFactorOf = (id: string): number => (id === HAWKEYE_ID ? HAWKEYE_FACTOR : ARTEMIS.factor);
-/** Arrow IV with homing missiles and a TAG (or, for the Inner Sphere, a C3 master) in play together: 200 points on the final BV (note A, pp. 157-158). */
+const MORDEL_FORUM_TAG_POINTS: Record<string, number> = {};
+for (const [id, v] of Object.entries(MORDEL_FORUM_BV)) if (v.arrowPoints !== undefined) MORDEL_FORUM_TAG_POINTS[id] = v.arrowPoints;
+/** Arrow IV with homing missiles and a TAG (or, for the Inner Sphere, a C3 master) in play together: 200 points on the final BV (note A, pp. 157-158). The fan-made Heavy TAG adds 225 and the Improved Heavy TAG 250 in place of 200 (data/mordel-forum-gear.ts). */
 export const TAG_ARROW = {
   page: 157,
   /** The page whose note A also names the Light TAG. */
   lightTagPage: 158,
   points: 200,
-  tagIds: ["tag-is", "tag-clan", "light-tag-clan", "c3-computer-master-is"],
+  tagPoints: MORDEL_FORUM_TAG_POINTS,
+  tagIds: ["tag-is", "tag-clan", "light-tag-clan", "c3-computer-master-is", ...Object.keys(MORDEL_FORUM_TAG_POINTS)],
   arrowStem: "arrow-iv",
   homingAmmoStem: "ammo-arrow-iv-homing",
 };
+/** The points a TAG adds to the final BV when the unit or its fighting group has Arrow IV and homing missiles. */
+export const tagArrowPoints = (id: string): number => TAG_ARROW.tagPoints[id] ?? TAG_ARROW.points;
+/** The TAG among `ids` that adds the most points with Arrow IV and homing missiles, if the edition allows it. */
+export function tagArrowOf(ids: readonly (string | undefined)[], allowed: readonly string[]): { id: string; points: number } | undefined {
+  let best: { id: string; points: number } | undefined;
+  for (const id of ids) {
+    if (id === undefined || !allowed.includes(id)) continue;
+    const points = tagArrowPoints(id);
+    if (best === undefined || points > best.points) best = { id, points };
+  }
+  return best;
+}
 /** The book a BV1 figure is cited from: this one, or, for an edition declared against it, that edition's book, its pages mapped down the lineage and the TAG ids its note A prints. */
 export interface Bv1Book {
   book: string;
@@ -172,6 +188,8 @@ export const PHYSICAL = {
     sword: { factor: 1.725, tonsPerPoint: 10, bonus: 1, damagePage: 147 },
     // Fan-made (data/froggie-gear.ts).
     spear: { factor: SPEAR_FACTOR, tonsPerPoint: 10, bonus: 0, damagePage: 0 },
+    // Fan-made (data/mordel-forum-gear.ts): a sword's damage, a hatchet's weight.
+    pick: { factor: PICK_FACTOR, tonsPerPoint: 10, bonus: 1, damagePage: 0 },
     // The claw, which only our Custom levels lend to this book: 1 for every 7 tons, times the factor Tactical Operations: AUE gives it (pp. 100 and 195).
     claws: { factor: 1.275, tonsPerPoint: 7, bonus: 0, damagePage: 0 },
   } as Record<string, { factor: number; tonsPerPoint: number; bonus: number; damagePage: number }>,
@@ -433,6 +451,7 @@ const SOLARIS7_BV1 = new Map<string, Bv1Entry>([
   ...Object.entries(FROGGIE_BV).map(([id, [bv, ammoBv]]): [string, Bv1Entry] => [id, { bv, ...(ammoBv === undefined ? {} : { ammoBv }), pages: [] }]),
   ...Object.entries(ORION_BV).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
   ...Object.entries({ ...VIDEO_GAME_BV, ...IZZY193_BV }).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
+  ...Object.entries(MORDEL_FORUM_BV).filter(([, v]) => v.ammoOnly !== true).map(([id, v]): [string, Bv1Entry] => [id, { bv: v.bv, ...(v.ammoBv === undefined ? {} : { ammoBv: mordelForumAmmoBv1(v.bv) }), pages: [] }]),
   // What players added by hand to the Heavy Metal programs: the files' own figures, which are of the old system.
   ...HEAVY_METAL_INVENTIONS.map((one): [string, Bv1Entry] => [one.id, { bv: one.bv, ...(one.ammoBv === undefined ? {} : { ammoBv: one.ammoBv }), pages: [] }]),
   // The old site's Custom Weaponry: the same Battle Value under the old system; a ton of ammunition is the weapon's / 8.9 (docs/solaris7-weapons-figures.md).
@@ -446,6 +465,10 @@ const SOLARIS7_BV1_AMMO = new Map<string, Bv1AmmoEntry>([
   ...["is", "clan"].map((tech): [string, Bv1AmmoEntry] => [`ammo-${HEDGEHOG_ID}-${tech}`, { ammoBv: HEDGEHOG_BV[1], pages: [] }]),
   ...Object.entries(SOLARIS7_MECH_GEAR_BV).flatMap(([id, [, ammoBv]]): [string, Bv1AmmoEntry][] => (ammoBv === undefined ? [] : [[`ammo-${id}`, { ammoBv, pages: [] }]])),
   ...Object.entries(SOLARIS7_WEAPON_VALUES).flatMap(([id, v]): [string, Bv1AmmoEntry][] => (v.ammoBv1 === undefined ? [] : [[`ammo-${id}`, { ammoBv: v.ammoBv1, pages: [] }]])),
+  ...Object.entries(MORDEL_FORUM_BV).flatMap(([id, v]): [string, Bv1AmmoEntry][] => {
+    if (v.ammoOnly === true) return v.ammoBv1 === undefined ? [] : [[id, { ammoBv: v.ammoBv1, pages: [] }]];
+    return v.ammoBv === undefined ? [] : [[`ammo-${id}`, { ammoBv: mordelForumAmmoBv1(v.bv), pages: [] }]];
+  }),
 ]);
 /** The Sampson rows (data/archaeology-sampson-figures.ts): BV1 is our figure, not a book's, so it holds under every edition that offers the row and cites no page. */
 const SAMPSON_BV1 = new Map<string, Bv1Entry>(Object.entries(SAMPSON_VALUES).filter(([id]) => !id.startsWith("ammo-")).map(([id, v]) => [id, { bv: v.bv, ammoBv: v.ammoBv1, pages: [] }]));

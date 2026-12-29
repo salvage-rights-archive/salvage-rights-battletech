@@ -15,6 +15,7 @@ import { HEDGEHOG_BV, HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { ANTI_AIR_LRM_CITE, CAPTAIN_RAILGUN_CITE, IS_HEAVY_LASER_CITE, RAIL_GUN_CITE, CLAN_ROTARY_CITE, ONE_SHOT_THUNDERBOLT_CITE, RECON_POD_CITE, SCABBARD_CITE, SOLARIS7_MECH_GEAR_BV, SUPPORT_MOUNT_CITE } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_CITE, SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
 import { IZZY193_BV, IZZY193_CITE } from "./izzy193-weapons";
+import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE, HIBF_CITE, LONG_RANGE_AMMO_CITE, MORDEL_FORUM_BV, PICK_FACTOR, TALL_ENGINE_CITE, VGMS_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, COIL_IDS, PPC_X_CITE, VIDEO_GAME_BV } from "./video-game-weapons";
 import { BLACK_KNIGHT_CITE, HAWKEYE_CITE, HAWKEYE_FACTOR, HAWKEYE_ID, LASER_CANNON_CITE, ORION_BV } from "./orion-gear";
 import { ADVANCED_AMS_IDS, DAMAGE_INC_BV, DAMAGE_INC_CITE, GAUSS_BEAR_BV, GAUSS_BEAR_CITE, GAUSS_BEAR_NO_BV } from "./old-site-gear";
@@ -219,6 +220,11 @@ export const ADVANCED_BV_MODIFIERS: { armor: Record<string, ModifierRow>; struct
     // The table has no large internal combustion engine; it counts as the internal combustion engine it is (1.0, TechManual p. 315).
     "large-ice": row(1, { book: TM, page: 315 }, "internal combustion"),
     "prototype-xl": row(0.5, { book: TM, page: 315 }, "Inner Sphere XL"),
+    // Fan-made tall engines (data/chassis.ts): the topic prints no engine Battle Value modifiers. We count Tall as a standard engine,
+    // LTF as a light engine and XLT as an XL engine; those factors are ours.
+    tall: { value: 1.0, cite: TALL_ENGINE_CITE, checked: "text" },
+    ltf: { value: 0.75, cite: TALL_ENGINE_CITE, checked: "text" },
+    xlt: { value: 0.75, cite: TALL_ENGINE_CITE, checked: "text" },
   },
 };
 
@@ -370,7 +376,7 @@ export const SPECIAL_MUNITIONS: Sourced & { stems: string[]; why: string } = {
     "ammo-armor-piercing", "ammo-flechette", "ammo-precision", "ammo-narc-capable", "ammo-fragmentation",
     "ammo-harpoon", "ammo-inferno", "ammo-tear-gas", "ammo-semi-guided", "ammo-swarm", "ammo-swarm-i", "ammo-thunder",
     "ammo-thunder-augmented", "ammo-thunder-inferno", "ammo-thunder-vibrabomb", "ammo-thunder-active", "ammo-narc-explosive",
-    "ammo-improved-narc-ecm", "ammo-improved-narc-explosive", "ammo-improved-narc-haywire", "ammo-improved-narc-nemesis",
+    "ammo-improved-narc-ecm", "ammo-improved-narc-explosive", "ammo-improved-narc-haywire", "ammo-improved-narc-nemesis", "ammo-improved-narc-tracker",
     // TO:AUE pp. 226-229 and IO:AE p. 213. Retro-Streak and the improved ATM munitions are valued by rule
     // (DEFENSIVE_MUNITIONS, FACTORED_MUNITIONS below), Dead-Fire by its own table (DEAD_FIRE_AMMO_BV below).
     "ammo-acid-srm", "ammo-anti-radiation-srm", "ammo-anti-radiation-lrm", "ammo-bola-narc-pods", "ammo-follow-the-leader-lrm",
@@ -560,6 +566,8 @@ export const PHYSICAL_BV: Sourced & { rows: Record<string, { factor: number; dam
   rows: {
     "hatchet-is": { factor: 1.5, damage: "hatchet" },
     "sword-is": { factor: 1.725, damage: "sword" },
+    // Fan-made (data/mordel-forum-gear.ts): a sword's damage and a hatchet's weight; its factor follows the sword.
+    "pick-is": { factor: PICK_FACTOR, damage: "sword" },
     // Fan-made (data/froggie-gear.ts): 1 for every 10 tons, as the retractable blade, times the page's 1.8.
     "spear-is": { factor: SPEAR_FACTOR, damage: "blade" },
     "retractable-blade-is": { factor: 1.725, damage: "blade" },
@@ -604,6 +612,14 @@ export interface BvOptions {
   none?: true;
 }
 export type BvRow = [id: string, bv: number, ammoBv?: number, options?: BvOptions];
+const mordelForumBv = (ids: readonly string[]): BvRow[] =>
+  ids.map((id): BvRow => {
+    const v = MORDEL_FORUM_BV[id];
+    if (v === undefined) return [id, 0];
+    if (v.ammoOnly === true) return [id, v.bv, v.ammoBv, { ammo: [id], ...(v.inert ? { inert: true } : {}) }];
+    if (v.none === true) return [id, v.bv, undefined, { none: true }];
+    return v.inert === true ? [id, v.bv, v.ammoBv, { inert: true }] : [id, v.bv, v.ammoBv];
+  });
 export interface BvGroup extends Sourced {
   rows: BvRow[];
 }
@@ -701,6 +717,12 @@ export const WEAPON_BV: BvGroup[] = [
   { cite: COIL_CITE, checked: "text", rows: COIL_IDS.map((id) => [id, VIDEO_GAME_BV[id] ?? 0]) },
   { cite: PPC_X_CITE, checked: "text", rows: [["ppc-x-is", VIDEO_GAME_BV["ppc-x-is"] ?? 0]] },
   { cite: IZZY193_CITE, checked: "text", rows: Object.entries(IZZY193_BV) },
+  // Mordel's Bar & Grill forum (data/mordel-forum-gear.ts): the topic's Battle Values where it prints one, ours otherwise.
+  { cite: BEAM_CANNON_CITE, checked: "text", rows: mordelForumBv(["beam-cannon-is"]) },
+  { cite: GAU_88A_CITE, checked: "text", rows: mordelForumBv(["gau-88a-avenger-is"]) },
+  { cite: BOLTER_CITE, checked: "text", rows: mordelForumBv(["bolter-light-is", "bolter-medium-is", "bolter-heavy-is"]) },
+  // Dragonfire: a cluster of four 2-point rounds, so its Battle Value is the SRM 4's, and 5 a ton of its rounds.
+  { cite: DRAGONFIRE_CITE, checked: "text", rows: mordelForumBv(["dragonfire-is"]) },
   // What players added by hand to Heavy Metal Pro and Heavy Metal Vehicle (data/heavy-metal-gear.ts): the files' own figures.
   ...[HEAVY_METAL_CITE, SSW_LIST_CITE].map((cite) => ({
     cite,
@@ -945,6 +967,13 @@ export const EQUIPMENT_BV: BvGroup[] = [
   // Damage Inc. and the Gauss Bear (data/old-site-gear.ts): the anti-missile systems and the pod are defensive, as the official ones are.
   { cite: DAMAGE_INC_CITE, checked: "text", rows: ADVANCED_AMS_IDS.map((id): BvRow => [id, DAMAGE_INC_BV[id]?.bv ?? 0, DAMAGE_INC_BV[id]?.ammoBv, { defensive: true, ...(id === "advanced-ams-is" ? { defensiveAmmo: true } : {}) }]) },
   { cite: GAUSS_BEAR_CITE, checked: "text", rows: [["improved-a-pods-clan", GAUSS_BEAR_BV["improved-a-pods-clan"]?.bv ?? 0, undefined, { defensive: true }], ...GAUSS_BEAR_NO_BV.map((id): BvRow => [id, 0, undefined, { none: true }])] },
+  { cite: HEAVY_TAG_CITE, checked: "text", rows: mordelForumBv(["heavy-tag-is", "improved-heavy-tag-is"]) },
+  // HIBF autocannon rounds: no Battle Value is printed; each bin takes the standard round's BV a ton (ours).
+  { cite: HIBF_CITE, checked: "text", rows: mordelForumBv(["ammo-hibf-ac-2-is", "ammo-hibf-ac-5-is", "ammo-hibf-ac-10-is"]) },
+  // Long Range autocannon rounds: no Battle Value is printed; each bin takes the standard round's BV a ton (ours).
+  { cite: LONG_RANGE_AMMO_CITE, checked: "text", rows: mordelForumBv(["ammo-long-range-ac-2-is", "ammo-long-range-ac-5-is", "ammo-long-range-ac-10-is", "ammo-long-range-ac-20-is"]) },
+  { cite: VGMS_CITE, checked: "text", rows: mordelForumBv(["vgms-is"]) },
+  { cite: BOLTER_CITE, checked: "text", rows: mordelForumBv(["bolter-boiler-is"]) },
   { ...SAMPSON_BV_CITE, rows: SAMPSON_BV_ROWS.filter(([id]) => !SAMPSON_WEAPON_IDS.has(id)) },
   { cite: { book: PLEIADES_PERSONAL_ECM, page: 1 }, checked: "text", rows: [["personal-ecm-suite-is", 20, undefined, { defensive: true }], ["blue-saviour-dispersion-field-is", 0, undefined, { none: true }]] },
   { cite: { book: PLEIADES_AMMO_FEED, page: 1 }, checked: "text", rows: [["advanced-ammunition-feed-is", 10]] },

@@ -37,7 +37,7 @@ function Row({ row }: { row: MordelListRow }) {
           mordel.net
         </a>
         {row.mulId !== undefined && (
-          <a className="bt-button bt-button--secondary" href={mulPage(row.mulId)} target="_blank" rel="noreferrer" aria-label={`${row.name} in the Master Unit List`}>
+          <a className="bt-button bt-button--secondary" href={mulPage(row.name)} target="_blank" rel="noreferrer" aria-label={`${row.name} in the Master Unit List`}>
             MUL
           </a>
         )}

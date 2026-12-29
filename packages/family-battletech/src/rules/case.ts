@@ -59,8 +59,8 @@ export function automaticCaseLocations(record: Parameters<typeof automaticCase>[
   return [...found];
 }
 
-/** Ammunition that does not explode: Gauss slugs, plasma and nail/rivet rounds. */
-const INERT_AMMO = /^ammo-(.*gauss.*|.*plasma.*|nail-rivet-gun.*)$/;
+/** Ammunition that does not explode: Gauss slugs, plasma and nail/rivet rounds, and the fan-made Bolters' bolts and HIBF rounds. */
+const INERT_AMMO = /^ammo-(.*gauss.*|.*plasma.*|nail-rivet-gun.*|bolter.*|hibf.*)$/;
 
 /** The locations that hold ammunition or explosive equipment (Gauss weapons, fuel tanks, coolant pods). */
 export function explosiveLocations(items: Item[]): LocationCode[] {

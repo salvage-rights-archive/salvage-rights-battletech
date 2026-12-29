@@ -37,6 +37,8 @@ import {
   bv1Entry,
   bv1LevelThreeBook,
   launcherOfOneShot,
+  tagArrowOf,
+  tagArrowPoints,
 } from "../data/bv1";
 import { atLevelThree as atLevelThreeOf, rulesetOf } from "../data/rulesets";
 import type { RulesLevel } from "../data/chassis";
@@ -405,7 +407,7 @@ export function battleValue1(record: MechRecord, catalog: Catalog, pilot: PilotS
       }
       zeroByRule.push({ mountId: mount.id, name: mount.name, why: `no BV of its own: it is counted in the defensive and speed figures (p. ${String(page(NO_BV_OF_THEIR_OWN.page))})` });
     }
-    else if (book.tagIds.includes(row.id)) zeroByRule.push({ mountId: mount.id, name: mount.name, why: `no BV of its own; with Arrow IV and homing missiles it adds ${String(TAG_ARROW.points)} to the final BV (p. ${String(page(TAG_ARROW.page))})` });
+    else if (book.tagIds.includes(row.id)) zeroByRule.push({ mountId: mount.id, name: mount.name, why: `no BV of its own; with Arrow IV and homing missiles it adds ${String(tagArrowPoints(row.id))} to the final BV (p. ${String(page(TAG_ARROW.page))})` });
     else if (levelThree && (stem === L3.jumpPack.stem || stem === L3.handHeld.stem)) continue; // valued on the final figure, below
     // The uplink and the command console add to the side, not the unit (pp. 91, 93): a note beside the figure, as the TAG and Arrow IV note is, never a part of it.
     else if (stem === L3.sideBonus.uplinkStem) zeroByRule.push({ mountId: mount.id, name: mount.name, why: `no BV of its own; its side adds ${String(L3.sideBonus.uplink)}, once for the side, not in this figure (${threeBook} p. ${String(L3.pages.mech)})` });
@@ -439,10 +441,12 @@ export function battleValue1(record: MechRecord, catalog: Catalog, pilot: PilotS
     const share = weapons.filter((w) => !C3.artillery.includes(stemOf(w.item.row.id))).reduce((sum, w) => sum + effective(w), 0) * C3.share;
     additions.push({ label: `C3 network: ${String(C3.share * 100)} percent of the weapons' BV, when the force has a complete network (note D, p. ${String(page(C3.page))})`, points: tidy(share) });
   }
-  // Arrow IV with homing missiles and a TAG (or an Inner Sphere C3 master) together: 200 points. The book counts the unit's fighting group too; only what is on this record is known.
+  // Arrow IV with homing missiles and a TAG (or an Inner Sphere C3 master) together: 200 points, or the Heavy TAG's 225 / Improved Heavy TAG's 250.
+  // The book counts the unit's fighting group too; only what is on this record is known.
   const arrow = weapons.some((w) => stemOf(w.item.row.id) === TAG_ARROW.arrowStem);
   const homing = items.some((i) => i.row.kind === "ammunition" && stemOf(i.row.id) === TAG_ARROW.homingAmmoStem);
-  if (arrow && homing && has([...book.tagIds])) additions.push({ label: `Arrow IV with homing missiles and a TAG (note A, p. ${String(page(TAG_ARROW.page))})`, points: TAG_ARROW.points });
+  const tag = tagArrowOf(items.map((i) => i.row.id), book.tagIds);
+  if (arrow && homing && tag !== undefined) additions.push({ label: `Arrow IV with homing missiles and a TAG (note A, p. ${String(page(TAG_ARROW.page))})`, points: tag.points });
   // A jump pack is not counted as jets: its Jumping MP times 5 goes on the final BV (Maximum Tech p. 92).
   for (const pack of items.filter((i) => levelThree && stemOf(i.row.id) === L3.jumpPack.stem)) {
     const perJet = L3.jumpPack.tonsPerJet.find((band) => record.tons <= band.upTo)?.tons ?? 2;

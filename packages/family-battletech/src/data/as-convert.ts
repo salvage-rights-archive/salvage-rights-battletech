@@ -226,6 +226,9 @@ export const ENGINE_MAPPING: EngineMapping[] = [
   { engineType: "large-xl", tech: "inner-sphere", kind: "xl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
   { engineType: "large-xl-clan", tech: "clan", kind: "xl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
   { engineType: "twin-400-xl-clan", tech: "clan", kind: "xl", note: "two fan-made extralight engines, read as one large one", cite: T, checked: "page" },
+  { engineType: "tall", tech: "inner-sphere", kind: "standard", note: "a fan-made Tall engine, read as a standard engine", cite: T, checked: "page" },
+  { engineType: "ltf", tech: "inner-sphere", kind: "light", note: "a fan-made LTF engine, read as a light engine", cite: T, checked: "page" },
+  { engineType: "xlt", tech: "inner-sphere", kind: "light", note: "a fan-made XLT engine, read as a light engine: it lives through the loss of a side torso", cite: T, checked: "page" },
   { engineType: "large-xxl", tech: "inner-sphere", kind: "xxl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
   { engineType: "large-xxl-clan", tech: "clan", kind: "xxl", note: "a large engine, read as its smaller kind", cite: T, checked: "page" },
 ];
@@ -727,7 +730,7 @@ export const WEAPONS_NOT_ADDED: { ids: string[]; why: "artillery" | "melee" | "a
   {
     ids: [
       ...["backhoe", "chainsaw", "combine", "dual-saw", "heavy-duty-pile-driver", "mining-drill", "rock-cutter", "spot-welder", "wrecking-ball"].flatMap((s) => [`${s}-is`, `${s}-clan`]),
-      "hatchet-is", "spear-is", "sword-is", "chain-whip-is", "flail-is", "spikes-is", "retractable-blade-is", "retractable-blade-clan",
+      "hatchet-is", "spear-is", "pick-is", "sword-is", "chain-whip-is", "flail-is", "spikes-is", "retractable-blade-is", "retractable-blade-clan",
       "shield-small-is", "shield-medium-is", "shield-large-is", "vibroblade-small-is", "vibroblade-medium-is", "vibroblade-large-is",
     ],
     why: "melee",

@@ -8,6 +8,7 @@ import { DARK_PHOENIX_GEAR } from "../data/dark-phoenix";
 import { CLAN_2830_GEAR } from "../data/clan-2830";
 import { DRAGONS_HOBBIES_GEAR } from "../data/dragons-hobbies";
 import { IZZY193_GEAR } from "../data/izzy193-weapons";
+import { MORDEL_FORUM_GEAR } from "../data/mordel-forum-gear";
 import { VIDEO_GAME_GEAR } from "../data/video-game-weapons";
 import { ORION_GEAR } from "../data/orion-gear";
 import { FROGGIE_GEAR } from "../data/froggie-gear";
@@ -90,7 +91,7 @@ const ADDED_SINCE = new Set([
   ...DARK_PHOENIX_GEAR.flatMap((group) => group.items.map((item) => item.id)), // and the C4 of ReggNet (data/dark-phoenix.ts)
   ...CLAN_2830_GEAR.flatMap((group) => group.items.map((item) => item.id)), // the weapons of Technical Readout 2830 (data/clan-2830.ts)
   ...DRAGONS_HOBBIES_GEAR.flatMap((group) => group.items.map((item) => item.id)),
-  ...[...VIDEO_GAME_GEAR, ...IZZY193_GEAR].flatMap((group) => group.items.map((item) => item.id)),
+  ...[...VIDEO_GAME_GEAR, ...IZZY193_GEAR, ...MORDEL_FORUM_GEAR].flatMap((group) => group.items.map((item) => item.id)),
   ...ORION_GEAR.flatMap((group) => group.items.map((item) => item.id)),
   ...[...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...HEAVY_METAL_GEAR].flatMap((group) => group.items.map((item) => item.id)),
   // The Enhanced LRT (TO:AUE), held by rules/video-game-weapons.test.ts.
@@ -264,10 +265,10 @@ const GOLDEN: Golden = {
   // after 2520. That one line is all that moved; rows and sample units are unchanged.
   // Parts retaken again the same day (GOLDEN_DUMP with and without the change, diffed) for both current editions: an engine holds twice the usual number of compact heat sinks (TO:AUE p. 128).
   // That one line is all that moved; rows and sample units are unchanged.
-  "total-warfare": { parts: [84, "a638a837e3220dd8"], rows: [1624, "540cb831e191c0cd"], units: [73, "24f87afc2089c109"] },
+  "total-warfare": { parts: [87, "41f547f8f46c0288"], rows: [1624, "540cb831e191c0cd"], units: [73, "24f87afc2089c109"] },
   // Rows retaken (bcr-tm only, same count, units unchanged): the Artemis-capable ammunition row feeds the Extended LRM under the Core Rulebook (errata v0.2 p. 5).
   // Rows retaken on 2026-12-15: one more row, the Fan-made Conversion Gear, with availability 3150; parts and sample units are unchanged.
-  "bcr-tm": { parts: [84, "a638a837e3220dd8"], rows: [1624, "073706ccd27d19c6"], units: [73, "24f87afc2089c109"] },
+  "bcr-tm": { parts: [87, "41f547f8f46c0288"], rows: [1624, "073706ccd27d19c6"], units: [73, "24f87afc2089c109"] },
   // The sample units were run at 3cab3b2 and at a516340 (a temporary worktree of that commit, the same test file). The current editions were equal. Master Rules, Revised differed by two lines: a "level" error
   // on the tripod and on the Land-Air 'Mech, cited to IO:AE in Advanced's words, that the Level Three slice let through (review 9, T8: a book named only for a weight joined the books the edition plays, and
   // the level check, now on for the edition, asked the body for TechManual's level and not the list's). The fix removes both: every checksum here is a516340's exactly.

@@ -61,7 +61,7 @@ describe("mordel.net's designs in the list of every unit", () => {
     // Official designs first.
     expect(items.map((item) => item.querySelector(".ft-entry__name")?.firstChild?.textContent)).toEqual(["Locust Hover Tank", "Locust LCT-1E", "Locust LCT-X Homebrew"]);
     expect(items.map((item) => item.querySelector(".ft-official")?.textContent ?? "")).toEqual(["Official", "Official", ""]);
-    expect(within(list).getByRole("link", { name: "Locust LCT-1E in the Master Unit List" }).getAttribute("href")).toBe("https://masterunitlist.info/Unit/Details/1897");
+    expect(within(list).getByRole("link", { name: "Locust LCT-1E in the Master Unit List" }).getAttribute("href")).toBe("https://masterunitlist.battletech.com/units/locust-lct-1e");
     expect(within(list).queryByRole("link", { name: "Locust Hover Tank in the Master Unit List" })).toBeNull();
     expect(within(list).getByRole("link", { name: "Import Locust LCT-X Homebrew" }).getAttribute("href")).toBe("/battletech/classic/import?ref=bm%20900");
     expect(within(list).getByRole("link", { name: "Locust LCT-X Homebrew on mordel.net" }).getAttribute("href")).toBe("https://www.mordel.net/tro.php?a=vt&ut=bm&id=900");
