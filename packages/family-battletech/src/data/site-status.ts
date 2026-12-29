@@ -162,6 +162,7 @@ export const SITE_STATUS: Readonly<Record<string, SiteStatus>> = {
   "rabidwolverine7": { state: "Dead", updated: "2001-01-30" },
   "rasalhague_libre": { state: "Stale", updated: "2010" },
   "rdl_nemo": { state: "Stale", updated: "2000" },
+  "rec-games-mecha": { state: "Stale", updated: "1995-03" },
   "realmechislove": { state: "Live", updated: "2026-09-14" },
   "reddit_battletech": { state: "Live", updated: "2026-10-17" },
   "reggnet_darkphoenix": { state: "Stale", updated: "1998" },

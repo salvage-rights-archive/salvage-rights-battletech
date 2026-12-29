@@ -1,5 +1,5 @@
 // One chassis: its model to choose, the ways to open it, what its maker told of it, and where it came from.
-import { DigestStatus, EntryPage, imageAlt, useDigest } from "@salvage-rights/shared";
+import { DigestStatus, EntryPage, RIGHTS_REQUEST_URL, imageAlt, useDigest } from "@salvage-rights/shared";
 import { useState, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
 import { DRAGONS_TEETH, DRAGONS_TEETH_DIGEST } from "../../data/dragons-teeth-ships";
@@ -145,10 +145,19 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
       source: (
         <>
           {unit.rebuilt !== undefined && <p>{unit.rebuilt}</p>}
-          <p>{unit.gone === true ? "Its site is gone from the web. We built it from the figures its page printed; the Internet Archive has a copy." : `Its page is still online, with its story and pictures: read those there.${unit.rebuilt === undefined ? " We built it from the figures printed there." : ""}`}</p>
+          {unit.recovered !== undefined && (
+            <p>
+              {`${unit.recovered} We recovered it from there and built it from the figures posted. If you made it and would like it taken down, please `}
+              <a href={RIGHTS_REQUEST_URL} target="_blank" rel="noreferrer">
+                let us know
+              </a>
+              .
+            </p>
+          )}
+          {unit.recovered === undefined && <p>{unit.gone === true ? "Its site is gone from the web. We built it from the figures its page printed; the Internet Archive has a copy." : `Its page is still online, with its story and pictures: read those there.${unit.rebuilt === undefined ? " We built it from the figures printed there." : ""}`}</p>}
           <p className="ft-links">
             <a className="bt-button bt-button--secondary" href={unit.origin} target="_blank" rel="noreferrer">
-              {unit.gone === true ? "Saved copy of its page" : "Original page"}
+              {unit.recovered !== undefined ? "The issue it is in (.zip)" : unit.gone === true ? "Saved copy of its page" : "Original page"}
             </a>
             <Link className="bt-button bt-button--secondary" to={unit.about}>
               {`${unit.maker}: all its work`}

@@ -64,6 +64,8 @@ export interface FanUnit extends ChassisKey {
   readonly origin?: string;
   /** That site is gone, and `origin` is the Internet Archive's copy of the page. */
   readonly gone?: true;
+  /** Where it was posted first and who keeps it now: we recovered it, and its page asks the maker to tell us if it should go. */
+  readonly recovered?: string;
   /** Its page describes it but prints no sheet: what we worked out ourselves, for the player. */
   readonly rebuilt?: string;
   /** A second site that shows the same design: its name, its page in the app and the design's own page there. */
@@ -464,6 +466,7 @@ const liveMechUnits = (): FanUnit[] =>
       ...(by === undefined ? {} : { by }),
       origin: page,
       ...(site.gone === true ? { gone: true as const } : {}),
+      ...(site.recovered === undefined ? {} : { recovered: site.recovered }),
       ...rebuiltOf(remark),
       editor: `${PAGES.mech.editor}?${query}`,
       sheet: `${PAGES.mech.sheet}?${query}`,
@@ -687,6 +690,9 @@ export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) =>
  * Models of one name stay together where their codes share a prefix or they are versions of one canon chassis; the others stand apart (owner's rulings, 2026-12-27). */
 const OWN_CHASSIS: Readonly<Record<string, string>> = {
   "magistracy-19-orion-ii-orn2-k": "ORN2-K", // Magistracy Monthly's. Sturm-Krahe's Orion II is an OmniMech.
+  "rgm-jck-1l": "JCK-1L", // The newsgroup's Jackal, another design than the later one of that name.
+  "rgm-htr-1s": "HTR-1S", // The newsgroup's. LoneWolf's Hunter HTR-3F is another design.
+  "rgm-tgr-5s": "TGR-5S", // The newsgroup's Thundercloud. BCG3025's is the TDR-3S3.
   "puntonadir-behemoth-bhm-7j": "BHM-7J", // Perditecnia's. The other Behemoth of 100 tons is another maker's.
   "solaris7-file-magpie2961": "MGP-1A", // Another Magpie than Magistracy Monthly's, of the same tonnage.
   "solaris7-6686": "Ice Hellion", // Cricket KA-1. Snow Cheetah's is the CRT-C4.

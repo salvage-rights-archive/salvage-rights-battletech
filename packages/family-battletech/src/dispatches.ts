@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Sixty-eight 'Mechs from the newsgroup of 1992 to 1995",
+    text: "Before the web, players posted their 'Mechs to the newsgroup rec.games.mecha. The archive that kept them lost its home long ago, so we recovered them: the Arbalest, FoeHammer, Fire Salamander, Warlord, Hopscotch, Claymore, SnapDragon, a four-legged Stingray and many more are now under Fan units, each with its maker's handle or initials. If one is yours and you would like it taken down, let us know.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Nine 'Mechs and a fighter from Spanish fanzines",
     text: "The Spanish forum Punto Nadir makes the magazines Perditecnia and Solaris CPP, and saved the arena news of the lost Solaris7.net. Their own designs are now under Fan units: the Behemoth, Bushman, Dragón Ejecutor, Yokozuna, Malleus II, Sidewinder, Undertaker, four-legged Sirocco and Highlander HGN-LAO, and the Syren fighter.",
   },

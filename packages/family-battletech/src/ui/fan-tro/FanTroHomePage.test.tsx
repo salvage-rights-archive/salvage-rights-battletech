@@ -391,6 +391,14 @@ describe("a unit's page", () => {
     expect(screen.queryByText(/still online/)).toBeNull();
   });
 
+  it("asks the maker of a unit we recovered to tell us if it should be taken down", async () => {
+    show(UnitPage, unitHref("rgm-arb-4t"));
+    expect(await screen.findByText(/posted it to the newsgroup rec\.games\.mecha.*would like it taken down/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "let us know" }).getAttribute("href")).toMatch(/template=rights\.yml$/);
+    expect(screen.getByRole("link", { name: "The issue it is in (.zip)" }).getAttribute("href")).toMatch(/rec\.games\.mecha\/93-02\.zip$/);
+    expect(screen.queryByText(/still online|Internet Archive/)).toBeNull();
+  });
+
   it("says so when nothing is at the address", () => {
     show(UnitPage, unitHref("no-such-unit"));
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Not found");

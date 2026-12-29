@@ -4,6 +4,11 @@ const foundAt = (maker: string, by: string | undefined): string => `${by === und
 export const liveCredit = (maker: string, by: string | undefined): string =>
   `${foundAt(maker, by)} It is still online`;
 
+/** What every unit we recovered from a home that is gone says to its maker. */
+export const TAKEDOWN_NOTE = "If you made it and would like it taken down, please let us know.";
+
 /** The same of a site that may be gone, with where its story is. */
-export const siteCredit = ({ maker, gone }: { readonly maker: string; readonly gone?: true }, by: string | undefined, page: string): string =>
-  gone === true ? `${foundAt(maker, by)} The site is gone from the web; a copy of the page: ${page}` : `${liveCredit(maker, by)}, and its story is there: ${page}`;
+export const siteCredit = ({ maker, gone, recovered }: { readonly maker: string; readonly gone?: true; readonly recovered?: string }, by: string | undefined, page: string): string => {
+  if (recovered !== undefined) return `${by === undefined ? "Designer unknown." : `Designed by ${by}.`} ${recovered} We recovered it from there: ${page} ${TAKEDOWN_NOTE}`;
+  return gone === true ? `${foundAt(maker, by)} The site is gone from the web; a copy of the page: ${page}` : `${liveCredit(maker, by)}, and its story is there: ${page}`;
+};
