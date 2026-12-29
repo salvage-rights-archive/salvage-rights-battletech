@@ -195,6 +195,7 @@ export const SITE_STATUS: Readonly<Record<string, SiteStatus>> = {
   "tro_legends": { state: "Dead", saved: "2009-01-09" },
   "tukayyid": { state: "Stale", updated: "2013-05-02" },
   "twobt": { state: "Stale", updated: "2010" },
+  "ubtn": { state: "Stale", updated: "2005-03" },
   "victorypoint": { state: "Live", updated: "2026-12-20" },
   "wars_inner_sphere": { state: "Dead", updated: "2000-06-11" },
   "waypointzero": { state: "Live", updated: "2026-10-29" },

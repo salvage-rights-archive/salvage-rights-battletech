@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Three 'Mechs from United BattleTech News, and the Mark IV",
+    text: "The German fan magazine United BattleTech News printed three 'Mechs of its own in 2003: a Centurion CN10-BH with an LB 20-X, the Lineholder II and the pirates' Jolly Roger. Its site is gone, so we recovered them. The newsgroup's Mark IV joins them: 100 tons, four AC/20s and ten rounds. If one is yours and you would like it taken down, let us know.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Sixty-eight 'Mechs from the newsgroup of 1992 to 1995",
     text: "Before the web, players posted their 'Mechs to the newsgroup rec.games.mecha. The archive that kept them lost its home long ago, so we recovered them: the Arbalest, FoeHammer, Fire Salamander, Warlord, Hopscotch, Claymore, SnapDragon, a four-legged Stingray and many more are now under Fan units, each with its maker's handle or initials. If one is yours and you would like it taken down, let us know.",
   },
