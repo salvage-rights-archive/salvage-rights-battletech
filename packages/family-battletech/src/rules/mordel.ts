@@ -185,6 +185,8 @@ const HEAT_SINK_WORDS: Record<string, Words> = {
   compactheatsink: { is: "compact" },
   laser: { is: "laser" },
   laserheatsink: { is: "laser" },
+  doublerecoveredprototype: { is: "double-recovered" },
+  doubleprototype: { is: "double-prototype" },
 };
 
 const LOCATIONS: Record<string, LocationCode> = {

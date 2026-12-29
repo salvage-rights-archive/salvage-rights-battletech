@@ -56,15 +56,17 @@ export async function liveOmniMechOf(id: string, catalog: Catalog, read: DigestR
     // Each mount's id is its configuration's own: two configurations of one chassis then never share one.
     const idOf = (mount: string): string => `${row[0]}-${mount}`;
     const own: MechRecord = { ...record, id: omni, unitType: "omnimech", mounts: record.mounts.map((mount) => ({ ...mount, id: idOf(mount.id) })) };
-    return [{ code: row[2], part: splitRecord(own, fixedIds.map(idOf), () => row[0]) }];
+    return [{ code: row[2], year: record.year, part: splitRecord(own, fixedIds.map(idOf), () => row[0]) }];
   });
   const chassis = parts[0]?.part;
   if (chassis === undefined) return undefined;
   // Every configuration is on the first one's base, and goes by the name its page gives it.
-  chassis.configurations = parts.flatMap(({ code, part }) =>
+  chassis.configurations = parts.flatMap(({ code, year, part }) =>
     part.configurations.map((configuration) => {
       const named = { ...configuration, code, notes: part.notes };
       delete named.name;
+      // One built later than the first has a year of its own.
+      if (year !== undefined && year !== chassis.year) named.year = year;
       return named;
     }),
   );

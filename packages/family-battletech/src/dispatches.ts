@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "281 'Mechs from Magistracy Monthly",
+    text: "The 'Mechs of Magistracy Monthly, Riley Centrella's fanzine, and of its Technical Readout 3160 are in the app with record sheets, most with a full Alpha Strike card, and links to their issues: from the Charger CGR-1EX to the Megalodon and the 200-ton Fatman. The magazine prints them as tables, so each page says where its arm actuators come from, and where our Battle Value differs from the printed one. Its vehicles, fighters and other units follow.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Equipment from Mordel's Bar & Grill forum",
     text: "Forum equipment with complete figures is in the builders as Fan-made gear, with links to its topics: the Beam Cannon, the Gau-88A Avenger and its rounds, the Light, Medium and Heavy Bolters with their boiler and steel bolts, Heavy TAG and Improved Heavy TAG, HIBF and Long Range autocannon rounds, the Tracker iNARC pod, the Pick, the Dragonfire and its rounds, and Vagabond's Guided Missile System. So are Vagabond's three Tall engines and three of Kraken's vehicles, the Kanga MK II, the Kickapoo and the Priest M-17. The Bolters take heat away rather than make it; the builders print 0 heat and the note gives the real figure.",
   },

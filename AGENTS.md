@@ -146,6 +146,10 @@ The owner's rule, for every agent, script and scraper, and for a link you follow
 
 **Where a design comes from**
 
+- **Is it official?** (29 December 2026) Mordel.net should list every canon design (its designer there is Catalyst Game Labs). A name that is not there is looked up by name in the
+  Master Unit List. In neither, it is not official. The list is on a battletech.com address, so no program reads it: use the unit numbers of it that MegaMek's data files carry.
+- **An official unit that Mordel lacks** (29 December 2026) is hosted here until Mordel has it, whatever it was printed in (Commando Quarterly too). If Mordel's builder accepts it, post it
+  there with its source named, and once its entry was read back, link to that entry.
 - **Mordel first.** Do not build a unit that mordel.net already has; the app shows it from there, and we store no sheet or card of
   theirs. A new fan unit of a kind Mordel supports goes there. It leaves the app only after its Mordel entry was read back.
 - **Dead site:** copy, credit and ship, with its first address and where we found it. Remove it if its maker asks.

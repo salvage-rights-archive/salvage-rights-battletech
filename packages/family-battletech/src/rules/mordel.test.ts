@@ -362,7 +362,7 @@ describe("fromMordel: IndustrialMechs (unit type im)", () => {
     // reads compact and laser heat sinks by their own keys
     {
       const sinks = (type: string, technology: string) => imported(withEquipment([], { heat_sinks: { type, technology, count: 10 } })).record.chassis.heatSinks.type;
-      expect([sinks("Compact", "Inner Sphere"), sinks("Laser", "Clan")]).toEqual(["compact", "laser"]);
+      expect([sinks("Compact", "Inner Sphere"), sinks("Laser", "Clan"), sinks("Double (Prototype)", "Inner Sphere")]).toEqual(["compact", "laser", "double-prototype"]);
     }
   });
 

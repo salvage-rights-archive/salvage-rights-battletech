@@ -663,6 +663,8 @@ export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) =>
 /** Units whose chassis only shares its name, type and tonnage with another's, each with the creator it goes under (its model code where nobody is named).
  * Models of one name stay together where their codes share a prefix or they are versions of one canon chassis; the others stand apart (owner's rulings, 2026-12-27). */
 const OWN_CHASSIS: Readonly<Record<string, string>> = {
+  "magistracy-19-orion-ii-orn2-k": "ORN2-K", // Magistracy Monthly's. Sturm-Krahe's Orion II is an OmniMech.
+  "solaris7-file-magpie2961": "MGP-1A", // Another Magpie than Magistracy Monthly's, of the same tonnage.
   "solaris7-6686": "Ice Hellion", // Cricket KA-1. Snow Cheetah's is the CRT-C4.
   "solaris7-bay-nb-aurora-arr-83": "Fabrizo", // Aurora ARR-83, a Star League 'Mech. Timberwolf's Aurora is a Clan one.
   "bcg3025-mosquito-msq-1s": "Hajime", // Mosquito MSQ-1S, an unarmored jumper. Akula's MQT-9A has armor and no jump jets.

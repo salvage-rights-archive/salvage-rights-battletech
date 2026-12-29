@@ -2,6 +2,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { LIVE_MECHS, LIVE_MECHS_DIGEST, LIVE_MECHS_WITHOUT_CARD } from "../data/live-mechs";
 import { ARCHAEOLOGY_LEADS } from "../data/archaeology-leads";
+import { MAGISTRACY_VALUES } from "../data/magistracy-mechs";
 import { convertClassicMech } from "./as-convert-all";
 import { battleValueOf } from "./battle-value";
 import { loadCatalog } from "./catalog";
@@ -66,9 +67,9 @@ const PRINTED: Readonly<Record<string, number>> = { "froggie-hbk-6g": 1283, "fro
 /** All the unit files are in one large digest: read once, not once for every 'Mech. */
 const files = readDigest<LiveMechsDigest>(LIVE_MECHS_DIGEST);
 const readOnce = <T,>(id: string): Promise<T> => (id === LIVE_MECHS_DIGEST ? (files as Promise<unknown> as Promise<T>) : readDigest<T>(id));
-/** The rows in four parts, each a test with its own time limit. */
-const PART = Math.ceil(LIVE_MECHS.length / 4);
-const PARTS = [0, 1, 2, 3].map((part) => ({ part: part + 1, rows: LIVE_MECHS.slice(part * PART, (part + 1) * PART) }));
+/** The rows in eight parts, each a test with its own time limit. */
+const PART = Math.ceil(LIVE_MECHS.length / 8);
+const PARTS = [0, 1, 2, 3, 4, 5, 6, 7].map((part) => ({ part: part + 1, rows: LIVE_MECHS.slice(part * PART, (part + 1) * PART) }));
 
 let catalog: Catalog;
 beforeAll(async () => {
@@ -85,7 +86,7 @@ describe("the text-only 'Mechs of sites still online", () => {
     for (const [id, , , , site] of LIVE_MECHS) expect(ARCHAEOLOGY_LEADS.find((lead) => lead.id === site.id)?.builtIn, id).toEqual(expect.arrayContaining(LIVE_MECHS_WITHOUT_CARD.has(id) ? ["Classic"] : ["Classic", "Alpha Strike"]));
   });
 
-  it.each(PARTS)("gives 'Mechs that weigh what they should, break no rule, have a complete card and name their page (part $part of 4)", async ({ rows }) => {
+  it.each(PARTS)("gives 'Mechs that weigh what they should, break no rule, have a complete card and name their page (part $part of 8)", async ({ rows }) => {
     for (const [id, , , tons, site, page, , remark, unused = 0] of rows) {
       expect(isFanMech(id)).toBe(true);
       const record = await fanMechOf(id, catalog, readOnce);
@@ -96,6 +97,7 @@ describe("the text-only 'Mechs of sites still online", () => {
       expect([id, conversion.findings.some((finding) => BLOCKS.includes(finding.code))]).toEqual([id, LIVE_MECHS_WITHOUT_CARD.has(id)]);
       expect([id, (conversion.unit.card.pv ?? 0) > 0]).toEqual([id, !LIVE_MECHS_WITHOUT_CARD.has(id)]);
       if (PRINTED[id] !== undefined) expect([id, battleValueOf(record, catalog).total]).toEqual([id, PRINTED[id]]);
+      if (MAGISTRACY_VALUES.has(id)) expect([id, battleValueOf(record, catalog).total]).toEqual([id, MAGISTRACY_VALUES.get(id)]);
       expect(record.notes["overview"]).toContain(page);
       const counted = /and we count ([\d,]+)/.exec(remark ?? "")?.[1];
       if (counted !== undefined) expect([id, battleValueOf(record, catalog).total.toLocaleString("en-US")]).toEqual([id, counted]);
@@ -148,11 +150,20 @@ describe("the text-only 'Mechs of sites still online", () => {
       ["tro42-pub-umr2-omni", 5],
       ["tro42-pub-u2c-omni", 5],
       ["sarna-warbow", 4],
+      ["magistracy-19-vitae", 1],
+      ["magistracy-22-lancer", 7],
+      ["magistracy-25-frostbite", 6],
+      ["magistracy-37-bucephalus", 6],
+      ["magistracy-40-bone-shark", 7],
+      ["magistracy-55-dutchman", 4],
+      ["magistracy-3160-quark", 7],
+      ["magistracy-3160-dengier", 11],
+      ["magistracy-3160-megalodon", 8],
     ]);
     for (const [omni, ids] of omnis) {
       const whole = await fanOmniMechOf(omni, catalog, readOnce);
       expect([omni, whole?.configurationId, whole?.chassis.configurations.map((one) => one.id)]).toEqual([omni, undefined, ids]);
-      expect((await fanOmniMechOf(ids[1] ?? "", catalog, readOnce))?.configurationId).toBe(ids[1]);
+      expect((await fanOmniMechOf(ids.at(-1) ?? "", catalog, readOnce))?.configurationId).toBe(ids.at(-1));
       const mounts = (whole?.chassis.configurations ?? []).flatMap((one) => one.mounts.map((mount) => mount.id));
       expect([omni, new Set(mounts).size]).toEqual([omni, mounts.length]);
     }

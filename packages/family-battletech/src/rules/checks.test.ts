@@ -469,6 +469,11 @@ describe("myomer, stealth and Artemis rules", () => {
     expect(forCheck(editRecord(both, (d) => void (d.mounts.find((m) => m.id === "a2")!.linkedTo = "s1")), "artemis")).toEqual([]);
   });
 
+  it("takes an Enhanced LRM as a launcher an Artemis IV may link to", () => {
+    const record = bipedRecord({ editionId: "total-warfare", year: null, mounts: [mount("e1", "enhanced-lrm-5-is", "LT", 0), { ...mount("a1", "artemis-iv-is", "LT", 2), linkedTo: "e1" }] });
+    expect(forCheck(record, "placement")).toEqual([]);
+  });
+
   // Core Rulebook printed pp. 186 and 197 (the FCS) and errata v0.2 p. 5 (Artemis IV missiles); TechManual p. 207 and TO:AUE p. 139 leave the Extended LRM out.
   describe("an Extended LRM with Artemis IV", () => {
     const elrm = (editionId: string, ...rest: Mount[]) =>

@@ -107,6 +107,11 @@ export const UNIT_KIND_IDS = {
     "mordel-forum-priest-m17",
   ],
   IndustrialMechs: [
+    "magistracy-23-retriever-rtv-3r",
+    "magistracy-3160-walker-wlk-b2",
+    "magistracy-3160-pythagoras-pyg-c22",
+    "magistracy-3160-pythagoras-pyg-c24",
+    "magistracy-3160-earthshaker-er-sr-787",
     "pleiades-glassfish-gfh",
     "solaris7-13991",
     "solaris7-13278",
@@ -215,6 +220,8 @@ export const UNIT_KIND_IDS = {
     "solaris7-vehicle-1111",
   ],
   LAMs: [
+    "magistracy-19-loon-lun-3c",
+    "magistracy-55-flicker-flk-xem",
     "tro42-pub-uberurbie",
     "tro42-pub-rac-of-lam1",
     "dragons-teeth-valkyrie-ii",

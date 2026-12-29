@@ -154,6 +154,7 @@ export const SITE_STATUS: Readonly<Record<string, SiteStatus>> = {
   "paint_it_pink": { state: "Live", updated: "2026-12-24" },
   "pirate_jump_point": { state: "Dead", updated: "2004-01-02" },
   "piratepoint": { state: "Live", updated: "2026-03" },
+  "magistracy": { state: "Live", updated: "2026-12" },
   "prideanthology": { state: "Live", updated: "2026" },
   "pryderock": { state: "Dead", updated: "2022-03-29" },
   "psbwar": { state: "Live", updated: "2026-11-17" },

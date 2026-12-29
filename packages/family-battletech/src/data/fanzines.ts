@@ -52,7 +52,7 @@ const DROPBOX = "https://www.dropbox.com/";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as const;
 /** Issues 1 to 60 of Magistracy Monthly, one a month from January 2022: 1 to 57 as its maker prints them at the end of issue 58, 58 to 60 from a reader. Patreon lets no program test them. */
-const MAGISTRACY = [
+export const MAGISTRACY_POSTS = [
   "posts/60687819", "posts/62957931", "posts/63601697", "posts/65115227", "posts/66302582", "posts/67525171", "posts/69047600", "posts/70342631", "posts/71982238",
   "posts/73222627", "posts/74455410", "posts/magistracy-issue-75922900", "posts/magistracy-issue-77103504", "posts/78446332", "posts/magistracy-issue-79745106",
   "posts/magistracy-issue-81419269", "posts/magistracy-issue-82807361", "posts/magistracy-issue-84572109", "posts/magistracy-issue-85971612",
@@ -250,7 +250,7 @@ export const FANZINES: readonly Fanzine[] = [
     run: "60 issues to December 2026",
     unitFiles: "The bonus files of issues 57 and 58 hold their new designs as MegaMek files. We tried all nine: four 'Mechs, four vehicles and a DropShip. Each one opens, with nothing missing.",
     issues: [
-      ...MAGISTRACY.map((post, i) => ({ name: `Issue ${String(i + 1)}`, date: `${MONTHS[i % 12] ?? ""} ${String(2022 + Math.floor(i / 12))}`, url: `https://www.patreon.com/${post}` })),
+      ...MAGISTRACY_POSTS.map((post, i) => ({ name: `Issue ${String(i + 1)}`, date: `${MONTHS[i % 12] ?? ""} ${String(2022 + Math.floor(i / 12))}`, url: `https://www.patreon.com/${post}` })),
       { name: "Newer issues", date: "From January 2027", url: "https://www.patreon.com/magestrixriley/posts" },
       { name: "Big Project Compendium", date: "Campaigns, readouts and more", url: "https://www.patreon.com/posts/75858319" },
     ],
