@@ -74,6 +74,7 @@ import type { SvMotiveId } from "../rules/support-vehicle/sv";
 import { svEditorHref } from "./support-vehicle/routes";
 import { openSvStorage } from "./support-vehicle/storage";
 import SvShelf from "./support-vehicle/SvShelf";
+import { ReadyMadeSupport } from "./support-vehicle/ReadyMadeSupport";
 import BuildingShelf from "./building/BuildingShelf";
 import { WEIGHT_CLASSES } from "../data/battlearmor";
 import { newBaRecord } from "../rules/battlearmor/record";
@@ -1538,6 +1539,11 @@ function ClassicHome({ type }: { type: ClassicType }) {
         {type === "battle-armor" && offersPleiadesDesigns(edition) && (
           <PagePart id="ready" name="Ready-made">
             <ReadyMadeSuits />
+          </PagePart>
+        )}
+        {type === "support-vehicle" && offersPleiadesDesigns(edition) && (
+          <PagePart id="ready" name="Ready-made">
+            <ReadyMadeSupport />
           </PagePart>
         )}
         <PagePart id="import" name="Import">

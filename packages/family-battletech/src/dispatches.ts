@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Four official support vehicles, ready-made",
+    text: "The CellCo Ranger and the Raptor, the Crimson Streak racer and the CS535 hover car of Technical Readout: Vehicle Annex are on the Classic home's Support vehicles page, under Ready-made, with record sheets. Mordel.net lists no support vehicles, so the app holds them itself.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "The vehicles, fighters and ProtoMechs of Magistracy Monthly",
     text: "65 vehicles, eight fighters and four ProtoMechs of Riley Centrella's fanzine join its 'Mechs, with record sheets and links to their issues: from the Kato Tank and the Canyon Truck to the Strelka and the Ghoul. Checking them put some of our own rules right: what a supercharger weighs on a vehicle, Artemis on Enhanced LRMs, and the Battle Value of drones, Machine Gun Arrays, and fighters with Ultra or Rotary autocannons or anti-missile ammunition.",
   },
