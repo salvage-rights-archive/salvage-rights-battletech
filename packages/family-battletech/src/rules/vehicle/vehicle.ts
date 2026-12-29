@@ -651,8 +651,8 @@ export function itemFacts(mount: VehicleMount, record: VehicleRecord, catalog: C
   let tons: number | null;
   if (ammo) tons = mount.amount ?? VEHICLE_RULES.ammo.minTons;
   else if (row.tons === "vtol-booster-tons") tons = rounded(record, (engineWeight(record) ?? 0) / 10); // a tenth of this vehicle's own engine weight (TO:AUE p. 162)
-  // The supercharger of Maximum Tech, Revised (p. 84) weighs a tenth of the engine's weight, up to the half ton, and a vehicle's engine weighs its shielded weight (p. 128): the vehicle's own engine, not a 'Mech's.
-  else if (row.tons === "supercharger" && levelThreeOf(record) !== undefined) tons = rounded(record, (engineWeight(record) ?? 0) / 10);
+  // The supercharger (TO:AUE p. 157; Maximum Tech, Revised p. 84) weighs a tenth of the engine's weight, up to the half ton, and a vehicle's engine weighs its shielded weight (p. 128): the vehicle's own engine, not a 'Mech's.
+  else if (row.tons === "supercharger") tons = rounded(record, (engineWeight(record) ?? 0) / 10);
   else if (row.tons === "tenth-tons" && isFractional(record)) tons = hundredth(record.tons / 10); // the drone's remote equipment (Maximum Tech p. 71)
   else if (typeof by?.tons === "number") tons = by.tons;
   else if (typeof row.tons === "number") tons = row.tons;

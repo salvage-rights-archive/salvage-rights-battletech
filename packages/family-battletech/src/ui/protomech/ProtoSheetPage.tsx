@@ -8,7 +8,7 @@ import type { Catalog } from "../../rules/catalog";
 import { checkProto } from "../../rules/protomech/checks";
 import { protoTitle } from "../../rules/protomech/record";
 import type { ProtoRecord } from "../../rules/protomech/record";
-import { solaris7ProtoOf } from "../../rules/solaris7-protos";
+import { fanProtoOf } from "../../rules/live-protos";
 import { bvLabel } from "../../data/editions";
 import { STORAGE_READ_FAILED } from "../storage";
 import ProtoSheet, { POINT_SIZE } from "./ProtoSheet";
@@ -32,9 +32,9 @@ export default function ProtoSheetPage() {
         const entries = await storage.list();
         if (!live) return;
         const stored = entries.flatMap((e) => (e.record ? [e.record] : []));
-        // A design of the old Solaris7 armories that is not saved on this device prints as it is built.
+        // A fan design that is not saved on this device prints as it is built.
         const wanted = [...new Set(key.split("|"))].filter((id) => id !== "" && !stored.some((r) => r.id === id));
-        const found = (await Promise.all(wanted.map((id) => solaris7ProtoOf(id, loadDigest)))).flatMap((r) => (r ? [r] : []));
+        const found = (await Promise.all(wanted.map((id) => fanProtoOf(id, loadDigest)))).flatMap((r) => (r ? [r] : []));
         if (!live) return;
         const saved = [...stored, ...found];
         setLoaded({ state: "ready", catalog, saved, missing: key.split("|").filter((id) => id !== "" && !saved.some((r) => r.id === id)) });

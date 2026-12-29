@@ -3,6 +3,7 @@
 import { pleiadesWiring } from "../../data/fan-tro-wiring";
 import type { Wiring } from "../../data/fan-tro-wiring";
 import { LIVE_FIGHTERS } from "../../data/live-aero";
+import { LIVE_PROTOS } from "../../data/magistracy-aero";
 import { LIVE_INFANTRY } from "../../data/live-infantry";
 import { LIVE_SUITS } from "../../data/live-suits";
 import { LIVE_MECHS, LIVE_MECHS_WITHOUT_CARD } from "../../data/live-mechs";
@@ -496,6 +497,28 @@ const liveInfantryUnits = (): FanUnit[] =>
     wiring: [{ game: "Classic", wired: true }],
   }));
 
+/** The ProtoMechs of sites still online (rules/live-protos.ts). */
+const liveProtoUnits = (): FanUnit[] =>
+  LIVE_PROTOS.map(({ id, chassis, model, tons, site, page, by, remark }) => ({
+    chassis,
+    type: "ProtoMech",
+    mass: massText(tons),
+    id,
+    name: `${chassis} ${model}`,
+    model,
+    maker: site.maker,
+    about: siteHref(site.id),
+    by,
+    origin: page,
+    ...rebuiltOf(remark),
+    editor: `${PROTO_EDITOR}?${new URLSearchParams({ id }).toString()}`,
+    sheet: `${PROTO_SHEET}?${new URLSearchParams({ id }).toString()}`,
+    wiring: [
+      { game: "Classic", wired: true },
+      { game: "Alpha Strike", wired: false },
+    ],
+  }));
+
 /** The fighters of sites still online (rules/live-aero.ts). A test holds every card to be complete. */
 const liveFighterUnits = (): FanUnit[] =>
   LIVE_FIGHTERS.map(({ id, chassis, model, tons, site, page, by, unitType, remark }) => ({
@@ -657,7 +680,7 @@ const liveVehicleUnits = (): FanUnit[] =>
     };
   });
 
-export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...solaris7Units(() => true)];
+export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveProtoUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...solaris7Units(() => true)];
 export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) => unit.maker))];
 
 /** Units whose chassis only shares its name, type and tonnage with another's, each with the creator it goes under (its model code where nobody is named).

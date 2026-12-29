@@ -2,7 +2,7 @@
 // Type Modifiers, Defensive Factors and Speed Factor tables (printed pp. 315-316) and the item values in data/bv.ts, which the 'Mech method
 // shares. Nothing here throws: an item the book prints no BV for is left out of the total and listed in `unvalued`, and `complete` says so.
 import { VEHICULAR_STEALTH } from "../../data/chassis";
-import { ADVANCED_BV_MODIFIERS, ARMOR_BV_MODIFIER, ARTEMIS_IDS, BV_METHOD, BV_RULE_ITEMS, CAPACITOR, LAUNCHER_MUNITIONS, TARGET_MODIFIER, TARGETING_COMPUTER_IDS, UNFIXED, UNLISTED_IS_ZERO } from "../../data/bv";
+import { ADVANCED_BV_MODIFIERS, ARMOR_BV_MODIFIER, ARTEMIS_IDS, BV_METHOD, BV_RULE_ITEMS, CAPACITOR, LAUNCHER_MUNITIONS, MACHINE_GUN_ARRAY_IDS, TARGET_MODIFIER, TARGETING_COMPUTER_IDS, UNFIXED, UNLISTED_IS_ZERO } from "../../data/bv";
 import { AIRBORNE_MOTIVES, VEHICLE_BV, VEHICLE_BV2_NO_BV, VEHICLE_CHASSIS_BV, motiveOf } from "../../data/vehicle";
 import { BV1_LEVEL_THREE } from "../../data/bv1";
 import { CONTROL_SYSTEM_BV_MULTIPLIERS } from "../../data/control-systems";
@@ -81,6 +81,8 @@ export function vehicleBv(record: VehicleRecord, catalog: Catalog, pilot: PilotS
   /** The guidance systems of each place, by what each multiplies its launcher by, and the PPC capacitors of each place. */
   const guidance: { location: string; id: string; factor: number }[] = [];
   const capacitors: string[] = [];
+  /** The place of each Machine Gun Array. */
+  const arrays: string[] = [];
   let targetingComputer = false;
   let otherEquipment = 0;
   let retroStreak = 0;
@@ -143,6 +145,10 @@ export function vehicleBv(record: VehicleRecord, catalog: Catalog, pilot: PilotS
       capacitors.push(m.location);
       continue;
     }
+    if (MACHINE_GUN_ARRAY_IDS.includes(row.id)) {
+      arrays.push(m.location);
+      continue;
+    }
     if (TARGETING_COMPUTER_IDS.includes(row.id)) {
       targetingComputer = true;
       continue;
@@ -172,7 +178,7 @@ export function vehicleBv(record: VehicleRecord, catalog: Catalog, pilot: PilotS
   // Artemis IV and V on the missile launchers of the same place, Apollo on the MRM racks, one system to a launcher: a share more of the launcher, not of its ammunition.
   const guided = new Set<object>();
   for (const { location, id, factor: gain } of guidance) {
-    const fits = id.startsWith("mrm-") ? /^mrm-\d+-/ : /^(lrm|srm|mml|lrt|srt)-\d+-(is|clan)$/;
+    const fits = id.startsWith("mrm-") ? /^mrm-\d+-/ : /^((enhanced-)?lrm|srm|mml|lrt|srt)-\d+-(is|clan)$/;
     const host = weapons.find((w) => w.location === location && !guided.has(w) && fits.test(w.id));
     if (host === undefined) continue;
     guided.add(host);
@@ -188,6 +194,17 @@ export function vehicleBv(record: VehicleRecord, catalog: Catalog, pilot: PilotS
     derived.push({ name: apoTargeting.name, points: 0, working: `${apoTargeting.name}: x${factor} on its direct-fire weapons (Maximum Tech, Revised p. 91)`, cites: [{ book: apoEntry?.listed.book ?? apoTargeting.cite?.book ?? "", page: apoEntry?.listed.page ?? apoTargeting.cite?.page ?? 0 }, { book: BV1_LEVEL_THREE.book, page: BV1_LEVEL_THREE.pages.mech }] });
     derivedItems.push(apoTargeting.name);
   }
+  // A Machine Gun Array adds its share of the two to four guns of one kind it links in its place, as on a 'Mech.
+  const linked = new Set<object>();
+  for (const location of arrays) {
+    const first = weapons.find((w) => w.location === location && !linked.has(w) && /machine-gun-(is|clan)$/.test(w.id));
+    const guns = weapons.filter((w) => w.id === first?.id && w.location === location && !linked.has(w)).slice(0, 4);
+    for (const gun of guns) linked.add(gun);
+    otherEquipment += BV_METHOD.machineGunArray * guns.reduce((sum, gun) => sum + gun.bv, 0);
+  }
+  // A Drone Operating System: a share of each weapon, not of its ammunition, and of the whole total below (TO:AUE p. 193).
+  const drone = record.mounts.some((m) => BV_RULE_ITEMS.drone.ids.includes(m.equipmentId ?? ""));
+  if (drone) for (const w of weapons) w.bv *= BV_RULE_ITEMS.drone.weaponFactor;
   // Rear-firing weapons count half; where the forward-arc ones are worth less, they are halved instead. A turret (the second and the chin turret as well) is in no
   // arc and its weapons count whole (TechManual Battle Value v4.1, Turret-Mounted Weapons; v4.0 had them face forward); a sponson's weapons are side-mounted ones (TO:AUE p. 160).
   const turreted = (w: { location: string }) => w.location === "t" || w.location === "t2" || w.location === "ch";
@@ -244,8 +261,10 @@ export function vehicleBv(record: VehicleRecord, catalog: Catalog, pilot: PilotS
   // A robotic or drone control system multiplies the whole BV (IO:AE p. 190); one drives a unit, so the lowest of those it carries.
   const controlSystem = record.mounts.reduce((least, m) => Math.min(least, (m.equipmentId === null ? undefined : own(CONTROL_SYSTEM_BV_MULTIPLIERS, stemOf(m.equipmentId))) ?? 1), 1);
   if (controlSystem !== 1) lines.push({ label: "Control system", value: controlSystem, note: "robotic or drone control system: the whole Battle Value (IO:AE p. 190)" });
+  const droneFactor = drone ? BV_RULE_ITEMS.drone.finalFactor : 1;
+  if (drone) lines.push({ label: "Drone Operating System", value: droneFactor, note: "the whole Battle Value (TO:AUE p. 193)" });
   const gearFactor = conversionGearBvFactor(conversionGearShareOf(record.mounts, catalog));
   if (gearFactor !== 1) lines.push({ label: "Conversion gear", value: gearFactor, note: `+${String(Math.round((gearFactor - 1) * 100))}% of the unit's Battle Value` });
-  const total = roundHalfUp((defensive + offensive + grenades) * controlSystem * gearFactor * multiplier);
+  const total = roundHalfUp((defensive + offensive + grenades) * controlSystem * droneFactor * gearFactor * multiplier);
   return { total, defensive: tidy(defensive), offensive: tidy(offensive), skillMultiplier: multiplier, lines, unvalued, complete: unvalued.length === 0, ...(derivedItems.length === 0 ? {} : { derived, derivedItems }) };
 }

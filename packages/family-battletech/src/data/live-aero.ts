@@ -4,6 +4,7 @@ import type { AeroPlace } from "./aero-ready-made";
 import { BTBOOKS } from "./btbooks-mechs";
 import { DRAGONS_TEETH_FIGHTERS } from "./dragons-teeth-fighters";
 import type { LiveMechSite } from "./live-mechs";
+import { MAGISTRACY_FIGHTERS } from "./magistracy-aero";
 import { MEX_FIGHTERS } from "./mex-aero";
 import { SARNA_STORY_FIGHTERS } from "./sarna-stories";
 import { TRO42_FIGHTERS } from "./tro42-aero";
@@ -98,4 +99,5 @@ export const LIVE_FIGHTERS: readonly LiveFighter[] = [
   ...MEX_FIGHTERS,
   ...DRAGONS_TEETH_FIGHTERS,
   ...SARNA_STORY_FIGHTERS,
+  ...MAGISTRACY_FIGHTERS,
 ];

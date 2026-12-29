@@ -8,6 +8,11 @@ export const MAGISTRACY: LiveMechSite = { id: "magistracy", maker: "Magistracy M
 const READOUT = 3160;
 const READOUT_MAKERS = "Riley Centrella and Dayan Inikhaton";
 
+/** The page of an issue, or of the readout, by its number here. */
+export const magistracyPage = (issue: number): string => (issue === READOUT ? "https://www.patreon.com/magestrixriley" : `https://www.patreon.com/${MAGISTRACY_POSTS[issue - 1] ?? ""}`);
+/** Who designed what names nobody else. */
+export const magistracyMaker = (issue: number): string => (issue === READOUT ? READOUT_MAKERS : "Riley Centrella");
+
 /** Where the actuators of its arms come from: its tables list none. */
 const ARMS = {
   article: "Its table does not list the actuators of its arms; ours follow its article.",
@@ -45,8 +50,8 @@ function row(issue: number, chassis: string, model: string, tons: number, value:
     ...(unused === undefined ? [] : [`The parts its table lists leave ${unused < 1 ? `${String(unused)} of a ton` : unused === 1 ? "1 ton" : `${String(unused)} tons`} unused.`]),
     ...(counts === undefined ? [] : [`Its page prints a Battle Value of ${value.toLocaleString("en-US")}, and we count ${counts.toLocaleString("en-US")}.`]),
   ];
-  const page = issue === READOUT ? "https://www.patreon.com/magestrixriley" : `https://www.patreon.com/${MAGISTRACY_POSTS[issue - 1] ?? ""}`;
-  return [id, chassis, model, tons, MAGISTRACY, page, by ?? (issue === READOUT ? READOUT_MAKERS : "Riley Centrella"), said.join(" "), unused, omni === undefined ? undefined : `magistracy-${String(issue)}-${omni}`];
+  const page = magistracyPage(issue);
+  return [id, chassis, model, tons, MAGISTRACY, page, by ?? magistracyMaker(issue), said.join(" "), unused, omni === undefined ? undefined : `magistracy-${String(issue)}-${omni}`];
 }
 
 export const MAGISTRACY_MECHS: readonly LiveMechRow[] = [

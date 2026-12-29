@@ -2,6 +2,7 @@
 // The site is still online, so each links to its page. The blog's rules for them are linked in data/site-rules.ts. Its Heavy Tracked APC (MG) is an official design: not here.
 import { BTBOOKS } from "./btbooks-mechs";
 import type { LiveMechSite } from "./live-mechs";
+import { MAGISTRACY_VEHICLES } from "./magistracy-vehicles";
 import { SARNA_STORY_VEHICLES } from "./sarna-stories";
 import { TRO42_VEHICLES, TRO42_VEHICLES_WITHOUT_CARD } from "./tro42-vehicles";
 
@@ -57,7 +58,7 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ["btbooks-lionheart", "Lionheart", "O", 80, `${LIONHEART} The page also gives it a Light Blazer in the turret, a weapon no Classic book we have prints; it is left out, and 1.5 tons are free. The page prints a Battle Value of 1,984 with it.`, thread(8427), "acefalcon"],
   ["btbooks-lionheart-a", "Lionheart", "OA", 80, `${LIONHEART} Its page prints a Battle Value of 1,115, which counts its jump jets; no table gives them one.`, thread(8427), "acefalcon"],
   ["btbooks-lionheart-b", "Lionheart", "OB", 80, `${LIONHEART} No table of Alpha Strike has a row for its mines, so it has no card.`, thread(8427), "acefalcon"],
-  ["btbooks-lionheart-c", "Lionheart", "OC", 80, `${LIONHEART} Half a ton of this one is free.`, thread(8427), "acefalcon"],
+  ["btbooks-lionheart-c", "Lionheart", "OC", 80, LIONHEART, thread(8427), "acefalcon"],
   ["btbooks-lionheart-d", "Lionheart", "OD", 80, `${LIONHEART} Its page prints a Battle Value of 1,629.`, thread(8427), "acefalcon"],
   ["btbooks-lionheart-e", "Lionheart", "OE", 80, LIONHEART, thread(8427), "acefalcon"],
   ["btbooks-lionheart-f", "Lionheart", "OF", 80, LIONHEART, thread(8427), "acefalcon"],
@@ -68,4 +69,5 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ["mordel-forum-kanga-mk-ii", "Kanga", "MK II", 50, "Its page gives no place for its jump jets; we put them in the motive system, as Level Three asks. Its sheet prints a cost of 3,417,000 C-bills; ours counts its jump jets at no price, so it comes to 2,697,000.", forum(10090), "Kraken", MORDEL_FORUM_SITE],
   ["mordel-forum-kickapoo", "Kickapoo", "", 30, "Its page lists an engine and shielding of 3.38 and 1.69 tons; counted once, as the rules round them, they come to 5.06 tons, so 0.01 tons are free. We put its mast mount and probe on the rotor.", forum(10042), "Kraken", MORDEL_FORUM_SITE],
   ["mordel-forum-priest-m17", "Priest", "M-17", 45, undefined, forum(10089), "Kraken", MORDEL_FORUM_SITE],
+  ...MAGISTRACY_VEHICLES,
 ];

@@ -99,7 +99,10 @@ function heatOf(id: string, editionId: string, catalog: Catalog, options: BvOpti
   if (style === "at2" && id.startsWith("ar-10-launcher")) return AT2_BV_RULES.ar10Heat;
   const heat = (aeroWeaponFigures(catalog, id, editionId) ?? aeroCatalogFigures(catalog, id.replace(ARTEMIS, "")))?.heat ?? 0;
   if (style !== "techmanual") return heat;
-  return typeof options.heat === "number" ? options.heat : options.heat === undefined ? heat : heat * HEAT_MULTIPLIER[options.heat];
+  if (typeof options.heat === "number") return options.heat;
+  // The aerospace column of an Ultra or Rotary autocannon is its heat at the full rate of fire already, so the multiplier goes on the heat of one shot.
+  const shot = options.heat === "ultra" || options.heat === "rotary" ? (catalog.byId(id.replace(ARTEMIS, ""))?.heat ?? heat) : heat;
+  return options.heat === undefined ? heat : shot * HEAT_MULTIPLIER[options.heat];
 }
 
 const isAmmo = (mount: AeroMount, row: EquipmentRow | undefined) => row?.kind === "ammunition" || (mount.equipmentId ?? "").startsWith("ammo-");
@@ -359,7 +362,8 @@ function tmBv(record: AeroRecord, catalog: Catalog, method: AeroBvMethod, frame:
   if (parts.retroStreak > 0) lines.push({ label: "Retro-Streak ammunition (no more than its launchers)", value: retro });
   let subtotal = tidy(lines.reduce((s, l) => s + l.value, 0));
   if (smallUnit && record.techBase !== "clan" && !parts.hasCase) {
-    const types = new Set(parts.ammo.filter((a) => a.explosive && !a.defensive).map((a) => a.mount.equipmentId)).size;
+    // Any ammunition that may explode inside, anti-missile rounds too.
+    const types = new Set(parts.ammo.filter((a) => a.explosive).map((a) => a.mount.equipmentId)).size;
     const gauss = parts.weapons.filter((w) => w.gauss).length;
     const cut = types * TM_AERO_BV_RULES.ammoPerType + gauss * TM_AERO_BV_RULES.gaussEach;
     if (cut > 0) {

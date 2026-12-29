@@ -2,6 +2,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { LIVE_VEHICLES, LIVE_VEHICLES_DIGEST, LIVE_VEHICLES_PAGE, LIVE_VEHICLES_WITHOUT_CARD } from "../data/live-vehicles";
 import { convertClassicVehicle } from "./as-convert-all";
+import { MAGISTRACY_VEHICLE_VALUES } from "../data/magistracy-vehicles";
 import { loadCatalog } from "./catalog";
 import type { Catalog } from "./catalog";
 import { fanVehicleOf, isFanVehicle } from "./fan-vehicles";
@@ -14,6 +15,7 @@ import { vehicleTally } from "./vehicle/vehicle";
 const BLOCKS = ["no-table-row", "no-ammunition-row", "unknown-mount", "jump-equipment", "pv-needs-card", "damage-blocked"];
 // The two VTOLs' sheets say 54 and 82, a few points over TechManual's sum. The trailer's says 137, for a Cruising MP that a trailer does not have; that is also why it has no card.
 const BV: Readonly<Record<string, number>> = {
+  ...MAGISTRACY_VEHICLE_VALUES,
   "sarna-churchill-prime": 1214,
   "sarna-churchill-a": 758,
   "sarna-churchill-b": 1031,
@@ -110,8 +112,8 @@ const BV: Readonly<Record<string, number>> = {
 
 /** Tons free: the first Lionheart's left-out weapon, half a ton its C does not use, and what the parts on the pages of tro42.com leave. */
 const FREE: Readonly<Record<string, number>> = {
+  "magistracy-22-aesir-anti-aircraft-vehicle-rac": 0.5,
   "btbooks-lionheart": 1.5,
-  "btbooks-lionheart-c": 0.5,
   "mordel-forum-kickapoo": 0.01,
   "tro42-dsca-is-armadillo1": 0.5,
   "tro42-dsca-is-armadillo2": 0.5,
@@ -149,8 +151,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(98);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(98);
+    expect(LIVE_VEHICLES.length).toBe(163);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(163);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {

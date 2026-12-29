@@ -8,8 +8,14 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "The vehicles, fighters and ProtoMechs of Magistracy Monthly",
+    text: "65 vehicles, eight fighters and four ProtoMechs of Riley Centrella's fanzine join its 'Mechs, with record sheets and links to their issues: from the Kato Tank and the Canyon Truck to the Strelka and the Ghoul. Checking them put some of our own rules right: what a supercharger weighs on a vehicle, Artemis on Enhanced LRMs, and the Battle Value of drones, Machine Gun Arrays, and fighters with Ultra or Rotary autocannons or anti-missile ammunition.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "281 'Mechs from Magistracy Monthly",
-    text: "The 'Mechs of Magistracy Monthly, Riley Centrella's fanzine, and of its Technical Readout 3160 are in the app with record sheets, most with a full Alpha Strike card, and links to their issues: from the Charger CGR-1EX to the Megalodon and the 200-ton Fatman. The magazine prints them as tables, so each page says where its arm actuators come from, and where our Battle Value differs from the printed one. Its vehicles, fighters and other units follow.",
+    text: "The 'Mechs of Magistracy Monthly, Riley Centrella's fanzine, and of its Technical Readout 3160 are in the app with record sheets, most with a full Alpha Strike card, and links to their issues: from the Charger CGR-1EX to the Megalodon and the 200-ton Fatman. The magazine prints them as tables, so each page says where its arm actuators come from, and where our Battle Value differs from the printed one.",
   },
   {
     date: "2026-12-29",

@@ -12,7 +12,7 @@ import { checkProto } from "../../rules/protomech/checks";
 import type { ProtoFinding } from "../../rules/protomech/checks";
 import type { ProtoRecord } from "../../rules/protomech/record";
 import { protoTitle } from "../../rules/protomech/record";
-import { solaris7ProtoOf } from "../../rules/solaris7-protos";
+import { fanProtoOf } from "../../rules/live-protos";
 import { copyState, copyTargets } from "../../rules/copy-edition";
 import type { Lack } from "../../rules/copy-edition";
 import { copyProtoToEdition } from "../../rules/protomech/copy";
@@ -58,9 +58,9 @@ function Loader({ id }: { id: string }) {
         const [storage, catalog] = await Promise.all([openProtoStorage(), loadCatalog()]);
         const entry = await storage.get(id);
         if (!live) return;
-        // One of the old Solaris7 armories opens as a preview when it is not saved on this device yet.
+        // A fan design opens as a preview when it is not saved on this device yet.
         if (!entry) {
-          const record = await solaris7ProtoOf(id, loadDigest);
+          const record = await fanProtoOf(id, loadDigest);
           if (live) setLoaded(record === undefined ? { state: "missing" } : { state: "ready", storage, catalog, record, unsaved: true });
         } else if (!entry.record) setLoaded({ state: "unreadable", message: entry.unreadable ?? "" });
         else setLoaded({ state: "ready", storage, catalog, record: entry.record });
