@@ -22,6 +22,13 @@ npm run check
 The type check runs on TypeScript 7 (the `typescript-7` package). TypeScript 6 is also installed, because the lint
 tooling does not support version 7 yet; it can go when that changes.
 
+## Print files and line art
+
+Two more repositories hold what is too large to go offline with the app:
+[salvage-rights-print-files](https://github.com/salvage-rights-archive/salvage-rights-print-files) has the 3D print files of fan units, and
+[salvage-rights-line-art](https://github.com/salvage-rights-archive/salvage-rights-line-art) has our ink drawings, full size and small. The app
+links to both and keeps the small drawings.
+
 ## The Dig Digests
 
 What we dug out of old fan sites (armories and their record sheets, author bays, site write-ups) is not part of the app.

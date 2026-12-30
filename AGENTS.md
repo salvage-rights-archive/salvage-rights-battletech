@@ -81,7 +81,9 @@ something major might have broken everything else. Every command below already t
   `origin/main`. It runs the whole unit suite instead when `package.json`, the lockfile, a `tsconfig`, a vite, vitest
   or playwright config or the test setup changed, when more than 150 files changed (pictures not counted), and when there is no base.
   **A new version number alone is none of these**: the check compares what is in the file, so a release tests only what else changed.
-  When `digests` moved, it runs the tests of everything that loads a digest; for new print files (`model/`), only those that read the disk.
+  When `digests` moved, it runs the tests of everything that loads a digest.
+  New drawings and print files of units go to `salvage-rights-line-art` (`full/`) and `salvage-rights-print-files` (`stl/`) **first**, pushed. Then
+  `python3 docs/line-art/thumbs.py`, `node docs/line-art/list.mjs` and `node docs/print-files/build.mjs` bring the small copies, the sizes and both lists up to date.
   A push to `main` runs it in `.github/workflows/check.yml`.
 - **Browser specs (Playwright) are not run per commit or push.** They run once a day in `.github/workflows/nightly.yml`
   (the whole unit suite, then each app's specs on Chromium: `free`; skipped when `main` has no

@@ -23,7 +23,7 @@ export interface Look {
   readonly made: string;
 }
 
-const SOURCES = import.meta.glob<string>("./looks/*.png", { eager: true, query: "?url", import: "default" });
+const SOURCES = import.meta.glob<string>("./looks/*.webp", { eager: true, query: "?url", import: "default" });
 
 const OUR_LOOK =
   "Step 1: this unit had no picture. We worked out a look for it ourselves from its tonnage, its movement and the place and size of its weapons, and built it as our own 3D model in code (three.js). Step 2: we gave the tool a picture of our model and this prompt. \"This picture\" in it means the picture of our model.";
@@ -38,8 +38,8 @@ const PROMPT_END =
 export const LOOK_IMAGES: readonly ImageCredit[] = LOOKS.map(({ id, name, by, after, shows, machine, made }) => ({
   id,
   title: `${name} drawing`,
-  file: `looks/${id}.png`,
-  src: SOURCES[`./looks/${id}.png`],
+  file: `looks/${id}.webp`,
+  src: SOURCES[`./looks/${id}.webp`],
   alt: `An ink drawing of the ${name}: ${shows}.`,
   appears: `The page of the ${name} among the fan units.`,
   madeBy: "Salvage Rights Archive Team",

@@ -1,5 +1,5 @@
 // Every printable model in one place: search, tick, and take the ticked ones as one zip. Each file can be had by itself too.
-import { Back, DIGESTS_URL, clampPage, filterOptions, filterRows, searchWords, useAddressSearch } from "@salvage-rights/shared";
+import { Back, clampPage, filterOptions, filterRows, searchWords, useAddressSearch } from "@salvage-rights/shared";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useWide } from "../frame/useWide";
@@ -30,12 +30,9 @@ const megabytes = (bytes: number): string => `${bytes < 10_000_000 ? (bytes / 1_
 function useSizes(): Readonly<Record<string, number>> | undefined {
   const [sizes, setSizes] = useState<Readonly<Record<string, number>>>();
   useEffect(() => {
-    const leave = new AbortController();
-    fetch(`${DIGESTS_URL}model/sizes.json`, { credentials: "omit", signal: leave.signal })
-      .then(async (answer) => (answer.ok ? ((await answer.json()) as { sizes?: Record<string, number> }).sizes : undefined))
-      .then(setSizes)
-      .catch(() => undefined);
-    return () => { leave.abort(); };
+    let open = true;
+    import("../../artwork/print-sizes").then(({ PRINT_SIZES }) => { if (open) setSizes(PRINT_SIZES); }).catch(() => undefined);
+    return () => { open = false; };
   }, []);
   return sizes;
 }

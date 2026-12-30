@@ -1,14 +1,13 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { existsSync, readFileSync } from "node:fs";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { PRINT_SIZES } from "../../artwork/print-sizes";
 import { PRINT_ROWS, printNotes, sizesOf } from "./print-files";
 import PrintPage from "./PrintPage";
 import { MODEL_IDS, printFile, printModels } from "./unit-drawings";
 import { packEntry, zipOf } from "./zip";
 
-const SIZES = JSON.parse(readFileSync("digests/model/sizes.json", "utf8")) as { sizes: Record<string, number> };
 const saved: { name: string; blob: Blob }[] = [];
 let blobs: Blob[] = [];
 
@@ -18,7 +17,6 @@ const oneModel = async () => new Response(await zipOf([await packEntry("a.stl", 
 function site(stl: (signal: AbortSignal) => Promise<Response> = oneModel) {
   const asked: string[] = [];
   vi.stubGlobal("fetch", (url: string, { signal }: { signal: AbortSignal }) => {
-    if (url.endsWith("sizes.json")) return Promise.resolve(Response.json(SIZES));
     asked.push(url.split("/").at(-1) ?? "");
     return stl(signal);
   });
@@ -49,8 +47,7 @@ describe("the list of print files", () => {
       expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters|Transforming units|Ships|Battle armor|ProtoMechs)$/);
       for (const size of sizesOf("both")) {
         const { name } = printFile(row.file, size, row.parts);
-        expect(SIZES.sizes[name], row.file).toBeGreaterThan(0);
-        expect(existsSync(`digests/model/${name}`), row.file).toBe(true);
+        expect(PRINT_SIZES[name], row.file).toBeGreaterThan(0);
       }
     }
     expect(PRINT_ROWS.find((row) => row.file === "crockett2c")?.credit).toBe("Unit designer: unknown. Original design art: Paul Pounds.");

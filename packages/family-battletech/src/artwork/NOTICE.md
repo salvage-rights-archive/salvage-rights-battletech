@@ -13,6 +13,9 @@ saved it in the picture's file name, which cuts it off after about 100 character
 pairs of pictures came from the same prompt, so they share one. Each icon comes from the same original as its game
 picture and shares its prompt.
 
+The ink drawings of units (`.webp`, here and in `looks/`) are the small copies. The full-size ones are in
+[salvage-rights-line-art](https://github.com/salvage-rights-archive/salvage-rights-line-art), under the same names.
+
 ## flatbed-salvage-tile.jpg
 
 - The BattleTech tile on the landing page. Made by the Salvage Rights team with an AI image tool (DeviantArt DreamUp)
@@ -206,7 +209,7 @@ complete.
   Salvage Rights Archive Team, 2026-12-27, with no AI image tool. Ideas and original designs: Snow Cheetah (Cricket),
   BeerRunner (Outlander) and Perrin42 (Hopper).
 
-## gremlin-gr1.png, gremlin-gr1a.png and gremlin-grb.png
+## gremlin-gr1.webp, gremlin-gr1a.webp and gremlin-grb.webp
 
 - The drawings on the pages of the Gremlin GR1-2, GR1a and GRb among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Gremlin1.html). New drawings: Salvage Rights Archive
@@ -243,7 +246,7 @@ complete.
   forward to the foot. Rounded toe caps. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## hopper.png
+## hopper.webp
 
 - The drawing on the page of the Hopper among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Hopper1.html). New drawing: Salvage Rights Archive
@@ -259,7 +262,7 @@ complete.
   fingers and a thumb. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## cricket.png
+## cricket.webp
 
 - The drawing on the page of the Cricket among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/cricket1.html). New drawing: Salvage Rights Archive
@@ -276,7 +279,7 @@ complete.
   nose. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## duster.png
+## duster.webp
 
 - The drawing on the page of the Duster among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/65Duster.html). New drawing: Salvage Rights Archive
@@ -292,7 +295,7 @@ complete.
   the belly. Raised bands around the shins, wide flat feet. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## slingshot.png
+## slingshot.webp
 
 - The drawing on the page of the Slingshot among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/50Slingshot.html). New drawing: Salvage Rights Archive
@@ -310,7 +313,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## basilisk.png
+## basilisk.webp
 
 - The drawing on the page of the Basilisk among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Basilisk1.html). New drawing: Salvage Rights Archive
@@ -327,7 +330,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## chiron.png
+## chiron.webp
 
 - The drawing on the page of the Chiron among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Chiron1.html). New drawing: Salvage Rights Archive
@@ -343,7 +346,7 @@ complete.
   two short rods on top. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## outlander.png
+## outlander.webp
 
 - The drawing on the page of the Outlander among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Outlander1.html). New drawing: Salvage Rights Archive
@@ -361,7 +364,7 @@ complete.
   on the round shoulder disc, two-toed feet. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## lunis.png
+## lunis.webp
 
 - The drawing on the page of the Lunis among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/LNS-1SWLunis1.html). New drawing: Salvage Rights
@@ -378,7 +381,7 @@ complete.
   empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on
   the ground."
 
-## half-cat.png
+## half-cat.webp
 
 - The drawing on the page of the Half-Cat among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Half-Cat1.html). New drawing: Salvage Rights Archive
@@ -394,7 +397,7 @@ complete.
   glass nose. No arms and no hands. Around the machine there is only empty white paper. Keep every rivet, vent slat
   and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## roadrunner.png
+## roadrunner.webp
 
 - The drawing on the page of the RoadRunner among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Roadrunner1.html). New drawing: Salvage Rights Archive
@@ -411,7 +414,7 @@ complete.
   is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
 
-## cockroach.png
+## cockroach.webp
 
 - The drawing on the page of the Cockroach among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Cockroach1.html). New drawing: Salvage Rights Archive
@@ -428,7 +431,7 @@ complete.
   hands. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## switch-blade.png
+## switch-blade.webp
 
 - The drawing on the page of the Switch Blade among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Switch_Blade1.html). New drawing: Salvage Rights
@@ -444,7 +447,7 @@ complete.
   No crew. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is
   in the picture. No ground, no shadow on the ground."
 
-## omen.png
+## omen.webp
 
 - The drawing on the page of the Omen among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Omen1.html). New drawing: Salvage Rights Archive Team,
@@ -463,7 +466,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## cetan.png
+## cetan.webp
 
 - The drawing on the page of the Cetan among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Cetan1.html). New drawing: Salvage Rights Archive
@@ -480,7 +483,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## hotei.png
+## hotei.webp
 
 - The drawing on the page of the Hotei among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Hotei1.html). New drawing: Salvage Rights Archive Team,
@@ -497,7 +500,7 @@ complete.
   empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on
   the ground."
 
-## vanth.png
+## vanth.webp
 
 - The drawing on the page of the Vanth among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/vanth1.html). New drawing: Salvage Rights Archive Team,
@@ -514,7 +517,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## sidekick.png
+## sidekick.webp
 
 - The drawing on the page of the Sidekick among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/35Sidekick.html). New drawing: Salvage Rights Archive
@@ -532,7 +535,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## scythe.png
+## scythe.webp
 
 - The drawing on the page of the Scythe among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/25Scythe.html). New drawing: Salvage Rights Archive
@@ -550,7 +553,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## sustinere.png
+## sustinere.webp
 
 - The drawing on the page of the Sustinere among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/STN-1SWSustinere1.html). New drawing: Salvage
@@ -567,7 +570,7 @@ complete.
   one thin rod aerial at the back. No crew. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## jonkers.png
+## jonkers.webp
 
 - The drawing on the page of the Jonkers among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/40Jonkers.html). New drawing: Salvage Rights Archive
@@ -585,7 +588,7 @@ complete.
   long flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## keres.png
+## keres.webp
 
 - The drawing on the page of the Keres among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/keres1.html). New drawing: Salvage Rights Archive Team,
@@ -602,7 +605,7 @@ complete.
   barrel. Square plates over the knees, feet with two blunt toes. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## stenner.png
+## stenner.webp
 
 - The drawing on the page of the Stenner among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/45Stenner.html). New drawing: Salvage Rights Archive
@@ -619,7 +622,7 @@ complete.
   blunt toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## lineman.png
+## lineman.webp
 
 - The drawing on the page of the Lineman among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/lineman1.html). New drawing: Salvage Rights Archive
@@ -637,7 +640,7 @@ complete.
   very wide six-sided gun barrel. Banded square shins, wide flat feet. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## pagan.png
+## pagan.webp
 
 - The drawing on the page of the Pagan among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/pagan1.html). New drawing: Salvage Rights Archive
@@ -655,7 +658,7 @@ complete.
   knees, feet splayed like tents. Around the machine there is only empty white paper. Keep every rivet, vent slat
   and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## fly-swatter.png
+## fly-swatter.webp
 
 - The drawing on the page of the Fly Swatter among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Fly_Swatter1.html). New drawing: Salvage Rights Archive
@@ -673,7 +676,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## grainger.png
+## grainger.webp
 
 - The drawing on the page of the Grainger among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/grainger1.html). New drawing: Salvage Rights
@@ -690,7 +693,7 @@ complete.
   bent handrails on the roof. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## serpent.png
+## serpent.webp
 
 - The drawing on the page of the Serpent among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
@@ -708,7 +711,7 @@ complete.
   one wide round barrel. One very thin short barrel beside the window. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## serpent-b.png
+## serpent-b.webp
 
 - The drawing on the page of the Serpent B among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
@@ -726,7 +729,7 @@ complete.
   thin barrel sticks out low in the middle of the chest. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## serpent-c.png
+## serpent-c.webp
 
 - The drawing on the page of the Serpent C among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
@@ -745,7 +748,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## serpent-d.png
+## serpent-d.webp
 
 - The drawing on the page of the Serpent D among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
@@ -763,7 +766,7 @@ complete.
   of the chest. One small short barrel beside the window. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## serpent-e.png
+## serpent-e.webp
 
 - The drawing on the page of the Serpent E among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
@@ -782,7 +785,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## aura.png
+## aura.webp
 
 - The drawing on the page of the Aura ARA-1S among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/aura1.html). New drawing: Salvage Rights Archive Team,
@@ -799,7 +802,7 @@ complete.
   bend backward with round joints, flat split feet. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## basilisk2.png
+## basilisk2.webp
 
 - The drawing on the page of the Basilisk II among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Basilisk1.html). New drawing: Salvage Rights Archive
@@ -816,7 +819,7 @@ complete.
   feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## blackmamba.png
+## blackmamba.webp
 
 - The drawing on the page of the Black Mamba among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/blackmamba1.html). New drawing: Salvage Rights
@@ -833,7 +836,7 @@ complete.
   empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on
   the ground."
 
-## bloodhawk.png
+## bloodhawk.webp
 
 - The drawing on the page of the Bloodhawk BLH-1SW among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Bloodhawk1.html). New drawing: Salvage Rights
@@ -850,7 +853,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## bloodhawksl.png
+## bloodhawksl.webp
 
 - The drawing on the page of the Bloodhawk BLH-2SL among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Bloodhawk1.html). New drawing: Salvage Rights
@@ -867,7 +870,7 @@ complete.
   round openings. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## bloodhawksu.png
+## bloodhawksu.webp
 
 - The drawing on the page of the Bloodhawk BLH-2SU among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Bloodhawk1.html). New drawing: Salvage Rights
@@ -885,7 +888,7 @@ complete.
   the wings. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## bushmaster.png
+## bushmaster.webp
 
 - The drawing on the page of the Bushmaster MFV-I2 among the fan units. Idea and original design: David Kennerly, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/nimrod1.html). New drawing: Salvage Rights
@@ -902,7 +905,7 @@ complete.
   rudder plate, and one square double door between them. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## cetan2.png
+## cetan2.webp
 
 - The drawing on the page of the Cetan CTN-1SW (pulse laser) among the fan units. Idea and original design:
   Perrin42, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Cetan1.html). New drawing: Salvage
@@ -919,7 +922,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## chariot.png
+## chariot.webp
 
 - The drawing on the page of the Chariot CRT-12 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Chariot1.html). New drawing: Salvage Rights Archive
@@ -936,7 +939,7 @@ complete.
   exactly one short barrel. Domed feet. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## clydesdale.png
+## clydesdale.webp
 
 - The drawing on the page of the Clydesdale Cly_1 among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Clydesdale1.html). New drawing: Salvage Rights Archive
@@ -953,7 +956,7 @@ complete.
   hoops, wide oval feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## clydesdalea.png
+## clydesdalea.webp
 
 - The drawing on the page of the Clydesdale Cly_1a among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Clydesdale1.html). New drawing: Salvage Rights Archive
@@ -971,7 +974,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## cockroache.png
+## cockroache.webp
 
 - The drawing on the page of the Cockroach 2 (ER laser) among the fan units. Idea and original design: BeerRunner,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Cockroach1.html). New drawing: Salvage Rights
@@ -987,7 +990,7 @@ complete.
   long bent legs that end in blunt points. One short rod on top. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## cockroachr.png
+## cockroachr.webp
 
 - The drawing on the page of the Cockroach 2 (heavy laser) among the fan units. Idea and original design:
   BeerRunner, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Cockroach1.html). New drawing:
@@ -1003,7 +1006,7 @@ complete.
   long bent legs that end in blunt points. One short rod on top. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## crimsoneagle.png
+## crimsoneagle.webp
 
 - The drawing on the page of the Crimson Eagle CRM-1 among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/crimsoneagle1.html). New drawing: Salvage Rights
@@ -1021,7 +1024,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## dragonfly.png
+## dragonfly.webp
 
 - The drawing on the page of the Dragonfly among the fan units. Idea and original design: Momaw, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/Dragonfly1.html). New drawing: Salvage Rights
@@ -1039,7 +1042,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## flail.png
+## flail.webp
 
 - The drawing on the page of the Flail 2 among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/flail1.html). New drawing: Salvage Rights Archive
@@ -1056,7 +1059,7 @@ complete.
   is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
 
-## frankenstein.png
+## frankenstein.webp
 
 - The drawing on the page of the Frankenstein among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Frankenstein1.html). New drawing: Salvage Rights
@@ -1074,7 +1077,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## geryon.png
+## geryon.webp
 
 - The drawing on the page of the Geryon Superheavy Tank among the fan units. Idea and original design: Shrike, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Geryon1.html). New drawing: Salvage Rights Archive
@@ -1091,7 +1094,7 @@ complete.
   thin upright rod. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## hades1.png
+## hades1.webp
 
 - The drawing on the page of the Hades Mk. I among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/hadesmk1.html). New drawing: Salvage Rights Archive
@@ -1109,7 +1112,7 @@ complete.
   is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
 
-## hades2.png
+## hades2.webp
 
 - The drawing on the page of the Hades Mk. II among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/hadesmk2.html). New drawing: Salvage Rights Archive
@@ -1127,7 +1130,7 @@ complete.
   the bow. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is
   in the picture. No ground, no shadow on the ground."
 
-## hercules.png
+## hercules.webp
 
 - The drawing on the page of the Hercules Cargo Hauler HRC-1SW among the fan units. Idea and original design:
   Brian/Perrin42, in the DropShipCommand Tech Readout
@@ -1145,7 +1148,7 @@ complete.
   with one thin barrel. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## hubris.png
+## hubris.webp
 
 - The drawing on the page of the Hubris HBR-1SW among the fan units. Idea and original design: Brian/Perrin42, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/HBR-1SWHubris1.html). New drawing: Salvage
@@ -1162,7 +1165,7 @@ complete.
   the turret. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## huntingtiger.png
+## huntingtiger.webp
 
 - The drawing on the page of the Hunting Tiger HT-4D among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/huntingtiger1.html). New drawing: Salvage Rights
@@ -1179,7 +1182,7 @@ complete.
   ribbed roll in the middle of the nose, wide flat mudguards. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## kestrel.png
+## kestrel.webp
 
 - The drawing on the page of the Kestrel KRL-9R among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/kestrel1.html). New drawing: Salvage Rights Archive
@@ -1197,7 +1200,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## kingtiger.png
+## kingtiger.webp
 
 - The drawing on the page of the King Tiger KT-7D among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/kingtiger1.html). New drawing: Salvage Rights
@@ -1215,7 +1218,7 @@ complete.
   empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on
   the ground."
 
-## kumo2.png
+## kumo2.webp
 
 - The drawing on the page of the Kumo Type II among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Kumo1.html). New drawing: Salvage Rights Archive
@@ -1232,7 +1235,7 @@ complete.
   mudguards over the front wheels. Around the machine there is only empty white paper. Keep every rivet, vent slat
   and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## kumo.png
+## kumo.webp
 
 - The drawing on the page of the Kumo KUM-1 among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Kumo1.html). New drawing: Salvage Rights Archive
@@ -1249,7 +1252,7 @@ complete.
   front wheels. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## kumox.png
+## kumox.webp
 
 - The drawing on the page of the Kumo Type I-X among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Kumo1.html). New drawing: Salvage Rights Archive
@@ -1266,7 +1269,7 @@ complete.
   wheels. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is
   in the picture. No ground, no shadow on the ground."
 
-## mangonel.png
+## mangonel.webp
 
 - The drawing on the page of the Mangonel TCH-1M among the fan units. Idea and original design: EWRaven, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Mangonel1.html). New drawing: Salvage Rights Archive
@@ -1284,7 +1287,7 @@ complete.
   feet with two toes. One thin upright rod on the head. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## mangonels.png
+## mangonels.webp
 
 - The drawing on the page of the Mangonel TCH-1M (SRM 4) among the fan units. Idea and original design: EWRaven, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Mangonel1.html). New drawing: Salvage Rights Archive
@@ -1302,7 +1305,7 @@ complete.
   feet with two toes. One thin upright rod on the head. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## mastermind.png
+## mastermind.webp
 
 - The drawing on the page of the Mastermind Mobile HQ among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/mastermind1.html). New drawing: Salvage Rights
@@ -1319,7 +1322,7 @@ complete.
   square windows along the side. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## nimrod.png
+## nimrod.webp
 
 - The drawing on the page of the Nimrod MFV-C2 among the fan units. Idea and original design: David Kennerly, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/nimrod1.html). New drawing: Salvage Rights Archive
@@ -1336,7 +1339,7 @@ complete.
   ribbed fan duct at the side. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## olympian.png
+## olympian.webp
 
 - The drawing on the page of the Olympian OL-5TC among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Olympian1.html). New drawing: Salvage Rights
@@ -1353,7 +1356,7 @@ complete.
   turret roof. One thin upright rod behind. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## omenb.png
+## omenb.webp
 
 - The drawing on the page of the Omen O1b among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Omen1.html). New drawing: Salvage Rights Archive Team,
@@ -1370,7 +1373,7 @@ complete.
   Riveted box shins, feet with two long toes. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## onager.png
+## onager.webp
 
 - The drawing on the page of the Onager ONG-1B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Onager1.html). New drawing: Salvage Rights Archive
@@ -1387,7 +1390,7 @@ complete.
   openings. One thin upright rod behind. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## onagera.png
+## onagera.webp
 
 - The drawing on the page of the Onager ONG-1A among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Onager1.html). New drawing: Salvage Rights Archive
@@ -1404,7 +1407,7 @@ complete.
   side by side. One thin upright rod behind. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## outback2.png
+## outback2.webp
 
 - The drawing on the page of the Outback OTB-2SW among the fan units. Idea and original design: Brian/Perrin42, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/OTB-1SWOutback.html). New drawing: Salvage
@@ -1421,7 +1424,7 @@ complete.
   side. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## outlanderc.png
+## outlanderc.webp
 
 - The drawing on the page of the Outlander OL_3067b (extra heat sink) among the fan units. Idea and original design:
   BeerRunner, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Outlander1.html). New drawing:
@@ -1439,7 +1442,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## phalanx.png
+## phalanx.webp
 
 - The drawing on the page of the Phalanx PLX-45M among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/phalanx1.html). New drawing: Salvage Rights Archive
@@ -1457,7 +1460,7 @@ complete.
   round-toed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## philistine.png
+## philistine.webp
 
 - The drawing on the page of the Philistine among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Philistine1.html). New drawing: Salvage Rights Archive
@@ -1475,7 +1478,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## preta.png
+## preta.webp
 
 - The drawing on the page of the Preta PRA-1SW among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/preta1.html). New drawing: Salvage Rights Archive
@@ -1491,7 +1494,7 @@ complete.
   Two tail fins leaning outward, one big round exhaust. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## primeambulance.png
+## primeambulance.webp
 
 - The drawing on the page of the Tracked Prime Mover PM-T1 (Ambulance) among the fan units. Idea and original
   design: Akula, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/TrackedPrimeMover1.html).
@@ -1510,7 +1513,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## primetroop.png
+## primetroop.webp
 
 - The drawing on the page of the Tracked Prime Mover PM-T1 (Armored Carrier) among the fan units. Idea and original
   design: Akula, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/TrackedPrimeMover1.html).
@@ -1527,7 +1530,7 @@ complete.
   four slots, two big flat mudguards over the front of the tracks. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## rapier.png
+## rapier.webp
 
 - The drawing on the page of the Rapier RPR-2B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/rapier1.html). New drawing: Salvage Rights Archive
@@ -1544,7 +1547,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## roadrunnerp.png
+## roadrunnerp.webp
 
 - The drawing on the page of the RoadRunner Prototype among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Roadrunner1.html). New drawing: Salvage Rights
@@ -1561,7 +1564,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## roadrunnersl.png
+## roadrunnersl.webp
 
 - The drawing on the page of the RoadRunner Star League among the fan units. Idea and original design: BeerRunner,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Roadrunner1.html). New drawing: Salvage Rights
@@ -1578,7 +1581,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## sabre41b.png
+## sabre41b.webp
 
 - The drawing on the page of the Sabre M3A70 B among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_b1.html). New drawing: Salvage Rights
@@ -1595,7 +1598,7 @@ complete.
   of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## sabre41c.png
+## sabre41c.webp
 
 - The drawing on the page of the Sabre M3A70 C among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_c1.html). New drawing: Salvage Rights
@@ -1613,7 +1616,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## sabre41d.png
+## sabre41d.webp
 
 - The drawing on the page of the Sabre M3A70 D among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_d1.html). New drawing: Salvage Rights
@@ -1630,7 +1633,7 @@ complete.
   front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## sabre.png
+## sabre.webp
 
 - The drawing on the page of the Sabre T2-A1 among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sabre1.html). New drawing: Salvage Rights Archive
@@ -1647,7 +1650,7 @@ complete.
   mudguards over the front of the tracks. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## sabrelrm.png
+## sabrelrm.webp
 
 - The drawing on the page of the Sabre T2-A1 (Fire Support) among the fan units. Idea and original design: Akula, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sabre1.html). New drawing: Salvage Rights
@@ -1665,7 +1668,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## shortbow.png
+## shortbow.webp
 
 - The drawing on the page of the Short Bow among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Shortbow1.html). New drawing: Salvage Rights Archive
@@ -1683,7 +1686,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## sturmklinge.png
+## sturmklinge.webp
 
 - The drawing on the page of the Sturmklinge among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sturmklinge1.html). New drawing: Salvage Rights
@@ -1701,7 +1704,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## sturmritter.png
+## sturmritter.webp
 
 - The drawing on the page of the Sturmritter (Storm Knight) among the fan units. Idea and original design: Shrike,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Sturmritter1.html). New drawing: Salvage
@@ -1718,7 +1721,7 @@ complete.
   on the bow. One thin upright rod. Flat plates over the tracks. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## switchblade2.png
+## switchblade2.webp
 
 - The drawing on the page of the Switch Blade ARMW_SW2 among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Switch_Blade1.html). New drawing: Salvage
@@ -1734,7 +1737,7 @@ complete.
   rods. Six big tyres with treads. Around the machine there is only empty white paper. Keep every rivet, vent slat
   and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## templar.png
+## templar.webp
 
 - The drawing on the page of the Templar TPR B-6 among the fan units. Idea and original design: David Kennerly, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/templar1.html). New drawing: Salvage Rights
@@ -1751,7 +1754,7 @@ complete.
   thin upright rods behind. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## tennyson.png
+## tennyson.webp
 
 - The drawing on the page of the Tennyson TNS-1B among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Tennyson1.html). New drawing: Salvage Rights
@@ -1769,7 +1772,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## termite.png
+## termite.webp
 
 - The drawing on the page of the Termite Civil Defence Tank among the fan units. Idea and original design: Snow
   Cheetah, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/termite1.html). New drawing:
@@ -1786,7 +1789,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## thunderchiefa.png
+## thunderchiefa.webp
 
 - The drawing on the page of the Thunder Chief TC1-a among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Thunder_Chief1.html). New drawing: Salvage Rights
@@ -1805,7 +1808,7 @@ complete.
   is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
 
-## tiger1.png
+## tiger1.webp
 
 - The drawing on the page of the Tiger Mk. I TGR-8S among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/tiger1.html). New drawing: Salvage Rights Archive
@@ -1823,7 +1826,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## tiger2.png
+## tiger2.webp
 
 - The drawing on the page of the Tiger Mk. II TGR-9S among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/tiger2.html). New drawing: Salvage Rights Archive
@@ -1841,7 +1844,7 @@ complete.
   the sides, wide flat mudguards. Around the machine there is only empty white paper. Keep every rivet, vent slat
   and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## wolfling.png
+## wolfling.webp
 
 - The drawing on the page of the Wolfling among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/wolfling1.html). New drawing: Salvage Rights Archive
@@ -1859,7 +1862,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## outlanderb.png
+## outlanderb.webp
 
 - The drawing on the page of the Outlander OL_3067b among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Outlander1.html). New drawing: Salvage Rights
@@ -1877,7 +1880,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## croatan.png
+## croatan.webp
 
 - The drawing on the page of the Half-Cat Croatan prototype among the fan units. Idea and original design: Perrin42,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Half-Cat1.html). New drawing: Salvage Rights
@@ -1894,7 +1897,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## flyswatter2.png
+## flyswatter2.webp
 
 - The drawing on the page of the Fly Swatter FS-2 among the fan units. Idea and original design: BeerRunner, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Fly_Swatter1.html). New drawing: Salvage Rights Archive
@@ -1911,7 +1914,7 @@ complete.
   thick round roller hangs under the front of the hull. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## outback.png
+## outback.webp
 
 - The drawing on the page of the Outback OTB-1SW among the fan units. Idea and original design: Brian/Perrin42, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/OTB-1SWOutback.html). New drawing: Salvage
@@ -1928,7 +1931,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## vigil.png
+## vigil.webp
 
 - The drawing on the page of the Vigil VGL-1SW among the fan units. Idea and original design: Brian/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/VGL-1SWVigil1.html). New drawing: Salvage Rights
@@ -1945,7 +1948,7 @@ complete.
   across its top. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## apophis.png
+## apophis.webp
 
 - The drawing on the page of the Apophis APH-1SW among the fan units. Idea and original design: Brian/Perrin42, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/aerotech/apophis1.html). New drawing: Salvage Rights
@@ -1962,7 +1965,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## paganb.png
+## paganb.webp
 
 - The drawing on the page of the Pagan PGN-1SW (third laser) among the fan units. Idea and original design:
   Brian/Perrin42, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/pagan1.html). New drawing:
@@ -1980,7 +1983,7 @@ complete.
   splayed like tents. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## pagana.png
+## pagana.webp
 
 - The drawing on the page of the Pagan PGN-1SW (more missiles) among the fan units. Idea and original design:
   Brian/Perrin42, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/pagan1.html). New drawing:
@@ -1999,7 +2002,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## stormtrooper.png
+## stormtrooper.webp
 
 - The drawing on the page of the Stormtrooper GST-00R3 among the fan units. Idea and original design: Snow Cheetah,
   in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/stormtrooper1.html). New drawing: Salvage
@@ -2018,7 +2021,7 @@ complete.
   is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
 
-## rioteer.png
+## rioteer.webp
 
 - The drawing on the page of the Rioteer RTR-46B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/rioteer1.html). New drawing: Salvage Rights Archive
@@ -2035,7 +2038,7 @@ complete.
   broad feet with a short spur on each side. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## mosquito.png
+## mosquito.webp
 
 - The drawing on the page of the Mosquito MQT-9A among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/mosquito1.html). New drawing: Salvage Rights Archive
@@ -2051,7 +2054,7 @@ complete.
   Pointed knee plates, broad feet with a short spur on each side. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## blackasp.png
+## blackasp.webp
 
 - The drawing on the page of the Black Asp BA-12C among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Black_Asp1.html). New drawing: Salvage Rights
@@ -2068,7 +2071,7 @@ complete.
   and one big closed drum housing stands behind the turret. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## shilka.png
+## shilka.webp
 
 - The drawing on the page of the Shilka SHK-7A among the fan units. Idea and original design: Akula/Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/shilka1.html). New drawing: Salvage Rights Archive
@@ -2086,7 +2089,7 @@ complete.
   along both sides. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## dagger.png
+## dagger.webp
 
 - The drawing on the page of the Dagger Light Scout among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/dagger1.html). New drawing: Salvage Rights Archive
@@ -2103,7 +2106,7 @@ complete.
   the stern. Two round lamps on the nose, sloping riveted sides. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## primecrane.png
+## primecrane.webp
 
 - The drawing on the page of the Tracked Prime Mover PM-T1 (Crane) among the fan units. Idea and original design:
   Akula, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/TrackedPrimeMover1.html). New
@@ -2121,7 +2124,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## primemover.png
+## primemover.webp
 
 - The drawing on the page of the Tracked Prime Mover PM-T1 among the fan units. Idea and original design: Akula, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/TrackedPrimeMover1.html). New drawing: Salvage
@@ -2138,7 +2141,7 @@ complete.
   big flat mudguards over the front of the tracks. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## sabre41a.png
+## sabre41a.webp
 
 - The drawing on the page of the Sabre M3A70 A among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_a1.html). New drawing: Salvage Rights
@@ -2154,7 +2157,7 @@ complete.
   wide flat mudguards at the front of the tracks. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## sabre41r.png
+## sabre41r.webp
 
 - The drawing on the page of the Sabre M3A70 R among the fan units. Idea and original design: Billybones, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/sabre_r1.html). New drawing: Salvage Rights
@@ -2171,7 +2174,7 @@ complete.
   slits, wide flat mudguards at the front of the tracks. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## anaconda.png
+## anaconda.webp
 
 - The drawing on the page of the Anaconda AN-7MC among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/vehicles/Anaconda1.html). New drawing: Salvage Rights
@@ -2189,7 +2192,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## serpenta.png
+## serpenta.webp
 
 - The drawing on the page of the Serpent SPT-1SW A among the fan units. Idea and original design: Perrin42, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Serpent1.html). New drawing: Salvage Rights Archive
@@ -2207,7 +2210,7 @@ complete.
   by side stick out low in the middle of the chest. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## arondight.png
+## arondight.webp
 
 - The drawing on the page of the Arondight ARD-6U among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/ARD-6U_Arondight.html). New drawing: Salvage Rights
@@ -2225,7 +2228,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## beagle.png
+## beagle.webp
 
 - The drawing on the page of the Beagle BGL-4H among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Beagle_BGL-4H.html). New drawing: Salvage Rights
@@ -2244,7 +2247,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## blackwidow.png
+## blackwidow.webp
 
 - The drawing on the page of the Black Widow BW-7A among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Black_Widow_BW-7A.html). New drawing: Salvage Rights
@@ -2262,7 +2265,7 @@ complete.
   shins with pistons, wide dish feet with a ring of short square toes. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## blackwidow2.png
+## blackwidow2.webp
 
 - The drawing on the page of the Black Widow BW7-A2 among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Black_Widow_BW-7A.html). New drawing: Salvage Rights
@@ -2280,7 +2283,7 @@ complete.
   pistons, wide dish feet with a ring of short square toes. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## backlash.png
+## backlash.webp
 
 - The drawing on the page of the Backlash among the fan units. Idea and original design: WolfCross, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/backlash1.html). New drawing: Salvage Rights Archive
@@ -2297,7 +2300,7 @@ complete.
   down. Long thin legs that bend backward, feet with toes. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## blitz.png
+## blitz.webp
 
 - The drawing on the page of the Blitz BLZ-2KH among the fan units. Idea and original design: NGTM-1R, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Blitz1.html). New drawing: Salvage Rights Archive
@@ -2314,7 +2317,7 @@ complete.
   thin barrel. A thin round waist, long box legs, block feet. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## blitz3.png
+## blitz3.webp
 
 - The drawing on the page of the Blitz BLZ-3KH among the fan units. Idea and original design: NGTM-1R, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Blitz1.html). New drawing: Salvage Rights Archive
@@ -2331,7 +2334,7 @@ complete.
   thin barrel. A thin round waist, long box legs, block feet. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## aurora.png
+## aurora.webp
 
 - The drawing on the page of the Aurora among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/aurora1.html). New drawing: Salvage Rights Archive
@@ -2349,7 +2352,7 @@ complete.
   tube legs with big round knees and oval plates, feet with toes. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## gecko.png
+## gecko.webp
 
 - The drawing on the page of the Gecko GK-7-N among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/GK-7-N_Gecko.html). New drawing: Salvage Rights
@@ -2367,7 +2370,7 @@ complete.
   box legs with round knees, flat block feet. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## geckol.png
+## geckol.webp
 
 - The drawing on the page of the Gecko GK-7-L among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/GK-7-N_Gecko.html). New drawing: Salvage Rights
@@ -2385,7 +2388,7 @@ complete.
   legs with round knees, flat block feet. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## geckor.png
+## geckor.webp
 
 - The drawing on the page of the Gecko GK-4-R among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/GK-7-N_Gecko.html). New drawing: Salvage Rights
@@ -2403,7 +2406,7 @@ complete.
   round knees, flat block feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## magus.png
+## magus.webp
 
 - The drawing on the page of the Magus MUG-K3 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/magus1.html). New drawing: Salvage Rights Archive Team,
@@ -2421,7 +2424,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## domino.png
+## domino.webp
 
 - The drawing on the page of the Domino DMI-D2 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/domino1.html). New drawing: Salvage Rights Archive Team,
@@ -2440,7 +2443,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## domino3.png
+## domino3.webp
 
 - The drawing on the page of the Domino DMI-D3 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/domino2.html). New drawing: Salvage Rights Archive Team,
@@ -2459,7 +2462,7 @@ complete.
   pointed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## antipode.png
+## antipode.webp
 
 - The drawing on the page of the Antipode NTP-N2 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/NTP-N2_Antipode1.html). New drawing: Salvage Rights
@@ -2478,7 +2481,7 @@ complete.
   flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## antipode3.png
+## antipode3.webp
 
 - The drawing on the page of the Antipode NTP-N3 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/antipode2.html). New drawing: Salvage Rights Archive
@@ -2498,7 +2501,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## flankera.png
+## flankera.webp
 
 - The drawing on the page of the Flanker FLR-7O A among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/flanker1.html). New drawing: Salvage Rights Archive
@@ -2517,7 +2520,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## flankerb.png
+## flankerb.webp
 
 - The drawing on the page of the Flanker FLR-7O B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/flanker1.html). New drawing: Salvage Rights Archive
@@ -2536,7 +2539,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## flankerc.png
+## flankerc.webp
 
 - The drawing on the page of the Flanker FLR-7O C among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/flanker1.html). New drawing: Salvage Rights Archive
@@ -2554,7 +2557,7 @@ complete.
   round ball knees, egg-shaped shins, feet with three pointed toes. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## flankerd.png
+## flankerd.webp
 
 - The drawing on the page of the Flanker FLR-7O D among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/flanker1.html). New drawing: Salvage Rights Archive
@@ -2572,7 +2575,7 @@ complete.
   round ball knees, egg-shaped shins, feet with three pointed toes. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## flankere.png
+## flankere.webp
 
 - The drawing on the page of the Flanker FLR-7O E among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/flanker1.html). New drawing: Salvage Rights Archive
@@ -2590,7 +2593,7 @@ complete.
   egg-shaped shins, feet with three pointed toes. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## flankerf.png
+## flankerf.webp
 
 - The drawing on the page of the Flanker FLR-7O F among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/flanker1.html). New drawing: Salvage Rights Archive
@@ -2608,7 +2611,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## intruder.png
+## intruder.webp
 
 - The drawing on the page of the Intruder IN1-A Prime among the fan units. Idea and original design: Magic, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Intruder1.html). New drawing: Salvage Rights Archive
@@ -2626,7 +2629,7 @@ complete.
   square toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## intrudera.png
+## intrudera.webp
 
 - The drawing on the page of the Intruder IN1-A A among the fan units. Idea and original design: Magic, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Intruder1.html). New drawing: Salvage Rights Archive
@@ -2643,7 +2646,7 @@ complete.
   edges, feet with two square toes. Around the machine there is only empty white paper. Keep every rivet, vent slat
   and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## greywolf.png
+## greywolf.webp
 
 - The drawing on the page of the Grey Wolf Prime among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/greywolf1.html). New drawing: Salvage Rights Archive
@@ -2660,7 +2663,7 @@ complete.
   Smooth joints, box shins, feet with wide toes. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## greywolfa.png
+## greywolfa.webp
 
 - The drawing on the page of the Grey Wolf A among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/greywolf1.html). New drawing: Salvage Rights Archive
@@ -2677,7 +2680,7 @@ complete.
   down. Smooth joints, box shins, feet with wide toes. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## greywolfb.png
+## greywolfb.webp
 
 - The drawing on the page of the Grey Wolf B among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/greywolf1.html). New drawing: Salvage Rights Archive
@@ -2694,7 +2697,7 @@ complete.
   joints, box shins, feet with wide toes. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## greywolfc.png
+## greywolfc.webp
 
 - The drawing on the page of the Grey Wolf C among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/greywolf1.html). New drawing: Salvage Rights Archive
@@ -2712,7 +2715,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## greywolfd.png
+## greywolfd.webp
 
 - The drawing on the page of the Grey Wolf D among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/greywolf1.html). New drawing: Salvage Rights Archive
@@ -2729,7 +2732,7 @@ complete.
   three down. Smooth joints, box shins, feet with wide toes. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## misthunter.png
+## misthunter.webp
 
 - The drawing on the page of the Mist Hunter Prime among the fan units. Idea and original design: Snow Cheetah, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/misthunter1.html). New drawing: Salvage Rights
@@ -2747,7 +2750,7 @@ complete.
   ankles, feet with wide toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## misthuntera.png
+## misthuntera.webp
 
 - The drawing on the page of the Mist Hunter A among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/misthunter1.html). New drawing: Salvage Rights Archive
@@ -2764,7 +2767,7 @@ complete.
   middle. Round ball ankles, feet with wide toes. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## misthunterb.png
+## misthunterb.webp
 
 - The drawing on the page of the Mist Hunter B among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/misthunter1.html). New drawing: Salvage Rights Archive
@@ -2782,7 +2785,7 @@ complete.
   Round ball ankles, feet with wide toes. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## misthunterc.png
+## misthunterc.webp
 
 - The drawing on the page of the Mist Hunter C among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/misthunter1.html). New drawing: Salvage Rights Archive
@@ -2801,7 +2804,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## misthunterd.png
+## misthunterd.webp
 
 - The drawing on the page of the Mist Hunter D among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/misthunter1.html). New drawing: Salvage Rights Archive
@@ -2819,7 +2822,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## misthuntere.png
+## misthuntere.webp
 
 - The drawing on the page of the Mist Hunter E among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/misthunter1.html). New drawing: Salvage Rights Archive
@@ -2837,7 +2840,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## veloceraptor.png
+## veloceraptor.webp
 
 - The drawing on the page of the Veloceraptor Prime among the fan units. Idea and original design: Snow Cheetah, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/veloceraptor1.html). New drawing: Salvage Rights
@@ -2855,7 +2858,7 @@ complete.
   square toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## veloceraptora.png
+## veloceraptora.webp
 
 - The drawing on the page of the Veloceraptor A among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/veloceraptor1.html). New drawing: Salvage Rights
@@ -2873,7 +2876,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## tigershark.png
+## tigershark.webp
 
 - The drawing on the page of the Tigershark Prime among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tigershark1.html). New drawing: Salvage Rights Archive
@@ -2891,7 +2894,7 @@ complete.
   three square toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## tigersharka.png
+## tigersharka.webp
 
 - The drawing on the page of the Tigershark A among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tigershark1.html). New drawing: Salvage Rights Archive
@@ -2910,7 +2913,7 @@ complete.
   wide, feet with three square toes. Around the machine there is only empty white paper. Keep every rivet, vent slat
   and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## tigersharkb.png
+## tigersharkb.webp
 
 - The drawing on the page of the Tigershark B among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tigershark1.html). New drawing: Salvage Rights Archive
@@ -2928,7 +2931,7 @@ complete.
   openings. Straight box legs set wide, feet with three square toes. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## tigersharkc.png
+## tigersharkc.webp
 
 - The drawing on the page of the Tigershark C among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tigershark1.html). New drawing: Salvage Rights Archive
@@ -2946,7 +2949,7 @@ complete.
   Straight box legs set wide, feet with three square toes. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## tigersharkd.png
+## tigersharkd.webp
 
 - The drawing on the page of the Tigershark D among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tigershark1.html). New drawing: Salvage Rights Archive
@@ -2965,7 +2968,7 @@ complete.
   Straight box legs set wide, feet with three square toes. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## garnet.png
+## garnet.webp
 
 - The drawing on the page of the Garnet GNT-1O Prime among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Garnet_GNT-1O.html). New drawing: Salvage Rights
@@ -2984,7 +2987,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## garneta.png
+## garneta.webp
 
 - The drawing on the page of the Garnet GNT-1O A among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Garnet_GNT-1O.html). New drawing: Salvage Rights
@@ -3003,7 +3006,7 @@ complete.
   with slots and a heel spur. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## garnetb.png
+## garnetb.webp
 
 - The drawing on the page of the Garnet GNT-1O B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Garnet_GNT-1O.html). New drawing: Salvage Rights
@@ -3021,7 +3024,7 @@ complete.
   caps, feet with slots and a heel spur. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## garnetc.png
+## garnetc.webp
 
 - The drawing on the page of the Garnet GNT-1O C among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Garnet_GNT-1O.html). New drawing: Salvage Rights
@@ -3040,7 +3043,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## gatekeeper.png
+## gatekeeper.webp
 
 - The drawing on the page of the Gatekeeper among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/gatekeeper1.html). New drawing: Salvage Rights Archive
@@ -3057,7 +3060,7 @@ complete.
   joints, egg-shaped calves, square feet with one dark plate. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## mechjager.png
+## mechjager.webp
 
 - The drawing on the page of the Mechjager MJG-4K among the fan units. Idea and original design: NGTM-1R, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Mechjager1.html). New drawing: Salvage Rights Archive
@@ -3075,7 +3078,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## novawolf.png
+## novawolf.webp
 
 - The drawing on the page of the Nova Wolf Prime among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights Archive
@@ -3093,7 +3096,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## novawolfalpha.png
+## novawolfalpha.webp
 
 - The drawing on the page of the Nova Wolf Alpha among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights Archive
@@ -3111,7 +3114,7 @@ complete.
   empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on
   the ground."
 
-## novawolfbeta.png
+## novawolfbeta.webp
 
 - The drawing on the page of the Nova Wolf Beta among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights Archive
@@ -3129,7 +3132,7 @@ complete.
   square knee guards, feet with two round toes. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## novawolfcharlie.png
+## novawolfcharlie.webp
 
 - The drawing on the page of the Nova Wolf Charlie among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights Archive
@@ -3148,7 +3151,7 @@ complete.
   two round toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## novawolfdelta.png
+## novawolfdelta.webp
 
 - The drawing on the page of the Nova Wolf Delta among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights Archive
@@ -3167,7 +3170,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## novawolfepsilon.png
+## novawolfepsilon.webp
 
 - The drawing on the page of the Nova Wolf Epsilon among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights Archive
@@ -3185,7 +3188,7 @@ complete.
   toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## novawolfepsilona.png
+## novawolfepsilona.webp
 
 - The drawing on the page of the Nova Wolf Epsilon-A among the fan units. Idea and original design: WildWeasel, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights
@@ -3204,7 +3207,7 @@ complete.
   toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## novawolfepsilonb.png
+## novawolfepsilonb.webp
 
 - The drawing on the page of the Nova Wolf Epsilon-B among the fan units. Idea and original design: WildWeasel, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/Nova_Wolf1.html). New drawing: Salvage Rights
@@ -3222,7 +3225,7 @@ complete.
   two round toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## nyx.png
+## nyx.webp
 
 - The drawing on the page of the Nyx NX-1B among the fan units. Idea and original design: Shrike, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/NX-1B_Nyx.html). New drawing: Salvage Rights Archive
@@ -3241,7 +3244,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## prowler.png
+## prowler.webp
 
 - The drawing on the page of the Prowler PR8-D among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Prowler_PR8-D.html). New drawing: Salvage Rights
@@ -3260,7 +3263,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## tomahawk.png
+## tomahawk.webp
 
 - The drawing on the page of the Tomahawk Prime 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3279,7 +3282,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## tomahawka.png
+## tomahawka.webp
 
 - The drawing on the page of the Tomahawk A 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3297,7 +3300,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## tomahawkb.png
+## tomahawkb.webp
 
 - The drawing on the page of the Tomahawk B 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3315,7 +3318,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## tomahawkc.png
+## tomahawkc.webp
 
 - The drawing on the page of the Tomahawk C 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3334,7 +3337,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## tomahawkd.png
+## tomahawkd.webp
 
 - The drawing on the page of the Tomahawk D 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3352,7 +3355,7 @@ complete.
   knees, feet with slots and one long heel spur. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## tomahawke.png
+## tomahawke.webp
 
 - The drawing on the page of the Tomahawk E 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3370,7 +3373,7 @@ complete.
   Box legs with round knees, feet with slots and one long heel spur. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## tomahawkf.png
+## tomahawkf.webp
 
 - The drawing on the page of the Tomahawk F 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3388,7 +3391,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## tomahawkh.png
+## tomahawkh.webp
 
 - The drawing on the page of the Tomahawk H 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3406,7 +3409,7 @@ complete.
   legs with round knees, feet with slots and one long heel spur. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## tomahawks.png
+## tomahawks.webp
 
 - The drawing on the page of the Tomahawk S 2 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/tomahawk1.html). New drawing: Salvage Rights Archive
@@ -3424,7 +3427,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## heretic.png
+## heretic.webp
 
 - The drawing on the page of the Heretic among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/heretic1.html). New drawing: Salvage Rights Archive
@@ -3441,7 +3444,7 @@ complete.
   Round hips, box shins, feet with clawed toes. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## gausszilla.png
+## gausszilla.webp
 
 - The drawing on the page of the Gausszilla II among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/gausszillaII.html). New drawing: Salvage Rights Archive
@@ -3458,7 +3461,7 @@ complete.
   ringed cannon. Round hips, box shins, feet with clawed toes. Around the machine there is only empty white paper.
   Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## peacemaker.png
+## peacemaker.webp
 
 - The drawing on the page of the Peacemaker BWI-X among the fan units. Idea and original design: verybad, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/peacemaker1.html). New drawing: Salvage Rights Archive
@@ -3476,7 +3479,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## pulsar.png
+## pulsar.webp
 
 - The drawing on the page of the Pulsar PLS-5KH among the fan units. Idea and original design: NGTM-1R, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Pulsar1.html). New drawing: Salvage Rights Archive
@@ -3493,7 +3496,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## rabbitpunch.png
+## rabbitpunch.webp
 
 - The drawing on the page of the Rabbit Punch RBT-1P among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/rabbitpunch1.html). New drawing: Salvage Rights
@@ -3510,7 +3513,7 @@ complete.
   long flat feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## ryksein.png
+## ryksein.webp
 
 - The drawing on the page of the Ryksein RYK-1SW among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Ryksein1.html). New drawing: Salvage Rights Archive
@@ -3529,7 +3532,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## ryksein2sm.png
+## ryksein2sm.webp
 
 - The drawing on the page of the Ryksein RYK-2SM among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Ryksein1.html). New drawing: Salvage Rights Archive
@@ -3548,7 +3551,7 @@ complete.
   with three long toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## rykseiner.png
+## rykseiner.webp
 
 - The drawing on the page of the Ryksein RYK-1SW ER among the fan units. Idea and original design: WildWeasel, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Ryksein1.html). New drawing: Salvage Rights
@@ -3567,7 +3570,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## sparrow.png
+## sparrow.webp
 
 - The drawing on the page of the Sparrow SPW-W2 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/SPW-W2_Sparrow.html). New drawing: Salvage Rights
@@ -3584,7 +3587,7 @@ complete.
   the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture.
   No ground, no shadow on the ground."
 
-## tommymech.png
+## tommymech.webp
 
 - The drawing on the page of the Tommy Mech TMY-T3 among the fan units. Idea and original design: Snow Cheetah, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/tommymech1.html). New drawing: Salvage Rights
@@ -3602,7 +3605,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## turquoise.png
+## turquoise.webp
 
 - The drawing on the page of the Turquoise TRQ-SE3 among the fan units. Idea and original design: Snow Cheetah, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/Turquoise1.html). New drawing: Salvage Rights
@@ -3620,7 +3623,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## vanguard.png
+## vanguard.webp
 
 - The drawing on the page of the Vanguard VNG-G4 among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l1/VNG-G4_Vanguard1.html). New drawing: Salvage Rights
@@ -3637,7 +3640,7 @@ complete.
   openings. Box legs that bend backward, ribbed ankles, long flat feet. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## penguin.png
+## penguin.webp
 
 - The drawing on the page of the Penguin among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/humor/penguin1.html). New drawing: Salvage Rights Archive
@@ -3654,7 +3657,7 @@ complete.
   barrel. Short stout legs, round webbed feet. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## emperorpenguin.png
+## emperorpenguin.webp
 
 - The drawing on the page of the Emperor Penguin among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/humor/emperorpenguin1.html). New drawing: Salvage Rights
@@ -3671,7 +3674,7 @@ complete.
   exactly one thick ringed barrel. Short stout legs, round webbed feet. Around the machine there is only empty white
   paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## furiouspenguin.png
+## furiouspenguin.webp
 
 - The drawing on the page of the Furious Penguin among the fan units. Idea and original design: Snow Cheetah, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/furious_penguin1.html). New drawing: Salvage Rights
@@ -3688,7 +3691,7 @@ complete.
   calves and short dark pins, feet with long toes. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## shaft.png
+## shaft.webp
 
 - The drawing on the page of the Shaft SHF-01 among the fan units. Idea and original design: Vereth, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/humor/shaft1.html). New drawing: Salvage Rights Archive
@@ -3706,7 +3709,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## camelot.png
+## camelot.webp
 
 - The drawing on the page of the Camelot CAM-A1 among the fan units. Idea and original design: Warder, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Camelot1.html). New drawing: Salvage Rights Archive
@@ -3724,7 +3727,7 @@ complete.
   arms are empty. Pointed armoured feet. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## camelotjump.png
+## camelotjump.webp
 
 - The drawing on the page of the Camelot CAM-A1 jump among the fan units. Idea and original design: Warder, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Camelot1.html). New drawing: Salvage Rights Archive
@@ -3742,7 +3745,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## camelotlaser.png
+## camelotlaser.webp
 
 - The drawing on the page of the Camelot CAM-A1 laser among the fan units. Idea and original design: Warder, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Camelot1.html). New drawing: Salvage Rights Archive
@@ -3760,7 +3763,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## camelotslave.png
+## camelotslave.webp
 
 - The drawing on the page of the Camelot CAM-A1 C3 slave among the fan units. Idea and original design: Warder, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Camelot1.html). New drawing: Salvage Rights
@@ -3777,7 +3780,7 @@ complete.
   empty. Pointed armoured feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## crockett2c.png
+## crockett2c.webp
 
 - The drawing on the pages of the Crockett IIC 3 and 3 ECM among the fan units. Idea and original design: a designer
   its page does not name, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/crockett2c.html).
@@ -3796,7 +3799,7 @@ complete.
   spread feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## crockett2ctag.png
+## crockett2ctag.webp
 
 - The drawing on the page of the Crockett IIC 3 TAG among the fan units. Idea and original design: a designer its
   page does not name, in the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2c/crockett2c.html). Original
@@ -3815,7 +3818,7 @@ complete.
   shins with one oval plate, spread feet. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## racoflam.png
+## racoflam.webp
 
 - The drawing on the page of the UberUrbie UM-Q-R99R-LAM among the fan units. Idea and original design: PaleRider's
   UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/rac_of_lam1.html). New drawing:
@@ -3833,7 +3836,7 @@ complete.
   on each shin, big wedge feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and
   access hatch that is in the picture. No ground, no shadow on the ground."
 
-## uberurbie.png
+## uberurbie.webp
 
 - The drawing on the page of the UberUrbie UM-Q-R99-LAM among the fan units. Idea and original design: PaleRider's
   UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/uberurbie.html). New drawing:
@@ -3851,7 +3854,7 @@ complete.
   feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## urbielite.png
+## urbielite.webp
 
 - The drawing on the page of the Urbie Lite UM-R59 among the fan units. Idea and original design: PaleRider's
   UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/urb_lite.html). New drawing:
@@ -3868,7 +3871,7 @@ complete.
   there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground,
   no shadow on the ground."
 
-## urban2.png
+## urban2.webp
 
 - The drawing on the page of the UrbanMech II UM-R2-O Prime among the fan units. Idea and original design:
   PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/umr2-omni.html). New
@@ -3886,7 +3889,7 @@ complete.
   feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## urban2a.png
+## urban2a.webp
 
 - The drawing on the page of the UrbanMech II UM-R2-O A among the fan units. Idea and original design: PaleRider's
   UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/umr2-omni.html). New drawing:
@@ -3904,7 +3907,7 @@ complete.
   one dark square on each shin, big wedge feet. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## urban2b.png
+## urban2b.webp
 
 - The drawing on the page of the UrbanMech II UM-R2-O B among the fan units. Idea and original design: PaleRider's
   UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/umr2-omni.html). New drawing:
@@ -3922,7 +3925,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## urban2c.png
+## urban2c.webp
 
 - The drawing on the page of the UrbanMech II UM-R2-O C among the fan units. Idea and original design: PaleRider's
   UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/umr2-omni.html). New drawing:
@@ -3940,7 +3943,7 @@ complete.
   dark square on each shin, big wedge feet. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## urban2d.png
+## urban2d.webp
 
 - The drawing on the page of the UrbanMech II UM-R2-O D among the fan units. Idea and original design: PaleRider's
   UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/umr2-omni.html). New drawing:
@@ -3959,7 +3962,7 @@ complete.
   dark square on each shin, big wedge feet. Around the machine there is only empty white paper. Keep every rivet,
   vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## urbaniic.png
+## urbaniic.webp
 
 - The drawing on the page of the UrbanMech IIC Omni Prototype Prime among the fan units. Idea and original design:
   PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/u2c_omni.html). New
@@ -3978,7 +3981,7 @@ complete.
   square on each shin, big wedge feet. Around the machine there is only empty white paper. Keep every rivet, vent
   slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## urbaniica.png
+## urbaniica.webp
 
 - The drawing on the page of the UrbanMech IIC Omni Prototype A among the fan units. Idea and original design:
   PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/u2c_omni.html). New
@@ -3996,7 +3999,7 @@ complete.
   legs with one dark square on each shin, big wedge feet. Around the machine there is only empty white paper. Keep
   every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## urbaniicb.png
+## urbaniicb.webp
 
 - The drawing on the page of the UrbanMech IIC Omni Prototype B among the fan units. Idea and original design:
   PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/u2c_omni.html). New
@@ -4014,7 +4017,7 @@ complete.
   Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the
   picture. No ground, no shadow on the ground."
 
-## urbaniicc.png
+## urbaniicc.webp
 
 - The drawing on the page of the UrbanMech IIC Omni Prototype C among the fan units. Idea and original design:
   PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/u2c_omni.html). New
@@ -4033,7 +4036,7 @@ complete.
   one dark square on each shin, big wedge feet. Around the machine there is only empty white paper. Keep every
   rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the ground."
 
-## urbaniicd.png
+## urbaniicd.webp
 
 - The drawing on the page of the UrbanMech IIC Omni Prototype D among the fan units. Idea and original design:
   PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout (http://www.tro42.com/PUB/u2c_omni.html). New
@@ -4051,7 +4054,7 @@ complete.
   wedge feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## wolverineomni.png
+## wolverineomni.webp
 
 - The drawing on the page of the Wolverine WLV-6M Prime among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/wolverine1.html). New drawing: Salvage Rights Archive
@@ -4070,7 +4073,7 @@ complete.
   toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in
   the picture. No ground, no shadow on the ground."
 
-## wolverineomnia.png
+## wolverineomnia.webp
 
 - The drawing on the page of the Wolverine WLV-6M A among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/wolverine1.html). New drawing: Salvage Rights Archive
@@ -4089,7 +4092,7 @@ complete.
   white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow on the
   ground."
 
-## wolverineomnib.png
+## wolverineomnib.webp
 
 - The drawing on the page of the Wolverine WLV-6M B among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/wolverine1.html). New drawing: Salvage Rights Archive
@@ -4108,7 +4111,7 @@ complete.
   pointed toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## wolverineomnic.png
+## wolverineomnic.webp
 
 - The drawing on the page of the Wolverine WLV-6M C among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/wolverine1.html). New drawing: Salvage Rights Archive
@@ -4126,7 +4129,7 @@ complete.
   pointed toes. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch
   that is in the picture. No ground, no shadow on the ground."
 
-## zealot.png
+## zealot.webp
 
 - The drawing on the page of the Zealot ZEL-6T among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Zealot1.html). New drawing: Salvage Rights Archive
@@ -4145,7 +4148,7 @@ complete.
   is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
 
-## zealot6v.png
+## zealot6v.webp
 
 - The drawing on the page of the Zealot ZEL-6V among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Zealot1.html). New drawing: Salvage Rights Archive
@@ -4164,7 +4167,7 @@ complete.
   block feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## zealot6w.png
+## zealot6w.webp
 
 - The drawing on the page of the Zealot ZEL-6W among the fan units. Idea and original design: WildWeasel, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Zealot1.html). New drawing: Salvage Rights Archive
@@ -4183,7 +4186,7 @@ complete.
   machine there is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No
   ground, no shadow on the ground."
 
-## flanker.png
+## flanker.webp
 
 - The drawing on the page of the Flanker FLR-7O Prime among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/flanker1.html). New drawing: Salvage Rights Archive
@@ -4202,7 +4205,7 @@ complete.
   is only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no
   shadow on the ground."
 
-## decoy.png
+## decoy.webp
 
 - The drawing on the page of the Decoy WTF-42 among the fan units. Idea and original design: Timberwolf, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/humor/decoy1.html). New drawing: Salvage Rights Archive
@@ -4219,7 +4222,7 @@ complete.
   box legs, pointed feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access
   hatch that is in the picture. No ground, no shadow on the ground."
 
-## thunderchief.png
+## thunderchief.webp
 
 - The drawing on the page of the Thunder Chief TC-1 among the fan units. Idea and original design: BeerRunner, in
   the DropShipCommand Tech Readout (http://www.tro42.com/TRO/l3/Thunder_Chief1.html). New drawing: Salvage Rights
@@ -4238,7 +4241,7 @@ complete.
   square feet. Around the machine there is only empty white paper. Keep every rivet, vent slat and access hatch that
   is in the picture. No ground, no shadow on the ground."
 
-## seeker.png
+## seeker.webp
 
 - The drawing on the page of the Seeker SKR-3D among the fan units. Idea and original design: Akula, in the
   DropShipCommand Tech Readout (http://www.tro42.com/TRO/l2is/Seeker_SKR-3D.html). New drawing: Salvage Rights
@@ -4257,7 +4260,7 @@ complete.
   only empty white paper. Keep every rivet, vent slat and access hatch that is in the picture. No ground, no shadow
   on the ground."
 
-## gabion.png
+## gabion.webp
 
 - The drawing of the Gabion GBN-2S, on the page of the Gabion GBN-2S among the fan units. Unit design: Salvage Rights
   Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team built
@@ -4275,7 +4278,7 @@ complete.
   panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty
   white paper."
 
-## gabiond.png
+## gabiond.webp
 
 - The drawing of the Gabion GBN-2S dug in, on the page of the Gabion GBN-2S among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4293,7 +4296,7 @@ complete.
   slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white
   paper."
 
-## duke.png
+## duke.webp
 
 - The drawing of the Duke DUK-1SR, on the page of the Duke DUK-1SR among the fan units. Unit design: Salvage Rights
   Archive Team, from the idea of Tigershark's Duke 01. No earlier picture was used. New drawing: Salvage Rights
@@ -4311,7 +4314,7 @@ complete.
   window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine
   clean line. Around the machine there is only empty white paper."
 
-## mash.png
+## mash.webp
 
 - The drawing of the MASH Truck Mk-IVSR, on the page of the MASH Truck Mk-IVSR among the fan units. Unit design:
   Salvage Rights Archive Team, from the idea of ammoman's MASH truck Mk-IV. No earlier picture was used. New drawing:
@@ -4328,7 +4331,7 @@ complete.
   a row. Large treaded tires. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of
   the picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## moat.png
+## moat.webp
 
 - The drawing of the Moat DVB-1 hydrofoil, on the page of the Moat DVB-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4345,7 +4348,7 @@ complete.
   slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white
   paper."
 
-## moats.png
+## moats.webp
 
 - The drawing of the Moat DVB-1 submarine, on the page of the Moat DVB-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4362,7 +4365,7 @@ complete.
   slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white
   paper."
 
-## moatt.png
+## moatt.webp
 
 - The drawing of the Moat DVB-1T hydrofoil, on the page of the Moat DVB-1T among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4379,7 +4382,7 @@ complete.
   solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine
   there is only empty white paper."
 
-## moatts.png
+## moatts.webp
 
 - The drawing of the Moat DVB-1T submarine, on the page of the Moat DVB-1T among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4396,7 +4399,7 @@ complete.
   black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there
   is only empty white paper."
 
-## palisade.png
+## palisade.webp
 
 - The drawing of the Palisade PLS-1 hovercraft, on the page of the Palisade PLS-1 among the fan units. Unit design:
   Salvage Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27.
@@ -4414,7 +4417,7 @@ complete.
   Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only
   empty white paper."
 
-## palisadew.png
+## palisadew.webp
 
 - The drawing of the Palisade PLS-1 WiGE, on the page of the Palisade PLS-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4431,7 +4434,7 @@ complete.
   solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine
   there is only empty white paper."
 
-## bartizan.png
+## bartizan.webp
 
 - The drawing of the Bartizan BTZ-1 VTOL, on the page of the Bartizan BTZ-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4448,7 +4451,7 @@ complete.
   round tubes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is
   drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## bartizanw.png
+## bartizanw.webp
 
 - The drawing of the Bartizan BTZ-1 WiGE, on the page of the Bartizan BTZ-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4466,7 +4469,7 @@ complete.
   solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine
   there is only empty white paper."
 
-## bartizanc.png
+## bartizanc.webp
 
 - The drawing of the Bartizan BTZ-1C VTOL, on the page of the Bartizan BTZ-1C among the fan units. Unit design:
   Salvage Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27.
@@ -4483,7 +4486,7 @@ complete.
   six round tubes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the
   picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## bartizancw.png
+## bartizancw.webp
 
 - The drawing of the Bartizan BTZ-1C WiGE, on the page of the Bartizan BTZ-1C among the fan units. Unit design:
   Salvage Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27.
@@ -4501,7 +4504,7 @@ complete.
   are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the
   machine there is only empty white paper."
 
-## ravelin.png
+## ravelin.webp
 
 - The drawing of the Ravelin RVL-1 'Mech, on the page of the Ravelin RVL-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4519,7 +4522,7 @@ complete.
   panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean
   line. Around the machine there is only empty white paper."
 
-## ravelinv.png
+## ravelinv.webp
 
 - The drawing of the Ravelin RVL-1 VTOL, on the page of the Ravelin RVL-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4535,7 +4538,7 @@ complete.
   deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line.
   Around the machine there is only empty white paper."
 
-## ravelinj.png
+## ravelinj.webp
 
 - The drawing of the Ravelin RVL-1J 'Mech, on the page of the Ravelin RVL-1J among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4553,7 +4556,7 @@ complete.
   Three-toed feet. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the
   picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## ravelinjv.png
+## ravelinjv.webp
 
 - The drawing of the Ravelin RVL-1J VTOL, on the page of the Ravelin RVL-1J among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4569,7 +4572,7 @@ complete.
   back of the body. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the
   picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## glacis.png
+## glacis.webp
 
 - The drawing of the Glacis GLC-1 'Mech, on the page of the Glacis GLC-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4587,7 +4590,7 @@ complete.
   legs. Flared shins, wedge toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and
   bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## glacisv.png
+## glacisv.webp
 
 - The drawing of the Glacis GLC-1 VTOL, on the page of the Glacis GLC-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4605,7 +4608,7 @@ complete.
   panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty
   white paper."
 
-## barbican.png
+## barbican.webp
 
 - The drawing of the Barbican BRB-1, on the page of the Barbican BRB-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4623,7 +4626,7 @@ complete.
   gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the
   machine there is only empty white paper."
 
-## buttress.png
+## buttress.webp
 
 - The drawing of the Buttress BTS-1 'Mech, on the page of the Buttress BTS-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4641,7 +4644,7 @@ complete.
   right. Splayed toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the
   picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## buttressv.png
+## buttressv.webp
 
 - The drawing of the Buttress BTS-1 vehicle, on the page of the Buttress BTS-1 among the fan units. Unit design:
   Salvage Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27.
@@ -4659,7 +4662,7 @@ complete.
   gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the
   machine there is only empty white paper."
 
-## buttresse.png
+## buttresse.webp
 
 - The drawing of the Buttress BTS-1E 'Mech, on the page of the Buttress BTS-1E among the fan units. Unit design:
   Salvage Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27.
@@ -4677,7 +4680,7 @@ complete.
   gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a fine clean line. Around the
   machine there is only empty white paper."
 
-## buttressev.png
+## buttressev.webp
 
 - The drawing of the Buttress BTS-1E vehicle, on the page of the Buttress BTS-1E among the fan units. Unit design:
   Salvage Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27.
@@ -4695,7 +4698,7 @@ complete.
   short barrel on top. Six round road wheels. The window panes and deep gaps are solid black. Every panel, vent slat,
   seam and bolt of the picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## redoubt.png
+## redoubt.webp
 
 - The drawing of the Redoubt RDT-1 'Mech, on the page of the Redoubt RDT-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4713,7 +4716,7 @@ complete.
   The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn as a
   fine clean line. Around the machine there is only empty white paper."
 
-## redoubts.png
+## redoubts.webp
 
 - The drawing of the Redoubt RDT-1 shuttle, on the page of the Redoubt RDT-1 among the fan units. Unit design: Salvage
   Rights Archive Team. No earlier picture of it exists. New drawing: Salvage Rights Archive Team, 2026-12-27. The team
@@ -4729,7 +4732,7 @@ complete.
   one thin aerial. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the
   picture is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## perigrine.png
+## perigrine.webp
 
 - The drawing of the Perigrine Falcon PGFL-1SR 'Mech, on the page of the Perigrine Falcon PGFL-1SR among the fan
   units. Unit design: Salvage Rights Archive Team, from the idea of User B.'s Perigrine Falcon PGFL-1. No earlier
@@ -4747,7 +4750,7 @@ complete.
   toes. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is drawn
   as a fine clean line. Around the machine there is only empty white paper."
 
-## perigrinef.png
+## perigrinef.webp
 
 - The drawing of the Perigrine Falcon PGFL-1SR fighter, on the page of the Perigrine Falcon PGFL-1SR among the fan
   units. Unit design: Salvage Rights Archive Team, from the idea of User B.'s Perigrine Falcon PGFL-1. No earlier
@@ -4764,7 +4767,7 @@ complete.
   under the body. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture
   is drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## perigrinea.png
+## perigrinea.webp
 
 - The drawing of the Perigrine Falcon PGFL-1SR AirMech, on the page of the Perigrine Falcon PGFL-1SR among the fan
   units. Unit design: Salvage Rights Archive Team, from the idea of User B.'s Perigrine Falcon PGFL-1. No earlier
@@ -4781,7 +4784,7 @@ complete.
   barrel. The window panes and deep gaps are solid black. Every panel, vent slat, seam and bolt of the picture is
   drawn as a fine clean line. Around the machine there is only empty white paper."
 
-## uberurbief.png
+## uberurbief.webp
 
 - The drawing of the UberUrbie UM-Q-R99-LAM fighter, on the page of the UberUrbie UM-Q-R99-LAM among the fan units.
   Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture shows
@@ -4798,7 +4801,7 @@ complete.
   side exactly one long thick barrel, in the gun box at the other side exactly one short thin barrel. Around the
   machine there is only empty white paper."
 
-## uberurbiea.png
+## uberurbiea.webp
 
 - The drawing of the UberUrbie UM-Q-R99-LAM AirMech, on the page of the UberUrbie UM-Q-R99-LAM among the fan units.
   Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture shows
@@ -4815,7 +4818,7 @@ complete.
   long thick barrel, in the gun box at the right exactly one short thin barrel. Around the machine there is only
   empty white paper."
 
-## racoflamf.png
+## racoflamf.webp
 
 - The drawing of the UberUrbie UM-Q-R99R-LAM fighter, on the page of the UberUrbie UM-Q-R99R-LAM among the fan
   units. Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture
@@ -4832,7 +4835,7 @@ complete.
   side exactly one thick bundle of six thin barrels, in the gun box at the other side exactly one short barrel.
   Around the machine there is only empty white paper."
 
-## racoflama.png
+## racoflama.webp
 
 - The drawing of the UberUrbie UM-Q-R99R-LAM AirMech, on the page of the UberUrbie UM-Q-R99R-LAM among the fan
   units. Idea and original design: PaleRider's UberUrbie Brigade, in the DropShipCommand Tech Readout, whose picture

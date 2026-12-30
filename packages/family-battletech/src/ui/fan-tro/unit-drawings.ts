@@ -1,5 +1,4 @@
 // Our own drawings of fan units, by unit id. A drawing belongs to its design: never give one unit the picture of another.
-import { DIGESTS_URL } from "@salvage-rights/shared";
 import { battletechImage } from "../../artwork/images";
 import { LOOKS } from "../../artwork/looks-list";
 
@@ -288,6 +287,10 @@ const OTHER_SHAPES: ReadonlyMap<string, { readonly first: string; readonly other
   ["team-perigrine-falcon-pgfl-1sr", { first: "'Mech", others: [["Fighter", "perigrinef"], ["AirMech", "perigrinea"]] }],
 ]);
 
+/** The full-size drawing, 1,024 pixels, in a repository of its own; the app holds only the small copy. docs/line-art/thumbs.py makes one from the other. */
+export const fullDrawing = ({ file }: { readonly file: string }): string =>
+  `https://raw.githubusercontent.com/salvage-rights-archive/salvage-rights-line-art/main/full/${file.slice(file.lastIndexOf("/") + 1).replace(/\.webp$/, ".png")}`;
+
 /** Every drawing of a unit with the shape it shows; the name is empty where there is one drawing only. */
 export function unitShapes(id: string): readonly { name: string; drawing: ReturnType<typeof battletechImage> }[] {
   const first = unitDrawing(id);
@@ -310,7 +313,7 @@ export interface PrintModel {
   shape?: true;
 }
 
-/** The fan units we have printable models of, by unit id, the unit as listed first. The files are in the digests repository (`model/`): too large to go offline with the app. */
+/** The fan units we have printable models of, by unit id, the unit as listed first. The files are in a repository of their own, salvage-rights-print-files: too large to go offline with the app. */
 const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-l2is-gremlin1", [{ file: "gremlin-gr1", mini: 44, display: 157 }]],
   ["tro42-l2is-gremlin1-a", [{ file: "gremlin-gr1a", mini: 41, display: 145 }]],
@@ -598,10 +601,12 @@ export const sizeName = (size: PrintSize, parts?: number): string => (parts === 
 export const measure = (mm: number, size: PrintSize, parts?: number): string =>
   parts === undefined || size === "mini" ? `${String(mm)} mm tall` : `${String(mm)} mm at its longest, in ${String(parts)} ${parts === 1 ? "part" : "parts"}`;
 
-/** One print file as it is published, an STL in a zip of its own, or a large DropShip's parts in one zip: its name in the digests' `model/` folder, and its address. */
+/** Where the print files are published. GitHub sends them to any page that asks, so the app can pack several into one zip. */
+const PRINT_FILES_URL = "https://raw.githubusercontent.com/salvage-rights-archive/salvage-rights-print-files/main/stl/";
+/** One print file as it is published, an STL in a zip of its own, or a large DropShip's parts in one zip: its name, and its address. */
 export const printFile = (file: string, size: PrintSize, parts?: number): { readonly name: string; readonly url: string } => {
   const name = `${file}-${parts !== undefined && size === "display" ? "battlemech" : size}.zip`;
-  return { name, url: `${DIGESTS_URL}model/${name}` };
+  return { name, url: `${PRINT_FILES_URL}${name}` };
 };
 
 /** The models of one unit as they are kept, for the page that lists them all. */
@@ -613,7 +618,8 @@ export const MODEL_IDS: readonly string[] = [...MODELS.keys()];
 /** The picture as a data address, which a saved record can carry; undefined when it cannot be read. */
 async function asDataUrl(src: string): Promise<string | undefined> {
   try {
-    const answer = await fetch(src);
+    // A slow line must not hold up the sheet: the app has a small copy to fall back on.
+    const answer = await fetch(src, { signal: AbortSignal.timeout(6000) });
     if (!answer.ok) return undefined;
     const blob = await answer.blob();
     return await new Promise((done) => {
@@ -627,9 +633,9 @@ async function asDataUrl(src: string): Promise<string | undefined> {
   }
 }
 
-/** A fan unit with our drawing of it as its picture, for its sheet and its card; as it was when we have none, or it has a picture already. */
+/** A fan unit with our drawing of it as its picture, for its sheet and its card: the full-size one, or the small one when that cannot be had; as it was when we have none, or it has a picture already. */
 export async function withDrawing<T extends { picture?: { dataUrl: string } }>(id: string, unit: T): Promise<T> {
   const drawing = unit.picture === undefined ? unitDrawing(id) : undefined;
-  const dataUrl = drawing === undefined ? undefined : await asDataUrl(drawing.src);
+  const dataUrl = drawing === undefined ? undefined : ((await asDataUrl(fullDrawing(drawing))) ?? (await asDataUrl(drawing.src)));
   return dataUrl === undefined ? unit : { ...unit, picture: { dataUrl } };
 }

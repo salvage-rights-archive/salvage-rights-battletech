@@ -65,269 +65,269 @@ import rpgMw2 from "./rpg-mw2.jpg";
 import rpgClassic from "./rpg-classic.jpg";
 import rpgAtow from "./rpg-atow.jpg";
 import rpgDestiny from "./rpg-destiny.jpg";
-import gremlinGr1 from "./gremlin-gr1.png";
-import gremlinGr1a from "./gremlin-gr1a.png";
-import gremlinGrb from "./gremlin-grb.png";
-import gabionDrawing from "./gabion.png";
-import gabiondDrawing from "./gabiond.png";
-import dukeDrawing from "./duke.png";
-import mashDrawing from "./mash.png";
-import moatDrawing from "./moat.png";
-import moatsDrawing from "./moats.png";
-import moattDrawing from "./moatt.png";
-import moattsDrawing from "./moatts.png";
-import palisadeDrawing from "./palisade.png";
-import palisadewDrawing from "./palisadew.png";
-import bartizanDrawing from "./bartizan.png";
-import bartizanwDrawing from "./bartizanw.png";
-import bartizancDrawing from "./bartizanc.png";
-import bartizancwDrawing from "./bartizancw.png";
-import ravelinDrawing from "./ravelin.png";
-import ravelinvDrawing from "./ravelinv.png";
-import ravelinjDrawing from "./ravelinj.png";
-import ravelinjvDrawing from "./ravelinjv.png";
-import glacisDrawing from "./glacis.png";
-import glacisvDrawing from "./glacisv.png";
-import barbicanDrawing from "./barbican.png";
-import buttressDrawing from "./buttress.png";
-import buttressvDrawing from "./buttressv.png";
-import buttresseDrawing from "./buttresse.png";
-import buttressevDrawing from "./buttressev.png";
-import redoubtDrawing from "./redoubt.png";
-import redoubtsDrawing from "./redoubts.png";
-import perigrineDrawing from "./perigrine.png";
-import perigrinefDrawing from "./perigrinef.png";
-import perigrineaDrawing from "./perigrinea.png";
-import uberurbiefDrawing from "./uberurbief.png";
-import uberurbieaDrawing from "./uberurbiea.png";
-import racoflamfDrawing from "./racoflamf.png";
-import racoflamaDrawing from "./racoflama.png";
-import seekerDrawing from "./seeker.png";
-import flankerDrawing from "./flanker.png";
-import decoyDrawing from "./decoy.png";
-import thunderchiefDrawing from "./thunderchief.png";
-import outlanderbDrawing from "./outlanderb.png";
-import croatanDrawing from "./croatan.png";
-import flyswatter2Drawing from "./flyswatter2.png";
-import outbackDrawing from "./outback.png";
-import vigilDrawing from "./vigil.png";
-import apophisDrawing from "./apophis.png";
-import paganbDrawing from "./paganb.png";
-import paganaDrawing from "./pagana.png";
-import stormtrooperDrawing from "./stormtrooper.png";
-import rioteerDrawing from "./rioteer.png";
-import mosquitoDrawing from "./mosquito.png";
-import blackaspDrawing from "./blackasp.png";
-import shilkaDrawing from "./shilka.png";
-import daggerDrawing from "./dagger.png";
-import primecraneDrawing from "./primecrane.png";
-import primemoverDrawing from "./primemover.png";
-import sabre41aDrawing from "./sabre41a.png";
-import sabre41rDrawing from "./sabre41r.png";
-import anacondaDrawing from "./anaconda.png";
-import serpentaDrawing from "./serpenta.png";
-import arondightDrawing from "./arondight.png";
-import beagleDrawing from "./beagle.png";
-import blackwidowDrawing from "./blackwidow.png";
-import blackwidow2Drawing from "./blackwidow2.png";
-import backlashDrawing from "./backlash.png";
-import blitzDrawing from "./blitz.png";
-import blitz3Drawing from "./blitz3.png";
-import auroraDrawing from "./aurora.png";
-import geckoDrawing from "./gecko.png";
-import geckolDrawing from "./geckol.png";
-import geckorDrawing from "./geckor.png";
-import magusDrawing from "./magus.png";
-import dominoDrawing from "./domino.png";
-import domino3Drawing from "./domino3.png";
-import antipodeDrawing from "./antipode.png";
-import antipode3Drawing from "./antipode3.png";
-import flankeraDrawing from "./flankera.png";
-import flankerbDrawing from "./flankerb.png";
-import flankercDrawing from "./flankerc.png";
-import flankerdDrawing from "./flankerd.png";
-import flankereDrawing from "./flankere.png";
-import flankerfDrawing from "./flankerf.png";
-import intruderDrawing from "./intruder.png";
-import intruderaDrawing from "./intrudera.png";
-import greywolfDrawing from "./greywolf.png";
-import greywolfaDrawing from "./greywolfa.png";
-import greywolfbDrawing from "./greywolfb.png";
-import greywolfcDrawing from "./greywolfc.png";
-import greywolfdDrawing from "./greywolfd.png";
-import misthunterDrawing from "./misthunter.png";
-import misthunteraDrawing from "./misthuntera.png";
-import misthunterbDrawing from "./misthunterb.png";
-import misthuntercDrawing from "./misthunterc.png";
-import misthunterdDrawing from "./misthunterd.png";
-import misthuntereDrawing from "./misthuntere.png";
-import veloceraptorDrawing from "./veloceraptor.png";
-import veloceraptoraDrawing from "./veloceraptora.png";
-import tigersharkDrawing from "./tigershark.png";
-import tigersharkaDrawing from "./tigersharka.png";
-import tigersharkbDrawing from "./tigersharkb.png";
-import tigersharkcDrawing from "./tigersharkc.png";
-import tigersharkdDrawing from "./tigersharkd.png";
-import garnetDrawing from "./garnet.png";
-import garnetaDrawing from "./garneta.png";
-import garnetbDrawing from "./garnetb.png";
-import garnetcDrawing from "./garnetc.png";
-import gatekeeperDrawing from "./gatekeeper.png";
-import mechjagerDrawing from "./mechjager.png";
-import novawolfDrawing from "./novawolf.png";
-import novawolfalphaDrawing from "./novawolfalpha.png";
-import novawolfbetaDrawing from "./novawolfbeta.png";
-import novawolfcharlieDrawing from "./novawolfcharlie.png";
-import novawolfdeltaDrawing from "./novawolfdelta.png";
-import novawolfepsilonDrawing from "./novawolfepsilon.png";
-import novawolfepsilonaDrawing from "./novawolfepsilona.png";
-import novawolfepsilonbDrawing from "./novawolfepsilonb.png";
-import nyxDrawing from "./nyx.png";
-import prowlerDrawing from "./prowler.png";
-import tomahawkDrawing from "./tomahawk.png";
-import tomahawkaDrawing from "./tomahawka.png";
-import tomahawkbDrawing from "./tomahawkb.png";
-import tomahawkcDrawing from "./tomahawkc.png";
-import tomahawkdDrawing from "./tomahawkd.png";
-import tomahawkeDrawing from "./tomahawke.png";
-import tomahawkfDrawing from "./tomahawkf.png";
-import tomahawkhDrawing from "./tomahawkh.png";
-import tomahawksDrawing from "./tomahawks.png";
-import hereticDrawing from "./heretic.png";
-import gausszillaDrawing from "./gausszilla.png";
-import peacemakerDrawing from "./peacemaker.png";
-import pulsarDrawing from "./pulsar.png";
-import rabbitpunchDrawing from "./rabbitpunch.png";
-import rykseinDrawing from "./ryksein.png";
-import ryksein2smDrawing from "./ryksein2sm.png";
-import rykseinerDrawing from "./rykseiner.png";
-import sparrowDrawing from "./sparrow.png";
-import tommymechDrawing from "./tommymech.png";
-import turquoiseDrawing from "./turquoise.png";
-import vanguardDrawing from "./vanguard.png";
-import penguinDrawing from "./penguin.png";
-import emperorpenguinDrawing from "./emperorpenguin.png";
-import furiouspenguinDrawing from "./furiouspenguin.png";
-import shaftDrawing from "./shaft.png";
-import camelotDrawing from "./camelot.png";
-import camelotjumpDrawing from "./camelotjump.png";
-import camelotlaserDrawing from "./camelotlaser.png";
-import camelotslaveDrawing from "./camelotslave.png";
-import crockett2cDrawing from "./crockett2c.png";
-import crockett2ctagDrawing from "./crockett2ctag.png";
-import racoflamDrawing from "./racoflam.png";
-import uberurbieDrawing from "./uberurbie.png";
-import urbieliteDrawing from "./urbielite.png";
-import urban2Drawing from "./urban2.png";
-import urban2aDrawing from "./urban2a.png";
-import urban2bDrawing from "./urban2b.png";
-import urban2cDrawing from "./urban2c.png";
-import urban2dDrawing from "./urban2d.png";
-import urbaniicDrawing from "./urbaniic.png";
-import urbaniicaDrawing from "./urbaniica.png";
-import urbaniicbDrawing from "./urbaniicb.png";
-import urbaniiccDrawing from "./urbaniicc.png";
-import urbaniicdDrawing from "./urbaniicd.png";
-import wolverineomniDrawing from "./wolverineomni.png";
-import wolverineomniaDrawing from "./wolverineomnia.png";
-import wolverineomnibDrawing from "./wolverineomnib.png";
-import wolverineomnicDrawing from "./wolverineomnic.png";
-import zealotDrawing from "./zealot.png";
-import zealot6vDrawing from "./zealot6v.png";
-import zealot6wDrawing from "./zealot6w.png";
-import auraDrawing from "./aura.png";
-import basilisk2Drawing from "./basilisk2.png";
-import blackmambaDrawing from "./blackmamba.png";
-import bloodhawkDrawing from "./bloodhawk.png";
-import bloodhawkslDrawing from "./bloodhawksl.png";
-import bloodhawksuDrawing from "./bloodhawksu.png";
-import bushmasterDrawing from "./bushmaster.png";
-import cetan2Drawing from "./cetan2.png";
-import chariotDrawing from "./chariot.png";
-import clydesdaleDrawing from "./clydesdale.png";
-import clydesdaleaDrawing from "./clydesdalea.png";
-import cockroacheDrawing from "./cockroache.png";
-import cockroachrDrawing from "./cockroachr.png";
-import crimsoneagleDrawing from "./crimsoneagle.png";
-import dragonflyDrawing from "./dragonfly.png";
-import flailDrawing from "./flail.png";
-import frankensteinDrawing from "./frankenstein.png";
-import geryonDrawing from "./geryon.png";
-import hades1Drawing from "./hades1.png";
-import hades2Drawing from "./hades2.png";
-import herculesDrawing from "./hercules.png";
-import hubrisDrawing from "./hubris.png";
-import huntingtigerDrawing from "./huntingtiger.png";
-import kestrelDrawing from "./kestrel.png";
-import kingtigerDrawing from "./kingtiger.png";
-import kumo2Drawing from "./kumo2.png";
-import kumoDrawing from "./kumo.png";
-import kumoxDrawing from "./kumox.png";
-import mangonelDrawing from "./mangonel.png";
-import mangonelsDrawing from "./mangonels.png";
-import mastermindDrawing from "./mastermind.png";
-import nimrodDrawing from "./nimrod.png";
-import olympianDrawing from "./olympian.png";
-import omenbDrawing from "./omenb.png";
-import onagerDrawing from "./onager.png";
-import onageraDrawing from "./onagera.png";
-import outback2Drawing from "./outback2.png";
-import outlandercDrawing from "./outlanderc.png";
-import phalanxDrawing from "./phalanx.png";
-import philistineDrawing from "./philistine.png";
-import pretaDrawing from "./preta.png";
-import primeambulanceDrawing from "./primeambulance.png";
-import primetroopDrawing from "./primetroop.png";
-import rapierDrawing from "./rapier.png";
-import roadrunnerpDrawing from "./roadrunnerp.png";
-import roadrunnerslDrawing from "./roadrunnersl.png";
-import sabre41bDrawing from "./sabre41b.png";
-import sabre41cDrawing from "./sabre41c.png";
-import sabre41dDrawing from "./sabre41d.png";
-import sabreDrawing from "./sabre.png";
-import sabrelrmDrawing from "./sabrelrm.png";
-import shortbowDrawing from "./shortbow.png";
-import sturmklingeDrawing from "./sturmklinge.png";
-import sturmritterDrawing from "./sturmritter.png";
-import switchblade2Drawing from "./switchblade2.png";
-import templarDrawing from "./templar.png";
-import tennysonDrawing from "./tennyson.png";
-import termiteDrawing from "./termite.png";
-import thunderchiefaDrawing from "./thunderchiefa.png";
-import tiger1Drawing from "./tiger1.png";
-import tiger2Drawing from "./tiger2.png";
-import wolflingDrawing from "./wolfling.png";
-import jonkersDrawing from "./jonkers.png";
-import keresDrawing from "./keres.png";
-import stennerDrawing from "./stenner.png";
-import linemanDrawing from "./lineman.png";
-import paganDrawing from "./pagan.png";
-import flySwatterDrawing from "./fly-swatter.png";
-import graingerDrawing from "./grainger.png";
-import serpentDrawing from "./serpent.png";
-import serpentBDrawing from "./serpent-b.png";
-import serpentCDrawing from "./serpent-c.png";
-import serpentDDrawing from "./serpent-d.png";
-import serpentEDrawing from "./serpent-e.png";
-import omenDrawing from "./omen.png";
-import cetanDrawing from "./cetan.png";
-import hoteiDrawing from "./hotei.png";
-import vanthDrawing from "./vanth.png";
-import sidekickDrawing from "./sidekick.png";
-import scytheDrawing from "./scythe.png";
-import sustinereDrawing from "./sustinere.png";
-import basiliskDrawing from "./basilisk.png";
-import chironDrawing from "./chiron.png";
-import outlanderDrawing from "./outlander.png";
-import lunisDrawing from "./lunis.png";
-import halfCatDrawing from "./half-cat.png";
-import roadrunnerDrawing from "./roadrunner.png";
-import cockroachDrawing from "./cockroach.png";
-import switchBladeDrawing from "./switch-blade.png";
-import hopperDrawing from "./hopper.png";
-import cricketDrawing from "./cricket.png";
-import dusterDrawing from "./duster.png";
-import slingshotDrawing from "./slingshot.png";
+import gremlinGr1 from "./gremlin-gr1.webp";
+import gremlinGr1a from "./gremlin-gr1a.webp";
+import gremlinGrb from "./gremlin-grb.webp";
+import gabionDrawing from "./gabion.webp";
+import gabiondDrawing from "./gabiond.webp";
+import dukeDrawing from "./duke.webp";
+import mashDrawing from "./mash.webp";
+import moatDrawing from "./moat.webp";
+import moatsDrawing from "./moats.webp";
+import moattDrawing from "./moatt.webp";
+import moattsDrawing from "./moatts.webp";
+import palisadeDrawing from "./palisade.webp";
+import palisadewDrawing from "./palisadew.webp";
+import bartizanDrawing from "./bartizan.webp";
+import bartizanwDrawing from "./bartizanw.webp";
+import bartizancDrawing from "./bartizanc.webp";
+import bartizancwDrawing from "./bartizancw.webp";
+import ravelinDrawing from "./ravelin.webp";
+import ravelinvDrawing from "./ravelinv.webp";
+import ravelinjDrawing from "./ravelinj.webp";
+import ravelinjvDrawing from "./ravelinjv.webp";
+import glacisDrawing from "./glacis.webp";
+import glacisvDrawing from "./glacisv.webp";
+import barbicanDrawing from "./barbican.webp";
+import buttressDrawing from "./buttress.webp";
+import buttressvDrawing from "./buttressv.webp";
+import buttresseDrawing from "./buttresse.webp";
+import buttressevDrawing from "./buttressev.webp";
+import redoubtDrawing from "./redoubt.webp";
+import redoubtsDrawing from "./redoubts.webp";
+import perigrineDrawing from "./perigrine.webp";
+import perigrinefDrawing from "./perigrinef.webp";
+import perigrineaDrawing from "./perigrinea.webp";
+import uberurbiefDrawing from "./uberurbief.webp";
+import uberurbieaDrawing from "./uberurbiea.webp";
+import racoflamfDrawing from "./racoflamf.webp";
+import racoflamaDrawing from "./racoflama.webp";
+import seekerDrawing from "./seeker.webp";
+import flankerDrawing from "./flanker.webp";
+import decoyDrawing from "./decoy.webp";
+import thunderchiefDrawing from "./thunderchief.webp";
+import outlanderbDrawing from "./outlanderb.webp";
+import croatanDrawing from "./croatan.webp";
+import flyswatter2Drawing from "./flyswatter2.webp";
+import outbackDrawing from "./outback.webp";
+import vigilDrawing from "./vigil.webp";
+import apophisDrawing from "./apophis.webp";
+import paganbDrawing from "./paganb.webp";
+import paganaDrawing from "./pagana.webp";
+import stormtrooperDrawing from "./stormtrooper.webp";
+import rioteerDrawing from "./rioteer.webp";
+import mosquitoDrawing from "./mosquito.webp";
+import blackaspDrawing from "./blackasp.webp";
+import shilkaDrawing from "./shilka.webp";
+import daggerDrawing from "./dagger.webp";
+import primecraneDrawing from "./primecrane.webp";
+import primemoverDrawing from "./primemover.webp";
+import sabre41aDrawing from "./sabre41a.webp";
+import sabre41rDrawing from "./sabre41r.webp";
+import anacondaDrawing from "./anaconda.webp";
+import serpentaDrawing from "./serpenta.webp";
+import arondightDrawing from "./arondight.webp";
+import beagleDrawing from "./beagle.webp";
+import blackwidowDrawing from "./blackwidow.webp";
+import blackwidow2Drawing from "./blackwidow2.webp";
+import backlashDrawing from "./backlash.webp";
+import blitzDrawing from "./blitz.webp";
+import blitz3Drawing from "./blitz3.webp";
+import auroraDrawing from "./aurora.webp";
+import geckoDrawing from "./gecko.webp";
+import geckolDrawing from "./geckol.webp";
+import geckorDrawing from "./geckor.webp";
+import magusDrawing from "./magus.webp";
+import dominoDrawing from "./domino.webp";
+import domino3Drawing from "./domino3.webp";
+import antipodeDrawing from "./antipode.webp";
+import antipode3Drawing from "./antipode3.webp";
+import flankeraDrawing from "./flankera.webp";
+import flankerbDrawing from "./flankerb.webp";
+import flankercDrawing from "./flankerc.webp";
+import flankerdDrawing from "./flankerd.webp";
+import flankereDrawing from "./flankere.webp";
+import flankerfDrawing from "./flankerf.webp";
+import intruderDrawing from "./intruder.webp";
+import intruderaDrawing from "./intrudera.webp";
+import greywolfDrawing from "./greywolf.webp";
+import greywolfaDrawing from "./greywolfa.webp";
+import greywolfbDrawing from "./greywolfb.webp";
+import greywolfcDrawing from "./greywolfc.webp";
+import greywolfdDrawing from "./greywolfd.webp";
+import misthunterDrawing from "./misthunter.webp";
+import misthunteraDrawing from "./misthuntera.webp";
+import misthunterbDrawing from "./misthunterb.webp";
+import misthuntercDrawing from "./misthunterc.webp";
+import misthunterdDrawing from "./misthunterd.webp";
+import misthuntereDrawing from "./misthuntere.webp";
+import veloceraptorDrawing from "./veloceraptor.webp";
+import veloceraptoraDrawing from "./veloceraptora.webp";
+import tigersharkDrawing from "./tigershark.webp";
+import tigersharkaDrawing from "./tigersharka.webp";
+import tigersharkbDrawing from "./tigersharkb.webp";
+import tigersharkcDrawing from "./tigersharkc.webp";
+import tigersharkdDrawing from "./tigersharkd.webp";
+import garnetDrawing from "./garnet.webp";
+import garnetaDrawing from "./garneta.webp";
+import garnetbDrawing from "./garnetb.webp";
+import garnetcDrawing from "./garnetc.webp";
+import gatekeeperDrawing from "./gatekeeper.webp";
+import mechjagerDrawing from "./mechjager.webp";
+import novawolfDrawing from "./novawolf.webp";
+import novawolfalphaDrawing from "./novawolfalpha.webp";
+import novawolfbetaDrawing from "./novawolfbeta.webp";
+import novawolfcharlieDrawing from "./novawolfcharlie.webp";
+import novawolfdeltaDrawing from "./novawolfdelta.webp";
+import novawolfepsilonDrawing from "./novawolfepsilon.webp";
+import novawolfepsilonaDrawing from "./novawolfepsilona.webp";
+import novawolfepsilonbDrawing from "./novawolfepsilonb.webp";
+import nyxDrawing from "./nyx.webp";
+import prowlerDrawing from "./prowler.webp";
+import tomahawkDrawing from "./tomahawk.webp";
+import tomahawkaDrawing from "./tomahawka.webp";
+import tomahawkbDrawing from "./tomahawkb.webp";
+import tomahawkcDrawing from "./tomahawkc.webp";
+import tomahawkdDrawing from "./tomahawkd.webp";
+import tomahawkeDrawing from "./tomahawke.webp";
+import tomahawkfDrawing from "./tomahawkf.webp";
+import tomahawkhDrawing from "./tomahawkh.webp";
+import tomahawksDrawing from "./tomahawks.webp";
+import hereticDrawing from "./heretic.webp";
+import gausszillaDrawing from "./gausszilla.webp";
+import peacemakerDrawing from "./peacemaker.webp";
+import pulsarDrawing from "./pulsar.webp";
+import rabbitpunchDrawing from "./rabbitpunch.webp";
+import rykseinDrawing from "./ryksein.webp";
+import ryksein2smDrawing from "./ryksein2sm.webp";
+import rykseinerDrawing from "./rykseiner.webp";
+import sparrowDrawing from "./sparrow.webp";
+import tommymechDrawing from "./tommymech.webp";
+import turquoiseDrawing from "./turquoise.webp";
+import vanguardDrawing from "./vanguard.webp";
+import penguinDrawing from "./penguin.webp";
+import emperorpenguinDrawing from "./emperorpenguin.webp";
+import furiouspenguinDrawing from "./furiouspenguin.webp";
+import shaftDrawing from "./shaft.webp";
+import camelotDrawing from "./camelot.webp";
+import camelotjumpDrawing from "./camelotjump.webp";
+import camelotlaserDrawing from "./camelotlaser.webp";
+import camelotslaveDrawing from "./camelotslave.webp";
+import crockett2cDrawing from "./crockett2c.webp";
+import crockett2ctagDrawing from "./crockett2ctag.webp";
+import racoflamDrawing from "./racoflam.webp";
+import uberurbieDrawing from "./uberurbie.webp";
+import urbieliteDrawing from "./urbielite.webp";
+import urban2Drawing from "./urban2.webp";
+import urban2aDrawing from "./urban2a.webp";
+import urban2bDrawing from "./urban2b.webp";
+import urban2cDrawing from "./urban2c.webp";
+import urban2dDrawing from "./urban2d.webp";
+import urbaniicDrawing from "./urbaniic.webp";
+import urbaniicaDrawing from "./urbaniica.webp";
+import urbaniicbDrawing from "./urbaniicb.webp";
+import urbaniiccDrawing from "./urbaniicc.webp";
+import urbaniicdDrawing from "./urbaniicd.webp";
+import wolverineomniDrawing from "./wolverineomni.webp";
+import wolverineomniaDrawing from "./wolverineomnia.webp";
+import wolverineomnibDrawing from "./wolverineomnib.webp";
+import wolverineomnicDrawing from "./wolverineomnic.webp";
+import zealotDrawing from "./zealot.webp";
+import zealot6vDrawing from "./zealot6v.webp";
+import zealot6wDrawing from "./zealot6w.webp";
+import auraDrawing from "./aura.webp";
+import basilisk2Drawing from "./basilisk2.webp";
+import blackmambaDrawing from "./blackmamba.webp";
+import bloodhawkDrawing from "./bloodhawk.webp";
+import bloodhawkslDrawing from "./bloodhawksl.webp";
+import bloodhawksuDrawing from "./bloodhawksu.webp";
+import bushmasterDrawing from "./bushmaster.webp";
+import cetan2Drawing from "./cetan2.webp";
+import chariotDrawing from "./chariot.webp";
+import clydesdaleDrawing from "./clydesdale.webp";
+import clydesdaleaDrawing from "./clydesdalea.webp";
+import cockroacheDrawing from "./cockroache.webp";
+import cockroachrDrawing from "./cockroachr.webp";
+import crimsoneagleDrawing from "./crimsoneagle.webp";
+import dragonflyDrawing from "./dragonfly.webp";
+import flailDrawing from "./flail.webp";
+import frankensteinDrawing from "./frankenstein.webp";
+import geryonDrawing from "./geryon.webp";
+import hades1Drawing from "./hades1.webp";
+import hades2Drawing from "./hades2.webp";
+import herculesDrawing from "./hercules.webp";
+import hubrisDrawing from "./hubris.webp";
+import huntingtigerDrawing from "./huntingtiger.webp";
+import kestrelDrawing from "./kestrel.webp";
+import kingtigerDrawing from "./kingtiger.webp";
+import kumo2Drawing from "./kumo2.webp";
+import kumoDrawing from "./kumo.webp";
+import kumoxDrawing from "./kumox.webp";
+import mangonelDrawing from "./mangonel.webp";
+import mangonelsDrawing from "./mangonels.webp";
+import mastermindDrawing from "./mastermind.webp";
+import nimrodDrawing from "./nimrod.webp";
+import olympianDrawing from "./olympian.webp";
+import omenbDrawing from "./omenb.webp";
+import onagerDrawing from "./onager.webp";
+import onageraDrawing from "./onagera.webp";
+import outback2Drawing from "./outback2.webp";
+import outlandercDrawing from "./outlanderc.webp";
+import phalanxDrawing from "./phalanx.webp";
+import philistineDrawing from "./philistine.webp";
+import pretaDrawing from "./preta.webp";
+import primeambulanceDrawing from "./primeambulance.webp";
+import primetroopDrawing from "./primetroop.webp";
+import rapierDrawing from "./rapier.webp";
+import roadrunnerpDrawing from "./roadrunnerp.webp";
+import roadrunnerslDrawing from "./roadrunnersl.webp";
+import sabre41bDrawing from "./sabre41b.webp";
+import sabre41cDrawing from "./sabre41c.webp";
+import sabre41dDrawing from "./sabre41d.webp";
+import sabreDrawing from "./sabre.webp";
+import sabrelrmDrawing from "./sabrelrm.webp";
+import shortbowDrawing from "./shortbow.webp";
+import sturmklingeDrawing from "./sturmklinge.webp";
+import sturmritterDrawing from "./sturmritter.webp";
+import switchblade2Drawing from "./switchblade2.webp";
+import templarDrawing from "./templar.webp";
+import tennysonDrawing from "./tennyson.webp";
+import termiteDrawing from "./termite.webp";
+import thunderchiefaDrawing from "./thunderchiefa.webp";
+import tiger1Drawing from "./tiger1.webp";
+import tiger2Drawing from "./tiger2.webp";
+import wolflingDrawing from "./wolfling.webp";
+import jonkersDrawing from "./jonkers.webp";
+import keresDrawing from "./keres.webp";
+import stennerDrawing from "./stenner.webp";
+import linemanDrawing from "./lineman.webp";
+import paganDrawing from "./pagan.webp";
+import flySwatterDrawing from "./fly-swatter.webp";
+import graingerDrawing from "./grainger.webp";
+import serpentDrawing from "./serpent.webp";
+import serpentBDrawing from "./serpent-b.webp";
+import serpentCDrawing from "./serpent-c.webp";
+import serpentDDrawing from "./serpent-d.webp";
+import serpentEDrawing from "./serpent-e.webp";
+import omenDrawing from "./omen.webp";
+import cetanDrawing from "./cetan.webp";
+import hoteiDrawing from "./hotei.webp";
+import vanthDrawing from "./vanth.webp";
+import sidekickDrawing from "./sidekick.webp";
+import scytheDrawing from "./scythe.webp";
+import sustinereDrawing from "./sustinere.webp";
+import basiliskDrawing from "./basilisk.webp";
+import chironDrawing from "./chiron.webp";
+import outlanderDrawing from "./outlander.webp";
+import lunisDrawing from "./lunis.webp";
+import halfCatDrawing from "./half-cat.webp";
+import roadrunnerDrawing from "./roadrunner.webp";
+import cockroachDrawing from "./cockroach.webp";
+import switchBladeDrawing from "./switch-blade.webp";
+import hopperDrawing from "./hopper.webp";
+import cricketDrawing from "./cricket.webp";
+import dusterDrawing from "./duster.webp";
+import slingshotDrawing from "./slingshot.webp";
 
 import { LOOK_IMAGES } from "./looks";
 
@@ -1026,7 +1026,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "gremlin-gr1",
     title: "Gremlin GR1 drawing",
-    file: "gremlin-gr1.png",
+    file: "gremlin-gr1.webp",
     src: gremlinGr1,
     alt: "An ink drawing of the Gremlin running with both hands open: a hunched walking machine with legs that bend backward from the ringed hips on its torso and a large ringed laser on its back.",
     appears: "The page of the Gremlin GR1-2 among the fan units.",
@@ -1036,7 +1036,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "gremlin-gr1a",
     title: "Gremlin GR1a drawing",
-    file: "gremlin-gr1a.png",
+    file: "gremlin-gr1a.webp",
     src: gremlinGr1a,
     alt: "An ink drawing of the Gremlin halted with one hand raised: a hunched walking machine with legs that bend backward from the ringed hips on its torso, a large ringed laser on its back and a small sensor pod on its shoulder.",
     appears: "The page of the Gremlin GR1a among the fan units.",
@@ -1046,7 +1046,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "gremlin-grb",
     title: "Gremlin GRb drawing",
-    file: "gremlin-grb.png",
+    file: "gremlin-grb.webp",
     src: gremlinGrb,
     alt: "An ink drawing of the Gremlin standing braced with one hand raised: a hunched walking machine with legs that bend backward from the ringed hips on its torso and a long particle cannon over its shoulder.",
     appears: "The page of the Gremlin GRb among the fan units.",
@@ -1056,7 +1056,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "hopper",
     title: "Hopper drawing",
-    file: "hopper.png",
+    file: "hopper.webp",
     src: hopperDrawing,
     alt: "An ink drawing of the Hopper stepping forward with one hand raised: a hunched walking machine on clawed bird legs, with a cluster of six short barrels on its back and jet nozzles under its shoulders.",
     appears: "The page of the Hopper among the fan units.",
@@ -1066,7 +1066,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "cricket",
     title: "Cricket drawing",
-    file: "cricket.png",
+    file: "cricket.webp",
     src: cricketDrawing,
     alt: "An ink drawing of the Cricket: a low, armless walking machine slung between long legs with joints high above its body, with a bubble canopy, a gun pod on each side and a missile tube under the nose.",
     appears: "The page of the Cricket among the fan units.",
@@ -1076,7 +1076,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "duster",
     title: "Duster drawing",
-    file: "duster.png",
+    file: "duster.webp",
     src: dusterDrawing,
     alt: "An ink drawing of the Duster standing: a broad walking machine with a pointed glass head, a wide eight-sided cannon mouth for one arm and two long thin barrels for the other.",
     appears: "The page of the Duster among the fan units.",
@@ -1086,7 +1086,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "slingshot",
     title: "Slingshot drawing",
-    file: "slingshot.png",
+    file: "slingshot.webp",
     src: slingshotDrawing,
     alt: "An ink drawing of the Slingshot aiming one arm at the viewer: a tall walking machine with a large square launch tube on one shoulder and two short dark barrels in its chest.",
     appears: "The page of the Slingshot among the fan units.",
@@ -1096,7 +1096,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "basilisk",
     title: "Basilisk drawing",
-    file: "basilisk.png",
+    file: "basilisk.webp",
     src: basiliskDrawing,
     alt: "An ink drawing of the Basilisk striding with one hand out: a hunched walking machine with a beak-like nose and two square boxes of six launch tubes on each side of it.",
     appears: "The page of the Basilisk among the fan units.",
@@ -1106,7 +1106,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "chiron",
     title: "Chiron drawing",
-    file: "chiron.png",
+    file: "chiron.webp",
     src: chironDrawing,
     alt: "An ink drawing of the Chiron crouching on clawed bird legs: a walking machine with a sloping glass cab, a large eight-sided gun mouth on one side of it and a round lens on the other.",
     appears: "The page of the Chiron among the fan units.",
@@ -1116,7 +1116,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "outlander",
     title: "Outlander drawing",
-    file: "outlander.png",
+    file: "outlander.webp",
     src: outlanderDrawing,
     alt: "An ink drawing of the Outlander walking, seen from its side: a lean machine with a tall back pack, one fist closed round the shaft of a raised hatchet with its blade forward.",
     appears: "The page of the Outlander among the fan units.",
@@ -1126,7 +1126,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "lunis",
     title: "Lunis drawing",
-    file: "lunis.png",
+    file: "lunis.webp",
     src: lunisDrawing,
     alt: "An ink drawing of the Lunis: a low tracked tank with long sloping fenders, one very thick short cannon in the turret and two boxes of six launch tubes on the front deck.",
     appears: "The page of the Lunis among the fan units.",
@@ -1136,7 +1136,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "half-cat",
     title: "Half-Cat drawing",
-    file: "half-cat.png",
+    file: "half-cat.webp",
     src: halfCatDrawing,
     alt: "An ink drawing of the Half-Cat: an armless walking machine on clawed bird legs, with a glass bubble nose and a big square missile box with open hatches on each shoulder.",
     appears: "The page of the Half-Cat among the fan units.",
@@ -1146,7 +1146,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "roadrunner",
     title: "RoadRunner drawing",
-    file: "roadrunner.png",
+    file: "roadrunner.webp",
     src: roadrunnerDrawing,
     alt: "An ink drawing of the RoadRunner running: an armless machine built like a jet fighter, with a long needle nose, two long bird legs and a fat round gun pod on its shoulder.",
     appears: "The page of the RoadRunner among the fan units.",
@@ -1156,7 +1156,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "cockroach",
     title: "Cockroach drawing",
-    file: "cockroach.png",
+    file: "cockroach.webp",
     src: cockroachDrawing,
     alt: "An ink drawing of the Cockroach: a low machine on four long insect legs, with a square window under a lamp bar and a barred grille between two curved shields.",
     appears: "The page of the Cockroach among the fan units.",
@@ -1166,7 +1166,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "switch-blade",
     title: "Switch Blade drawing",
-    file: "switch-blade.png",
+    file: "switch-blade.webp",
     src: switchBladeDrawing,
     alt: "An ink drawing of the Switch Blade: a six-wheeled armored truck with a sloping hood, a winch at the front and two gun barrels side by side in a small turret on the cab.",
     appears: "The page of the Switch Blade among the fan units.",
@@ -1176,7 +1176,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "omen",
     title: "Omen drawing",
-    file: "omen.png",
+    file: "omen.webp",
     src: omenDrawing,
     alt: "An ink drawing of the Omen stepping forward: a broad, headless walking machine with a cockpit window low in its belly, riveted plates down its chest and a thick five-barrelled cannon for a right arm.",
     appears: "The page of the Omen among the fan units.",
@@ -1186,7 +1186,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "cetan",
     title: "Cetan drawing",
-    file: "cetan.png",
+    file: "cetan.webp",
     src: cetanDrawing,
     alt: "An ink drawing of the Cetan sprinting on bird legs: a hunched machine with an egg-shaped body, a wide particle cannon on one shoulder and a ring of six laser barrels on the other.",
     appears: "The page of the Cetan among the fan units.",
@@ -1196,7 +1196,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "hotei",
     title: "Hotei drawing",
-    file: "hotei.png",
+    file: "hotei.webp",
     src: hoteiDrawing,
     alt: "An ink drawing of the Hotei braced wide: a low machine with a flat body slung between two thick legs, and four thin laser barrels and one thicker one on its back.",
     appears: "The page of the Hotei among the fan units.",
@@ -1206,7 +1206,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "vanth",
     title: "Vanth drawing",
-    file: "vanth.png",
+    file: "vanth.webp",
     src: vanthDrawing,
     alt: "An ink drawing of the Vanth walking: a barrel-chested machine with a flat pointed hood across its shoulders, a particle cannon for one arm and two lasers above an autocannon for the other.",
     appears: "The page of the Vanth among the fan units.",
@@ -1216,7 +1216,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "sidekick",
     title: "Sidekick drawing",
-    file: "sidekick.png",
+    file: "sidekick.webp",
     src: sidekickDrawing,
     alt: "An ink drawing of the Sidekick aiming one arm: a tall machine with an eight-sided trunk, a tapering glass cab for a head, five missile tubes in its chest and a comb-shaped aerial on one shoulder.",
     appears: "The page of the Sidekick among the fan units.",
@@ -1226,7 +1226,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "scythe",
     title: "Scythe drawing",
-    file: "scythe.png",
+    file: "scythe.webp",
     src: scytheDrawing,
     alt: "An ink drawing of the Scythe stalking forward: a square-chested machine with a round visored head, two tall curved horns behind it and four missile tubes across the chest.",
     appears: "The page of the Scythe among the fan units.",
@@ -1236,7 +1236,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel({
     id: "sustinere",
     title: "Sustinere drawing",
-    file: "sustinere.png",
+    file: "sustinere.webp",
     src: sustinereDrawing,
     alt: "An ink drawing of the Sustinere: a long, low tracked troop carrier with a faceted glass nose, hatches along its roof, a laser on top and twin machine guns in a ball on its side.",
     appears: "The page of the Sustinere among the fan units.",
@@ -1246,7 +1246,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "jonkers",
     title: "Jonkers drawing",
-    file: "jonkers.png",
+    file: "jonkers.webp",
     src: jonkersDrawing,
     alt: "An ink drawing of the Jonkers walking: a barrel-chested machine with a round dome for a head, two long barrels raised on its right arm and one thick barrel for a left arm.",
     appears: "The page of the Jonkers among the fan units.",
@@ -1256,7 +1256,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "keres",
     title: "Keres drawing",
-    file: "keres.png",
+    file: "keres.webp",
     src: keresDrawing,
     alt: "An ink drawing of the Keres stepping past: a tall faceted body with a pointed, horned head, one barrel on the right arm and three on the left.",
     appears: "The page of the Keres among the fan units.",
@@ -1266,7 +1266,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "stenner",
     title: "Stenner drawing",
-    file: "stenner.png",
+    file: "stenner.webp",
     src: stennerDrawing,
     alt: "An ink drawing of the Stenner walking on lean legs: a round body with a big cannon in its belly and a long barrel over each closed hand.",
     appears: "The page of the Stenner among the fan units.",
@@ -1276,7 +1276,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "lineman",
     title: "Lineman drawing",
-    file: "lineman.png",
+    file: "lineman.webp",
     src: linemanDrawing,
     alt: "An ink drawing of the Lineman standing guard: a square machine with a wedge head, a column of twelve missile tubes, a wide cannon in its chest and a heavy gun on each arm.",
     appears: "The page of the Lineman among the fan units.",
@@ -1286,7 +1286,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "pagan",
     title: "Pagan drawing",
-    file: "pagan.png",
+    file: "pagan.webp",
     src: paganDrawing,
     alt: "An ink drawing of the Pagan stalking on two long legs: a flat wedge body with a cannon and a six-tube missile box on top and a gun on each arm.",
     appears: "The page of the Pagan among the fan units.",
@@ -1296,7 +1296,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "fly-swatter",
     title: "Fly Swatter drawing",
-    file: "fly-swatter.png",
+    file: "fly-swatter.webp",
     src: flySwatterDrawing,
     alt: "An ink drawing of the Fly Swatter: a tank turret with bundled barrels on four jointed legs with round feet.",
     appears: "The page of the Fly Swatter among the fan units.",
@@ -1306,7 +1306,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "grainger",
     title: "Grainger drawing",
-    file: "grainger.png",
+    file: "grainger.webp",
     src: graingerDrawing,
     alt: "An ink drawing of the Grainger hovertank: an angular hull on a skirt, a cannon turret at the back and a ball turret with four thin barrels at the bow.",
     appears: "The page of the Grainger among the fan units.",
@@ -1316,7 +1316,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "serpent",
     title: "Serpent drawing",
-    file: "serpent.png",
+    file: "serpent.webp",
     src: serpentDrawing,
     alt: "An ink drawing of the Serpent SPT-1SW: a round-bodied machine with a flat waist plate and a wide-mouthed cannon under each forearm.",
     appears: "The page of the Serpent among the fan units.",
@@ -1326,7 +1326,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "serpent-b",
     title: "Serpent B drawing",
-    file: "serpent-b.png",
+    file: "serpent-b.webp",
     src: serpentBDrawing,
     alt: "An ink drawing of the Serpent in configuration B: a ring of missile tubes around each fist and one laser in the belly.",
     appears: "The page of the Serpent B among the fan units.",
@@ -1336,7 +1336,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "serpent-c",
     title: "Serpent C drawing",
-    file: "serpent-c.png",
+    file: "serpent-c.webp",
     src: serpentCDrawing,
     alt: "An ink drawing of the Serpent in configuration C: one huge cannon in place of the right forearm and three thin barrels under the left.",
     appears: "The page of the Serpent C among the fan units.",
@@ -1346,7 +1346,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "serpent-d",
     title: "Serpent D drawing",
-    file: "serpent-d.png",
+    file: "serpent-d.webp",
     src: serpentDDrawing,
     alt: "An ink drawing of the Serpent in configuration D: a long barrel under each forearm, one in the belly and one beside the head.",
     appears: "The page of the Serpent D among the fan units.",
@@ -1356,7 +1356,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "serpent-e",
     title: "Serpent E drawing",
-    file: "serpent-e.png",
+    file: "serpent-e.webp",
     src: serpentEDrawing,
     alt: "An ink drawing of the Serpent in configuration E: a large missile box of sixteen tubes for a right arm and four thin barrels under the left.",
     appears: "The page of the Serpent E among the fan units.",
@@ -1366,7 +1366,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "aura",
     title: "Aura ARA-1S drawing",
-    file: "aura.png",
+    file: "aura.webp",
     src: auraDrawing,
     alt: "An ink drawing of the Aura ARA-1S: a machine with a long low nose like a crocodile and three long barrels pointing forward.",
     appears: "The page of the Aura ARA-1S among the fan units.",
@@ -1376,7 +1376,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "basilisk2",
     title: "Basilisk II drawing",
-    file: "basilisk2.png",
+    file: "basilisk2.webp",
     src: basilisk2Drawing,
     alt: "An ink drawing of the Basilisk II: a stooping machine with a tall missile box on each shoulder and one thin barrel under each forearm.",
     appears: "The page of the Basilisk II among the fan units.",
@@ -1386,7 +1386,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "blackmamba",
     title: "Black Mamba drawing",
-    file: "blackmamba.png",
+    file: "blackmamba.webp",
     src: blackmambaDrawing,
     alt: "An ink drawing of the Black Mamba: a round-nosed helicopter on skids with a big missile box on each side.",
     appears: "The page of the Black Mamba among the fan units.",
@@ -1396,7 +1396,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "bloodhawk",
     title: "Bloodhawk BLH-1SW drawing",
-    file: "bloodhawk.png",
+    file: "bloodhawk.webp",
     src: bloodhawkDrawing,
     alt: "An ink drawing of the Bloodhawk BLH-1SW: a needle-nosed fighter with straight wings and two leaning tail fins.",
     appears: "The page of the Bloodhawk BLH-1SW among the fan units.",
@@ -1406,7 +1406,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "bloodhawksl",
     title: "Bloodhawk BLH-2SL drawing",
-    file: "bloodhawksl.png",
+    file: "bloodhawksl.webp",
     src: bloodhawkslDrawing,
     alt: "An ink drawing of the Bloodhawk BLH-2SL: a needle-nosed fighter with straight wings, in its SL version.",
     appears: "The page of the Bloodhawk BLH-2SL among the fan units.",
@@ -1416,7 +1416,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "bloodhawksu",
     title: "Bloodhawk BLH-2SU drawing",
-    file: "bloodhawksu.png",
+    file: "bloodhawksu.webp",
     src: bloodhawksuDrawing,
     alt: "An ink drawing of the Bloodhawk BLH-2SU: a needle-nosed fighter with straight wings, in its SU version.",
     appears: "The page of the Bloodhawk BLH-2SU among the fan units.",
@@ -1426,7 +1426,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "bushmaster",
     title: "Bushmaster MFV-I2 drawing",
-    file: "bushmaster.png",
+    file: "bushmaster.webp",
     src: bushmasterDrawing,
     alt: "An ink drawing of the Bushmaster MFV-I2: a hover fighting vehicle seen from behind, with one thick cannon and two lift engines.",
     appears: "The page of the Bushmaster MFV-I2 among the fan units.",
@@ -1436,7 +1436,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "cetan2",
     title: "Cetan CTN-1SW (pulse laser) drawing",
-    file: "cetan2.png",
+    file: "cetan2.webp",
     src: cetan2Drawing,
     alt: "An ink drawing of the Cetan CTN-1SW (pulse laser): a hunched machine on long clawed legs, with a six-barreled pulse laser on each shoulder.",
     appears: "The page of the Cetan CTN-1SW (pulse laser) among the fan units.",
@@ -1446,7 +1446,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "chariot",
     title: "Chariot CRT-12 drawing",
-    file: "chariot.png",
+    file: "chariot.webp",
     src: chariotDrawing,
     alt: "An ink drawing of the Chariot CRT-12: a tall slim machine on straight legs, with a tall oval missile plate at each shoulder.",
     appears: "The page of the Chariot CRT-12 among the fan units.",
@@ -1456,7 +1456,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "clydesdale",
     title: "Clydesdale Cly_1 drawing",
-    file: "clydesdale.png",
+    file: "clydesdale.webp",
     src: clydesdaleDrawing,
     alt: "An ink drawing of the Clydesdale Cly_1: a heavy four-legged machine with two wide cannons beside its window and a bundled gun on each front leg.",
     appears: "The page of the Clydesdale Cly_1 among the fan units.",
@@ -1466,7 +1466,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "clydesdalea",
     title: "Clydesdale Cly_1a drawing",
-    file: "clydesdalea.png",
+    file: "clydesdalea.webp",
     src: clydesdaleaDrawing,
     alt: "An ink drawing of the Clydesdale Cly_1a: a heavy four-legged machine with three ringed cannons and a bundled gun on each front leg.",
     appears: "The page of the Clydesdale Cly_1a among the fan units.",
@@ -1476,7 +1476,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "cockroache",
     title: "Cockroach 2 (ER laser) drawing",
-    file: "cockroache.png",
+    file: "cockroache.webp",
     src: cockroacheDrawing,
     alt: "An ink drawing of the Cockroach 2 (ER laser): a squat hull hung between four tall jointed legs, in its extended-range laser refit.",
     appears: "The page of the Cockroach 2 (ER laser) among the fan units.",
@@ -1486,7 +1486,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "cockroachr",
     title: "Cockroach 2 (heavy laser) drawing",
-    file: "cockroachr.png",
+    file: "cockroachr.webp",
     src: cockroachrDrawing,
     alt: "An ink drawing of the Cockroach 2 (heavy laser): a squat hull hung between four tall jointed legs, with two dark gun balls on its nose, in its heavy laser refit.",
     appears: "The page of the Cockroach 2 (heavy laser) among the fan units.",
@@ -1496,7 +1496,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "crimsoneagle",
     title: "Crimson Eagle CRM-1 drawing",
-    file: "crimsoneagle.png",
+    file: "crimsoneagle.webp",
     src: crimsoneagleDrawing,
     alt: "An ink drawing of the Crimson Eagle CRM-1: a wedge-chested machine with one long ringed barrel for its right arm and one short thick one for its left.",
     appears: "The page of the Crimson Eagle CRM-1 among the fan units.",
@@ -1506,7 +1506,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "dragonfly",
     title: "Dragonfly drawing",
-    file: "dragonfly.png",
+    file: "dragonfly.webp",
     src: dragonflyDrawing,
     alt: "An ink drawing of the Dragonfly: a small aircraft with a pointed nose, side fans and a long curling tail.",
     appears: "The page of the Dragonfly among the fan units.",
@@ -1516,7 +1516,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flail",
     title: "Flail 2 drawing",
-    file: "flail.png",
+    file: "flail.webp",
     src: flailDrawing,
     alt: "An ink drawing of the Flail 2: an attack helicopter with two long barrels under its nose and pods under its stub wings.",
     appears: "The page of the Flail 2 among the fan units.",
@@ -1526,7 +1526,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "frankenstein",
     title: "Frankenstein drawing",
-    file: "frankenstein.png",
+    file: "frankenstein.webp",
     src: frankensteinDrawing,
     alt: "An ink drawing of the Frankenstein: a heavy machine with a jutting belly, a barred window and one thick banded barrel for each forearm.",
     appears: "The page of the Frankenstein among the fan units.",
@@ -1536,7 +1536,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "geryon",
     title: "Geryon Superheavy Tank drawing",
-    file: "geryon.png",
+    file: "geryon.webp",
     src: geryonDrawing,
     alt: "An ink drawing of the Geryon Superheavy Tank: a very wide tracked tank with four big guns.",
     appears: "The page of the Geryon Superheavy Tank among the fan units.",
@@ -1546,7 +1546,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "hades1",
     title: "Hades Mk. I drawing",
-    file: "hades1.png",
+    file: "hades1.webp",
     src: hades1Drawing,
     alt: "An ink drawing of the Hades Mk. I: a huge flat tank with one giant barrel, three thinner ones and a tall missile box on each rear corner.",
     appears: "The page of the Hades Mk. I among the fan units.",
@@ -1556,7 +1556,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "hades2",
     title: "Hades Mk. II drawing",
-    file: "hades2.png",
+    file: "hades2.webp",
     src: hades2Drawing,
     alt: "An ink drawing of the Hades Mk. II: a huge flat tank with one giant barrel, missile boxes on its rear corners and three small ones on its bow.",
     appears: "The page of the Hades Mk. II among the fan units.",
@@ -1566,7 +1566,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "hercules",
     title: "Hercules Cargo Hauler HRC-1SW drawing",
-    file: "hercules.png",
+    file: "hercules.webp",
     src: herculesDrawing,
     alt: "An ink drawing of the Hercules Cargo Hauler HRC-1SW: a cargo hauler on tracks with a long sloping cab and one tall ribbed cargo body, a small machine gun at each end.",
     appears: "The page of the Hercules Cargo Hauler HRC-1SW among the fan units.",
@@ -1576,7 +1576,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "hubris",
     title: "Hubris HBR-1SW drawing",
-    file: "hubris.png",
+    file: "hubris.webp",
     src: hubrisDrawing,
     alt: "An ink drawing of the Hubris HBR-1SW: a low tracked tank with two huge cannons in its turret and missile tubes along its bow.",
     appears: "The page of the Hubris HBR-1SW among the fan units.",
@@ -1586,7 +1586,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "huntingtiger",
     title: "Hunting Tiger HT-4D drawing",
-    file: "huntingtiger.png",
+    file: "huntingtiger.webp",
     src: huntingtigerDrawing,
     alt: "An ink drawing of the Hunting Tiger HT-4D: a tracked tank destroyer with one very long cannon in a fixed, sloping housing.",
     appears: "The page of the Hunting Tiger HT-4D among the fan units.",
@@ -1596,7 +1596,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "kestrel",
     title: "Kestrel KRL-9R drawing",
-    file: "kestrel.png",
+    file: "kestrel.webp",
     src: kestrelDrawing,
     alt: "An ink drawing of the Kestrel KRL-9R: a pointed, hunched machine with a pair of barrels in a box over each shoulder.",
     appears: "The page of the Kestrel KRL-9R among the fan units.",
@@ -1606,7 +1606,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "kingtiger",
     title: "King Tiger KT-7D drawing",
-    file: "kingtiger.png",
+    file: "kingtiger.webp",
     src: kingtigerDrawing,
     alt: "An ink drawing of the King Tiger KT-7D: a tracked tank with two long cannons side by side and a missile box in its bow.",
     appears: "The page of the King Tiger KT-7D among the fan units.",
@@ -1616,7 +1616,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "kumo2",
     title: "Kumo Type II drawing",
-    file: "kumo2.png",
+    file: "kumo2.webp",
     src: kumo2Drawing,
     alt: "An ink drawing of the Kumo Type II: a buggy with arched pipes over a bubble canopy and one short bundled gun.",
     appears: "The page of the Kumo Type II among the fan units.",
@@ -1626,7 +1626,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "kumo",
     title: "Kumo KUM-1 drawing",
-    file: "kumo.png",
+    file: "kumo.webp",
     src: kumoDrawing,
     alt: "An ink drawing of the Kumo KUM-1: a wheeled buggy with arched pipes over a bubble canopy and a bundled gun.",
     appears: "The page of the Kumo KUM-1 among the fan units.",
@@ -1636,7 +1636,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "kumox",
     title: "Kumo Type I-X drawing",
-    file: "kumox.png",
+    file: "kumox.webp",
     src: kumoxDrawing,
     alt: "An ink drawing of the Kumo Type I-X: a buggy with arched pipes over a bubble canopy and one long barrel.",
     appears: "The page of the Kumo Type I-X among the fan units.",
@@ -1646,7 +1646,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "mangonel",
     title: "Mangonel TCH-1M drawing",
-    file: "mangonel.png",
+    file: "mangonel.webp",
     src: mangonelDrawing,
     alt: "An ink drawing of the Mangonel TCH-1M: a machine with a cone-shaped head, two eight-sided missile frames in its chest and one thick gun arm.",
     appears: "The page of the Mangonel TCH-1M among the fan units.",
@@ -1656,7 +1656,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "mangonels",
     title: "Mangonel TCH-1M (SRM 4) drawing",
-    file: "mangonels.png",
+    file: "mangonels.webp",
     src: mangonelsDrawing,
     alt: "An ink drawing of the Mangonel TCH-1M (SRM 4): a machine with a cone-shaped head, two four-tube missile frames in its chest and one thick gun arm.",
     appears: "The page of the Mangonel TCH-1M (SRM 4) among the fan units.",
@@ -1666,7 +1666,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "mastermind",
     title: "Mastermind Mobile HQ drawing",
-    file: "mastermind.png",
+    file: "mastermind.webp",
     src: mastermindDrawing,
     alt: "An ink drawing of the Mastermind Mobile HQ: a long mobile headquarters on twelve wheels, with two sensor balls and a radar tower.",
     appears: "The page of the Mastermind Mobile HQ among the fan units.",
@@ -1676,7 +1676,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "nimrod",
     title: "Nimrod MFV-C2 drawing",
-    file: "nimrod.png",
+    file: "nimrod.webp",
     src: nimrodDrawing,
     alt: "An ink drawing of the Nimrod MFV-C2: a hover fighting vehicle with one thick cannon, a missile box and a sensor mast.",
     appears: "The page of the Nimrod MFV-C2 among the fan units.",
@@ -1686,7 +1686,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "olympian",
     title: "Olympian OL-5TC drawing",
-    file: "olympian.png",
+    file: "olympian.webp",
     src: olympianDrawing,
     alt: "An ink drawing of the Olympian OL-5TC: a tracked tank with side plates standing off its hull and one long cannon in a tall turret.",
     appears: "The page of the Olympian OL-5TC among the fan units.",
@@ -1696,7 +1696,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "omenb",
     title: "Omen O1b drawing",
-    file: "omenb.png",
+    file: "omenb.webp",
     src: omenbDrawing,
     alt: "An ink drawing of the Omen O1b: a tall machine with a paneled chest, wide shoulder guards and a six-barreled gun for its right arm.",
     appears: "The page of the Omen O1b among the fan units.",
@@ -1706,7 +1706,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "onager",
     title: "Onager ONG-1B drawing",
-    file: "onager.png",
+    file: "onager.webp",
     src: onagerDrawing,
     alt: "An ink drawing of the Onager ONG-1B: a tracked tank with a fifteen-tube missile rack in its turret and two small barrels below it.",
     appears: "The page of the Onager ONG-1B among the fan units.",
@@ -1716,7 +1716,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "onagera",
     title: "Onager ONG-1A drawing",
-    file: "onagera.png",
+    file: "onagera.webp",
     src: onageraDrawing,
     alt: "An ink drawing of the Onager ONG-1A: a tracked tank with a fifteen-tube missile rack in its turret and one short barrel below it.",
     appears: "The page of the Onager ONG-1A among the fan units.",
@@ -1726,7 +1726,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "outback2",
     title: "Outback OTB-2SW drawing",
-    file: "outback2.png",
+    file: "outback2.webp",
     src: outback2Drawing,
     alt: "An ink drawing of the Outback OTB-2SW: a hovercraft in its second version, with its gun beside the sloping windscreen.",
     appears: "The page of the Outback OTB-2SW among the fan units.",
@@ -1736,7 +1736,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "outlanderc",
     title: "Outlander OL_3067b (extra heat sink) drawing",
-    file: "outlanderc.png",
+    file: "outlanderc.webp",
     src: outlandercDrawing,
     alt: "An ink drawing of the Outlander OL_3067b (extra heat sink): a stocky machine with a square hood, one big axe held upright and one tall missile pod in its chest.",
     appears: "The page of the Outlander OL_3067b (extra heat sink) among the fan units.",
@@ -1746,7 +1746,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "phalanx",
     title: "Phalanx PLX-45M drawing",
-    file: "phalanx.png",
+    file: "phalanx.webp",
     src: phalanxDrawing,
     alt: "An ink drawing of the Phalanx PLX-45M: a slim, armored figure with a long blade upright in its fist and two guns across its chest.",
     appears: "The page of the Phalanx PLX-45M among the fan units.",
@@ -1756,7 +1756,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "philistine",
     title: "Philistine drawing",
-    file: "philistine.png",
+    file: "philistine.webp",
     src: philistineDrawing,
     alt: "An ink drawing of the Philistine: a broad machine with three lenses on its shoulder and one thick barrel over its right arm.",
     appears: "The page of the Philistine among the fan units.",
@@ -1766,7 +1766,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "preta",
     title: "Preta PRA-1SW drawing",
-    file: "preta.png",
+    file: "preta.webp",
     src: pretaDrawing,
     alt: "An ink drawing of the Preta PRA-1SW: a slim delta-winged fighter with a long glass canopy, tall tail fins and a gun under each wing.",
     appears: "The page of the Preta PRA-1SW among the fan units.",
@@ -1776,7 +1776,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "primeambulance",
     title: "Tracked Prime Mover PM-T1 (Ambulance) drawing",
-    file: "primeambulance.png",
+    file: "primeambulance.webp",
     src: primeambulanceDrawing,
     alt: "An ink drawing of the Tracked Prime Mover PM-T1 (Ambulance): a tracked prime mover fitted as an ambulance.",
     appears: "The page of the Tracked Prime Mover PM-T1 (Ambulance) among the fan units.",
@@ -1786,7 +1786,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "primetroop",
     title: "Tracked Prime Mover PM-T1 (Armored Carrier) drawing",
-    file: "primetroop.png",
+    file: "primetroop.webp",
     src: primetroopDrawing,
     alt: "An ink drawing of the Tracked Prime Mover PM-T1 (Armored Carrier): a tracked prime mover that carries troops and ammunition.",
     appears: "The page of the Tracked Prime Mover PM-T1 (Armored Carrier) among the fan units.",
@@ -1796,7 +1796,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "rapier",
     title: "Rapier RPR-2B drawing",
-    file: "rapier.png",
+    file: "rapier.webp",
     src: rapierDrawing,
     alt: "An ink drawing of the Rapier RPR-2B: a tracked launcher with a wide forty-tube missile rack in its turret and two sensor balls on its deck.",
     appears: "The page of the Rapier RPR-2B among the fan units.",
@@ -1806,7 +1806,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "roadrunnerp",
     title: "RoadRunner Prototype drawing",
-    file: "roadrunnerp.png",
+    file: "roadrunnerp.webp",
     src: roadrunnerpDrawing,
     alt: "An ink drawing of the RoadRunner Prototype: a jet-shaped runner on long thin legs, with a pod of two barrels on each side of its canopy.",
     appears: "The page of the RoadRunner Prototype among the fan units.",
@@ -1816,7 +1816,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "roadrunnersl",
     title: "RoadRunner Star League drawing",
-    file: "roadrunnersl.png",
+    file: "roadrunnersl.webp",
     src: roadrunnerslDrawing,
     alt: "An ink drawing of the RoadRunner Star League: a jet-shaped runner on long thin legs, with one round gun pod on each side of its canopy.",
     appears: "The page of the RoadRunner Star League among the fan units.",
@@ -1826,7 +1826,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sabre41b",
     title: "Sabre M3A70 B drawing",
-    file: "sabre41b.png",
+    file: "sabre41b.webp",
     src: sabre41bDrawing,
     alt: "An ink drawing of the Sabre M3A70 B: a wide-skirted tracked tank with one six-barreled gun and a missile box.",
     appears: "The page of the Sabre M3A70 B among the fan units.",
@@ -1836,7 +1836,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sabre41c",
     title: "Sabre M3A70 C drawing",
-    file: "sabre41c.png",
+    file: "sabre41c.webp",
     src: sabre41cDrawing,
     alt: "An ink drawing of the Sabre M3A70 C: a wide-skirted tracked tank with one six-barreled gun, a cluster of rods and a dish.",
     appears: "The page of the Sabre M3A70 C among the fan units.",
@@ -1846,7 +1846,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sabre41d",
     title: "Sabre M3A70 D drawing",
-    file: "sabre41d.png",
+    file: "sabre41d.webp",
     src: sabre41dDrawing,
     alt: "An ink drawing of the Sabre M3A70 D: a wide-skirted tracked tank with two missile boxes on its cabin.",
     appears: "The page of the Sabre M3A70 D among the fan units.",
@@ -1856,7 +1856,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sabre",
     title: "Sabre T2-A1 drawing",
-    file: "sabre.png",
+    file: "sabre.webp",
     src: sabreDrawing,
     alt: "An ink drawing of the Sabre T2-A1: a tracked assault gun with one ringed barrel in a sloping housing.",
     appears: "The page of the Sabre T2-A1 among the fan units.",
@@ -1866,7 +1866,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sabrelrm",
     title: "Sabre T2-A1 (Fire Support) drawing",
-    file: "sabrelrm.png",
+    file: "sabrelrm.webp",
     src: sabrelrmDrawing,
     alt: "An ink drawing of the Sabre T2-A1 (Fire Support): a tracked vehicle with a square missile rack in a sloping housing.",
     appears: "The page of the Sabre T2-A1 (Fire Support) among the fan units.",
@@ -1876,7 +1876,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "shortbow",
     title: "Short Bow drawing",
-    file: "shortbow.png",
+    file: "shortbow.webp",
     src: shortbowDrawing,
     alt: "An ink drawing of the Short Bow: a round-legged machine with two open twenty-four-tube missile racks and a thick barrel for each arm.",
     appears: "The page of the Short Bow among the fan units.",
@@ -1886,7 +1886,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sturmklinge",
     title: "Sturmklinge drawing",
-    file: "sturmklinge.png",
+    file: "sturmklinge.webp",
     src: sturmklingeDrawing,
     alt: "An ink drawing of the Sturmklinge: a six-wheeled assault car with one short fat cannon and a three-barreled gun at each front corner.",
     appears: "The page of the Sturmklinge among the fan units.",
@@ -1896,7 +1896,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sturmritter",
     title: "Sturmritter (Storm Knight) drawing",
-    file: "sturmritter.png",
+    file: "sturmritter.webp",
     src: sturmritterDrawing,
     alt: "An ink drawing of the Sturmritter (Storm Knight): a tracked assault tank with one short fat cannon and a missile box on each side of its turret.",
     appears: "The page of the Sturmritter (Storm Knight) among the fan units.",
@@ -1906,7 +1906,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "switchblade2",
     title: "Switch Blade ARMW_SW2 drawing",
-    file: "switchblade2.png",
+    file: "switchblade2.webp",
     src: switchblade2Drawing,
     alt: "An ink drawing of the Switch Blade ARMW_SW2: a six-wheeled armored car with two launch tubes in its turret.",
     appears: "The page of the Switch Blade ARMW_SW2 among the fan units.",
@@ -1916,7 +1916,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "templar",
     title: "Templar TPR B-6 drawing",
-    file: "templar.png",
+    file: "templar.webp",
     src: templarDrawing,
     alt: "An ink drawing of the Templar TPR B-6: a six-wheeled tank with one very long cannon in a tall turret at the back.",
     appears: "The page of the Templar TPR B-6 among the fan units.",
@@ -1926,7 +1926,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tennyson",
     title: "Tennyson TNS-1B drawing",
-    file: "tennyson.png",
+    file: "tennyson.webp",
     src: tennysonDrawing,
     alt: "An ink drawing of the Tennyson TNS-1B: a ribbed hovertank with a wide blade across its bow and a gun turret.",
     appears: "The page of the Tennyson TNS-1B among the fan units.",
@@ -1936,7 +1936,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "termite",
     title: "Termite Civil Defence Tank drawing",
-    file: "termite.png",
+    file: "termite.webp",
     src: termiteDrawing,
     alt: "An ink drawing of the Termite Civil Defence Tank: a small four-wheeled armored car with two barrels in a domed turret.",
     appears: "The page of the Termite Civil Defence Tank among the fan units.",
@@ -1946,7 +1946,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "thunderchiefa",
     title: "Thunder Chief TC1-a drawing",
-    file: "thunderchiefa.png",
+    file: "thunderchiefa.webp",
     src: thunderchiefaDrawing,
     alt: "An ink drawing of the Thunder Chief TC1-a: a riveted machine with a long cannon over its shoulder and a two-gun fist, in its second version.",
     appears: "The page of the Thunder Chief TC1-a among the fan units.",
@@ -1956,7 +1956,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tiger1",
     title: "Tiger Mk. I TGR-8S drawing",
-    file: "tiger1.png",
+    file: "tiger1.webp",
     src: tiger1Drawing,
     alt: "An ink drawing of the Tiger Mk. I TGR-8S: a tracked tank with hanging side plates and one long cannon in a boxy turret.",
     appears: "The page of the Tiger Mk. I TGR-8S among the fan units.",
@@ -1966,7 +1966,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tiger2",
     title: "Tiger Mk. II TGR-9S drawing",
-    file: "tiger2.png",
+    file: "tiger2.webp",
     src: tiger2Drawing,
     alt: "An ink drawing of the Tiger Mk. II TGR-9S: a tracked tank with hanging side plates, one long cannon with a second gun beside it and a small gun box on the roof.",
     appears: "The page of the Tiger Mk. II TGR-9S among the fan units.",
@@ -1976,7 +1976,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "wolfling",
     title: "Wolfling drawing",
-    file: "wolfling.png",
+    file: "wolfling.webp",
     src: wolflingDrawing,
     alt: "An ink drawing of the Wolfling: a flat-bodied walker with a twenty-tube missile box on each shoulder and a six-sided gun pod for each arm.",
     appears: "The page of the Wolfling among the fan units.",
@@ -1986,7 +1986,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "outlanderb",
     title: "Outlander OL_3067b drawing",
-    file: "outlanderb.png",
+    file: "outlanderb.webp",
     src: outlanderbDrawing,
     alt: "An ink drawing of the Outlander OL_3067b: a stocky machine with a square hood, one big axe held upright and two tall missile pods in its chest.",
     appears: "The page of the Outlander OL_3067b among the fan units.",
@@ -1996,7 +1996,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "croatan",
     title: "Half-Cat Croatan prototype drawing",
-    file: "croatan.png",
+    file: "croatan.webp",
     src: croatanDrawing,
     alt: "An ink drawing of the Half-Cat Croatan prototype: an armless walker with a glass nose, an open missile box on each side of its back and a small bundled gun on each side.",
     appears: "The page of the Half-Cat Croatan prototype among the fan units.",
@@ -2006,7 +2006,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flyswatter2",
     title: "Fly Swatter FS-2 drawing",
-    file: "flyswatter2.png",
+    file: "flyswatter2.webp",
     src: flyswatter2Drawing,
     alt: "An ink drawing of the Fly Swatter FS-2: a turret with bundled barrels on four jointed legs, in its second version.",
     appears: "The page of the Fly Swatter FS-2 among the fan units.",
@@ -2016,7 +2016,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "outback",
     title: "Outback OTB-1SW drawing",
-    file: "outback.png",
+    file: "outback.webp",
     src: outbackDrawing,
     alt: "An ink drawing of the Outback OTB-1SW: a hovercraft with a long cannon beside its sloping windscreen.",
     appears: "The page of the Outback OTB-1SW among the fan units.",
@@ -2026,7 +2026,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "vigil",
     title: "Vigil VGL-1SW drawing",
-    file: "vigil.png",
+    file: "vigil.webp",
     src: vigilDrawing,
     alt: "An ink drawing of the Vigil VGL-1SW: a hover scout on four round lift pods, with a small missile turret and a mast on its back.",
     appears: "The page of the Vigil VGL-1SW among the fan units.",
@@ -2036,7 +2036,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "apophis",
     title: "Apophis APH-1SW drawing",
-    file: "apophis.png",
+    file: "apophis.webp",
     src: apophisDrawing,
     alt: "An ink drawing of the Apophis APH-1SW: a flat, wide-winged fighter with a thick gun on each side of its back and a thin one under each wing.",
     appears: "The page of the Apophis APH-1SW among the fan units.",
@@ -2046,7 +2046,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "paganb",
     title: "Pagan PGN-1SW (third laser) drawing",
-    file: "paganb.png",
+    file: "paganb.webp",
     src: paganbDrawing,
     alt: "An ink drawing of the Pagan PGN-1SW (third laser): a flat wedge body on two long legs, in its laser refit.",
     appears: "The page of the Pagan PGN-1SW (third laser) among the fan units.",
@@ -2056,7 +2056,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "pagana",
     title: "Pagan PGN-1SW (more missiles) drawing",
-    file: "pagana.png",
+    file: "pagana.webp",
     src: paganaDrawing,
     alt: "An ink drawing of the Pagan PGN-1SW (more missiles): a flat wedge body on two long legs, in its refit with more missiles.",
     appears: "The page of the Pagan PGN-1SW (more missiles) among the fan units.",
@@ -2066,7 +2066,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "stormtrooper",
     title: "Stormtrooper GST-00R3 drawing",
-    file: "stormtrooper.png",
+    file: "stormtrooper.webp",
     src: stormtrooperDrawing,
     alt: "An ink drawing of the Stormtrooper GST-00R3: a man-shaped machine with round shoulders, one thick cannon for an arm and a long blade in its fist.",
     appears: "The page of the Stormtrooper GST-00R3 among the fan units.",
@@ -2076,7 +2076,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "rioteer",
     title: "Rioteer RTR-46B drawing",
-    file: "rioteer.png",
+    file: "rioteer.webp",
     src: rioteerDrawing,
     alt: "An ink drawing of the Rioteer RTR-46B: a machine with a glass dome for a head and a chest full of machine guns.",
     appears: "The page of the Rioteer RTR-46B among the fan units.",
@@ -2086,7 +2086,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "mosquito",
     title: "Mosquito MQT-9A drawing",
-    file: "mosquito.png",
+    file: "mosquito.webp",
     src: mosquitoDrawing,
     alt: "An ink drawing of the Mosquito MQT-9A: a light machine with a glass dome for a head, one gun beside it and one in the belly.",
     appears: "The page of the Mosquito MQT-9A among the fan units.",
@@ -2096,7 +2096,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "blackasp",
     title: "Black Asp BA-12C drawing",
-    file: "blackasp.png",
+    file: "blackasp.webp",
     src: blackaspDrawing,
     alt: "An ink drawing of the Black Asp BA-12C: a hovercraft with a bundled gun and a missile box in its turret and a big fan at the stern.",
     appears: "The page of the Black Asp BA-12C among the fan units.",
@@ -2106,7 +2106,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "shilka",
     title: "Shilka SHK-7A drawing",
-    file: "shilka.png",
+    file: "shilka.webp",
     src: shilkaDrawing,
     alt: "An ink drawing of the Shilka SHK-7A: a tracked anti-aircraft tank with four thin barrels in its turret and long side plates.",
     appears: "The page of the Shilka SHK-7A among the fan units.",
@@ -2116,7 +2116,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "dagger",
     title: "Dagger Light Scout drawing",
-    file: "dagger.png",
+    file: "dagger.webp",
     src: daggerDrawing,
     alt: "An ink drawing of the Dagger Light Scout: a small hover scout with a bubble canopy, a sensor ball and guns across its bow.",
     appears: "The page of the Dagger Light Scout among the fan units.",
@@ -2126,7 +2126,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "primecrane",
     title: "Tracked Prime Mover PM-T1 (Crane) drawing",
-    file: "primecrane.png",
+    file: "primecrane.webp",
     src: primecraneDrawing,
     alt: "An ink drawing of the Tracked Prime Mover PM-T1 (Crane): a tracked prime mover with a lattice crane and hook on its bed.",
     appears: "The page of the Tracked Prime Mover PM-T1 (Crane) among the fan units.",
@@ -2136,7 +2136,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "primemover",
     title: "Tracked Prime Mover PM-T1 drawing",
-    file: "primemover.png",
+    file: "primemover.webp",
     src: primemoverDrawing,
     alt: "An ink drawing of the Tracked Prime Mover PM-T1: a tracked prime mover with a small roof gun and a railed cargo bed.",
     appears: "The page of the Tracked Prime Mover PM-T1 among the fan units.",
@@ -2146,7 +2146,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sabre41a",
     title: "Sabre M3A70 A drawing",
-    file: "sabre41a.png",
+    file: "sabre41a.webp",
     src: sabre41aDrawing,
     alt: "An ink drawing of the Sabre M3A70 A: a wide-skirted tracked tank with one big six-barreled gun.",
     appears: "The page of the Sabre M3A70 A among the fan units.",
@@ -2156,7 +2156,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sabre41r",
     title: "Sabre M3A70 R drawing",
-    file: "sabre41r.png",
+    file: "sabre41r.webp",
     src: sabre41rDrawing,
     alt: "An ink drawing of the Sabre M3A70 R: a wide-skirted tracked recovery vehicle with a long jointed arm and a claw.",
     appears: "The page of the Sabre M3A70 R among the fan units.",
@@ -2166,7 +2166,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "anaconda",
     title: "Anaconda AN-7MC drawing",
-    file: "anaconda.png",
+    file: "anaconda.webp",
     src: anacondaDrawing,
     alt: "An ink drawing of the Anaconda AN-7MC: a six-wheeled tank with one very thick cannon, a four-tube missile rack and a sensor ball on its turret.",
     appears: "The page of the Anaconda AN-7MC among the fan units.",
@@ -2176,7 +2176,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "serpenta",
     title: "Serpent SPT-1SW A drawing",
-    file: "serpenta.png",
+    file: "serpenta.webp",
     src: serpentaDrawing,
     alt: "An ink drawing of the Serpent SPT-1SW A: a round-shouldered machine with a dome window and bundled guns under each forearm, in configuration A.",
     appears: "The page of the Serpent SPT-1SW A among the fan units.",
@@ -2186,7 +2186,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "arondight",
     title: "Arondight ARD-6U drawing",
-    file: "arondight.png",
+    file: "arondight.webp",
     src: arondightDrawing,
     alt: "An ink drawing of the Arondight ARD-6U: a broad machine with shield-like shoulder plates, two round missile drums on its chest and a short rifle in its fist.",
     appears: "The page of the Arondight ARD-6U among the fan units.",
@@ -2196,7 +2196,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "beagle",
     title: "Beagle BGL-4H drawing",
-    file: "beagle.png",
+    file: "beagle.webp",
     src: beagleDrawing,
     alt: "An ink drawing of the Beagle BGL-4H: a tall machine with a riveted box body, a pointed window low in front and a six-tube missile box on its roof.",
     appears: "The page of the Beagle BGL-4H among the fan units.",
@@ -2206,7 +2206,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "blackwidow",
     title: "Black Widow BW-7A drawing",
-    file: "blackwidow.png",
+    file: "blackwidow.webp",
     src: blackwidowDrawing,
     alt: "An ink drawing of the Black Widow BW-7A: a squat machine with an egg-shaped body and one gun arm, with a pair of thin barrels on each side of its roof.",
     appears: "The page of the Black Widow BW-7A among the fan units.",
@@ -2216,7 +2216,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "blackwidow2",
     title: "Black Widow BW7-A2 drawing",
-    file: "blackwidow2.png",
+    file: "blackwidow2.webp",
     src: blackwidow2Drawing,
     alt: "An ink drawing of the Black Widow BW7-A2: a squat machine with an egg-shaped body and one gun arm, with one barrel on each side of its roof.",
     appears: "The page of the Black Widow BW7-A2 among the fan units.",
@@ -2226,7 +2226,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "backlash",
     title: "Backlash drawing",
-    file: "backlash.png",
+    file: "backlash.webp",
     src: backlashDrawing,
     alt: "An ink drawing of the Backlash: an armless walker with an egg-shaped body and a four-tube missile box high on each side.",
     appears: "The page of the Backlash among the fan units.",
@@ -2236,7 +2236,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "blitz",
     title: "Blitz BLZ-2KH drawing",
-    file: "blitz.png",
+    file: "blitz.webp",
     src: blitzDrawing,
     alt: "An ink drawing of the Blitz BLZ-2KH: a heavy machine with a big square body, a small box head and tall shoulder plates, with a short many-barreled gun in its chest.",
     appears: "The page of the Blitz BLZ-2KH among the fan units.",
@@ -2246,7 +2246,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "blitz3",
     title: "Blitz BLZ-3KH drawing",
-    file: "blitz3.png",
+    file: "blitz3.webp",
     src: blitz3Drawing,
     alt: "An ink drawing of the Blitz BLZ-3KH: a heavy machine with a big square body, a small box head and tall shoulder plates, with one long barrel in its chest.",
     appears: "The page of the Blitz BLZ-3KH among the fan units.",
@@ -2256,7 +2256,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "aurora",
     title: "Aurora drawing",
-    file: "aurora.png",
+    file: "aurora.webp",
     src: auroraDrawing,
     alt: "An ink drawing of the Aurora: a machine with a flat wedge body, a steep window and four small missile tubes beside it.",
     appears: "The page of the Aurora among the fan units.",
@@ -2266,7 +2266,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "gecko",
     title: "Gecko GK-7-N drawing",
-    file: "gecko.png",
+    file: "gecko.webp",
     src: geckoDrawing,
     alt: "An ink drawing of the Gecko GK-7-N: a machine with a glass dome on a barrel-shaped body and two thin aerials, with a six-tube missile box for each arm.",
     appears: "The page of the Gecko GK-7-N among the fan units.",
@@ -2276,7 +2276,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "geckol",
     title: "Gecko GK-7-L drawing",
-    file: "geckol.png",
+    file: "geckol.webp",
     src: geckolDrawing,
     alt: "An ink drawing of the Gecko GK-7-L: a machine with a glass dome on a barrel-shaped body and two thin aerials, with two short barrels on each arm.",
     appears: "The page of the Gecko GK-7-L among the fan units.",
@@ -2286,7 +2286,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "geckor",
     title: "Gecko GK-4-R drawing",
-    file: "geckor.png",
+    file: "geckor.webp",
     src: geckorDrawing,
     alt: "An ink drawing of the Gecko GK-4-R: a machine with a glass dome on a barrel-shaped body and two thin aerials, with a six-tube missile box for each arm and one barrel low in its body.",
     appears: "The page of the Gecko GK-4-R among the fan units.",
@@ -2296,7 +2296,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "magus",
     title: "Magus MUG-K3 drawing",
-    file: "magus.png",
+    file: "magus.webp",
     src: magusDrawing,
     alt: "An ink drawing of the Magus MUG-K3: a slim machine with a ribbed waist, two thin aerials and one arm held straight out.",
     appears: "The page of the Magus MUG-K3 among the fan units.",
@@ -2306,7 +2306,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "domino",
     title: "Domino DMI-D2 drawing",
-    file: "domino.png",
+    file: "domino.webp",
     src: dominoDrawing,
     alt: "An ink drawing of the Domino DMI-D2: a heavy machine with a jewel-shaped chest and a six-tube missile wedge on each shoulder.",
     appears: "The page of the Domino DMI-D2 among the fan units.",
@@ -2316,7 +2316,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "domino3",
     title: "Domino DMI-D3 drawing",
-    file: "domino3.png",
+    file: "domino3.webp",
     src: domino3Drawing,
     alt: "An ink drawing of the Domino DMI-D3: a heavy machine with a jewel-shaped chest and a six-tube missile wedge on each shoulder, in its third version.",
     appears: "The page of the Domino DMI-D3 among the fan units.",
@@ -2326,7 +2326,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "antipode",
     title: "Antipode NTP-N2 drawing",
-    file: "antipode.png",
+    file: "antipode.webp",
     src: antipodeDrawing,
     alt: "An ink drawing of the Antipode NTP-N2: a tall machine with a wedge-shaped chest, a round lens in the middle and a twenty-tube missile box on one shoulder.",
     appears: "The page of the Antipode NTP-N2 among the fan units.",
@@ -2336,7 +2336,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "antipode3",
     title: "Antipode NTP-N3 drawing",
-    file: "antipode3.png",
+    file: "antipode3.webp",
     src: antipode3Drawing,
     alt: "An ink drawing of the Antipode NTP-N3: a tall machine with a wedge-shaped chest, a round lens in the middle and a twenty-tube missile box on one shoulder, with a big smooth ball over the other shoulder.",
     appears: "The page of the Antipode NTP-N3 among the fan units.",
@@ -2346,7 +2346,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flankera",
     title: "Flanker FLR-7O A drawing",
-    file: "flankera.png",
+    file: "flankera.webp",
     src: flankeraDrawing,
     alt: "An ink drawing of the Flanker FLR-7O A: a machine with a wide, crab-like body and arched arms, with four missile tubes in its body and four barrels on one arm.",
     appears: "The page of the Flanker FLR-7O A among the fan units.",
@@ -2356,7 +2356,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flankerb",
     title: "Flanker FLR-7O B drawing",
-    file: "flankerb.png",
+    file: "flankerb.webp",
     src: flankerbDrawing,
     alt: "An ink drawing of the Flanker FLR-7O B: a machine with a wide, crab-like body and arched arms, with two missile tubes in its body and one long thick barrel on one arm.",
     appears: "The page of the Flanker FLR-7O B among the fan units.",
@@ -2366,7 +2366,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flankerc",
     title: "Flanker FLR-7O C drawing",
-    file: "flankerc.png",
+    file: "flankerc.webp",
     src: flankercDrawing,
     alt: "An ink drawing of the Flanker FLR-7O C: a machine with a wide, crab-like body and arched arms, with a fifteen-tube missile rack in its body and one barrel on one arm.",
     appears: "The page of the Flanker FLR-7O C among the fan units.",
@@ -2376,7 +2376,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flankerd",
     title: "Flanker FLR-7O D drawing",
-    file: "flankerd.png",
+    file: "flankerd.webp",
     src: flankerdDrawing,
     alt: "An ink drawing of the Flanker FLR-7O D: a machine with a wide, crab-like body and arched arms, with one long barrel above six small tubes on one arm.",
     appears: "The page of the Flanker FLR-7O D among the fan units.",
@@ -2386,7 +2386,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flankere",
     title: "Flanker FLR-7O E drawing",
-    file: "flankere.png",
+    file: "flankere.webp",
     src: flankereDrawing,
     alt: "An ink drawing of the Flanker FLR-7O E: a machine with a wide, crab-like body and arched arms, with one round barrel in its body.",
     appears: "The page of the Flanker FLR-7O E among the fan units.",
@@ -2396,7 +2396,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flankerf",
     title: "Flanker FLR-7O F drawing",
-    file: "flankerf.png",
+    file: "flankerf.webp",
     src: flankerfDrawing,
     alt: "An ink drawing of the Flanker FLR-7O F: a machine with a wide, crab-like body and arched arms, with one long thick barrel on each arm.",
     appears: "The page of the Flanker FLR-7O F among the fan units.",
@@ -2406,7 +2406,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "intruder",
     title: "Intruder IN1-A Prime drawing",
-    file: "intruder.png",
+    file: "intruder.webp",
     src: intruderDrawing,
     alt: "An ink drawing of the Intruder IN1-A Prime: a tall machine with an egg-shaped body and a nine-tube missile drum high on each side, with a long ringed barrel on one arm.",
     appears: "The page of the Intruder IN1-A Prime among the fan units.",
@@ -2416,7 +2416,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "intrudera",
     title: "Intruder IN1-A A drawing",
-    file: "intrudera.png",
+    file: "intrudera.webp",
     src: intruderaDrawing,
     alt: "An ink drawing of the Intruder IN1-A A: a tall machine with an egg-shaped body and a nine-tube missile drum high on each side, with a long ringed barrel on each arm.",
     appears: "The page of the Intruder IN1-A A among the fan units.",
@@ -2426,7 +2426,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "greywolf",
     title: "Grey Wolf Prime drawing",
-    file: "greywolf.png",
+    file: "greywolf.webp",
     src: greywolfDrawing,
     alt: "An ink drawing of the Grey Wolf Prime: a machine with a jewel-shaped body, a gun pod high on each side and a missile drum for each arm, with fifteen tubes in each drum.",
     appears: "The page of the Grey Wolf Prime among the fan units.",
@@ -2436,7 +2436,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "greywolfa",
     title: "Grey Wolf A drawing",
-    file: "greywolfa.png",
+    file: "greywolfa.webp",
     src: greywolfaDrawing,
     alt: "An ink drawing of the Grey Wolf A: a machine with a jewel-shaped body, a gun pod high on each side and a missile drum for each arm, with two barrels in each pod and ten tubes in each drum.",
     appears: "The page of the Grey Wolf A among the fan units.",
@@ -2446,7 +2446,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "greywolfb",
     title: "Grey Wolf B drawing",
-    file: "greywolfb.png",
+    file: "greywolfb.webp",
     src: greywolfbDrawing,
     alt: "An ink drawing of the Grey Wolf B: a machine with a jewel-shaped body, a gun pod high on each side and a missile drum for each arm, with twenty tubes in each drum.",
     appears: "The page of the Grey Wolf B among the fan units.",
@@ -2456,7 +2456,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "greywolfc",
     title: "Grey Wolf C drawing",
-    file: "greywolfc.png",
+    file: "greywolfc.webp",
     src: greywolfcDrawing,
     alt: "An ink drawing of the Grey Wolf C: a machine with a jewel-shaped body, a gun pod high on each side and a missile drum for each arm, in configuration C.",
     appears: "The page of the Grey Wolf C among the fan units.",
@@ -2466,7 +2466,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "greywolfd",
     title: "Grey Wolf D drawing",
-    file: "greywolfd.png",
+    file: "greywolfd.webp",
     src: greywolfdDrawing,
     alt: "An ink drawing of the Grey Wolf D: a machine with a jewel-shaped body, a gun pod high on each side and a missile drum for each arm, with three barrels in each pod and twelve tubes in each drum.",
     appears: "The page of the Grey Wolf D among the fan units.",
@@ -2476,7 +2476,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "misthunter",
     title: "Mist Hunter Prime drawing",
-    file: "misthunter.png",
+    file: "misthunter.webp",
     src: misthunterDrawing,
     alt: "An ink drawing of the Mist Hunter Prime: a tall, headless walker with a narrow cabin, big round lamps on its roof and a round weapon drum on each side.",
     appears: "The page of the Mist Hunter Prime among the fan units.",
@@ -2486,7 +2486,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "misthuntera",
     title: "Mist Hunter A drawing",
-    file: "misthuntera.png",
+    file: "misthuntera.webp",
     src: misthunteraDrawing,
     alt: "An ink drawing of the Mist Hunter A: a tall, headless walker with a narrow cabin, big round lamps on its roof and a round weapon drum on each side, each with one long thin barrel.",
     appears: "The page of the Mist Hunter A among the fan units.",
@@ -2496,7 +2496,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "misthunterb",
     title: "Mist Hunter B drawing",
-    file: "misthunterb.png",
+    file: "misthunterb.webp",
     src: misthunterbDrawing,
     alt: "An ink drawing of the Mist Hunter B: a tall, headless walker with a narrow cabin, big round lamps on its roof and a round weapon drum on each side, in configuration B.",
     appears: "The page of the Mist Hunter B among the fan units.",
@@ -2506,7 +2506,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "misthunterc",
     title: "Mist Hunter C drawing",
-    file: "misthunterc.png",
+    file: "misthunterc.webp",
     src: misthuntercDrawing,
     alt: "An ink drawing of the Mist Hunter C: a tall, headless walker with a narrow cabin, big round lamps on its roof and a round weapon drum on each side, in configuration C.",
     appears: "The page of the Mist Hunter C among the fan units.",
@@ -2516,7 +2516,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "misthunterd",
     title: "Mist Hunter D drawing",
-    file: "misthunterd.png",
+    file: "misthunterd.webp",
     src: misthunterdDrawing,
     alt: "An ink drawing of the Mist Hunter D: a tall, headless walker with a narrow cabin, big round lamps on its roof and a round weapon drum on each side, each with fifteen missile tubes.",
     appears: "The page of the Mist Hunter D among the fan units.",
@@ -2526,7 +2526,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "misthuntere",
     title: "Mist Hunter E drawing",
-    file: "misthuntere.png",
+    file: "misthuntere.webp",
     src: misthuntereDrawing,
     alt: "An ink drawing of the Mist Hunter E: a tall, headless walker with a narrow cabin, big round lamps on its roof and a round weapon drum on each side, one of them with a huge thick barrel.",
     appears: "The page of the Mist Hunter E among the fan units.",
@@ -2536,7 +2536,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "veloceraptor",
     title: "Veloceraptor Prime drawing",
-    file: "veloceraptor.png",
+    file: "veloceraptor.webp",
     src: veloceraptorDrawing,
     alt: "An ink drawing of the Veloceraptor Prime: a machine with a body like a jet cockpit, a gun drum on each side and two missile boxes on its back, each with six tubes.",
     appears: "The page of the Veloceraptor Prime among the fan units.",
@@ -2546,7 +2546,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "veloceraptora",
     title: "Veloceraptor A drawing",
-    file: "veloceraptora.png",
+    file: "veloceraptora.webp",
     src: veloceraptoraDrawing,
     alt: "An ink drawing of the Veloceraptor A: a machine with a body like a jet cockpit, a gun drum on each side and two missile boxes on its back, each with twelve tubes.",
     appears: "The page of the Veloceraptor A among the fan units.",
@@ -2556,7 +2556,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tigershark",
     title: "Tigershark Prime drawing",
-    file: "tigershark.png",
+    file: "tigershark.webp",
     src: tigersharkDrawing,
     alt: "An ink drawing of the Tigershark Prime: a wide machine with a wedge-shaped chest, a tilted ten-tube missile plate on each side of its window and spiked discs above its shoulders.",
     appears: "The page of the Tigershark Prime among the fan units.",
@@ -2566,7 +2566,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tigersharka",
     title: "Tigershark A drawing",
-    file: "tigersharka.png",
+    file: "tigersharka.webp",
     src: tigersharkaDrawing,
     alt: "An ink drawing of the Tigershark A: a wide machine with a wedge-shaped chest, a tilted ten-tube missile plate on each side of its window and spiked discs above its shoulders, with one barrel above six tubes on one arm.",
     appears: "The page of the Tigershark A among the fan units.",
@@ -2576,7 +2576,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tigersharkb",
     title: "Tigershark B drawing",
-    file: "tigersharkb.png",
+    file: "tigersharkb.webp",
     src: tigersharkbDrawing,
     alt: "An ink drawing of the Tigershark B: a wide machine with a wedge-shaped chest, a tilted ten-tube missile plate on each side of its window and spiked discs above its shoulders, with a thick and a thin barrel on one arm.",
     appears: "The page of the Tigershark B among the fan units.",
@@ -2586,7 +2586,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tigersharkc",
     title: "Tigershark C drawing",
-    file: "tigersharkc.png",
+    file: "tigersharkc.webp",
     src: tigersharkcDrawing,
     alt: "An ink drawing of the Tigershark C: a wide machine with a wedge-shaped chest, a tilted ten-tube missile plate on each side of its window and spiked discs above its shoulders, with two thin barrels on one arm.",
     appears: "The page of the Tigershark C among the fan units.",
@@ -2596,7 +2596,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tigersharkd",
     title: "Tigershark D drawing",
-    file: "tigersharkd.png",
+    file: "tigersharkd.webp",
     src: tigersharkdDrawing,
     alt: "An ink drawing of the Tigershark D: a wide machine with a wedge-shaped chest, a tilted ten-tube missile plate on each side of its window and spiked discs above its shoulders, with two short barrels on top of one arm.",
     appears: "The page of the Tigershark D among the fan units.",
@@ -2606,7 +2606,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "garnet",
     title: "Garnet GNT-1O Prime drawing",
-    file: "garnet.png",
+    file: "garnet.webp",
     src: garnetDrawing,
     alt: "An ink drawing of the Garnet GNT-1O Prime: a tall machine with a flat, square chest, a round half-glass helmet and a gun for each arm, with two missile tubes in its chest.",
     appears: "The page of the Garnet GNT-1O Prime among the fan units.",
@@ -2616,7 +2616,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "garneta",
     title: "Garnet GNT-1O A drawing",
-    file: "garneta.png",
+    file: "garneta.webp",
     src: garnetaDrawing,
     alt: "An ink drawing of the Garnet GNT-1O A: a tall machine with a flat, square chest, a round half-glass helmet and a gun for each arm, with ten missile tubes in its chest.",
     appears: "The page of the Garnet GNT-1O A among the fan units.",
@@ -2626,7 +2626,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "garnetb",
     title: "Garnet GNT-1O B drawing",
-    file: "garnetb.png",
+    file: "garnetb.webp",
     src: garnetbDrawing,
     alt: "An ink drawing of the Garnet GNT-1O B: a tall machine with a flat, square chest, a round half-glass helmet and a gun for each arm, with six missile tubes in its chest.",
     appears: "The page of the Garnet GNT-1O B among the fan units.",
@@ -2636,7 +2636,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "garnetc",
     title: "Garnet GNT-1O C drawing",
-    file: "garnetc.png",
+    file: "garnetc.webp",
     src: garnetcDrawing,
     alt: "An ink drawing of the Garnet GNT-1O C: a tall machine with a flat, square chest, a round half-glass helmet and a gun for each arm, with a small thin gun on one arm and two missile tubes in its chest.",
     appears: "The page of the Garnet GNT-1O C among the fan units.",
@@ -2646,7 +2646,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "gatekeeper",
     title: "Gatekeeper drawing",
-    file: "gatekeeper.png",
+    file: "gatekeeper.webp",
     src: gatekeeperDrawing,
     alt: "An ink drawing of the Gatekeeper: a four-legged machine with one huge ringed cannon on its roof.",
     appears: "The page of the Gatekeeper among the fan units.",
@@ -2656,7 +2656,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "mechjager",
     title: "Mechjager MJG-4K drawing",
-    file: "mechjager.png",
+    file: "mechjager.webp",
     src: mechjagerDrawing,
     alt: "An ink drawing of the Mechjager MJG-4K: a slim, armored figure with a visored helmet and a long rifle across its body.",
     appears: "The page of the Mechjager MJG-4K among the fan units.",
@@ -2666,7 +2666,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolf",
     title: "Nova Wolf Prime drawing",
-    file: "novawolf.png",
+    file: "novawolf.webp",
     src: novawolfDrawing,
     alt: "An ink drawing of the Nova Wolf Prime: a wide machine with a round glass dome, one horn and three-clawed gun arms, with a nine-tube missile box on each shoulder.",
     appears: "The page of the Nova Wolf Prime among the fan units.",
@@ -2676,7 +2676,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolfalpha",
     title: "Nova Wolf Alpha drawing",
-    file: "novawolfalpha.png",
+    file: "novawolfalpha.webp",
     src: novawolfalphaDrawing,
     alt: "An ink drawing of the Nova Wolf Alpha: a wide machine with a round glass dome, one horn and three-clawed gun arms, with one long barrel on each shoulder.",
     appears: "The page of the Nova Wolf Alpha among the fan units.",
@@ -2686,7 +2686,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolfbeta",
     title: "Nova Wolf Beta drawing",
-    file: "novawolfbeta.png",
+    file: "novawolfbeta.webp",
     src: novawolfbetaDrawing,
     alt: "An ink drawing of the Nova Wolf Beta: a wide machine with a round glass dome, one horn and three-clawed gun arms, with two short barrels on each shoulder and four thin ones on each arm.",
     appears: "The page of the Nova Wolf Beta among the fan units.",
@@ -2696,7 +2696,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolfcharlie",
     title: "Nova Wolf Charlie drawing",
-    file: "novawolfcharlie.png",
+    file: "novawolfcharlie.webp",
     src: novawolfcharlieDrawing,
     alt: "An ink drawing of the Nova Wolf Charlie: a wide machine with a round glass dome, one horn and three-clawed gun arms, with two short barrels on each shoulder and three on each arm.",
     appears: "The page of the Nova Wolf Charlie among the fan units.",
@@ -2706,7 +2706,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolfdelta",
     title: "Nova Wolf Delta drawing",
-    file: "novawolfdelta.png",
+    file: "novawolfdelta.webp",
     src: novawolfdeltaDrawing,
     alt: "An ink drawing of the Nova Wolf Delta: a wide machine with a round glass dome, one horn and three-clawed gun arms, with a thick barrel on one shoulder and a twenty-tube missile box on the other.",
     appears: "The page of the Nova Wolf Delta among the fan units.",
@@ -2716,7 +2716,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolfepsilon",
     title: "Nova Wolf Epsilon drawing",
-    file: "novawolfepsilon.png",
+    file: "novawolfepsilon.webp",
     src: novawolfepsilonDrawing,
     alt: "An ink drawing of the Nova Wolf Epsilon: a wide machine with a round glass dome, one horn and three-clawed gun arms, with a missile box on each shoulder and a thick ringed barrel on each arm.",
     appears: "The page of the Nova Wolf Epsilon among the fan units.",
@@ -2726,7 +2726,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolfepsilona",
     title: "Nova Wolf Epsilon-A drawing",
-    file: "novawolfepsilona.png",
+    file: "novawolfepsilona.webp",
     src: novawolfepsilonaDrawing,
     alt: "An ink drawing of the Nova Wolf Epsilon-A: a wide machine with a round glass dome, one horn and three-clawed gun arms, with a missile box on each shoulder and a thick smooth barrel on each arm.",
     appears: "The page of the Nova Wolf Epsilon-A among the fan units.",
@@ -2736,7 +2736,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "novawolfepsilonb",
     title: "Nova Wolf Epsilon-B drawing",
-    file: "novawolfepsilonb.png",
+    file: "novawolfepsilonb.webp",
     src: novawolfepsilonbDrawing,
     alt: "An ink drawing of the Nova Wolf Epsilon-B: a wide machine with a round glass dome, one horn and three-clawed gun arms, with a missile box on each shoulder and a thick, narrow-ringed barrel on each arm.",
     appears: "The page of the Nova Wolf Epsilon-B among the fan units.",
@@ -2746,7 +2746,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "nyx",
     title: "Nyx NX-1B drawing",
-    file: "nyx.png",
+    file: "nyx.webp",
     src: nyxDrawing,
     alt: "An ink drawing of the Nyx NX-1B: a slim, rounded figure with a narrow head and slanting shoulder plates, two thin barrels on its forward arm.",
     appears: "The page of the Nyx NX-1B among the fan units.",
@@ -2756,7 +2756,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "prowler",
     title: "Prowler PR8-D drawing",
-    file: "prowler.png",
+    file: "prowler.webp",
     src: prowlerDrawing,
     alt: "An ink drawing of the Prowler PR8-D: a two-legged walker with a riveted cabin, a mast on its roof and a tall weapon box on each side.",
     appears: "The page of the Prowler PR8-D among the fan units.",
@@ -2766,7 +2766,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawk",
     title: "Tomahawk Prime 2 drawing",
-    file: "tomahawk.png",
+    file: "tomahawk.webp",
     src: tomahawkDrawing,
     alt: "An ink drawing of the Tomahawk Prime 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with one long gun on each arm.",
     appears: "The page of the Tomahawk Prime 2 among the fan units.",
@@ -2776,7 +2776,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawka",
     title: "Tomahawk A 2 drawing",
-    file: "tomahawka.png",
+    file: "tomahawka.webp",
     src: tomahawkaDrawing,
     alt: "An ink drawing of the Tomahawk A 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with two thick barrels on each arm.",
     appears: "The page of the Tomahawk A 2 among the fan units.",
@@ -2786,7 +2786,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawkb",
     title: "Tomahawk B 2 drawing",
-    file: "tomahawkb.png",
+    file: "tomahawkb.webp",
     src: tomahawkbDrawing,
     alt: "An ink drawing of the Tomahawk B 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with twenty more missile tubes in each arm.",
     appears: "The page of the Tomahawk B 2 among the fan units.",
@@ -2796,7 +2796,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawkc",
     title: "Tomahawk C 2 drawing",
-    file: "tomahawkc.png",
+    file: "tomahawkc.webp",
     src: tomahawkcDrawing,
     alt: "An ink drawing of the Tomahawk C 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with two long thick barrels on one arm.",
     appears: "The page of the Tomahawk C 2 among the fan units.",
@@ -2806,7 +2806,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawkd",
     title: "Tomahawk D 2 drawing",
-    file: "tomahawkd.png",
+    file: "tomahawkd.webp",
     src: tomahawkdDrawing,
     alt: "An ink drawing of the Tomahawk D 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with one barrel on the roof of each missile box.",
     appears: "The page of the Tomahawk D 2 among the fan units.",
@@ -2816,7 +2816,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawke",
     title: "Tomahawk E 2 drawing",
-    file: "tomahawke.png",
+    file: "tomahawke.webp",
     src: tomahawkeDrawing,
     alt: "An ink drawing of the Tomahawk E 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with three short barrels on each arm.",
     appears: "The page of the Tomahawk E 2 among the fan units.",
@@ -2826,7 +2826,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawkf",
     title: "Tomahawk F 2 drawing",
-    file: "tomahawkf.png",
+    file: "tomahawkf.webp",
     src: tomahawkfDrawing,
     alt: "An ink drawing of the Tomahawk F 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with one short ringed barrel on each arm.",
     appears: "The page of the Tomahawk F 2 among the fan units.",
@@ -2836,7 +2836,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawkh",
     title: "Tomahawk H 2 drawing",
-    file: "tomahawkh.png",
+    file: "tomahawkh.webp",
     src: tomahawkhDrawing,
     alt: "An ink drawing of the Tomahawk H 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with two long thick barrels on one arm, in configuration H.",
     appears: "The page of the Tomahawk H 2 among the fan units.",
@@ -2846,7 +2846,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tomahawks",
     title: "Tomahawk S 2 drawing",
-    file: "tomahawks.png",
+    file: "tomahawks.webp",
     src: tomahawksDrawing,
     alt: "An ink drawing of the Tomahawk S 2: a heavy, wide machine with a tall sloping plate in the middle and a missile box on each side of it, with four short barrels on each arm.",
     appears: "The page of the Tomahawk S 2 among the fan units.",
@@ -2856,7 +2856,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "heretic",
     title: "Heretic drawing",
-    file: "heretic.png",
+    file: "heretic.webp",
     src: hereticDrawing,
     alt: "An ink drawing of the Heretic: a low, wide two-legged machine with four missile tubes in front and a long ringed cannon for each arm.",
     appears: "The page of the Heretic among the fan units.",
@@ -2866,7 +2866,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "gausszilla",
     title: "Gausszilla II drawing",
-    file: "gausszilla.png",
+    file: "gausszilla.webp",
     src: gausszillaDrawing,
     alt: "An ink drawing of the Gausszilla II: a low, wide two-legged machine with a horned dragon's head, bat wings and a long ringed cannon for each arm.",
     appears: "The page of the Gausszilla II among the fan units.",
@@ -2876,7 +2876,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "peacemaker",
     title: "Peacemaker BWI-X drawing",
-    file: "peacemaker.png",
+    file: "peacemaker.webp",
     src: peacemakerDrawing,
     alt: "An ink drawing of the Peacemaker BWI-X: a heavy machine with one very long cannon slanting up out of its body and missile tubes on each side of its cabin.",
     appears: "The page of the Peacemaker BWI-X among the fan units.",
@@ -2886,7 +2886,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "pulsar",
     title: "Pulsar PLS-5KH drawing",
-    file: "pulsar.png",
+    file: "pulsar.webp",
     src: pulsarDrawing,
     alt: "An ink drawing of the Pulsar PLS-5KH: a low machine with a flat, wide body and a row of three lenses on each side of its window.",
     appears: "The page of the Pulsar PLS-5KH among the fan units.",
@@ -2896,7 +2896,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "rabbitpunch",
     title: "Rabbit Punch RBT-1P drawing",
-    file: "rabbitpunch.png",
+    file: "rabbitpunch.webp",
     src: rabbitpunchDrawing,
     alt: "An ink drawing of the Rabbit Punch RBT-1P: a small four-legged machine with one huge ringed cannon along its back.",
     appears: "The page of the Rabbit Punch RBT-1P among the fan units.",
@@ -2906,7 +2906,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "ryksein",
     title: "Ryksein RYK-1SW drawing",
-    file: "ryksein.png",
+    file: "ryksein.webp",
     src: rykseinDrawing,
     alt: "An ink drawing of the Ryksein RYK-1SW: a two-legged machine with a big glass ball for a cockpit, a four-tube missile box on each side of its back and one long gun for each arm.",
     appears: "The page of the Ryksein RYK-1SW among the fan units.",
@@ -2916,7 +2916,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "ryksein2sm",
     title: "Ryksein RYK-2SM drawing",
-    file: "ryksein2sm.png",
+    file: "ryksein2sm.webp",
     src: ryksein2smDrawing,
     alt: "An ink drawing of the Ryksein RYK-2SM: a two-legged machine with a big glass ball for a cockpit, a four-tube missile box on each side of its back and one long gun for each arm, in its 2SM version.",
     appears: "The page of the Ryksein RYK-2SM among the fan units.",
@@ -2926,7 +2926,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "rykseiner",
     title: "Ryksein RYK-1SW ER drawing",
-    file: "rykseiner.png",
+    file: "rykseiner.webp",
     src: rykseinerDrawing,
     alt: "An ink drawing of the Ryksein RYK-1SW ER: a two-legged machine with a big glass ball for a cockpit, a four-tube missile box on each side of its back and one long gun for each arm, in its extended-range version.",
     appears: "The page of the Ryksein RYK-1SW ER among the fan units.",
@@ -2936,7 +2936,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "sparrow",
     title: "Sparrow SPW-W2 drawing",
-    file: "sparrow.png",
+    file: "sparrow.webp",
     src: sparrowDrawing,
     alt: "An ink drawing of the Sparrow SPW-W2: a bird-like two-legged machine with a round glass nose and a long gun pod on each side.",
     appears: "The page of the Sparrow SPW-W2 among the fan units.",
@@ -2946,7 +2946,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "tommymech",
     title: "Tommy Mech TMY-T3 drawing",
-    file: "tommymech.png",
+    file: "tommymech.webp",
     src: tommymechDrawing,
     alt: "An ink drawing of the Tommy Mech TMY-T3: a riveted machine like an old tin robot, with a drum of five barrels on each shoulder.",
     appears: "The page of the Tommy Mech TMY-T3 among the fan units.",
@@ -2956,7 +2956,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "turquoise",
     title: "Turquoise TRQ-SE3 drawing",
-    file: "turquoise.png",
+    file: "turquoise.webp",
     src: turquoiseDrawing,
     alt: "An ink drawing of the Turquoise TRQ-SE3: an armless two-legged machine with a small round cabin between two very tall missile boxes.",
     appears: "The page of the Turquoise TRQ-SE3 among the fan units.",
@@ -2966,7 +2966,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "vanguard",
     title: "Vanguard VNG-G4 drawing",
-    file: "vanguard.png",
+    file: "vanguard.webp",
     src: vanguardDrawing,
     alt: "An ink drawing of the Vanguard VNG-G4: a bird-like machine with one long gun under its nose and a missile box low on each side.",
     appears: "The page of the Vanguard VNG-G4 among the fan units.",
@@ -2976,7 +2976,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "penguin",
     title: "Penguin drawing",
-    file: "penguin.png",
+    file: "penguin.webp",
     src: penguinDrawing,
     alt: "An ink drawing of the Penguin: a round machine in the shape of a penguin, with a ringed barrel at the end of each flipper.",
     appears: "The page of the Penguin among the fan units.",
@@ -2986,7 +2986,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "emperorpenguin",
     title: "Emperor Penguin drawing",
-    file: "emperorpenguin.png",
+    file: "emperorpenguin.webp",
     src: emperorpenguinDrawing,
     alt: "An ink drawing of the Emperor Penguin: a round machine in the shape of a penguin, with one thick barrel in its chest and a ringed barrel at the end of each flipper.",
     appears: "The page of the Emperor Penguin among the fan units.",
@@ -2996,7 +2996,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "furiouspenguin",
     title: "Furious Penguin drawing",
-    file: "furiouspenguin.png",
+    file: "furiouspenguin.webp",
     src: furiouspenguinDrawing,
     alt: "An ink drawing of the Furious Penguin: an armless two-legged machine that is mostly one huge, wide-mouthed cannon.",
     appears: "The page of the Furious Penguin among the fan units.",
@@ -3006,7 +3006,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "shaft",
     title: "Shaft SHF-01 drawing",
-    file: "shaft.png",
+    file: "shaft.webp",
     src: shaftDrawing,
     alt: "An ink drawing of the Shaft SHF-01: a tall, comical machine with a big round ball of hair, dark glasses and one long barrel for its lowered arm.",
     appears: "The page of the Shaft SHF-01 among the fan units.",
@@ -3016,7 +3016,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "camelot",
     title: "Camelot CAM-A1 drawing",
-    file: "camelot.png",
+    file: "camelot.webp",
     src: camelotDrawing,
     alt: "An ink drawing of the Camelot CAM-A1: a machine like a knight in plate armor, with a crested helmet and spiked knees.",
     appears: "The page of the Camelot CAM-A1 among the fan units.",
@@ -3026,7 +3026,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "camelotjump",
     title: "Camelot CAM-A1 jump drawing",
-    file: "camelotjump.png",
+    file: "camelotjump.webp",
     src: camelotjumpDrawing,
     alt: "An ink drawing of the Camelot CAM-A1 jump: a machine like a knight in plate armor, with a crested helmet and spiked knees, in its jumping version.",
     appears: "The page of the Camelot CAM-A1 jump among the fan units.",
@@ -3036,7 +3036,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "camelotlaser",
     title: "Camelot CAM-A1 laser drawing",
-    file: "camelotlaser.png",
+    file: "camelotlaser.webp",
     src: camelotlaserDrawing,
     alt: "An ink drawing of the Camelot CAM-A1 laser: a machine like a knight in plate armor, with a crested helmet and spiked knees, with a long cannon over its shoulder and four small barrels on its breastplate.",
     appears: "The page of the Camelot CAM-A1 laser among the fan units.",
@@ -3046,7 +3046,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "camelotslave",
     title: "Camelot CAM-A1 C3 slave drawing",
-    file: "camelotslave.png",
+    file: "camelotslave.webp",
     src: camelotslaveDrawing,
     alt: "An ink drawing of the Camelot CAM-A1 C3 slave: a machine like a knight in plate armor, with a crested helmet and spiked knees, with a long cannon over its shoulder and one thick barrel on its breastplate.",
     appears: "The page of the Camelot CAM-A1 C3 slave among the fan units.",
@@ -3056,7 +3056,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "crockett2c",
     title: "Crockett IIC 3 drawing",
-    file: "crockett2c.png",
+    file: "crockett2c.webp",
     src: crockett2cDrawing,
     alt: "An ink drawing of the Crockett IIC 3: a stocky machine with a small domed cabin between two six-tube missile boxes.",
     appears: "The pages of the Crockett IIC 3 and 3 ECM among the fan units.",
@@ -3066,7 +3066,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "crockett2ctag",
     title: "Crockett IIC 3 TAG drawing",
-    file: "crockett2ctag.png",
+    file: "crockett2ctag.webp",
     src: crockett2ctagDrawing,
     alt: "An ink drawing of the Crockett IIC 3 TAG: a stocky machine with a small domed cabin between two six-tube missile boxes, with a small round designator between its aerials.",
     appears: "The page of the Crockett IIC 3 TAG among the fan units.",
@@ -3076,7 +3076,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "racoflam",
     title: "UberUrbie UM-Q-R99R-LAM drawing",
-    file: "racoflam.png",
+    file: "racoflam.webp",
     src: racoflamDrawing,
     alt: "An ink drawing of the UberUrbie UM-Q-R99R-LAM: a round tower of a machine with a ring of windows around its top, on four legs, with a six-barreled gun on one side.",
     appears: "The page of the UberUrbie UM-Q-R99R-LAM among the fan units.",
@@ -3086,7 +3086,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "uberurbie",
     title: "UberUrbie UM-Q-R99-LAM drawing",
-    file: "uberurbie.png",
+    file: "uberurbie.webp",
     src: uberurbieDrawing,
     alt: "An ink drawing of the UberUrbie UM-Q-R99-LAM: a round tower of a machine with a ring of windows around its top, on four legs, with one thick barrel on one side.",
     appears: "The page of the UberUrbie UM-Q-R99-LAM among the fan units.",
@@ -3096,7 +3096,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urbielite",
     title: "Urbie Lite UM-R59 drawing",
-    file: "urbielite.png",
+    file: "urbielite.webp",
     src: urbieliteDrawing,
     alt: "An ink drawing of the Urbie Lite UM-R59: a round tower of a machine with a ring of windows around its top, on two short legs, with one thin barrel on each side.",
     appears: "The page of the Urbie Lite UM-R59 among the fan units.",
@@ -3106,7 +3106,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urban2",
     title: "UrbanMech II UM-R2-O Prime drawing",
-    file: "urban2.png",
+    file: "urban2.webp",
     src: urban2Drawing,
     alt: "An ink drawing of the UrbanMech II UM-R2-O Prime: a round tower of a machine with a ring of windows around its top, on two short legs, with a tall armor block on each side of its hatch and one long thick barrel.",
     appears: "The page of the UrbanMech II UM-R2-O Prime among the fan units.",
@@ -3116,7 +3116,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urban2a",
     title: "UrbanMech II UM-R2-O A drawing",
-    file: "urban2a.png",
+    file: "urban2a.webp",
     src: urban2aDrawing,
     alt: "An ink drawing of the UrbanMech II UM-R2-O A: a round tower of a machine with a ring of windows around its top, on two short legs, with a tall armor block on each side of its hatch, in its A version.",
     appears: "The page of the UrbanMech II UM-R2-O A among the fan units.",
@@ -3126,7 +3126,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urban2b",
     title: "UrbanMech II UM-R2-O B drawing",
-    file: "urban2b.png",
+    file: "urban2b.webp",
     src: urban2bDrawing,
     alt: "An ink drawing of the UrbanMech II UM-R2-O B: a round tower of a machine with a ring of windows around its top, on two short legs, with a tall armor block on each side of its hatch and one ringed barrel above two small ones on each side.",
     appears: "The page of the UrbanMech II UM-R2-O B among the fan units.",
@@ -3136,7 +3136,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urban2c",
     title: "UrbanMech II UM-R2-O C drawing",
-    file: "urban2c.png",
+    file: "urban2c.webp",
     src: urban2cDrawing,
     alt: "An ink drawing of the UrbanMech II UM-R2-O C: a round tower of a machine with a ring of windows around its top, on two short legs, with a tall armor block on each side of its hatch, in its C version.",
     appears: "The page of the UrbanMech II UM-R2-O C among the fan units.",
@@ -3146,7 +3146,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urban2d",
     title: "UrbanMech II UM-R2-O D drawing",
-    file: "urban2d.png",
+    file: "urban2d.webp",
     src: urban2dDrawing,
     alt: "An ink drawing of the UrbanMech II UM-R2-O D: a round tower of a machine with a ring of windows around its top, on two short legs, with a tall armor block on each side of its hatch, in its D version.",
     appears: "The page of the UrbanMech II UM-R2-O D among the fan units.",
@@ -3156,7 +3156,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urbaniic",
     title: "UrbanMech IIC Omni Prototype Prime drawing",
-    file: "urbaniic.png",
+    file: "urbaniic.webp",
     src: urbaniicDrawing,
     alt: "An ink drawing of the UrbanMech IIC Omni Prototype Prime: a round tower of a machine with a ring of windows around its top, on two short legs, with a wedge jaw of armor and a box on each shoulder, one long thick barrel on one side.",
     appears: "The page of the UrbanMech IIC Omni Prototype Prime among the fan units.",
@@ -3166,7 +3166,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urbaniica",
     title: "UrbanMech IIC Omni Prototype A drawing",
-    file: "urbaniica.png",
+    file: "urbaniica.webp",
     src: urbaniicaDrawing,
     alt: "An ink drawing of the UrbanMech IIC Omni Prototype A: a round tower of a machine with a ring of windows around its top, on two short legs, with a wedge jaw of armor and a box on each shoulder, in configuration A.",
     appears: "The page of the UrbanMech IIC Omni Prototype A among the fan units.",
@@ -3176,7 +3176,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urbaniicb",
     title: "UrbanMech IIC Omni Prototype B drawing",
-    file: "urbaniicb.png",
+    file: "urbaniicb.webp",
     src: urbaniicbDrawing,
     alt: "An ink drawing of the UrbanMech IIC Omni Prototype B: a round tower of a machine with a ring of windows around its top, on two short legs, with a wedge jaw of armor and a box on each shoulder, in configuration B.",
     appears: "The page of the UrbanMech IIC Omni Prototype B among the fan units.",
@@ -3186,7 +3186,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urbaniicc",
     title: "UrbanMech IIC Omni Prototype C drawing",
-    file: "urbaniicc.png",
+    file: "urbaniicc.webp",
     src: urbaniiccDrawing,
     alt: "An ink drawing of the UrbanMech IIC Omni Prototype C: a round tower of a machine with a ring of windows around its top, on two short legs, with a wedge jaw of armor and a box on each shoulder, in configuration C.",
     appears: "The page of the UrbanMech IIC Omni Prototype C among the fan units.",
@@ -3196,7 +3196,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "urbaniicd",
     title: "UrbanMech IIC Omni Prototype D drawing",
-    file: "urbaniicd.png",
+    file: "urbaniicd.webp",
     src: urbaniicdDrawing,
     alt: "An ink drawing of the UrbanMech IIC Omni Prototype D: a round tower of a machine with a ring of windows around its top, on two short legs, with a wedge jaw of armor and a box on each shoulder, in configuration D.",
     appears: "The page of the UrbanMech IIC Omni Prototype D among the fan units.",
@@ -3206,7 +3206,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "wolverineomni",
     title: "Wolverine WLV-6M Prime drawing",
-    file: "wolverineomni.png",
+    file: "wolverineomni.webp",
     src: wolverineomniDrawing,
     alt: "An ink drawing of the Wolverine WLV-6M Prime: a machine with a tall wedge cabin between two barrel-shaped shoulders and a gun cuff for each arm.",
     appears: "The page of the Wolverine WLV-6M Prime among the fan units.",
@@ -3216,7 +3216,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "wolverineomnia",
     title: "Wolverine WLV-6M A drawing",
-    file: "wolverineomnia.png",
+    file: "wolverineomnia.webp",
     src: wolverineomniaDrawing,
     alt: "An ink drawing of the Wolverine WLV-6M A: a machine with a tall wedge cabin between two barrel-shaped shoulders and a gun cuff for each arm, in configuration A.",
     appears: "The page of the Wolverine WLV-6M A among the fan units.",
@@ -3226,7 +3226,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "wolverineomnib",
     title: "Wolverine WLV-6M B drawing",
-    file: "wolverineomnib.png",
+    file: "wolverineomnib.webp",
     src: wolverineomnibDrawing,
     alt: "An ink drawing of the Wolverine WLV-6M B: a machine with a tall wedge cabin between two barrel-shaped shoulders and a gun cuff for each arm, in configuration B.",
     appears: "The page of the Wolverine WLV-6M B among the fan units.",
@@ -3236,7 +3236,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "wolverineomnic",
     title: "Wolverine WLV-6M C drawing",
-    file: "wolverineomnic.png",
+    file: "wolverineomnic.webp",
     src: wolverineomnicDrawing,
     alt: "An ink drawing of the Wolverine WLV-6M C: a machine with a tall wedge cabin between two barrel-shaped shoulders and a gun cuff for each arm, in configuration C.",
     appears: "The page of the Wolverine WLV-6M C among the fan units.",
@@ -3246,7 +3246,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "zealot",
     title: "Zealot ZEL-6T drawing",
-    file: "zealot.png",
+    file: "zealot.webp",
     src: zealotDrawing,
     alt: "An ink drawing of the Zealot ZEL-6T: a flat-bodied machine with one gun box above each shoulder, and a thick ringed barrel on one arm.",
     appears: "The page of the Zealot ZEL-6T among the fan units.",
@@ -3256,7 +3256,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "zealot6v",
     title: "Zealot ZEL-6V drawing",
-    file: "zealot6v.png",
+    file: "zealot6v.webp",
     src: zealot6vDrawing,
     alt: "An ink drawing of the Zealot ZEL-6V: a flat-bodied machine with one gun box above each shoulder, each with a ringed barrel.",
     appears: "The page of the Zealot ZEL-6V among the fan units.",
@@ -3266,7 +3266,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "zealot6w",
     title: "Zealot ZEL-6W drawing",
-    file: "zealot6w.png",
+    file: "zealot6w.webp",
     src: zealot6wDrawing,
     alt: "An ink drawing of the Zealot ZEL-6W: a flat-bodied machine with one gun box above each shoulder, in its 6W version.",
     appears: "The page of the Zealot ZEL-6W among the fan units.",
@@ -3276,7 +3276,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "flanker",
     title: "Flanker FLR-7O Prime drawing",
-    file: "flanker.png",
+    file: "flanker.webp",
     src: flankerDrawing,
     alt: "An ink drawing of the Flanker FLR-7O Prime: a machine with a wide, crab-like body and arched arms, with a ten-tube missile rack in its body and three thin barrels on one arm.",
     appears: "The page of the Flanker FLR-7O Prime among the fan units.",
@@ -3286,7 +3286,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "decoy",
     title: "Decoy WTF-42 drawing",
-    file: "decoy.png",
+    file: "decoy.webp",
     src: decoyDrawing,
     alt: "An ink drawing of the Decoy WTF-42: a slim, comical machine covered in loudspeakers, with two mirror balls on top.",
     appears: "The page of the Decoy WTF-42 among the fan units.",
@@ -3296,7 +3296,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "thunderchief",
     title: "Thunder Chief TC-1 drawing",
-    file: "thunderchief.png",
+    file: "thunderchief.webp",
     src: thunderchiefDrawing,
     alt: "An ink drawing of the Thunder Chief TC-1: a riveted machine with one huge cannon over its shoulder and one gun arm.",
     appears: "The page of the Thunder Chief TC-1 among the fan units.",
@@ -3306,7 +3306,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedModel27({
     id: "seeker",
     title: "Seeker SKR-3D drawing",
-    file: "seeker.png",
+    file: "seeker.webp",
     src: seekerDrawing,
     alt: "An ink drawing of the Seeker SKR-3D: a box-bodied machine with a bright wedge window, a lamp box on one shoulder, one short ringed barrel for one arm and two thin barrels for the other.",
     appears: "The page of the Seeker SKR-3D among the fan units.",
@@ -3316,7 +3316,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "gabion",
     title: "Gabion GBN-2S drawing",
-    file: "gabion.png",
+    file: "gabion.webp",
     src: gabionDrawing,
     alt: "An ink drawing of the Gabion GBN-2S: a heavy tracked artillery vehicle with a tall sloped turret and one long thick cannon with a wide muzzle. Sloped fenders, short skirt plates, round road wheels, tracks, two tow rings on the bow. The cannon points to the right and rests in a small two-legged frame on the bow. Round flat pads are folded up against the sides.",
     appears: "The page of the Gabion GBN-2S among the fan units.",
@@ -3326,7 +3326,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "gabiond",
     title: "Gabion GBN-2S dug in drawing",
-    file: "gabiond.png",
+    file: "gabiond.webp",
     src: gabiondDrawing,
     alt: "An ink drawing of the Gabion GBN-2S dug in: a heavy tracked artillery vehicle with a tall sloped turret and one long thick cannon with a wide muzzle. Sloped fenders, short skirt plates, round road wheels, tracks, two tow rings on the bow. The cannon points steeply up to the right. Four hinged arms with round pads press on the ground around it.",
     appears: "The page of the Gabion GBN-2S among the fan units.",
@@ -3336,7 +3336,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "duke",
     title: "Duke DUK-1SR drawing",
-    file: "duke.png",
+    file: "duke.webp",
     src: dukeDrawing,
     alt: "An ink drawing of the Duke DUK-1SR: a battle tank with a low angular turret. In the front of the turret one long thick barrel with a wide muzzle and one short thinner barrel beside it. On the bow two boxes, each with four round tubes, one short ringed barrel between them and one very thin barrel on the bow tip. Square skirt plates along the side, round road wheels below them, tracks.",
     appears: "The page of the Duke DUK-1SR among the fan units.",
@@ -3346,7 +3346,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "mash",
     title: "MASH Truck Mk-IVSR drawing",
-    file: "mash.png",
+    file: "mash.webp",
     src: mashDrawing,
     alt: "An ink drawing of the MASH Truck Mk-IVSR: a big wheeled hospital truck, unarmed. A blunt armored cab with black windshield panes, a slatted grille behind a small bar, round headlamps. A high ribbed box body with square black windows, vents, and one round sign with a staff and a snake. Four big round roof vents in a row. Large treaded tires.",
     appears: "The page of the MASH Truck Mk-IVSR among the fan units.",
@@ -3356,7 +3356,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "moat",
     title: "Moat DVB-1 hydrofoil drawing",
-    file: "moat.png",
+    file: "moat.webp",
     src: moatDrawing,
     alt: "An ink drawing of the Moat DVB-1 hydrofoil: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round open tubes. It stands high above the ground on two flat foils with struts.",
     appears: "The page of the Moat DVB-1 among the fan units.",
@@ -3366,7 +3366,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "moats",
     title: "Moat DVB-1 submarine drawing",
-    file: "moats.png",
+    file: "moats.webp",
     src: moatsDrawing,
     alt: "An ink drawing of the Moat DVB-1 submarine: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round open tubes. Four short flat fins stick out from the sides of the hull.",
     appears: "The page of the Moat DVB-1 among the fan units.",
@@ -3376,7 +3376,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "moatt",
     title: "Moat DVB-1T hydrofoil drawing",
-    file: "moatt.png",
+    file: "moatt.webp",
     src: moattDrawing,
     alt: "An ink drawing of the Moat DVB-1T hydrofoil: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round tubes that hold blunt torpedo noses. It stands high above the ground on two flat foils with struts.",
     appears: "The page of the Moat DVB-1T among the fan units.",
@@ -3386,7 +3386,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "moatts",
     title: "Moat DVB-1T submarine drawing",
-    file: "moatts.png",
+    file: "moatts.webp",
     src: moattsDrawing,
     alt: "An ink drawing of the Moat DVB-1T submarine: a small armored boat with a smooth rounded hull and a sharp bow. A low wheelhouse with windows, a small turret on top with two short barrels, one short post and one thin post behind it. On the front deck two square boxes with round tubes that hold blunt torpedo noses. Four short flat fins stick out from the sides of the hull.",
     appears: "The page of the Moat DVB-1T among the fan units.",
@@ -3396,7 +3396,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "palisade",
     title: "Palisade PLS-1 hovercraft drawing",
-    file: "palisade.png",
+    file: "palisade.webp",
     src: palisadeDrawing,
     alt: "An ink drawing of the Palisade PLS-1 hovercraft: an armored hovercraft on a skirt of many bulging rubber segments. At the front one long thick barrel with a wide muzzle and one short thin barrel beside it. One box with four round tubes next to two black windshield panes. Two big round shrouded fans at the back, one flat panelled plate folded up along the side.",
     appears: "The page of the Palisade PLS-1 among the fan units.",
@@ -3406,7 +3406,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "palisadew",
     title: "Palisade PLS-1 WiGE drawing",
-    file: "palisadew.png",
+    file: "palisadew.webp",
     src: palisadewDrawing,
     alt: "An ink drawing of the Palisade PLS-1 WiGE: an armored flying boat-shaped vehicle without wheels, with one flat panelled wing on the side with an upright end plate. At the front one long thick barrel with a wide muzzle and one short thin barrel beside it. One box with four round tubes next to two black windshield panes. Two big round shrouded fans at the back.",
     appears: "The page of the Palisade PLS-1 among the fan units.",
@@ -3416,7 +3416,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "bartizan",
     title: "Bartizan BTZ-1 VTOL drawing",
-    file: "bartizan.png",
+    file: "bartizan.webp",
     src: bartizanDrawing,
     alt: "An ink drawing of the Bartizan BTZ-1 VTOL: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small ball with a dark lens under the chin. A round fan set in the tail fin. Landing skids. One rotor with four flat blades. Under the stub wing at the left one box with six round tubes.",
     appears: "The page of the Bartizan BTZ-1 among the fan units.",
@@ -3426,7 +3426,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "bartizanw",
     title: "Bartizan BTZ-1 WiGE drawing",
-    file: "bartizanw.png",
+    file: "bartizanw.webp",
     src: bartizanwDrawing,
     alt: "An ink drawing of the Bartizan BTZ-1 WiGE: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small ball with a dark lens under the chin. A round fan set in the tail fin. Landing skids. Two broad flat wings with upright end plates, no rotor blades.",
     appears: "The page of the Bartizan BTZ-1 among the fan units.",
@@ -3436,7 +3436,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "bartizanc",
     title: "Bartizan BTZ-1C VTOL drawing",
-    file: "bartizanc.png",
+    file: "bartizanc.webp",
     src: bartizancDrawing,
     alt: "An ink drawing of the Bartizan BTZ-1C VTOL: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small square box with two dark panes under the chin. A round fan set in the tail fin. Landing skids. One rotor with four flat blades. Under the stub wing at the left one box with six round tubes.",
     appears: "The page of the Bartizan BTZ-1C among the fan units.",
@@ -3446,7 +3446,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "bartizancw",
     title: "Bartizan BTZ-1C WiGE drawing",
-    file: "bartizancw.png",
+    file: "bartizancw.webp",
     src: bartizancwDrawing,
     alt: "An ink drawing of the Bartizan BTZ-1C WiGE: a small armored helicopter with a big curved canopy of black panes in frames, a smooth nose, a round engine on each side of the roof. One short barrel on each side of the nose. A small square box with two dark panes under the chin. A round fan set in the tail fin. Landing skids. Two broad flat wings with upright end plates, no rotor blades.",
     appears: "The page of the Bartizan BTZ-1C among the fan units.",
@@ -3456,7 +3456,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "ravelin",
     title: "Ravelin RVL-1 'Mech drawing",
-    file: "ravelin.png",
+    file: "ravelin.webp",
     src: ravelinDrawing,
     alt: "An ink drawing of the Ravelin RVL-1 'Mech: a light walking war machine with the smooth nose and black window panes of a helicopter as its body, on two long legs with ribbed round knees. Flat dark-tipped blades hang folded behind it. A round engine on each side of the roof. One box with four round tubes on the side at the left. Each arm is one housing with one short barrel. Three-toed feet.",
     appears: "The page of the Ravelin RVL-1 among the fan units.",
@@ -3466,7 +3466,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "ravelinv",
     title: "Ravelin RVL-1 VTOL drawing",
-    file: "ravelinv.png",
+    file: "ravelinv.webp",
     src: ravelinvDrawing,
     alt: "An ink drawing of the Ravelin RVL-1 VTOL: a small armored helicopter with a big curved canopy of black panes in frames and one rotor with four flat blades. Two folded legs with flat feet lie back under it. A thin tail with a small tail rotor. One short barrel on each side.",
     appears: "The page of the Ravelin RVL-1 among the fan units.",
@@ -3476,7 +3476,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "ravelinj",
     title: "Ravelin RVL-1J 'Mech drawing",
-    file: "ravelinj.png",
+    file: "ravelinj.webp",
     src: ravelinjDrawing,
     alt: "An ink drawing of the Ravelin RVL-1J 'Mech: a light walking war machine with the smooth nose and black window panes of a helicopter as its body, on two long legs with ribbed round knees. Flat dark-tipped blades hang folded behind it. A round engine on each side of the roof. Seen from the side and behind. One round jet nozzle at the back of the body. The arm in front is one housing with one short barrel. Three-toed feet.",
     appears: "The page of the Ravelin RVL-1J among the fan units.",
@@ -3486,7 +3486,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "ravelinjv",
     title: "Ravelin RVL-1J VTOL drawing",
-    file: "ravelinjv.png",
+    file: "ravelinjv.webp",
     src: ravelinjvDrawing,
     alt: "An ink drawing of the Ravelin RVL-1J VTOL: a small armored helicopter with a big curved canopy of black panes in frames and one rotor with four flat blades. Two folded legs with flat feet lie back under it. A thin tail with a small tail rotor. Seen from the side and behind. One round jet nozzle at the back of the body.",
     appears: "The page of the Ravelin RVL-1J among the fan units.",
@@ -3496,7 +3496,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "glacis",
     title: "Glacis GLC-1 'Mech drawing",
-    file: "glacis.png",
+    file: "glacis.webp",
     src: glacisDrawing,
     alt: "An ink drawing of the Glacis GLC-1 'Mech: a heavy walking war machine of layered, bevelled armor plates. A square cockpit window of four black panes in the chest. On the shoulder at the left one box with ten round tubes in two rows, on the shoulder at the right one small sensor with a dark round lens. Each arm is one thick barrel with an angular shield beside it. Flat dark-tipped blades hang folded behind the legs. Flared shins, wedge toes.",
     appears: "The page of the Glacis GLC-1 among the fan units.",
@@ -3506,7 +3506,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "glacisv",
     title: "Glacis GLC-1 VTOL drawing",
-    file: "glacisv.png",
+    file: "glacisv.webp",
     src: glacisvDrawing,
     alt: "An ink drawing of the Glacis GLC-1 VTOL: a heavy armored helicopter seen from the front. One rotor with four very long, broad, flat blades with solid black tips. A square cockpit with four black panes juts out in front. At the left one box with ten round tubes in two rows. At the right one thick barrel in an angular shield. A round engine on each side of the rotor. A long tail of layered armored blocks stretches out behind it, and there is nothing under the body.",
     appears: "The page of the Glacis GLC-1 among the fan units.",
@@ -3516,7 +3516,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "barbican",
     title: "Barbican BRB-1 drawing",
-    file: "barbican.png",
+    file: "barbican.webp",
     src: barbicanDrawing,
     alt: "An ink drawing of the Barbican BRB-1: a long transport helicopter with two three-bladed rotors, one on a pylon at the front and one on a tall pylon at the back. A rounded nose with black window panes in frames, four round portholes along the side, a round engine on each side of the rear pylon, a long rounded fuel tank along the side, small double wheels. The rotor blades are very long and broad and end in solid black tips. One short barrel under the nose and two thin rods on its tip.",
     appears: "The page of the Barbican BRB-1 among the fan units.",
@@ -3526,7 +3526,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "buttress",
     title: "Buttress BTS-1 'Mech drawing",
-    file: "buttress.png",
+    file: "buttress.webp",
     src: buttressDrawing,
     alt: "An ink drawing of the Buttress BTS-1 'Mech: a walking recovery machine on three legs, of layered, bevelled armor plates. A square cab with two black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind the shoulder at the left. Each arm ends in a three-fingered claw and has one short barrel on top. A small track unit is fixed behind the shin at the right. Splayed toes.",
     appears: "The page of the Buttress BTS-1 among the fan units.",
@@ -3536,7 +3536,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "buttressv",
     title: "Buttress BTS-1 vehicle drawing",
-    file: "buttressv.png",
+    file: "buttressv.webp",
     src: buttressvDrawing,
     alt: "An ink drawing of the Buttress BTS-1 vehicle: a tracked recovery vehicle with a square cab with black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind it. A blade with three broad teeth on a round joint in front of the tracks. Two arms reach forward, each ends in a three-fingered claw and has one short barrel on top. Six round road wheels.",
     appears: "The page of the Buttress BTS-1 among the fan units.",
@@ -3546,7 +3546,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "buttresse",
     title: "Buttress BTS-1E 'Mech drawing",
-    file: "buttresse.png",
+    file: "buttresse.webp",
     src: buttresseDrawing,
     alt: "An ink drawing of the Buttress BTS-1E 'Mech: a walking recovery machine on three legs, of layered, bevelled armor plates. A square cab with two black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind the shoulder at the left. The arm at the left ends in a three-fingered claw, the arm at the right in a toothed digging bucket. Splayed toes.",
     appears: "The page of the Buttress BTS-1E among the fan units.",
@@ -3556,7 +3556,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "buttressev",
     title: "Buttress BTS-1E vehicle drawing",
-    file: "buttressev.png",
+    file: "buttressev.webp",
     src: buttressevDrawing,
     alt: "An ink drawing of the Buttress BTS-1E vehicle: a tracked recovery vehicle with a square cab with black windshield panes and three round lamps on its roof. A short lattice crane with a hook rises behind it. A blade with three broad teeth on a round joint in front of the tracks. Two arms reach forward: the one at the left ends in a three-fingered claw, the one at the right in a toothed digging bucket. Each has one short barrel on top. Six round road wheels.",
     appears: "The page of the Buttress BTS-1E among the fan units.",
@@ -3566,7 +3566,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "redoubt",
     title: "Redoubt RDT-1 'Mech drawing",
-    file: "redoubt.png",
+    file: "redoubt.webp",
     src: redoubtDrawing,
     alt: "An ink drawing of the Redoubt RDT-1 'Mech: a massive walking war machine of layered, bevelled armor plates on two pillar legs. On the shoulder at the left one huge thick cannon with a wide muzzle that points up to the right. A small low cockpit with a band of black panes on top. A tall slatted grille in the chest. One short barrel on each forearm. Flat panelled wings are folded behind it. Broad splayed toes.",
     appears: "The page of the Redoubt RDT-1 among the fan units.",
@@ -3576,7 +3576,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "redoubts",
     title: "Redoubt RDT-1 shuttle drawing",
-    file: "redoubts.png",
+    file: "redoubts.webp",
     src: redoubtsDrawing,
     alt: "An ink drawing of the Redoubt RDT-1 shuttle: a heavy armored space shuttle. One huge thick cannon with a wide muzzle under the nose and one short thin barrel on each side of the nose. A sloped cockpit with black panes. One broad panelled wing with an upright end plate, two slanted tail fins, one thin aerial.",
     appears: "The page of the Redoubt RDT-1 among the fan units.",
@@ -3586,7 +3586,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "perigrine",
     title: "Perigrine Falcon PGFL-1SR 'Mech drawing",
-    file: "perigrine.png",
+    file: "perigrine.webp",
     src: perigrineDrawing,
     alt: "An ink drawing of the Perigrine Falcon PGFL-1SR 'Mech: a lean walking war machine like a bird of prey, of layered, bevelled armor plates. A pointed aircraft nose with a black glass canopy lies folded down over its chest. A small crested head with a black visor. Behind its back two wings of long flat feathers. One short ringed barrel on each side of the chest and one ringed barrel on each forearm. Long flared shins, clawed toes.",
     appears: "The page of the Perigrine Falcon PGFL-1SR among the fan units.",
@@ -3596,7 +3596,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "perigrinef",
     title: "Perigrine Falcon PGFL-1SR fighter drawing",
-    file: "perigrinef.png",
+    file: "perigrinef.webp",
     src: perigrinefDrawing,
     alt: "An ink drawing of the Perigrine Falcon PGFL-1SR fighter: a sharp fighter aircraft with a long pointed nose and a black canopy in a frame. Two broad panelled wings that end in long flat feathers. Two slanted tail fins, one small dome on the back. One ringed barrel over each wing root and one ringed barrel under the body.",
     appears: "The page of the Perigrine Falcon PGFL-1SR among the fan units.",
@@ -3606,7 +3606,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedOwnUnit({
     id: "perigrinea",
     title: "Perigrine Falcon PGFL-1SR AirMech drawing",
-    file: "perigrinea.png",
+    file: "perigrinea.webp",
     src: perigrineaDrawing,
     alt: "An ink drawing of the Perigrine Falcon PGFL-1SR AirMech: a sharp fighter aircraft with a long pointed nose and a black canopy that stands on two long armored legs with clawed feet. A broad wing that ends in long flat feathers. Two slanted tail fins. Two arms hang under the body, each with one ringed barrel.",
     appears: "The page of the Perigrine Falcon PGFL-1SR among the fan units.",
@@ -3616,7 +3616,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedShape({
     id: "uberurbief",
     title: "UberUrbie UM-Q-R99-LAM fighter drawing",
-    file: "uberurbief.png",
+    file: "uberurbief.webp",
     src: uberurbiefDrawing,
     alt: "An ink drawing of the UberUrbie UM-Q-R99-LAM fighter: a flying machine with a round boiler of a body whose flat domed roof is its nose, with a ring of small windows round it. Short wings with upright tips and two slanted tail fins. Four short folded mechanical legs with broad flat feet at the back. In the gun box at one side one long thick barrel, in the gun box at the other side one short thin barrel.",
     appears: "The page of the UberUrbie UM-Q-R99-LAM among the fan units.",
@@ -3626,7 +3626,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedShape({
     id: "uberurbiea",
     title: "UberUrbie UM-Q-R99-LAM AirMech drawing",
-    file: "uberurbiea.png",
+    file: "uberurbiea.webp",
     src: uberurbieaDrawing,
     alt: "An ink drawing of the UberUrbie UM-Q-R99-LAM AirMech: a machine with a round boiler of a body and a ring of small windows under a domed roof, on four short bent legs with broad feet. A long wing with an upright tip on each side, a riveted belt, a round lamp in the front. In the gun box at the left one long thick barrel, in the gun box at the right one short thin barrel.",
     appears: "The page of the UberUrbie UM-Q-R99-LAM among the fan units.",
@@ -3636,7 +3636,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedShape({
     id: "racoflamf",
     title: "UberUrbie UM-Q-R99R-LAM fighter drawing",
-    file: "racoflamf.png",
+    file: "racoflamf.webp",
     src: racoflamfDrawing,
     alt: "An ink drawing of the UberUrbie UM-Q-R99R-LAM fighter: a flying machine with a round boiler of a body whose flat domed roof is its nose, with a ring of small windows round it. Short wings with upright tips and two slanted tail fins. Four short folded mechanical legs with broad flat feet at the back. In the gun box at one side one thick bundle of six thin barrels, in the gun box at the other side one short barrel.",
     appears: "The page of the UberUrbie UM-Q-R99R-LAM among the fan units.",
@@ -3646,7 +3646,7 @@ export const BATTLETECH_IMAGES: ImageCredit[] = [
   inkedShape({
     id: "racoflama",
     title: "UberUrbie UM-Q-R99R-LAM AirMech drawing",
-    file: "racoflama.png",
+    file: "racoflama.webp",
     src: racoflamaDrawing,
     alt: "An ink drawing of the UberUrbie UM-Q-R99R-LAM AirMech: a machine with a round boiler of a body and a ring of small windows under a domed roof, on four short bent legs with broad feet. A long wing with an upright tip on each side, a riveted belt, a round lamp in the front. In the gun box at the left one thick bundle of six thin barrels, in the gun box at the right one short barrel.",
     appears: "The page of the UberUrbie UM-Q-R99R-LAM among the fan units.",

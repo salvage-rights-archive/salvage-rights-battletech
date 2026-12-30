@@ -26,7 +26,7 @@ import RulesUsed, { rulesOfUnit } from "./RulesUsed";
 import { TeamUnit } from "./TeamParts";
 import { teamIdeaOf } from "./team-ideas";
 import { wiringWords } from "./WiringMark";
-import { isOurLook, lookAfter, unitModels, unitShapes } from "./unit-drawings";
+import { fullDrawing, isOurLook, lookAfter, unitModels, unitShapes } from "./unit-drawings";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -311,7 +311,7 @@ export default function UnitPage() {
       <div className={drawing === undefined ? undefined : own === undefined ? "ft-media" : "ft-media ft-media--team"}>
         {drawing !== undefined && (
           <figure className="ft-drawing">
-            <img src={drawing.src} alt={imageAlt(drawing)} width={1024} height={1024} />
+            <img src={drawing.src} alt={imageAlt(drawing)} width={400} height={400} />
             <figcaption>
               {shapes.length > 1 && (
                 <div role="group" aria-label="Shape shown" className="ft-choices ft-choices--minor">
@@ -330,6 +330,8 @@ export default function UnitPage() {
                   : `Our look follows ${lookAfter(unit.id) ?? ""}. `)}
                 {art !== undefined && `Original design art: ${art}. `}
                 {`New drawing: ${drawing.madeBy}, made from our own 3D model of the unit in our own pose${sample === undefined && (!isOurLook(unit.id) || lookAfter(unit.id) !== undefined) ? ", not from the original picture" : ""}. Inked with ${drawing.tool ?? "no AI tool"}.`}
+{" "}
+                <a href={fullDrawing(drawing)} target="_blank" rel="noopener noreferrer">Full-size drawing</a>
               </p>
               {drawing.prompt !== undefined && (
                 <details>

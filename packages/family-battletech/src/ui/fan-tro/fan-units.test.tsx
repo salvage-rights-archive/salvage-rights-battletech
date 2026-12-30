@@ -1,6 +1,4 @@
 // One entry for each chassis wherever fan units are listed (chassis-groups.ts), and the page that lists every maker's.
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
@@ -17,6 +15,7 @@ import { FAN_UNITS, designerOf, SOLARIS7_MAKER, armoryUnits, choiceWord, groupFa
 import type { FanUnit } from "./fan-units";
 import { unitDrawing } from "./unit-drawings";
 import UnitPage from "./UnitPage";
+import { PRINT_SIZES } from "../../artwork/print-sizes";
 import { SAMPSON_INDEX } from "../../data/archaeology-sampson";
 import { sampsonUnitsOf } from "./sampson-records";
 
@@ -96,7 +95,7 @@ describe("our printable models", () => {
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${id}`]}><UnitPage /></MemoryRouter>);
     const links = within(screen.getByRole("region", { name: "Print it in 3D" })).getAllByRole("link").map((link) => link.getAttribute("href") ?? "");
     expect(links.map((href) => href.slice(href.lastIndexOf("/") + 1))).toEqual([`${file}-mini.zip`, `${file}-display.zip`, "print"]);
-    for (const href of links.slice(0, 2)) expect(existsSync(resolve(process.cwd(), "digests/model", href.slice(href.lastIndexOf("/") + 1)))).toBe(true);
+    for (const href of links.slice(0, 2)) expect(Object.keys(PRINT_SIZES)).toContain(href.slice(href.lastIndexOf("/") + 1));
   });
 });
 

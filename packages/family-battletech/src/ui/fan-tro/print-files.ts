@@ -1,4 +1,4 @@
-// Every printable model of a fan unit, in one list, and the zip of the ones a reader ticks. The files are in the digests repository (unit-drawings.ts).
+// Every printable model of a fan unit, in one list, and the zip of the ones a reader ticks. The files are in the repository salvage-rights-print-files (unit-drawings.ts).
 import type { ListRow } from "@salvage-rights/shared";
 import { UNIT_ROWS } from "./fan-lists";
 import { UNKNOWN_DESIGNER, designArtBy, designerOf } from "./fan-units";
