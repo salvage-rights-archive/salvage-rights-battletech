@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { ENGINE_WEIGHTS, INTERNAL_STRUCTURE, MECH_TYPES, SUPERHEAVY } from "../data/chassis";
@@ -13,7 +13,7 @@ import { eraChoice, eraFull, eraList, useEraRoom } from "./eraChoice";
 import { EraCaption, eraCaptionId, eraCaptionText } from "./eraCaption";
 import { levelAtLeast, levelRow, techBaseChoices, withLevel } from "../rules/levels";
 import { UNLIMITED_NOTE, clanInTime } from "../rules/time";
-import { DEFAULT_AERO_EDITION } from "../data/aero";
+import { DEFAULT_AERO_EDITION, aeroEditionName } from "../data/aero";
 import { newAeroRecord } from "../rules/aero";
 import type { AeroType } from "../data/aero";
 import { loadCatalog } from "../rules/catalog";
@@ -60,6 +60,8 @@ import { editorHref as protoEditorHref } from "./protomech/routes";
 import { openProtoStorage } from "./protomech/storage";
 
 import { newVehicleChassis, vehicleAllowed } from "../rules/vehicle/omni";
+import { markVehicleOfficial } from "../rules/vehicle/checks";
+import { markOfficial } from "../rules/official";
 import { newVehicleRecord } from "../rules/vehicle/vehicle";
 import type { VehicleRecord } from "../rules/vehicle/vehicle";
 import { startTons as vehicleStartTons } from "./vehicle/edit";
@@ -94,9 +96,15 @@ import { offersPleiadesDesigns, pleiadesListFor } from "../data/pleiades-designs
 import { sampsonListFor } from "../data/sampson-designs";
 import { teamSampleListFor } from "../data/team-samples";
 
+// The list of every unit brings all the fan units with it: loaded when its part of the page is opened.
+const AllUnits = lazy(() => import("./ready-made/AllUnits"));
+
 /** Whether an edition lists ready-made designs: its own box's, a magazine's or fan work. */
 const listsReadyMade = (edition: string): boolean =>
   rulesetOf(edition).rules?.readyMade !== undefined || [magazineListFor, pleiadesListFor, sampsonListFor, teamSampleListFor].some((list) => list(edition).length > 0);
+
+/** What an edition's list of families calls each kind of unit. */
+const FAMILY_OF: Readonly<Record<Exclude<ClassicType, "building">, string>> = { mech: "mech", vehicle: "vehicle", "support-vehicle": "support-vehicle", aero: "aero", protomech: "protomech", "battle-armor": "battlearmor", infantry: "infantry" };
 
 const CATALOG_FAILED = "We could not load the equipment list, so the copy cannot be made. Try again.";
 const MAX_IMPORT_BYTES = 1024 * 1024;
@@ -284,6 +292,8 @@ function ClassicHome({ type }: { type: ClassicType }) {
 
   // Ready-made designs become records only with the catalog, a large file: it loads when their part of the page is opened (they are not listed unasked: owner, 2026-12-25).
   const readyMadeOffered = (type === "mech" || type === "vehicle") && listsReadyMade(edition);
+  // Every kind the edition builds has a list of all its units; buildings have none, nor has battle armor or infantry where the book itself lists the only ones.
+  const allOffered = type !== "building" && familyOffered(edition, FAMILY_OF[type]) && !((type === "battle-armor" || type === "infantry") && listedUnits(rulesetOf(edition)) !== undefined);
   const readyMadeShown = readyMadeOffered && params.get("tab") === "ready";
   useEffect(() => {
     if (!readyMadeShown || catalog !== undefined) return;
@@ -777,7 +787,8 @@ function ClassicHome({ type }: { type: ClassicType }) {
       setProblem("We found no 'Mech sheet in that text. Copy it from the tonnage to the last weapon: we need the internal structure, movement, armor and weapons lines. Nothing was imported.");
     }
   };
-  const openUnitFiles = async (picked: File[]) => {
+  /** `book`: the file is an official unit of our own list, and the book that printed it. */
+  const openUnitFiles = async (picked: File[], book?: string) => {
     // The one second file that goes with a design is The Drawing Board's write-up.
     const isWriteUp = (file: File) => /\.hst$/i.test(file.name);
     const writeUpFile = picked.length === 2 ? picked.find(isWriteUp) : undefined;
@@ -804,7 +815,7 @@ function ClassicHome({ type }: { type: ClassicType }) {
         // A file of another kind than this page's is not imported, silently or otherwise: the page says what it holds and offers to switch to that kind.
         const holds = builder ? (aeroBuilder ? "aero" : isVehicleBuilder(builder) ? "vehicle" : protoBuilder ? "protomech" : builder === "hmb" ? "battle-armor" : builder === "remlab-building" ? "building" : "mech") : kind === "mtf" || kind === "blk" ? fileUnitType(text, kind) : undefined;
         const otherKind = holds !== undefined && holds !== type ? holds : undefined;
-        const opened = otherKind !== undefined ? undefined : aeroBuilder ? openAeroBuilderFile(bytes, edition) : protoBuilder ? openProtoBuilderFile(bytes, edition) : builder === "hmb" ? openBaBuilderFile(bytes, edition) : builder === "remlab-building" ? openBuildingBuilderFile(bytes, edition) : kind === "blk" && !builder ? openBlkFile(text, edition) : undefined;
+        const opened = otherKind !== undefined ? undefined : aeroBuilder ? openAeroBuilderFile(bytes, edition) : protoBuilder ? openProtoBuilderFile(bytes, edition) : builder === "hmb" ? openBaBuilderFile(bytes, edition) : builder === "remlab-building" ? openBuildingBuilderFile(bytes, edition) : kind === "blk" && !builder ? openBlkFile(text, edition, book) : undefined;
         if (otherKind !== undefined) {
           const held = classicTypeRow(otherKind).one;
           message = `This file holds ${/^[aeiou]/.test(held) ? "an" : "a"} ${held}, and this page imports ${here.lower}. Nothing was imported.`;
@@ -846,8 +857,10 @@ function ClassicHome({ type }: { type: ClassicType }) {
                 void navigate(vehicleEditorHref(chassis.id), { state: { notes: [...placed, ...levelNote(chassis.rulesLevel, chassis.editionId), ...lackNotes(chassis.editionId, vehicleChassisImportLacks(chassis, catalog)), ...omni.notes, ...result.notes] } });
             } else {
               const record = fitToEdition(result.record);
+              const lacks = vehicleImportLacks(record, catalog);
+              if (book !== undefined && lacks.length === 0) markVehicleOfficial(record, book);
               if (await saved(() => vehicles.save(record)))
-                void navigate(vehicleEditorHref(record.id), { state: { notes: [...placed, ...levelNote(record.rulesLevel, record.editionId), ...lackNotes(record.editionId, vehicleImportLacks(record, catalog)), ...result.notes] } });
+                void navigate(vehicleEditorHref(record.id), { state: { notes: [...placed, ...levelNote(record.rulesLevel, record.editionId), ...lackNotes(record.editionId, lacks), ...result.notes] } });
             }
           }
         } else if (kind !== "mtf") {
@@ -890,7 +903,9 @@ function ClassicHome({ type }: { type: ClassicType }) {
           } else {
             // The draft opens with what the edition it is read into lacks of it, as the Mordel import page says it (plan 1998, task 13).
             const draft = fitToEdition(result.record);
-            void navigate("/battletech/classic/editor", { state: { draft, notes: [...lackNotes(draft.editionId, importLacks(draft, catalog)), ...result.notes] } });
+            const lacks = importLacks(draft, catalog);
+            if (book !== undefined && lacks.length === 0) markOfficial(draft, book);
+            void navigate("/battletech/classic/editor", { state: { draft, notes: [...lackNotes(draft.editionId, lacks), ...result.notes] } });
           }
         }
       } catch {
@@ -1528,22 +1543,26 @@ function ClassicHome({ type }: { type: ClassicType }) {
           </section>
           </PagePart>
         )}
-        {readyMadeOffered && (
+        {allOffered && (
           <PagePart id="ready" name="Ready-made">
             {readyMadeShown && catalog !== undefined && (
               // Only the designs of the kind on show.
               <ReadyMadeList ruleset={ruleset} editionId={edition} catalog={catalog} families={type === "mech" ? ["mech", "omni"] : ["vehicle"]} onAdd={(record) => void addReadyMade(record)} />
             )}
-          </PagePart>
-        )}
-        {type === "battle-armor" && offersPleiadesDesigns(edition) && (
-          <PagePart id="ready" name="Ready-made">
-            <ReadyMadeSuits />
-          </PagePart>
-        )}
-        {type === "support-vehicle" && offersPleiadesDesigns(edition) && (
-          <PagePart id="ready" name="Ready-made">
-            <ReadyMadeSupport />
+            {type === "battle-armor" && offersPleiadesDesigns(edition) && <ReadyMadeSuits />}
+            {type === "support-vehicle" && offersPleiadesDesigns(edition) && <ReadyMadeSupport />}
+            {params.get("tab") === "ready" && (
+              <Suspense fallback={<p role="status">Loading the list…</p>}>
+                <AllUnits
+                  type={type}
+                  edition={type === "aero" ? DEFAULT_AERO_EDITION : edition}
+                  editionName={type === "aero" ? aeroEditionName(DEFAULT_AERO_EDITION) : editionName(edition)}
+                  levels={type === "aero" || asksLevels(ruleset)}
+                  eras={type === "aero" || namesEras(ruleset)}
+                  onFile={(file, book) => openUnitFiles([file], book)}
+                />
+              </Suspense>
+            )}
           </PagePart>
         )}
         <PagePart id="import" name="Import">

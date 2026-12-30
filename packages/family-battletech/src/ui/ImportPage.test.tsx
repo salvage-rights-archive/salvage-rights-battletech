@@ -4,9 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { IDBFactory } from "fake-indexeddb";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { mordelBiped, mordelOdd, mordelWith } from "../rules/fixtures";
+import { mordelAsBody, mordelBiped, mordelOdd, mordelWith } from "../rules/fixtures";
 import ImportPage from "./ImportPage";
 import type { MordelClient, MordelFailure, MordelResult } from "./mordel-client";
+import { openAsStorage } from "./as/storage";
 import { openProtoStorage } from "./protomech/storage";
 import { openVehicleStorage } from "./vehicle/storage";
 import { openFamilyStorage } from "./storage";
@@ -42,6 +43,9 @@ function fakeClient(over: Partial<MordelClient> = {}): MordelClient {
     ...over,
   };
 }
+
+/** The unit as mordel.net answers it: the design and its Alpha Strike values in one body. */
+const withCard = { unit: { ...(mordelAsBody() as { unit: object }).unit, ...(mordelBiped() as { unit: object }).unit } };
 
 function Where() {
   const location = useLocation();
@@ -80,6 +84,26 @@ describe("Import from Mordel", () => {
     expect(asked).toEqual([]);
     await user.type(box, "{Enter}");
     await waitFor(() => { expect(asked).toEqual([["bm", 5308]]); });
+  });
+
+  it("finds an official unit by name and imports its Classic design and its Alpha Strike card together", async () => {
+    await (await openFamilyStorage()).setKey("k-1");
+    const asked: [string, number][] = [];
+    renderImport(fakeClient({ unit: (type, id) => { asked.push([type, id]); return Promise.resolve({ ok: true, value: withCard }); } }));
+    const user = userEvent.setup();
+    await user.type(await screen.findByRole("searchbox", { name: "Search official 'Mechs" }), "atlas as7-d");
+    expect((await screen.findByRole("link", { name: "MUL page of Atlas AS7-D" })).getAttribute("href")).toBe("https://masterunitlist.battletech.com/units/atlas-as7-d");
+    await user.click(screen.getByRole("button", { name: "Import Atlas AS7-D" }));
+    expect((await screen.findByTestId("where", {}, { timeout: 10_000 })).textContent).toMatch(/^\/battletech\/classic\/editor/);
+    expect(asked[0]).toEqual(["bm", 72]);
+    expect(screen.getByTestId("state").textContent).toContain("Its Alpha Strike card is saved too, on the Alpha Strike home.");
+    expect(await (await openFamilyStorage()).list()).toHaveLength(1);
+    expect(await (await openAsStorage()).list()).toHaveLength(1);
+  }, 20_000);
+
+  it("opens on the kind of the unit a link names", async () => {
+    renderImport(fakeClient(), "?ref=cv+1238");
+    expect((await screen.findByRole("link", { name: "Combat vehicles" })).getAttribute("aria-current")).toBeTruthy();
   });
 
   it("with no key shows the key field and the credit", async () => {

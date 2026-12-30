@@ -149,6 +149,15 @@ relicense this material.
 - Licence: CC BY-NC-SA 4.0, <https://creativecommons.org/licenses/by-nc-sa/4.0/>
 - Changed: selected, shortened and joined with the armories of the old Solaris7 site.
 
+## Official units under Ready-made
+
+- What: the unit files of about 3,000 official units that mordel.net does not have, and the year, source book and Master Unit List mark of every official
+  unit in the list. They are in the Dig Digests (`official/`, `list/ready-made-*`), not in the app's own files.
+- From: MegaMek Data, by The MegaMek Team, <https://github.com/MegaMek/mm-data>, commit 611d880e
+- Licence: CC BY-NC-SA 4.0, <https://creativecommons.org/licenses/by-nc-sa/4.0/>. The files stay under it.
+- Changed: write-ups, histories, makers' lists and MegaMek's own bookkeeping taken out; tech base, rules level and editions worked out by the app.
+  `docs/ready-made-units/build.mjs` does it.
+
 ## Places and holders of the star systems on the Fan planets map
 
 - What: the names and coordinates of about 2,190 star systems, and who held each in 2575, 2750, 3025, 3030, 3040, 3052, 3057 and 3062.

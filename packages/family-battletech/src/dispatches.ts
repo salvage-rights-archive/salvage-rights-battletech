@@ -6,6 +6,12 @@ import type { Dispatch } from "@salvage-rights/shared";
  */
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
+    date: "2026-12-30",
+    kind: "added",
+    title: "Every official unit, ready made",
+    text: "The Workshop's Ready-made part now lists every official and fan-made unit of its kind that your edition has the parts for, by era, tech base and rules level. About 3,000 official fighters, ships, suits of battle armor, platoons and support vehicles that mordel.net does not have open from our own copy, thanks to the MegaMek Team's open data. On the import page you can now find an official 'Mech or vehicle by name and get its Classic design and its Alpha Strike card together.",
+  },
+  {
     date: "2026-12-29",
     kind: "added",
     title: "Ten designs from three e-zines and the Dropship Irregulars",

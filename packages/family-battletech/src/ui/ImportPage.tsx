@@ -6,6 +6,7 @@ import { asksLevels, rulesetOf } from "../data/rulesets";
 import { loadCatalog } from "../rules/catalog";
 import { fitToEdition, importEdition, importLacks, lackNotes, omniImportLacks } from "../rules/copy-edition";
 import { protoImportLacks } from "../rules/protomech/copy";
+import { fromMordelAs } from "../rules/as-mordel";
 import { DEFAULT_LEVEL, levelRow } from "../rules/levels";
 import { UNIT_TYPE_OF, fromMordel, importOmniSet, importOmniSingle, omniFacts, parseMordelRef } from "../rules/mordel";
 import type { OmniImport } from "../rules/mordel";
@@ -24,6 +25,8 @@ import type { MechRecord } from "../rules/mech";
 import { CLASSIC_TYPES, classicTypeRow, homeHref, mordelHref, parseClassicType } from "./classicTypes";
 import type { ClassicType } from "./classicTypes";
 import UnitTypeNav from "./UnitTypeNav";
+import { openAsStorage } from "./as/storage";
+import OfficialSearch from "./ready-made/OfficialSearch";
 import { createMordelClient } from "./mordel-client";
 import type { MordelClient, MordelListRow } from "./mordel-client";
 import { STORAGE_READ_FAILED, STORAGE_WRITE_FAILED, openFamilyStorage } from "./storage";
@@ -40,6 +43,18 @@ const KIND_NAMES: Record<string, string> = { bm: "BattleMech", im: "IndustrialMe
 /** The Classic kind each of mordel.net's unit types belongs to, so a unit of another kind can be pointed at its own page. */
 const TYPE_OF_MORDEL = (unitType: string): ClassicType | undefined => CLASSIC_TYPES.find((row) => row.mordel.includes(unitType))?.id;
 
+/** Saves the Alpha Strike card that mordel.net's answer for a unit holds; the note says that it did, or why not. */
+async function saveCard(value: unknown, unitType: string): Promise<string> {
+  const card = fromMordelAs(value, new Date().toISOString(), () => crypto.randomUUID(), unitType);
+  if (!card.ok) return `No Alpha Strike card was saved: ${card.message}`;
+  try {
+    await (await openAsStorage()).save(card.unit);
+  } catch {
+    return `No Alpha Strike card was saved: ${STORAGE_WRITE_FAILED}`;
+  }
+  return "Its Alpha Strike card is saved too, on the Alpha Strike home.";
+}
+
 /** Most variants one import fetches: the API allows 120 requests a minute. */
 const MAX_VARIANTS = 12;
 const defaultMakeClient = (key: string, onWait?: () => void) => createMordelClient({ key, onWait });
@@ -48,7 +63,8 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
   const navigate = useNavigate();
   // One kind of unit at a time, as on the Classic home: `?type=` picks it (BattleMechs without one), and the search, the box and the list are that kind's alone.
   const [params] = useSearchParams();
-  const type = parseClassicType(params.get("type"));
+  // A link that names a unit and no kind opens the page on that unit's kind.
+  const type = parseClassicType(params.get("type") ?? TYPE_OF_MORDEL(parseMordelRef(params.get("ref") ?? "")?.unitType ?? "") ?? null);
   const here = classicTypeRow(type);
   /** The kind a unit named in the box turned out to be, when it is not this page's: the page offers to switch to it and imports nothing. */
   const [elsewhere, setElsewhere] = useState<ClassicType>();
@@ -162,7 +178,7 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
   };
 
   const importUnit = useCallback(
-    async (unitType: string, id: number) => {
+    async (unitType: string, id: number, withCard = false) => {
       if (!storage || !storedKey) return;
       setProblem("");
       setStatus("");
@@ -180,6 +196,11 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
           setProblem(fetched.message);
           return;
         }
+        /** Opens the saved design. With `withCard` its Alpha Strike card is saved first, and the notes say so, or why there is none. */
+        const open = async (href: string, notes: string[]) => {
+          const cardNotes = withCard ? [await saveCard(fetched.value, unitType)] : [];
+          void navigate(href, { state: { notes: [...cardNotes, ...notes] } });
+        };
         const stored = await storage.getEdition();
         const now = new Date().toISOString();
         const newId = () => crypto.randomUUID();
@@ -196,7 +217,7 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
           const protoStorage = await openProtoStorage();
           if (!(await attempt(STORAGE_WRITE_FAILED, () => protoStorage.save(proto)))) return;
           // What the edition it lands in lacks of it follows the level, as for a 'Mech.
-          void navigate(editorHref(proto.id), { state: { notes: [...(place.note ? [place.note] : []), ...(asksLevels(rulesetOf(proto.editionId)) ? [`Rules level set to ${levelRow(proto.rulesLevel ?? DEFAULT_LEVEL, rulesetOf(proto.editionId)).label}, the lowest level that accepts everything this design uses.`] : []), ...lackNotes(proto.editionId, protoImportLacks(proto, catalog)), ...made.notes] } });
+          await open(editorHref(proto.id), [...(place.note ? [place.note] : []), ...(asksLevels(rulesetOf(proto.editionId)) ? [`Rules level set to ${levelRow(proto.rulesLevel ?? DEFAULT_LEVEL, rulesetOf(proto.editionId)).label}, the lowest level that accepts everything this design uses.`] : []), ...lackNotes(proto.editionId, protoImportLacks(proto, catalog)), ...made.notes]);
           return;
         }
         if (unitType === "cv") {
@@ -257,13 +278,13 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
             const chassis = fitToEdition(omni.chassis);
             if (!(await attempt(STORAGE_WRITE_FAILED, () => vehicles.saveChassis(chassis)))) return;
             const notes = [...(place.note ? [place.note] : []), ...levelNote(chassis.rulesLevel, chassis.editionId), ...lackNotes(chassis.editionId, vehicleChassisImportLacks(chassis, catalog)), ...omni.notes];
-            void navigate(vehicleEditorHref(chassis.id), { state: { notes } });
+            await open(vehicleEditorHref(chassis.id), notes);
             return;
           }
           const record = fitToEdition(made.record);
           if (!(await attempt(STORAGE_WRITE_FAILED, () => vehicles.save(record)))) return;
           const notes = [...(place.note ? [place.note] : []), ...levelNote(record.rulesLevel, record.editionId), ...lackNotes(record.editionId, vehicleImportLacks(record, catalog)), ...made.notes];
-          void navigate(vehicleEditorHref(record.id), { state: { notes } });
+          await open(vehicleEditorHref(record.id), notes);
           return;
         }
         const facts = omniFacts(fetched.value);
@@ -350,15 +371,13 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
           if (!(await attempt(STORAGE_WRITE_FAILED, () => storage.saveOmni(chassis)))) return;
           // What the edition lacks of the base and its configurations, after the note that says where the chassis landed (plan 1998, task 13).
           made.notes.splice(place.note ? 1 : 0, 0, ...lackNotes(chassis.editionId, omniImportLacks(chassis, catalog)));
-          void navigate(`/battletech/classic/editor?id=${encodeURIComponent(chassis.id)}`, { state: { notes: made.notes } });
+          await open(`/battletech/classic/editor?id=${encodeURIComponent(chassis.id)}`, made.notes);
           return;
         }
         const record = fitToEdition(result.record);
         if (!(await attempt(STORAGE_WRITE_FAILED, () => storage.save(record)))) return;
         // Third, what the edition the unit lands in lacks of it, as a copy says it (plan 1998, task 13).
-        void navigate(`/battletech/classic/editor?id=${encodeURIComponent(result.record.id)}`, {
-          state: { notes: [...(asksLevels(rulesetOf(record.editionId)) ? [`Rules level set to ${levelRow(record.rulesLevel ?? DEFAULT_LEVEL, rulesetOf(record.editionId)).label}, the lowest level that accepts everything this design uses.`] : []), ...lackNotes(record.editionId, importLacks(record, catalog)), ...result.notes] },
-        });
+        await open(`/battletech/classic/editor?id=${encodeURIComponent(result.record.id)}`, [...(asksLevels(rulesetOf(record.editionId)) ? [`Rules level set to ${levelRow(record.rulesLevel ?? DEFAULT_LEVEL, rulesetOf(record.editionId)).label}, the lowest level that accepts everything this design uses.`] : []), ...lackNotes(record.editionId, importLacks(record, catalog)), ...result.notes]);
       } catch {
         setStatus("");
         setProblem("We could not import that 'Mech. Try again.");
@@ -412,6 +431,11 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
       {here.mordel.length === 0 ? (
         <section className="bt-section" aria-labelledby="bt-none">
           <h2 id="bt-none">{`mordel.net has no ${here.lower}`}</h2>
+          {type !== "building" && (
+            <p>
+              We hold the official ones ourselves: <Link to={`${homeHref(type)}&tab=ready`}>every official and fan-made unit, under Ready-made</Link>.
+            </p>
+          )}
           <p>mordel.net serves BattleMechs, IndustrialMechs, ProtoMechs and combat vehicles only. Import a {here.one} from a MegaMekLab file instead: the box is on its own page.</p>
           <p>
             <Link className="bt-button" to={homeHref(type)}>
@@ -515,6 +539,7 @@ export default function ImportPage({ makeClient = defaultMakeClient }: ImportPag
 
       {storedKey && (
         <>
+          <OfficialSearch key={type} type={type} busy={busy} onPick={(unitType, id) => void importUnit(unitType, id, true)} />
           <section className="bt-section" aria-labelledby="bt-unit">
             <h2 id="bt-unit">{`Import a ${here.one}`}</h2>
             <p className="bt-hint">

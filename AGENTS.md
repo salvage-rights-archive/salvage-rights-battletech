@@ -203,6 +203,8 @@ The owner's rule, for every agent, script and scraper, and for a link you follow
   the public repository `salvage-rights-dig-digests`, one JSON file per digest. The app holds only a light index and fetches
   a digest when it is opened (`loadDigest` and `useDigest` in `packages/shared/src/digests.ts`). Rules, equipment tables
   and the app's own pictures stay here.
+- **Ready-made lists every official and fan unit** (30 December 2026). `docs/ready-made-units/build.mjs` writes `digests/official/` and `digests/list/ready-made-*`:
+  run it after fan units are added or a newer Mordel list is saved. A unit Mordel now has drops out of `official/`; spellings that differ go in `same-units.json`.
 - `digests/` is that repository as a submodule, for the tests only. After a clone or a pull: `git submodule update --init`.
 - To change one: edit it there, run `node check.mjs --write`, commit and push it there **first** (it is live within minutes),
   then commit the new submodule pointer here together with the index that changed. Tests compare the two.

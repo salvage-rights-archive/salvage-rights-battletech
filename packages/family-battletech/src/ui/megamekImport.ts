@@ -12,7 +12,12 @@ import { fromAeroBuilderFile, fromBaBuilderFile, fromBuildingBuilderFile, fromPr
 import { fromBaBlk, isBaBlk } from "../rules/battlearmor/blk";
 import { loadCatalog } from "../rules/catalog";
 import type { Catalog } from "../rules/catalog";
-import { fitToEdition } from "../rules/copy-edition";
+import { markAeroOfficial } from "../rules/aero-checks";
+import { copyAeroToEdition } from "../rules/aero-copy";
+import { markOfficial as markBaOfficial } from "../rules/battlearmor/checks";
+import { markProtoOfficial } from "../rules/protomech/official";
+import { markSvOfficial } from "../rules/support-vehicle/checks";
+import { fitToEdition, lackNotes } from "../rules/copy-edition";
 import { fromInfantryBlk, isInfantryBlk } from "../rules/infantry/blk";
 import { matchListedPlatoon, matchListedSuit } from "../rules/listed-match";
 import type { ListedMatch } from "../rules/listed-match";
@@ -38,7 +43,8 @@ import { openSvStorage } from "./support-vehicle/storage";
 export type BlkOpened = { ok: true; href: string; notes: string[]; listedOffer?: ListedMatch<unknown> } | { ok: false; message: string };
 
 type Read<R, D = string> = (data: D, catalog: Catalog, editionId: string, now: string, newId: () => string) => { ok: true; record: R; notes: string[]; others?: R[] } | { ok: false; message: string };
-type Opener<D = string> = (data: D, edition: string) => Promise<BlkOpened>;
+/** `book`: the unit is an official one of our own list, and the book that printed it. */
+type Opener<D = string> = (data: D, edition: string, book?: string) => Promise<BlkOpened>;
 
 const newId = () => crypto.randomUUID();
 
@@ -56,8 +62,8 @@ async function saved(write: () => Promise<void>, href: string, notes: string[]):
  * A family that saves one record at a time. The file lands in the chosen edition where that edition builds the family, else in the default one, and the note says so.
  * `listed`: an edition whose book lists fixed entries of the family holds no file's design either; where the design matches one of those entries, the entry is offered too.
  */
-function plain<R extends { id: string; editionId: string; year?: number | null }, D = string>(family: { read: Read<R, D>; unitType: string; what: string; listed?: (record: R, editionId: string, catalog: Catalog) => ListedMatch<R> | undefined; open: () => Promise<{ save(record: R): Promise<void> }>; href: (id: string) => string }): Opener<D> {
-  return async (data, edition) => {
+function plain<R extends { id: string; editionId: string; year?: number | null }, D = string>(family: { read: Read<R, D>; unitType: string; what: string; listed?: (record: R, editionId: string, catalog: Catalog) => ListedMatch<R> | undefined; mark?: (record: R, book: string) => void; open: () => Promise<{ save(record: R): Promise<void> }>; href: (id: string) => string }): Opener<D> {
+  return async (data, edition, book) => {
     const offered = familyOffered(edition, family.unitType);
     const fixed = offered && family.listed !== undefined && listedUnits(rulesetOf(edition)) !== undefined;
     const editionId = offered && !fixed ? edition : DEFAULT_EDITION;
@@ -65,6 +71,7 @@ function plain<R extends { id: string; editionId: string; year?: number | null }
     const result = family.read(data, catalog, editionId, new Date().toISOString(), newId);
     if (!result.ok) return result;
     const record = fitToEdition(result.record);
+    if (book !== undefined) family.mark?.(record, book);
     const listedOffer = fixed ? family.listed?.(record, edition, catalog) : undefined;
     const placed = editionId === edition ? [] : [`${editionName(edition)} does not build ${family.what}${fixed ? " from a file" : ""}, so this one is imported under ${editionName(editionId)}.`];
     const others = (result.others ?? []).map((other) => fitToEdition(other));
@@ -83,9 +90,9 @@ const CHASSIS_NOTE = "An OmniFighter is saved as a chassis, which does not keep 
 const losesOnChassis = (record: AeroRecord): boolean => (record.quirks?.length ?? 0) > 0 || Object.keys(record.megamek ?? {}).some((key) => key !== "omni" && key !== "podHeatSinks");
 
 /** Aerospace is built under the AeroTech editions, so a file lands in the current rules there, as a new unit made on this page does. */
-const aero: Opener = async (text, edition) => {
+const aero: Opener = async (text, edition, book) => {
   const catalog = await loadCatalog();
-  return keepAero(fromAeroBlk(text, catalog, DEFAULT_AERO_EDITION, new Date().toISOString(), newId), edition, catalog);
+  return keepAero(fromAeroBlk(text, catalog, DEFAULT_AERO_EDITION, new Date().toISOString(), newId), edition, catalog, book);
 };
 
 /** An old builder's file of an aerospace unit (.hma, or RemLab's .xml), which its reader puts under the rules that program built by. */
@@ -103,8 +110,18 @@ export const openBaBuilderFile = plain({ read: fromBaBuilderFile, unitType: "bat
 /** RemLab's file of a building (.xml). */
 export const openBuildingBuilderFile = plain({ read: fromBuildingBuilderFile, unitType: "building", what: "gun emplacements", open: openBuildingStorage, href: buildingEditorHref });
 
+/** An aerospace unit's .blk file, taken into any of the AeroTech editions: read under the current rules, then copied as the copy button does. */
+export async function openAeroFile(text: string, aeroEdition: string, book?: string): Promise<BlkOpened> {
+  if (aeroEdition === DEFAULT_AERO_EDITION) return aero(text, DEFAULT_EDITION, book);
+  const catalog = await loadCatalog();
+  const read = fromAeroBlk(text, catalog, DEFAULT_AERO_EDITION, new Date().toISOString(), newId);
+  if (!read.ok) return read;
+  const { record, lacks } = copyAeroToEdition(read.record, aeroEdition, catalog);
+  return saved(async () => (await openAeroStorage()).save({ ...record, name: read.record.name }), aeroEditorHref(record.id), [...lackNotes(aeroEdition, lacks, aeroEditionName), ...read.notes]);
+}
+
 /** Saves an aerospace unit read from a file; an OmniFighter's is saved as a chassis. */
-async function keepAero(result: AeroImport, edition: string, catalog: Catalog): Promise<BlkOpened> {
+async function keepAero(result: AeroImport, edition: string, catalog: Catalog, book?: string): Promise<BlkOpened> {
   if (!result.ok) return result;
   const record = fitToEdition(result.record);
   const placed = familyOffered(edition, "aero") ? [] : [`${editionName(edition)} does not build aerospace units, so this one is imported under ${aeroEditionName(record.editionId)}.`];
@@ -113,14 +130,15 @@ async function keepAero(result: AeroImport, edition: string, catalog: Catalog): 
     const chassis = fitToEdition(aeroOmniChassis(record, result.fixedIds, catalog, newId));
     return saved(async () => (await openAeroStorage()).saveChassis(chassis), aeroEditorHref(chassis.id), losesOnChassis(record) ? [...notes, CHASSIS_NOTE] : notes);
   }
+  if (book !== undefined) markAeroOfficial(record, book);
   return saved(async () => (await openAeroStorage()).save(record), aeroEditorHref(record.id), notes);
 }
 
 const ROUTES: [is: (text: string) => boolean, open: Opener][] = [
-  [isSvBlk, plain({ read: fromSvBlk, unitType: "support-vehicle", what: "Support Vehicles", open: openSvStorage, href: svEditorHref })],
+  [isSvBlk, plain({ read: fromSvBlk, unitType: "support-vehicle", what: "Support Vehicles", mark: markSvOfficial, open: openSvStorage, href: svEditorHref })],
   [isAeroBlk, aero],
-  [isProtoBlk, plain({ read: fromProtoBlk, unitType: "protomech", what: "ProtoMechs", open: openProtoStorage, href: protoEditorHref })],
-  [isBaBlk, plain({ read: fromBaBlk, unitType: "battlearmor", what: "battle armor", listed: matchListedSuit, open: openBaStorage, href: baEditorHref })],
+  [isProtoBlk, plain({ read: fromProtoBlk, unitType: "protomech", what: "ProtoMechs", mark: markProtoOfficial, open: openProtoStorage, href: protoEditorHref })],
+  [isBaBlk, plain({ read: fromBaBlk, unitType: "battlearmor", what: "battle armor", mark: markBaOfficial, listed: matchListedSuit, open: openBaStorage, href: baEditorHref })],
   [isInfantryBlk, plain({ read: fromInfantryBlk, unitType: "infantry", what: "conventional infantry", listed: matchListedPlatoon, open: openInfantryStorage, href: infantryEditorHref })],
   // Gun emplacements and buildings of both kinds; the editions that keep a list of the families they build do not list buildings, so a file lands in the default edition.
   [isBuildingBlk, plain({ read: fromBuildingBlk, unitType: "building", what: "gun emplacements", open: openBuildingStorage, href: buildingEditorHref })],
@@ -147,9 +165,9 @@ export function fileUnitType(text: string, kind: "mtf" | "blk"): ClassicType | u
 }
 
 /** Opens a .blk file of any family but combat vehicles; undefined for a file this module does not take. */
-export function openBlkFile(text: string, edition: string): Promise<BlkOpened> | undefined {
+export function openBlkFile(text: string, edition: string, book?: string): Promise<BlkOpened> | undefined {
   const unitType = readBlocks(text).get("unittype")?.[0] ?? "";
   const notBuilt = Object.hasOwn(NOT_BUILT, unitType.toLowerCase()) ? NOT_BUILT[unitType.toLowerCase()] : undefined;
   if (notBuilt !== undefined) return Promise.resolve({ ok: false, message: `This file holds a ${unitType} unit. We do not build ${notBuilt}.` });
-  return ROUTES.find(([is]) => is(text))?.[1](text, edition);
+  return ROUTES.find(([is]) => is(text))?.[1](text, edition, book);
 }

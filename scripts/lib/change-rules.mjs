@@ -143,6 +143,7 @@ export const E2E_MAP = [
   ["*/battlearmor*|*BattleArmor*", "classic-battlearmor"],
   ["*/vehicle*|*Vehicle*|*support*", "vehicle support-vehicle"],
   ["*/protomech*|*Proto*", "protomech"],
+  ["*/ui/ready-made/*", "classic aerotech"],
   ["packages/family-battletech/src/ui/HomePage*|*/ui/classic*|*classicTypes*", "classic classic-wiring apocryphal"],
   [
     "packages/family-battletech/src/data/*|packages/family-battletech/src/rules/*|packages/family-battletech/src/editions/*",

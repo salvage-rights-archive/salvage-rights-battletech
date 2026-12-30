@@ -1728,6 +1728,11 @@ a.bt-button {
 }
 
 // A ready-made design: its name and book, the button that takes it at the end of the line, and its notes folded under them.
+// The filters of every unit: their grid counts its columns by this box.
+.bt-ready__filters {
+  container-type: inline-size;
+}
+
 .sr-page .bt-ready__row:not([hidden]) {
   display: flex;
   max-width: none;
@@ -1738,6 +1743,17 @@ a.bt-button {
 
   .bt-row__text {
     flex: 1 1 18rem;
+  }
+
+  // A chassis with a long model name keeps its chooser inside the row.
+  .ft-model {
+    min-width: 0;
+    max-width: 100%;
+
+    select {
+      width: 100%;
+      min-width: 0;
+    }
   }
 
   details[open] {

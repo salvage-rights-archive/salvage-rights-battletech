@@ -1,9 +1,9 @@
 // The AeroTech home: the five editions as cards (oldest first, the current rules marked as the default), the saved units under their
 // editions, a build form that offers only what the chosen edition builds, and unit files in and out.
 import { UNLIMITED_NOTE } from "../../rules/time";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { AERO_EDITIONS, DEFAULT_AERO_EDITION, aeroEditionName } from "../../data/aero";
 import { AERO_FIGHTER_EDITIONS } from "../../data/aero-fighter-editions";
 import { ERAS, SUB_ERAS, bookName } from "../../data/editions";
@@ -30,6 +30,7 @@ import { aeroBvName } from "./AeroBvPanel";
 import { MAX_LIBRARY_BYTES, STORAGE_READ_FAILED, STORAGE_WRITE_FAILED } from "../storage";
 import { draftMissing, hasRecordSheet, newDraft, recordFromDraft, settle, techBaseOptionsFor, typeReady, typesAt, weightHint, yearErasOf } from "./edit";
 import type { AeroDraft } from "./edit";
+import { openAeroFile } from "../megamekImport";
 import AeroReadyMadeList from "./AeroReadyMadeList";
 import { NumberField, SelectField, TextField } from "./fields";
 import { AERO_EDITOR, AERO_FIGHTER, AERO_SHEET, DROPSHIP_EDITION, editorHref, sheetHref } from "./routes";
@@ -37,6 +38,9 @@ import ReadyMadeDropShips from "./ReadyMadeDropShips";
 import { downloadAero, fromAeroFile, openAeroStorage } from "./storage";
 import type { AeroEntry, AeroStorage } from "./storage";
 import "./aero.scss";
+
+// The list of every unit brings all the fan units with it: loaded when its part of the page is opened.
+const AllUnits = lazy(() => import("../ready-made/AllUnits"));
 
 const nameOf = (entry: AeroEntry): string => (entry.chassis ? entry.chassis.name.chassis.trim() : `${entry.record?.name.chassis ?? ""} ${entry.record?.name.model ?? ""}`.trim()) || "Unnamed unit";
 /** The edition a saved unit or chassis is built under; empty for one that cannot be read. */
@@ -66,6 +70,7 @@ export default function AeroHomePage() {
   const emptyRef = useRef<HTMLParagraphElement>(null);
   const focusList = useRef(false);
   const navigate = useNavigate();
+  const [params] = useSearchParams();
 
   const attempt = useCallback(async (message: string, action: () => Promise<void>): Promise<boolean> => {
     try {
@@ -135,6 +140,12 @@ export default function AeroHomePage() {
     if (!storage) return;
     if (!(await attempt(STORAGE_WRITE_FAILED, () => storage.save(made)))) return;
     if (await reload(storage)) say(`Added ${`${made.name.chassis} ${made.name.model}`.trim()} to your AeroTech units.`);
+  };
+  /** Takes an official unit's file into the player's units under the chosen edition, and opens it. */
+  const openOfficial = async (file: File, book: string) => {
+    const opened = await openAeroFile(await file.text(), draft.editionId, book);
+    if (opened.ok) void navigate(opened.href, { state: { notes: opened.notes } });
+    else setProblem(opened.message);
   };
   const duplicate = async (entry: AeroEntry) => {
     const record = entry.record;
@@ -600,6 +611,11 @@ export default function AeroHomePage() {
           </section>
           <SelectField id="bt-ready-edition" label="Designs printed for" value={draft.editionId} options={AERO_EDITIONS.map((e) => ({ value: e.id, label: e.name }))} onChange={(editionId) => { setDraft(settle({ ...draft, editionId })); }} />
           {catalog !== undefined && <AeroReadyMadeList editionId={draft.editionId} catalog={catalog} onAdd={(record) => void addReadyMade(record)} />}
+          {params.get("tab") === "ready" && (
+            <Suspense fallback={<p role="status">Loading the list…</p>}>
+              <AllUnits type="aero" edition={draft.editionId} editionName={aeroEditionName(draft.editionId)} levels={draft.editionId === DEFAULT_AERO_EDITION} eras={draft.editionId === DEFAULT_AERO_EDITION} onFile={openOfficial} />
+            </Suspense>
+          )}
         </PagePart>
         <PagePart id="editions" name="Editions">
           <section className="bt-section" aria-labelledby="aero-editions">
