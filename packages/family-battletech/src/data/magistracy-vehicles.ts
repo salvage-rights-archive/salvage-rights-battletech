@@ -1,5 +1,4 @@
-// The vehicles of Magistracy Monthly and of its Technical Readout 3160 (data/magistracy-mechs.ts has their 'Mechs). Not here, until the item count of a vehicle's ammunition and jump jets was read in
-// TechManual again: the Kato Tank MML, the Beagle Jump Hover Scout, the Interdictor MML and the Eventide Urban Assault Vehicle, which are over the limit as we count it.
+// The vehicles of Magistracy Monthly and of its Technical Readout 3160 (data/magistracy-mechs.ts has their 'Mechs).
 import { MAGISTRACY, magistracyMaker, magistracyPage } from "./magistracy-mechs";
 import type { LiveVehicleRow } from "./live-vehicles";
 
@@ -36,11 +35,15 @@ export const MAGISTRACY_VEHICLES: readonly LiveVehicleRow[] = [
   row(23, "Kato Tank", "XL", 60, 1190),
   row(23, "Kato Tank", "LBX", 60, 1008),
   row(23, "Kato Tank", "Artemis", 60, 1181),
+  row(23, "Kato Tank", "MML", 60, 1163),
   row(23, "Kato Tank", "RD", 60, 1537),
+  row(24, "Beagle", "Jump Hover Scout", 15, 387, { counts: 365, note: "TechManual counts a vehicle's flanking speed alone, not its jump jets." }),
   row(24, "Interdictor VTOL", "", 20, 543),
+  row(24, "Interdictor VTOL", "MML", 20, 647),
   row(26, "Clearview", "Fast Attack Craft", 30, 467),
   row(26, "Clearview", "Fast Attack Craft XL", 30, 749),
   row(26, "Clearview", "Stealth Attack Craft", 30, 711),
+  row(27, "Eventide", "Urban Assault Vehicle", 80, 1658),
   row(27, "Eventide", "Field Assault Vehicle", 80, 2008),
   row(28, "Morning Glory Heavy Tank", "", 80, 993),
   row(28, "Morning Glory Heavy Tank", "UAC", 80, 964),

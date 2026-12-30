@@ -10,7 +10,7 @@ import type { LiveVehiclesDigest } from "./live-vehicles";
 import { readDigest } from "./testdata/read-digest";
 import { vehicleBattleValue } from "./vehicle/battle-value";
 import { checkVehicle } from "./vehicle/checks";
-import { vehicleTally } from "./vehicle/vehicle";
+import { armorLocations, vehicleTally } from "./vehicle/vehicle";
 
 const BLOCKS = ["no-table-row", "no-ammunition-row", "unknown-mount", "jump-equipment", "pv-needs-card", "damage-blocked"];
 // The two VTOLs' sheets say 54 and 82, a few points over TechManual's sum. The trailer's says 137, for a Cruising MP that a trailer does not have; that is also why it has no card.
@@ -84,8 +84,8 @@ const BV: Readonly<Record<string, number>> = {
   "comstar-mic-tracked-tank": 86,
   "comstar-mic-tracked-spl": 71,
   "comstar-mic-tracked-spl-xl": 89,
-  "comstar-mic-vtol-mg": 48,
-  "comstar-mic-vtol-spl": 77,
+  "comstar-mic-vtol-mg": 54,
+  "comstar-mic-vtol-spl": 82,
   "comstar-mic-wheeled-flamer": 76,
   "comstar-mic-wheeled-mg": 68,
   "comstar-mic-wheeled-srm": 77,
@@ -98,7 +98,7 @@ const BV: Readonly<Record<string, number>> = {
   "comstar-sd-kfz-12amp": 688,
   // The page of the Swarm Master says 522. The Oni Girl's says 2,329, with the jump in its speed factor.
   "btbooks-owt-01": 508,
-  "btbooks-swm-01": 517,
+  "btbooks-swm-01": 522,
   "btbooks-chlc": 840,
   "btbooks-oni-girl": 2068,
   // Of the Lionhearts, the page says 1,984 for the first, with a weapon we leave out, 1,115 for the A, with its jump, and 1,629 for the D.
@@ -170,20 +170,20 @@ const BV: Readonly<Record<string, number>> = {
   "fw-hlf-1b": 986,
   "fw-tpw-1r": 510,
   "fw-gauss-platform": 1124,
-  "fw-firebird": 1204,
-  "fw-firebird-annihilator": 805,
+  "fw-firebird": 1205,
+  "fw-firebird-annihilator": 806,
   "fw-packrat": 353,
   "fw-savanah": 163,
   "fw-ultra-heavy-transport": 90,
   "fw-rapid-transport": 74,
-  "fw-vt-4": 675,
-  "fw-wr-1a": 995,
+  "fw-vt-4": 676,
+  "fw-wr-1a": 997,
   "fw-rhinosore": 315,
   "fw-landraker": 548,
-  "fw-cheetah-vl-1": 11,
-  "fw-gazelle-gz-5": 7,
-  "fw-gazelle-gz-6": 7,
-  "fw-gazelle-gz-8": 7,
+  "fw-cheetah-vl-1": 13,
+  "fw-gazelle-gz-5": 8,
+  "fw-gazelle-gz-6": 8,
+  "fw-gazelle-gz-8": 8,
   "fw-field-flyer": 300,
   "fw-wild-willey": 157,
   "fw-the-fly": 300,
@@ -201,7 +201,7 @@ const BV: Readonly<Record<string, number>> = {
   "fw-long-tom-lt7a4": 568,
   "fw-sniper-stx4": 383,
   "fw-venus-fly-trap": 359,
-  "fw-velcro-fly": 521,
+  "fw-velcro-fly": 522,
   "fw-death-speedster": 1177,
   "fw-missile-launcher-t-m15": 299,
   "fw-missile-launcher-t-m40": 365,
@@ -211,28 +211,28 @@ const BV: Readonly<Record<string, number>> = {
   "fw-spider": 368,
   "fw-twin": 273,
   "fw-quad": 518,
-  "fw-ottawa": 1027,
+  "fw-ottawa": 1028,
   "fw-moth": 362,
   "fw-long-arm": 370,
   "fw-thrush": 436,
-  "fw-thunderer": 872,
+  "fw-thunderer": 873,
   "fw-dragons-breath": 435,
   "fw-dragons-tongue": 607,
-  "fw-stinger-strike": 469,
-  "fw-lighting-strike": 1112,
+  "fw-stinger-strike": 470,
+  "fw-lighting-strike": 1113,
   "fw-zhukov-ml": 722,
   "fw-zeda": 903,
   "fw-zeda-2": 886,
   "fw-mcauliffe": 361,
-  "fw-mongoose": 680,
+  "fw-mongoose": 681,
   "fw-gueridan": 537,
   "fw-dragon-lady": 216,
   "fw-rth-1": 402,
   "fw-fat": 211,
   "fw-fat-a-1": 154,
   "fw-mech-pecker": 500,
-  "kapteyn-cor-1b": 318,
-  "kapteyn-moh-1c": 546,
+  "kapteyn-cor-1b": 320,
+  "kapteyn-moh-1c": 547,
   "kapteyn-sml-2a": 412,
 };
 
@@ -278,8 +278,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(287);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(287);
+    expect(LIVE_VEHICLES.length).toBe(291);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(291);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {
@@ -288,6 +288,8 @@ describe("the vehicles of sites still online", () => {
       const record = isFanVehicle(id) ? await fanVehicleOf(id, catalog, readDigest) : undefined;
       if (record === undefined) throw new Error(id);
       const { total } = vehicleTally(record, catalog);
+      // Armor under a place the sheet does not know would weigh its tons and show nowhere.
+      expect([id, Object.keys(record.armor.points).filter((place) => !armorLocations(record).includes(place))]).toEqual([id, []]);
       const errors = checkVehicle(record, catalog).filter((finding) => finding.level === "error" && !(id in FREE && finding.message.includes("not used: the book has the weights add up"))).map((finding) => finding.message);
       const { findings, unit } = convertClassicVehicle(record, catalog);
       const faults = findings.filter((finding) => BLOCKS.includes(finding.code)).map((finding) => finding.message);

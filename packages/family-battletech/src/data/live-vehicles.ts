@@ -60,7 +60,7 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ["comstar-sd-kfz-12c", SPW, "SD-KFZ 12C (Command)", 50, SPW_VARIANT, SPW_PAGE],
   ["comstar-sd-kfz-12amp", SPW, "SD-KFZ 12AMP (Amphibious)", 50, SPW_VARIANT, SPW_PAGE],
   ["btbooks-owt-01", "One Way Ticket", "OWT-01", 20, "Its page names no year, so ours is a guess, and does not say where its rockets are; they are in front here.", thread(7439), "Strange_novice"],
-  ["btbooks-swm-01", "Swarm Master", "SWM-01", 20, "Its page names no year, so ours is a guess, and does not say where its rockets are; they are in front here. It prints a Battle Value of 522, five more than we count.", thread(7439), "Strange_novice"],
+  ["btbooks-swm-01", "Swarm Master", "SWM-01", 20, "Its page names no year, so ours is a guess, and does not say where its rockets are; they are in front here.", thread(7439), "Strange_novice"],
   ["btbooks-chlc", "Chemical Laser Carrier", "Large", 60, "Its page gives it no variant name. Other designs are called Chemical Laser Carrier too, so we named it for its six large lasers.", thread(8429), "Маленький Скорпион (Little Scorpion)"],
   ["btbooks-oni-girl", "Oni Girl", "", 100, "Its page names no year, so ours is the first its gear allows. It prints a Battle Value of 2,329, which counts its jump jets; no table gives them one, so we count 2,068.", thread(8357), "Strange_novice"],
   ["btbooks-lionheart", "Lionheart", "O", 80, `${LIONHEART} The page also gives it a Light Blazer in the turret, a weapon no Classic book we have prints; it is left out, and 1.5 tons are free. The page prints a Battle Value of 1,984 with it.`, thread(8427), "acefalcon"],

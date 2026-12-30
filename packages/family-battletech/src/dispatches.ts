@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "Four more vehicles, and room for their ammunition",
+    text: "Four vehicles of Magistracy Monthly that seemed to carry too much now fit: the Kato Tank MML, the Beagle Jump Hover Scout, the Interdictor MML VTOL and the Eventide Urban Assault Vehicle. The Vehicle Workshop now reads TechManual p. 107 as printed: all the ammunition for one kind of weapon goes in one bin and takes one item slot. Nineteen fan VTOLs also show the two points of armor on their rotors again.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "110 ships of 2800",
     text: "Record Sheets 2800, a fanpack of BattleTech Shattered Dawn from 2008, brings a whole navy list for an alternate Succession War: 8 JumpShips, 16 DropShips and 86 WarShips, from the 60,000-ton Cargo to the 1.8-million-ton Royal Sovereign. Every one opens in the Workshop with its weapons, armor and bays, under AeroTech 2, and has an Alpha Strike card. Also new: the King Crab KGC-0010M of the 2026 Pride Anthology, with four plasma rifles.",
   },

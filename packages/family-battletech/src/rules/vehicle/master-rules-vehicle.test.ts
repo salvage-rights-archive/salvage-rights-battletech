@@ -291,7 +291,7 @@ describe("the item limit (p. 126)", () => {
     // counts all the ammunition of one weapon as one item, whatever its tons or bins
     {
       // 75-ton tank: an AC/10 and an LRM-10 are 2 items. Three bins of AC/10 ammunition are 1 item, two of LRM-10 ammunition 1, and Thunder LRM ammunition (a round that names no
-      // one launcher) 1 of its own: 2 + 3 = 5. TechManual counts every bin: 2 + 6 = 8.
+      // one launcher) 1 of its own: 2 + 3 = 5. TechManual (p. 107) lets one bin of any weight hold all the ammunition of one type of weapon: 5 too.
       const mounts: [string, string, number?][] = [
         ["f", "ac-10-is"], ["f", "lrm-10-is"],
         ["body", "ammo-ac-10-is", 1], ["body", "ammo-ac-10-is", 2], ["body", "ammo-ac-10-is", 1],
@@ -299,7 +299,10 @@ describe("the item limit (p. 126)", () => {
       ];
       const tank = under({ motive: "tracked", tons: 75, cruise: 3 }, mounts);
       expect(slotTally(tank, catalog).used).toBe(5);
-      expect(slotTally({ ...tank, editionId: TW }, catalog).used).toBe(8);
+      expect(slotTally({ ...tank, editionId: TW }, catalog).used).toBe(5);
+      // and one launcher's LRM and SRM rounds share it
+      const mml = under({ motive: "tracked", tons: 60, cruise: 3 }, [["t", "mml-7-is"], ["body", "ammo-mml-7-lrm-is", 1], ["body", "ammo-mml-7-srm-is", 2]]);
+      expect(slotTally({ ...mml, editionId: TW }, catalog).used).toBe(2);
     }
     // does not count the Artemis IV as an item of its own (p. 131), and a cargo hold counts as one however big (p. 126)
     {

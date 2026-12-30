@@ -162,6 +162,7 @@ export const UNIT_KIND_IDS = {
     "forum-nth-weedwhacker",
     "magistracy-19-nighthawk-stealth-helicopter",
     "magistracy-24-interdictor-vtol",
+    "magistracy-24-interdictor-vtol-mml",
     "magistracy-35-lu-lei-attack-helicopter",
     "magistracy-35-lu-lei-attack-helicopter-v2",
     "magistracy-35-lu-lei-attack-helicopter-v3",

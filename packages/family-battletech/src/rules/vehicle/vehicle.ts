@@ -827,12 +827,14 @@ export function slotTally(record: VehicleRecord, catalog: Catalog): SlotTally {
   const available = baseSlots(record) - lost.reduce((sum, l) => sum + l.slots, 0);
   // Master Rules, Revised p. 126: all the ammunition carried for one class of launcher or weapon (LRM-10, AC/5...) is one item, however many bins or tons. Our reading of "class": ammunition of one weapon
   // is the bins whose row ids agree once the munition's own word is left off (`ammoFamily`), and a round that names no one launcher (it `feeds` several) is a class of its own.
-  const perClass = vehicleRulesOf(record)?.ammoItems === "per-class";
+  // The TechManual says the same in its own words (p. 107): a bin takes one item slot whatever it weighs, and all the ammunition of one type of weapon may go in it ("all AC/5 ammunition in a single bin").
+  const book = vehicleRulesOf(record);
+  const perClass = book === undefined || book.ammoItems === "per-class";
   const classes = new Set<string>();
   const used = record.mounts.reduce((sum, m) => {
     const facts = itemFacts(m, record, catalog);
     if (perClass && facts.ammo && facts.row !== undefined) {
-      classes.add(facts.row.feeds === undefined ? ammoFamily(facts.row.id).replace("-half", "") : facts.row.id);
+      classes.add(facts.row.feeds === undefined ? ammoFamily(facts.row.id).replace("-half", "").replace(/^(ammo-mml-\d+)-[ls]rm/, "$1") : facts.row.id);
       return sum;
     }
     return sum + facts.slots;
