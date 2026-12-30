@@ -1,8 +1,11 @@
-// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 26 to 32 and 34 to 40, built from the sheets it prints. It is recovered here for others and
-// asks its makers to tell us if the designs should go. Not here: the Rook RK-BU3, Toast Master BLR-1F, Sphinx SPN-9X, Cavalier CAV-5L, Blood Tiger, Rattler RT-L3R, Superhawk SHP-3P, Birdman BDM-1A, Ogre OGR-3E, Ice Man III ICMN-3, Grand Reaver GND-1R, Butterfly and
+// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 11 to 16, 26 to 32 and 34 to 40, built from the sheets it prints. It is recovered here for others and
+// asks its makers to tell us if the designs should go. Not here: the Alliance ALI-1A, Screaming Hawk SCR-1A and Zulu Z4-6, the Rook RK-BU3, Toast Master BLR-1F, Sphinx SPN-9X, Cavalier CAV-5L, Blood Tiger, Rattler RT-L3R, Superhawk SHP-3P, Birdman BDM-1A, Ogre OGR-3E, Ice Man III ICMN-3, Grand Reaver GND-1R, Butterfly and
 // Stormbringer STB-3R, which mordel.net has; the Rafael C3 Command HQ, whose 25 items are far over what a vehicle of 75 tons may hold; issue 32's Equalizer, Fire Ant, Patrolman, Pulsar and Rifleman-II, issue 31's three fighters, which are in mex-aero.ts; issue 34's Aggressor, Ripper, Skull Hunter and three Hell Cats, which it has too; issue 32's Garrison, around two AC/30 of the
-// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 41's six, whose armor no copy at hand shows clearly; and the designs of issue 33, which
+// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 11's three Super Mechs of 125 and 150 tons and issue 12's Amhurst, whose frames weigh half of what the rules ask; its Catapult CPLT-CK, which is the official CPLT-K2 with a wrong weight; issue 12's Broad Jump and Velcro Fly, which wait for the magazine's Gatling laser; issue 14's Marauder 2, TPA-2 and 1-1-1, which have a sheet without readable armor; issue 41's six, whose armor no copy at hand shows clearly; and the designs of issue 33, which
 // Sarna's Downloads have as files that can be imported.
+import { DEFAULT_AERO_EDITION } from "./aero";
+import type { AeroPlace } from "./aero-ready-made";
+import type { LiveFighter } from "./live-aero";
 import type { LiveMechRow, LiveMechSite } from "./live-mechs";
 import type { LiveVehicleRow } from "./live-vehicles";
 
@@ -110,6 +113,19 @@ export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("slam-cat-alpha", 38, "Slam Cat", "Alpha", 85, "T. N.", undefined, undefined, "fw-slam-cat"),
   row("slam-cat-beta", 38, "Slam Cat", "Beta", 85, "T. N.", undefined, undefined, "fw-slam-cat"),
   row("t-br1k", 30, "Brick", "T-BR1K", 80, "J. B.", "It mixes Clan heat sinks into an Inner Sphere 'Mech, so it is under the current rules.", undefined, undefined, FUTURE_WARS_NOW),
+  row("whm-6m", 12, "Warhammer", "WHM-6M", 70, "C. J. T.", "Its engine is a ton lighter in its table than the rules have it for its speed, so ours has 17 heat sinks and not 18."),
+  row("hopper", 12, "Hopper", "HP-1", 15, "H. B.", "It has no arms: in the rules every 'Mech on two legs has them, so ours are bare, with no armor. Its table counts an LRM 5 at half of its weight, so ours has a ton of armor in place of two and a half."),
+  row("ht-5", 12, "Hornet", "HT-5", 25, "O. B.", "It has no arms: in the rules every 'Mech on two legs has them, so ours has bare ones. It has more armor on its torso and legs than the rules allow, so a little of it is on its head and arms here."),
+  row("mad-7c", 13, "Marauder", "MAD-7C", 75, undefined, "Its table buys 184 points of armor and places 176, and ours has what it places.", 0.5),
+  row("grabber", 13, "Grabber", "", 50, "H. B.", "It has more armor than the rules allow its weight, so ours has the 169 points they allow, and 2.5 tons are unused. The hydraulics in its arms, which let it grab and tear, are the magazine's own and are left out.", 2.5),
+  row("blaster", 13, "Blaster", "", 75, "H. B.", "The magazine gives it a choice of an SRM 6 or its own Penetrator missile; ours has the SRM 6. Its arms and center torso have more armor than the rules allow, so some of it is on its legs here."),
+  row("blower", 13, "Blower", "", 80, "H. B.", "Its table counts its LRMs too light and buys 280 points of armor where it places 216; ours has the 216, with some moved from its arms and side torsos to its legs."),
+  row("mauler", 13, "Mauler", "AAB", 100, undefined, "It has 368 points of armor, more than the rules allow any 'Mech of its weight, so ours has the 307 they allow, and 3.5 tons are unused. The place of its eleventh medium laser is ours.", 3.5),
+  row("hornet-a59", 14, "Hornet", "A 59", 25),
+  row("fire-bee", 14, "Fire Bee", "", 35),
+  row("sl-3", 15, "Slicer", "SL-3", 55, "H. B.", "It is a Land-Air 'Mech, so it is under the current rules, the only ones that give it an Alpha Strike card. They round the weight of its conversion gear up, so it has half a ton of armor less.", undefined, undefined, FUTURE_WARS_NOW),
+  row("bsg-a", 15, "Boomslang", "BSG-A", 80, "M. S.", "Its table counts its gyro half a ton too light, so ours has half a ton of armor less."),
+  row("crh-6r", 16, "Crusher", "CRH-6R", 100, undefined, "Its sheet leaves a ton unused.", 1),
 ];
 /** Torpedo racks have no Battle Value in the magazine's own rules, so this one has no complete card. */
 export const FUTURE_WARS_WITHOUT_CARD: readonly string[] = ["fw-drg-3n"];
@@ -123,4 +139,23 @@ export const FUTURE_WARS_VEHICLES: readonly LiveVehicleRow[] = [
   tank("hlf-1b", "Hellfire", "HLF-1B", 100, HELLFIRE.replace("#", "30 racks of two SRMs").replace("%", "464"), 26, "D. R."),
   tank("tpw-1r", "TripWire", "TPW-1R", 50, "Its table counts its frame at half of its weight, but its total is right.", 26, "P. J. D."),
   tank("gauss-platform", "Gauss Platform", "", 100, "Its table counts its frame at half of its weight and its engine 3 tons heavier than its speed needs, so ours has 2 tons of armor less, 280 points, placed by us.", 35, "K. N."),
+  tank("firebird", "Firebird", "H-17f", 30, "Its SRM 2 racks fire infernos. The rules have no room for its small laser at the rear, so ours has half a ton of armor for it.", 12, undefined),
+  tank("firebird-annihilator", "Firebird", "Annihilator", 30, "Its article describes it: an AC/20, two tons of ammunition and two tons of armor, placed by us.", 12),
+  tank("packrat", "Packrat Scout Car", "", 20, "Its fifth of a ton of jamming gear is the magazine's own and is left out.", 12),
+  tank("savanah", "Savanah Scout Car", "", 5, "The rules count its controls a quarter of a ton heavier, so ours has 24 points of armor and not 28.", 12),
+  tank("ultra-heavy-transport", "Ultra Heavy Transport", "", 80, "It carries 40 tons.", 14, "K. S."),
+  tank("rapid-transport", "Rapid Transport", "", 50, "It carries 20 tons. The magazine has only its record sheet.", 14),
+  tank("vt-4", "Mongoose VTOL", "VT-4", 25, "Its three quarters of a ton of electronics are half a ton of cargo here.", 15, "H. B."),
+  tank("wr-1a", "Blackfoot", "WR-1A", 30, "", 15, "H. B."),
+  tank("rhinosore", "Rhinosore", "", 35, "It carries four tons, or 28 soldiers. Its ram is the magazine's own; its three tons are cargo space here.", 16),
+  tank("landraker", "LandRaker", "", 65, "The rules round its engine and its controls up, so half of its ton of cargo is gone.", 16),
+];
+
+const guns = (n: number, place: string): AeroPlace[] => Array.from({ length: n }, () => [place, "medium-laser-is"] as AeroPlace);
+export const FUTURE_WARS_FIGHTERS: readonly LiveFighter[] = [
+  {
+    id: "fw-arg-666", chassis: "Armageddon", model: "ARG-666", site: FUTURE_WARS_SITE, page: pdf(16), source: `Designer unknown. From Future Wars 16, which Sarna.net keeps: ${pdf(16)}.`, edition: DEFAULT_AERO_EDITION, year: 3025, tons: 80, safe: 5, fuelTons: 10,
+    armor: { type: "standard", tons: 13.5, points: { NO: 66, LW: 40, RW: 40, AF: 70 } }, heatSinks: { type: "single", count: 29 }, mounts: [...guns(3, "NO"), ...guns(5, "LW"), ...guns(5, "RW")],
+    bv: 1486, remark: "Its cockpit armor is on the nose and its fuselage and engine armor on the aft here, as the current rules have it, with one point more than its sheet places. Its source names no year, so ours is a guess.",
+  },
 ];

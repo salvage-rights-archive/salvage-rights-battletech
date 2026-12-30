@@ -156,6 +156,16 @@ const BV: Readonly<Record<string, number>> = {
   "fw-hlf-1b": 986,
   "fw-tpw-1r": 510,
   "fw-gauss-platform": 1124,
+  "fw-firebird": 1204,
+  "fw-firebird-annihilator": 805,
+  "fw-packrat": 353,
+  "fw-savanah": 163,
+  "fw-ultra-heavy-transport": 90,
+  "fw-rapid-transport": 74,
+  "fw-vt-4": 675,
+  "fw-wr-1a": 995,
+  "fw-rhinosore": 315,
+  "fw-landraker": 548,
 };
 
 /** Tons free: the first Lionheart's left-out weapon, half a ton its C does not use, and what the parts on the pages of tro42.com leave. */
@@ -199,8 +209,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(209);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(209);
+    expect(LIVE_VEHICLES.length).toBe(219);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(219);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {

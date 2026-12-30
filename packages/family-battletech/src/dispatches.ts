@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "The early years of Future Wars",
+    text: "Twenty-four designs of issues 11 to 16, from the time of the Succession Wars: the armless Hopper and Hornet, the Grabber, Blaster, Blower and Mauler that came from beyond the Inner Sphere, the Slicer Land-Air 'Mech, the Boomslang and the Crusher, the Armageddon fighter with thirteen lasers, and ten vehicles, from the 5-ton Savanah scout car to a truck that carries 40 tons.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "Twenty-eight more designs from Future Wars",
     text: "Issues 30, 35, 37 and 38 of the old fan magazine: seven older 'Mechs refitted for a Clan garrison, from the Rifleman to the Atlas, the Decimator with three Gauss rifles, the Clan OmniMechs Slam Cat and Black Gorilla in three versions each, the city-fighting Labyrinth, the Backstabber with its 19 small lasers, the Bahamut, Beli, Saber, Brick and more, and the Gauss Platform, a tank with three Gauss rifles. Each page says what we had to change to make it legal.",
   },
