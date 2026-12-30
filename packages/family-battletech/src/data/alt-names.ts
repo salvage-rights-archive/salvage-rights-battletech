@@ -99,6 +99,8 @@ export const ALT_NAMES: Record<AltSource, AltName[]> = {
     { name: "InfantryAutoGL", id: "inf-grenade-launcher-automatic", bare: true },
     { name: "Plasma Rifle (Man-Portable)", id: "inf-plasma-rifle-man-portable-is", bare: true },
     { name: "Laser Rifle (Mauser IIC IAS)", id: "inf-laser-rifle-mauser-iic-clan", bare: true },
+    { name: "SMG (DSK Largo SGA)", id: "inf-smg-dsk-largo-sga-is", bare: true },
+    { name: "Laser Sniper Rifle (DWS L5L)", id: "inf-laser-sniper-rifle-dws-l5l-is", bare: true },
     { name: "Rifle (Striker Carbine)", id: "inf-rifle-striker-carbine-is", bare: true },
     { name: "Gauss Rifle (Gungnir Heavy Support)", id: "inf-gauss-rifle-gungnir-heavy-support-is", bare: true },
     { name: "Support PPC (Snub-Nose)", id: "inf-support-ppc-snub-nose-is", bare: true },

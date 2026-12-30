@@ -76,6 +76,8 @@ describe("vehicle fittings in the catalog", () => {
     ["Plasma Rifle (Man-Portable)", "inf-plasma-rifle-man-portable-is"],
     ["Wire-Guided Missile Launcher", "inf-wire-guided-missile-launcher-is"],
     ["Rifle (Striker Carbine)", "inf-rifle-striker-carbine-is"],
+    ["SMG (DSK Largo SGA)", "inf-smg-dsk-largo-sga-is"],
+    ["Laser Sniper Rifle (DWS L5L)", "inf-laser-sniper-rifle-dws-l5l-is"],
     ["Gauss Rifle (Gungnir Heavy Support)", "inf-gauss-rifle-gungnir-heavy-support-is"],
     ["Support PPC (Snub-Nose)", "inf-support-ppc-snub-nose-is"],
   ])("reads and writes MegaMek's %s", (name, id) => {
@@ -88,6 +90,8 @@ describe("vehicle fittings in the catalog", () => {
 describe("the infantry weapons and kit the catalog gains", () => {
   eachRow([
     ["inf-rifle-striker-carbine-is", 0.003, 3066, 875, { rating: "D", size: "Small", mode: "Standard", damageType: "B", baseRange: 1, damage: 0.29, ammoKg: 0.34, shots: "60/2", crew: "1", clip: 8 }],
+    ["inf-smg-dsk-largo-sga-is", 0.0037, 2800, 600, { rating: "C", mode: "Standard", damageType: "B", baseRange: 2, damage: 0.44, shots: "50/10", clip: 85 }],
+    ["inf-laser-sniper-rifle-dws-l5l-is", 0.0075, 2800, 2500, { rating: "D", mode: "Standard", damageType: "E", flags: "B", baseRange: 5, damage: 0.6125, shots: "15" }],
     ["inf-gauss-rifle-gungnir-heavy-support-is", 0.06, 3080, 15_000, { rating: "E", size: "Medium", mode: "Support", damageType: "B", baseRange: 3, damage: 1.23, ammoKg: 20, shots: "10", crew: "3", clip: 50 }],
     ["inf-support-ppc-snub-nose-is", 1.6, 3082, 60_000, { rating: "E", size: "Medium", mode: "Support", damageType: "E", baseRange: 5, damage: 1.58, ammoKg: 25, shots: "150", crew: "3", clip: "cells" }],
     ["inf-wire-guided-missile-launcher-is", 0.095, 2200, 800_000, { rating: "C", size: "Medium", mode: "Support", damageType: "M", baseRange: 2, damage: 1.08, ammoKg: 22, shots: "1", crew: "4", clip: 2500 }],
@@ -101,6 +105,9 @@ describe("the infantry weapons and kit the catalog gains", () => {
     // gives a Battle Value only where one is printed
     {
       expect(INFANTRY_WEAPON_BV["inf-rifle-striker-carbine"]).toBe(0.29);
+      // Reconstructed: the Laser Rifle has the Largo's range, the heavy support laser the L5L's.
+      expect(INFANTRY_WEAPON_BV["inf-smg-dsk-largo-sga"]).toBeCloseTo((0.44 * 1.43) / 0.28, 2);
+      expect(INFANTRY_WEAPON_BV["inf-laser-sniper-rifle-dws-l5l"]).toBeCloseTo(0.6125 * 11.8, 1);
       for (const stem of ["inf-gauss-rifle-gungnir-heavy-support", "inf-support-ppc-snub-nose", "inf-wire-guided-missile-launcher", "inf-tag"]) expect(INFANTRY_WEAPON_BV[stem]).toBeUndefined();
     }
     // holds the infantry TAG with its printed weight, price and ranges

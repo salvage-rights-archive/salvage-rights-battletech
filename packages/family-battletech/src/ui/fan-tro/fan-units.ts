@@ -485,7 +485,7 @@ const liveMechUnits = (): FanUnit[] =>
 
 /** The infantry of sites still online (rules/live-infantry.ts). */
 const liveInfantryUnits = (): FanUnit[] =>
-  LIVE_INFANTRY.map(({ id, name: chassis, model, tons, site, page }) => ({
+  LIVE_INFANTRY.map(({ id, name: chassis, model, tons, site, page, by }) => ({
     chassis,
     type: "Infantry",
     mass: massText(tons),
@@ -493,6 +493,7 @@ const liveInfantryUnits = (): FanUnit[] =>
     name: `${chassis} ${model}`,
     model,
     maker: site.maker,
+    ...(by === undefined ? {} : { by }),
     about: siteHref(site.id),
     origin: page,
     editor: `${INFANTRY_EDITOR}?id=${encodeURIComponent(id)}`,

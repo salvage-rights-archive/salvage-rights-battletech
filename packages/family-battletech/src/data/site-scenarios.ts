@@ -3,6 +3,7 @@
 
 import { CAMPANHA_HISTORIAS_SCENARIOS } from "./campanha-historias";
 import { COMSTAR_SCENARIOS } from "./comstar-scenarios";
+import { FORUM_FORCES } from "./forum-forces";
 import { FORUM_SCENARIOS } from "./forum-scenarios";
 import { GAUSS_BEAR_SCENARIOS } from "./old-site-gear";
 import { OUTWORLDS_WASTES_SCENARIOS } from "./outworlds-wastes";
@@ -25,6 +26,8 @@ export interface SiteScenario {
   readonly parts: readonly (readonly [title: string, text: string])[];
   /** The day the owner read the page by hand, where no program may read the site. */
   readonly readOn?: string;
+  /** A force to lead or to fight, with its history and its roster, and not a battle. */
+  readonly force?: true;
   /** What we had to choose or leave out. */
   readonly ours?: string;
 }
@@ -339,4 +342,5 @@ export const SITE_SCENARIOS: readonly SiteScenario[] = [
   ...MECHWORLD_SCENARIOS,
   ...COMSTAR_SCENARIOS,
   ...FORUM_SCENARIOS,
+  ...FORUM_FORCES,
 ];

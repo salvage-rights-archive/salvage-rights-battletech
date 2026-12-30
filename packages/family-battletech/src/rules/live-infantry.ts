@@ -8,9 +8,9 @@ import { solaris7InfantryOf } from "./solaris7-infantry";
 function liveInfantryOf(id: string): InfantryRecord | undefined {
   const design = LIVE_INFANTRY.find((one) => one.id === id);
   if (design === undefined) return undefined;
-  const { name, model, build, site, page, remark } = design;
+  const { name, model, build, site, page, remark, by } = design;
   const record: InfantryRecord = { ...newInfantryRecord({ name, model, motive: build.motive, rulesLevel: "fan-made" }, id), ...structuredClone(build) };
-  record.notes = [`${liveCredit(site.maker, undefined)}, and its story is there: ${page} Built here under Total Warfare.`, ...(remark === undefined ? [] : [remark])].join(" ");
+  record.notes = [`${liveCredit(site.maker, by)}, and its story is there: ${page} Built here under Total Warfare.`, ...(remark === undefined ? [] : [remark])].join(" ");
   return record;
 }
 

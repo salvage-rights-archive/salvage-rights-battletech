@@ -247,13 +247,14 @@ export const RULE_ROWS: readonly ListRow[] = [
 export const BATTLE = "Battles";
 export const CAMPAIGN = "Campaigns";
 export const TOURNAMENT = "Tournaments";
+export const FORCE = "Forces";
 const CAMPAIGNS = new Set([
   "mercenarys-pride", "operation-red-array", "forum-ciampino", "forum-sldf-grand-campaign", "forum-battle-of-tukayyid", "outworlds-renorsal", "outworlds-linden", "outworlds-interstellar-expeditions", "periphery-chasing-shadows",
   "historias-first-contracts", "historias-davion-returns", "historias-exodus", "singapore-escorts", "singapore-raids", "singapore-hunts", "singapore-early",
   "new-earth", "war-of-3039", "aldebaran", "betelgeuse-1", "betelgeuse-2", "betelgeuse-3", "eruptio-1", "eruptio-2", "eruptio-3", "booker",
 ]);
 export const SCENARIO_ROWS: readonly ListRow[] = [
-  ...SITE_SCENARIOS.map(({ id, name, line, maker, parts }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker], kind: [CAMPAIGNS.has(id) ? CAMPAIGN : BATTLE] } })),
+  ...SITE_SCENARIOS.map(({ id, name, line, maker, parts, force }) => ({ id, name, meta: `${line} · ${maker}`, to: scenarioHref(id), search: parts.map(([, text]) => text).join(" "), values: { maker: [maker], kind: [force === true ? FORCE : CAMPAIGNS.has(id) ? CAMPAIGN : BATTLE] } })),
   ...SITE_RULES.flatMap((site) => (site.game === undefined ? [] : [{ id: rulePageOf(site), name: site.name, meta: `${site.line} · ${site.maker}`, to: scenarioHref(rulePageOf(site)), search: site.rules.map((one) => one.title).join(" "), values: { maker: [site.maker], kind: [site.game] } }])),
   ...HOUSE_CAMPAIGNS.map(({ id, name, line }) => ({ id, name, meta: line, to: scenarioHref(id), values: { maker: [SOLARIS7], kind: [CAMPAIGN] } })),
   ...FICTION_SITES.flatMap((site) =>

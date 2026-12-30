@@ -862,6 +862,17 @@ export const EQUIPMENT_COST: PriceGroup[] = [
     prices: { "inf-rifle-striker-carbine": 875 },
   },
   {
+    // Shrapnel #5 and #9, by MegaMek's data, which gives no page of the issue (data/equipment/other.ts)
+    cite: { book: "MegaMek's data (Shrapnel #5)", page: 1 },
+    checked: "text",
+    prices: { "inf-smg-dsk-largo-sga": 600 },
+  },
+  {
+    cite: { book: "MegaMek's data (Shrapnel #9)", page: 1 },
+    checked: "text",
+    prices: { "inf-laser-sniper-rifle-dws-l5l": 2500 },
+  },
+  {
     // A Time of War Companion p.174 (Archaic and Vintage Weapons) and p.176 (Advanced Personal Weapons)
     cite: { book: "A Time of War Companion", page: 176 },
     checked: "page",

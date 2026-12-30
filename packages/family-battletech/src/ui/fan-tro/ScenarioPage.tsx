@@ -39,7 +39,7 @@ export default function ScenarioPage() {
   }
   const scenario = SITE_SCENARIOS.find((one) => one.id === id);
   if (scenario === undefined) return <NotFound back={BACK} what="scenario" />;
-  const { site, maker, name, line, url, language, pages, parts, ours, readOn } = scenario;
+  const { site, maker, name, line, url, language, pages, parts, ours, readOn, force } = scenario;
   const gone = ARCHAEOLOGY_LEADS.find((lead) => lead.id === site)?.offline === true;
   const english = language === undefined ? undefined : translated(url);
   return (
@@ -74,7 +74,7 @@ export default function ScenarioPage() {
       }
     >
       <section className="ft-house-rule" aria-labelledby="ft-scenario">
-        <h2 id="ft-scenario">The battle</h2>
+        <h2 id="ft-scenario">{force === true ? "The force" : "The battle"}</h2>
         <RuleList rules={parts.map(([title, text]) => ({ letter: "", title, text }))} />
         {ours !== undefined && <p>{`Our note: ${ours}`}</p>}
       </section>

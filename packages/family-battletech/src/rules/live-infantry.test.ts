@@ -24,6 +24,22 @@ describe("the infantry of sites still online", () => {
     const platoon = platoonOf(record, catalog);
     expect([platoon.secondaryTroopers, platoon.divisor, platoon.mp, infantryBv(record, catalog).bv]).toEqual([8, 2, 2, 135]);
   });
+  it("Kampfgruppe Wieczorek's platoons do the damage their topic gives", () => {
+    const damage = (id: string) => {
+      const record = fanInfantryOf(id);
+      if (record === undefined) throw new Error(id);
+      return [platoonOf(record, catalog).totalDamage, infantryBv(record, catalog).unvalued];
+    };
+    // 4.76, 2.36, 3.08 and 4.4 a squad
+    expect(["jump", "ranger", "engineers", "techs"].map((one) => damage(`forum-wieczorek-${one}`))).toEqual([[19, []], [7, []], [6, []], [18, []]]);
+  });
+  it("the 3025 Space Marines: 10 damage at 15 hexes and a damage divisor of 2, as their topic says", () => {
+    const record = fanInfantryOf("forum-space-marines-3025");
+    if (record === undefined) throw new Error("no marines");
+    const platoon = platoonOf(record, catalog);
+    expect([platoon.totalDamage, platoon.divisor, platoon.rangeMods.length - 1, infantryBv(record, catalog).unvalued]).toEqual([10, 2, 15, []]);
+    expect(checkInfantry(record, catalog).filter((f) => f.level !== "note")).toEqual([]);
+  });
   it("opens the platoons of the Solaris7 forum too, and no other id", () => {
     expect(fanInfantryOf("solaris7-bay-infantry-hipposaur")?.motive).toBe("beast");
     expect(fanInfantryOf("solaris7-vehicle-1")).toBeUndefined();

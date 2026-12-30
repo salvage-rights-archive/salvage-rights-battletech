@@ -1,6 +1,10 @@
 // Conventional Infantry Weapons BV Table (TechManual Infantry Tables v4.1, replacement pages 4-8, read against the page images), keyed by catalog id without its tech-base suffix. Figures only.
 export const INFANTRY_WEAPON_BV: Record<string, number> = {
   "inf-rifle-striker-carbine": 0.29, // Handbook: House Liao p.147
+  // Two weapons of the Shrapnel magazine whose value we have not seen in print. Reconstructed: every weapon of the table is worth its damage times a figure that only its base range sets
+  // (5.11 at 2 and 11.8 at 5).
+  "inf-smg-dsk-largo-sga": 2.25,
+  "inf-laser-sniper-rifle-dws-l5l": 7.23,
   "inf-bow-compound": 0.01,
   "inf-bow-daikyu": 0.01,
   "inf-bow-longbow": 0.01,

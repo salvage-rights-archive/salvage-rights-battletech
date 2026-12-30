@@ -25,7 +25,7 @@ const LISTED_WEAPONS: { weapons: RegExp; arm: ListedArm; own?: true }[] = [
   { weapons: /^(auto-rifle|rifle-(?!radium))/, arm: "rifle", own: true },
   { weapons: /^machine-gun-/, arm: "machine-gun", own: true },
   { weapons: /^flamer-/, arm: "flamer", own: true },
-  { weapons: /^((pulse-)?laser-rifle|support-(pulse-)?laser)/, arm: "laser", own: true },
+  { weapons: /^((pulse-)?laser-(sniper-)?rifle|support-(pulse-)?laser)/, arm: "laser", own: true },
   { weapons: /^srm-/, arm: "srm", own: true },
   { weapons: /^lrm-/, arm: "lrm", own: true },
   // The others, by the nearest listed type.
