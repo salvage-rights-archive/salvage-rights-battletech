@@ -151,7 +151,7 @@ relicense this material.
 
 ## Official units under Ready-made
 
-- What: the unit files of the official units that mordel.net does not have (about 3,000 in all, but see the last point), and the year, source book and Master Unit List mark of every official
+- What: the unit files of the official units that mordel.net does not have (about 2,800 in all, but see the last point), and the year, source book and Master Unit List mark of every official
   unit in the list. They are in the Dig Digests (`official/`, `list/ready-made-*`), not in the app's own files.
 - From: MegaMek Data, by The MegaMek Team, <https://github.com/MegaMek/mm-data>, commit 611d880e
 - Licence: CC BY-NC-SA 4.0, <https://creativecommons.org/licenses/by-nc-sa/4.0/>. The files stay under it.
