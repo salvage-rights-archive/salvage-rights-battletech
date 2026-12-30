@@ -1,5 +1,7 @@
-// The Support Vehicles that the btbooks.ru workshop gives as text: built here with credit and a link, and none of their story kept.
+// The Support Vehicles that the btbooks.ru workshop gives as text, and those of topics on battletech.com's fan boards that the owner read there by hand on 2026-12-29: built here with credit and a
+// link, and none of their story kept.
 import { BTBOOKS } from "./btbooks-mechs";
+import { BATTLETECH_FORUM } from "./forum-machines";
 import type { LiveMechSite } from "./live-mechs";
 import type { SupportItem } from "./solaris7-support";
 import type { SupportVehicleRecord } from "../rules/support-vehicle/sv";
@@ -17,8 +19,8 @@ export interface LiveSupport {
   readonly by: string;
   readonly build: Build;
   readonly items: readonly SupportItem[];
-  /** The Battle Value and the price its page prints. */
-  readonly printed: { readonly bv: number; readonly cost: number };
+  /** The Battle Value and the price its page prints; absent for a version its page only describes. */
+  readonly printed?: { readonly bv: number; readonly cost: number };
   /** The Battle Value we count. */
   readonly bv: number;
   /** Where we differ from its page. */
@@ -34,6 +36,23 @@ const chassis = (...mods: string[]) => ({ rating: "D", mods });
 
 const MG = "machine-gun-is";
 const HALF_TON: SupportItem = ["ammo-machine-gun-is", "body", 1, 0.5];
+const forum = (id: number, by: string) => ({ site: BATTLETECH_FORUM, page: `https://www.battletech.com/forums/index.php/topic,${String(id)}.0.html`, by });
+const READ = "The topic was read there by hand on 29 December 2026.";
+const DESCRIBED = "The topic only describes this version; the sheet is worked out from that.";
+/** Four safe thrust and four lift hoists, each good for half the plane's own weight. */
+const HOISTS: SupportItem = ["lift-hoist-is", "body", 4];
+const CARGO = "cargo-standard-is";
+const LIFEBOAT = "lifeboat-maritime-is";
+const plane = (mods: string[], rating: "D" | "E", fuelTons: number, points: number): Build => ({ motive: "fixed-wing", cruise: 4, engine: { type: "fusion", rating }, structure: { rating: "C", mods }, fuelTons, turret: false, armor: { bar: 3, rating, points: { f: points, l: points, r: points, b: points } }, fireControl: "advanced", quirks: [{ id: "internal_bomb" }] });
+const vessel = (type: "ice" | "battery" | "fuel-cell", cruise: number, fuelTons: number, bar: number, points: Points, rating = "D", mods: string[] = []): Build => ({ motive: "naval", cruise, engine: { type, rating: "C" }, structure: { rating: "C", mods }, fuelTons, turret: false, armor: { bar, rating, points }, fireControl: "none" });
+/** The vessels of Okefenokee, whose topic names no year. */
+const SWAMP = { year: 3070, ...forum(90371, "AlphaMirage") };
+const SWAMP_READ = `${READ} It names no year, so ours is a guess.`;
+const WORKBOAT = vessel("ice", 4, 2, 5, { f: 4, l: 3, r: 3, b: 2 });
+const TANK = "A tank holds 91 percent of its weight in liquid:";
+const HULK = { f: 29, l: 23, r: 23, b: 18 };
+const HULK_ITEMS: SupportItem[] = [[LIFEBOAT, "body", 4], ["field-kitchen-is", "body", 2], ["communications-equipment-is", "body", 1, 7], ["bay-vehicle-light-is", "body", 2], [CARGO, "body", 1, 50], ["cargo-liquid-is", "body", 1, 32]];
+const HULK_FREE = `${TANK} its 32 tons carry the topic's 29.`;
 const GUESS = "Its page names no year, so ours is a guess.";
 
 export const LIVE_SUPPORT: readonly LiveSupport[] = [
@@ -95,5 +114,45 @@ export const LIVE_SUPPORT: readonly LiveSupport[] = [
     id: "btbooks-chml-carrier", chassis: "ChML Carrier", model: "", tons: 5, year: 3059, ...thread(8353),
     build: { motive: "wheeled", techBase: "clan", cruise: 3, engine: engine("ice"), structure: chassis(), fuelTons: 0.5, turret: false, armor: armor(7, { f: 8, l: 1, r: 1, b: 1 }), fireControl: "none" },
     items: [["chemical-laser-medium-clan", "f"], ["ammo-chemical-laser-medium-clan", "body", 1, 1]], printed: { bv: 66, cost: 121885 }, bv: 49,
+  },
+  {
+    id: "forum-ruslan", chassis: "Ruslan", model: "Superheavy Transport", tons: 100, year: 2455, ...forum(89849, "Lagrange"), remark: `${READ} It takes off straight up with 200 tons on its hoists, and its cargo hold doubles as a bomb bay.`,
+    build: plane(["vstol"], "D", 24, 26), items: [HOISTS, [CARGO, "body", 1, 19]], printed: { bv: 86, cost: 1576200 }, bv: 39,
+  },
+  {
+    id: "forum-ruslan-propeller", chassis: "Ruslan", model: "Superheavy Transport (Propeller)", tons: 100, year: 2455, ...forum(89849, "Lagrange"), remark: `${READ} ${DESCRIBED} A third of the Ruslan's speed at high altitude, and a ton more cargo.`,
+    build: plane(["vstol", "prop"], "D", 18, 26), items: [HOISTS, [CARGO, "body", 1, 20]], bv: 39,
+  },
+  {
+    id: "forum-mriya", chassis: "Mriya", model: "Ultraheavy Transport", tons: 200, year: 2455, ...forum(89849, "Lagrange"), remark: `${READ} A flying boat that lifts 400 tons on its hoists.`,
+    build: plane(["amphibious"], "E", 27.5, 51), items: [HOISTS, [CARGO, "body", 1, 51.5]], printed: { bv: 161, cost: 4289500 }, bv: 69,
+  },
+  {
+    id: "forum-canal-barge", chassis: "Class C Canal Barge", model: "", tons: 250, ...SWAMP, remark: `${SWAMP_READ} Its hold takes 180 tons of cargo, or 163.5 of liquid.`,
+    build: vessel("battery", 1, 10, 5, { f: 24, l: 18, r: 18, b: 15 }, "C"), items: [[CARGO, "body", 1, 180]], printed: { bv: 228, cost: 205011 }, bv: 194,
+  },
+  {
+    id: "forum-river-tug", chassis: "Class C River Tug", model: "", tons: 25, ...SWAMP, remark: SWAMP_READ,
+    build: vessel("ice", 6, 4, 7, { f: 5, l: 2, r: 2, b: 2 }, "D", ["tractor"]), items: [[LIFEBOAT, "body"]], printed: { bv: 48, cost: 92073 }, bv: 39,
+  },
+  {
+    id: "forum-river-dredger", chassis: "Class C River Dredger", model: "", tons: 25, ...SWAMP, remark: `${SWAMP_READ} It says a ton for the dumper, which by the book weighs less with this cargo.`,
+    build: WORKBOAT, items: [[LIFEBOAT, "body"], ["dumper-is", "body"], ["backhoe-is", "f"], [CARGO, "body", 1, 5]], printed: { bv: 47, cost: 108427 }, bv: 38,
+  },
+  {
+    id: "forum-spill-response", chassis: "ISP Spill Response Vessel", model: "", tons: 25, ...SWAMP, remark: `${SWAMP_READ} ${TANK} its 9 tons carry the topic's 8.`,
+    build: WORKBOAT, items: [[LIFEBOAT, "body"], ["fluid-suction-system-is", "body"], ["cargo-liquid-is", "body", 1, 9]], printed: { bv: 38, cost: 79320 }, bv: 31,
+  },
+  {
+    id: "forum-spill-fireboat", chassis: "ISP Spill Response Vessel", model: "Emergency Response Fireboat", tons: 25, ...SWAMP, remark: `${SWAMP_READ} ${DESCRIBED} A sprayer takes the place of the pump and the lifeboat, and its tank holds foam.`,
+    build: WORKBOAT, items: [["sprayer-vehicular-is", "f"], ["cargo-liquid-is", "body", 1, 9]], bv: 31,
+  },
+  {
+    id: "forum-hulk-barge", chassis: "Hulk Class Riverine Support Barge", model: "", tons: 300, ...SWAMP, remark: `${SWAMP_READ} ${HULK_FREE} Its sheet names no use for 21 tons, and they are free here.`,
+    build: vessel("fuel-cell", 1, 12, 5, HULK), items: HULK_ITEMS, printed: { bv: 275, cost: 405764 }, bv: 233,
+  },
+  {
+    id: "forum-hulk-medical", chassis: "Hulk Class Riverine Support Barge", model: "(Medical)", tons: 300, ...SWAMP, remark: `${SWAMP_READ} ${DESCRIBED} A field hospital of two theaters takes 5 tons of its fuel. ${HULK_FREE}`,
+    build: vessel("fuel-cell", 1, 7, 5, HULK), items: [...HULK_ITEMS, ["mash-core-unit-is", "body"], ["mash-added-theater-is", "body"]], bv: 233,
   },
 ];

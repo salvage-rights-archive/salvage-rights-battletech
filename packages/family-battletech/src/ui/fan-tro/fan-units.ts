@@ -11,7 +11,7 @@ import { TRO42_BATTLESPACE_SHIPS } from "../../data/tro42-aero";
 import { TRO42, TRO42_ALSO } from "../../data/tro42-mechs";
 import { LIVE_CRAFT, LIVE_SHIPS, shipSource } from "../../data/live-ships";
 import { LIVE_SUPPORT } from "../../data/live-support";
-import { LIVE_VEHICLES, LIVE_VEHICLES_PAGE, LIVE_VEHICLES_WITHOUT_CARD, liveVehicleSite } from "../../data/live-vehicles";
+import { LIVE_VEHICLES, LIVE_VEHICLES_PAGE, LIVE_VEHICLES_WITHOUT_CARD, liveOmniRow, liveVehicleSite } from "../../data/live-vehicles";
 import { PLEIADES_DESIGNS, pleiadesChassisId, pleiadesConfigurationId, pleiadesDesignId } from "../../data/pleiades-designs";
 import type { PleiadesMechSpec, PleiadesVehicleSpec } from "../../data/pleiades-designs";
 import { PLEIADES_AERO } from "../../data/pleiades-aero";
@@ -662,12 +662,13 @@ const liveSuitUnits = (): FanUnit[] =>
 
 /** The vehicles of sites still online (rules/live-vehicles.ts). */
 const liveVehicleUnits = (): FanUnit[] =>
-  LIVE_VEHICLES.map((row) => {
+  LIVE_VEHICLES.flatMap((row) => {
     const [id, chassis, model, tons, remark, page = LIVE_VEHICLES_PAGE, by] = row;
-    const query = `id=${encodeURIComponent(id)}`;
+    const omni = liveOmniRow(id);
+    const query = omni === undefined ? `id=${encodeURIComponent(id)}` : `id=${encodeURIComponent(omni[0])}&c=${encodeURIComponent(id)}`;
     const name = `${chassis} ${model}`.trim();
     const site = liveVehicleSite(row);
-    return {
+    const unit: FanUnit = {
       chassis,
       type: "Vehicle",
       mass: massText(tons),
@@ -688,7 +689,9 @@ const liveVehicleUnits = (): FanUnit[] =>
         { game: "Classic", wired: true },
         { game: "Alpha Strike", wired: !LIVE_VEHICLES_WITHOUT_CARD.has(id) },
       ],
+      ...(omni === undefined ? {} : { omni: omni[0] }),
     };
+    return omni?.[1][0] === id ? [baseUnit(unit, omni[0], "", PAGES.vehicle), unit] : [unit];
   });
 
 /** The designs of old sites that Mordel holds because the team entered them there for their makers (data/site-posted.ts). */

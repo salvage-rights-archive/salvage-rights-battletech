@@ -21,7 +21,7 @@ export function liveSupportOf(id: string, catalog: Catalog): SupportVehicleRecor
       `Designed by ${by}, from the site ${site.maker}, still online: ${page}`,
       ...(remark === undefined ? [] : [remark]),
       "The page gives no Tech Ratings; ours fit its weight and price.",
-      `It prints a Battle Value of ${printed.bv.toLocaleString("en-US")}; ours is counted by TechManual.`,
+      ...(printed === undefined ? [] : [`It prints a Battle Value of ${printed.bv.toLocaleString("en-US")}; ours is counted by TechManual.`]),
     ].join(" "),
   };
   return record;

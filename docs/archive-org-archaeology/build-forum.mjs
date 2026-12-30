@@ -1,6 +1,7 @@
 // Writes the list of fan topics on the official BattleTech forums from data/forum-topics.tsv: number, title, who started it, what it is and its archived copy.
 // Nothing is read from the forums themselves: their terms forbid crawling and scraping. A topic is in the table only when a web archive has a copy, which its row
-// names, or in data/forum-read-by-hand.tsv, which has those the owner opened and read there in a browser, with the day. We keep no text of a post. A topic whose number is not known opens its archived copy.
+// names, or in data/forum-read-by-hand.tsv, which has those the owner opened and read there in a browser, with the day, or in data/forum-from-index.tsv: topics that Daryk's index (topic
+// 66244) names, which the owner read there by hand on 29 December 2026 and gave us. Those have no copy and no day in the list. Their starter is Daryk where the index has the topic as its own, else whom it names, else unknown. We keep no text of a post. A topic whose number is not known opens its archived copy.
 //   - digests/list/makers-battletech-forum.json: each person's topics, as [title, kind, the topic, its archived copy], or [title, kind, the topic, null, the day it was read by hand]; "*" has those whose copy does not say who started them;
 //   - digests/lead/battletech-forum.json: the titles, without the stories and books;
 //   - the forum's part of packages/family-battletech/src/data/shared-site-people.ts, the light index of names and counts.
@@ -24,13 +25,18 @@ const table = (file) => readFileSync(join(import.meta.dirname, "data", file), "u
 const archived = table("forum-topics.tsv");
 const numbers = new Set(archived.map((line) => line.split("\t")[0]));
 // A topic that has an archived copy keeps that, also if it was read by hand.
-for (const line of [...archived, ...table("forum-read-by-hand.tsv").filter((one) => !numbers.has(one.split("\t")[0]))]) {
+const known = new Set([...numbers, ...table("forum-read-by-hand.tsv").map((line) => line.split("\t")[0])]);
+const indexed = table("forum-from-index.tsv").filter((line) => !known.has(line.split("\t")[0])).map((line) => `${line}\tindex`);
+for (const line of [...archived, ...table("forum-read-by-hand.tsv").filter((one) => !numbers.has(one.split("\t")[0])), ...indexed]) {
   const [topic, title, by, kind, copy] = line.split("\t");
   const isRead = /^20\d\d-\d\d-\d\d$/.test(copy ?? "") && topic !== "";
-  if (!KINDS.includes(kind) || !(isRead || COPY.test(copy ?? "")) || !/^\d*$/.test(topic)) throw new Error(`forum topics: ${line}`);
+  const isIndexed = copy === "index";
+  if (!KINDS.includes(kind) || !(isRead || isIndexed || COPY.test(copy ?? "")) || !(isIndexed ? /^\d+(\.msg\d+)?$/ : /^\d*$/).test(topic)) throw new Error(`forum topics: ${line}`);
   const name = by || NOBODY;
   const one = makers.get(plain(name)) ?? { name, works: [] };
-  one.works.push([title, kind, topic === "" ? copy : `https://www.battletech.com/forums/index.php/topic,${topic}.0.html`, ...(isRead ? [null, copy] : [copy])]);
+  const [, thread, post] = /^(\d+)\.(msg\d+)$/.exec(topic) ?? [];
+  if (isIndexed) one.works.push([title, kind, `https://www.battletech.com/forums/index.php/topic,${post === undefined ? `${topic}.0.html` : `${thread}.${post}.html#${post}`}`]);
+  else one.works.push([title, kind, topic === "" ? copy : `https://www.battletech.com/forums/index.php/topic,${topic}.0.html`, ...(isRead ? [null, copy] : [copy])]);
   makers.set(plain(name), one);
   titles[kind].push(title);
 }

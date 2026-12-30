@@ -395,3 +395,15 @@ describe("the fighters of meX's design library", () => {
     expect((await fanAeroOf("mex-spectre-ii-mk-i", noDigest))?.notes.notes).toContain("a ton too heavy");
   });
 });
+
+describe("the Overlord C of the BattleTech forum", () => {
+  it("weighs its 11,600 tons with 350 heat sinks and full magazines, breaks no rule and makes a card", async () => {
+    const record = await fanAeroOf("forum-overlord-c-artillery", noDigest);
+    if (record === undefined) throw new Error("no Overlord C");
+    expect([craftTally(record, catalog).total, craftHeat(record)?.total, craftMaxThrust(record), errorsOf(record)]).toEqual([11600, 350, 6, []]);
+    expect(craftArmor(record)).toMatchObject({ available: 1655, allocated: 1655 });
+    expect(aeroBattleValue(record, catalog)?.total).toBe(LIVE_SHIPS.find(({ id }) => id === record.id)?.bv);
+    expect(record.notes.notes).toContain("30,938");
+    expect(convertAero(record, catalog).unit.card.pv).toBeGreaterThan(0);
+  });
+});

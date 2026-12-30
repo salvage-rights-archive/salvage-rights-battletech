@@ -1,5 +1,6 @@
 // The topics of the official BattleTech forums that hold fan work, each a link. The forums' terms forbid crawling and scraping, so nothing is collected there: a topic
-// is listed only when a web archive has a copy of it, and its row says which and from when, or when the owner read it there by hand, and its row says that and the day. We keep the title, who started it and the links, and no text.
+// is listed only when a web archive has a copy of it, and its row says which and from when, or when the owner read it there by hand, and its row says that and the day, or when an
+// index there that the owner read by hand names it. We keep the title, who started it and the links, and no text.
 import { useDigest } from "@salvage-rights/shared";
 import type { ListRow } from "@salvage-rights/shared";
 import { SHARED_SITE_PEOPLE } from "../../data/shared-site-people";
@@ -23,11 +24,15 @@ export function readWords(day: string): string {
   const [year, month, date] = day.split("-");
   return `read there by hand ${String(Number(date))} ${MONTHS[Number(month) - 1] ?? ""} ${year ?? ""}`;
 }
+/** What a row says of a topic we know from Daryk's index (topic 66244) alone: the owner read that index, not the topic. */
+export const INDEX_WORDS = "named in Daryk's index there, read by hand 29 Dec 2026";
+const FORUM_TOPIC = "https://www.battletech.com/forums/index.php/topic,";
 /** The same, in a row's second line. */
-export const COPY_WORDS = /read there by hand \d+ \w+ \d{4}|archive\.org copy of \d+ \w+ \d{4}|Common Crawl copy/;
+export const COPY_WORDS = /named in Daryk's index there, read by hand \d+ \w+ \d{4}|read there by hand \d+ \w+ \d{4}|archive\.org copy of \d+ \w+ \d{4}|Common Crawl copy/;
 /** What a row of a topic says of its archived copy, and the way there. A topic whose number nobody knows opens the copy itself. */
 export function copyOf([title, , topic, copy, readOn]: SharedWork): { words: string; also?: NonNullable<ListRow["also"]> } | undefined {
   if (readOn !== undefined) return { words: readWords(readOn) };
+  if (copy === undefined && typeof topic === "string" && topic.startsWith(FORUM_TOPIC)) return { words: INDEX_WORDS };
   if (typeof copy !== "string") return undefined;
   return { words: copyWords(copy), ...(topic === copy ? {} : { also: { label: "Archived copy", about: title, href: copy } }) };
 }

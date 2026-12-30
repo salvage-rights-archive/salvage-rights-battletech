@@ -42,6 +42,20 @@ const BV: Readonly<Record<string, number>> = {
   "forum-goblin-fusion-ppc": 806,
   "forum-goblin-fusion-laser": 777,
   "forum-goblin-fusion-blazer": 726,
+  "forum-goblin-fusion-lrm": 815,
+  "forum-midgard": 2690,
+  "forum-typhon-prime": 1645,
+  "forum-typhon-a": 1689,
+  "forum-typhon-b": 1646,
+  "forum-yuxa-prime": 804,
+  "forum-yuxa-a": 680,
+  "forum-yuxa-b": 642,
+  "forum-yuxa-c": 680,
+  "forum-boobysub": 30,
+  "forum-chaperone": 96,
+  "forum-caisson": 354,
+  "forum-willow": 434,
+  "forum-goblin-fusion-rockets": 821,
   "forum-goblin-casemate-ac20": 667,
   "forum-goblin-casemate-thumper": 404,
   "forum-goblin-casemate-field-base": 338,
@@ -237,8 +251,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(246);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(246);
+    expect(LIVE_VEHICLES.length).toBe(260);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(260);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {

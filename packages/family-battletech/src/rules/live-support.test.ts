@@ -16,12 +16,15 @@ const open = (id: string): SupportVehicleRecord => {
   return record;
 };
 
+/** Tons their pages leave unnamed. */
+const FREE: Readonly<Record<string, number>> = { "forum-spill-fireboat": 1.5, "forum-hulk-barge": 21, "forum-hulk-medical": 21.5 };
+
 describe("the support vehicles of sites still online", () => {
   it("weigh what they should, break no rule, and name their page and designer", () => {
-    expect(LIVE_SUPPORT).toHaveLength(11);
+    expect(LIVE_SUPPORT).toHaveLength(21);
     for (const { id, tons, bv, page, by } of LIVE_SUPPORT) {
       const record = open(id);
-      expect([id, svTally(record, catalog).total, svBv(record, catalog).total, svBv(record, catalog).unvalued, checkSv(record, catalog).filter((f) => f.level === "error").map((f) => f.message)]).toEqual([id, tons, bv, [], []]);
+      expect([id, svTally(record, catalog).total + (FREE[id] ?? 0), svBv(record, catalog).total, svBv(record, catalog).unvalued, checkSv(record, catalog).filter((f) => f.level === "error").map((f) => f.message)]).toEqual([id, tons, bv, [], []]);
       expect(record.notes.notes).toContain(page);
       expect(record.notes.notes).toContain(by);
       expect(record.official, id).toBeUndefined();
@@ -30,7 +33,7 @@ describe("the support vehicles of sites still online", () => {
   it("cost about what their pages print, those pages counting some ammunition too", () => {
     // The air defense vehicle's ten missiles and the chemical laser's ton of ammunition are a large share of their prices.
     for (const { id, printed } of LIVE_SUPPORT) {
-      if (["btbooks-protector-adv", "btbooks-chml-carrier"].includes(id)) continue;
+      if (printed === undefined || ["btbooks-protector-adv", "btbooks-chml-carrier"].includes(id)) continue;
       expect(Math.abs(svCost(open(id), catalog).total / printed.cost - 1), id).toBeLessThan(0.09);
     }
   });

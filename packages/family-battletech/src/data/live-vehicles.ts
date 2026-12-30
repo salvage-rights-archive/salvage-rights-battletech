@@ -1,6 +1,6 @@
 // The vehicles that the ComStar blog gives only as printed sheets, and those of the btbooks.ru workshop (data/btbooks-mechs.ts), which gives them as text, as does the DropShipCommand Tech Readout (data/tro42-vehicles.ts). Light index only; what each is made of is in the Dig Digests (rules/live-vehicles.ts).
 // The site is still online, so each links to its page. The blog's rules for them are linked in data/site-rules.ts. Its Heavy Tracked APC (MG) is an official design: not here.
-import { FORUM_VEHICLES } from "./forum-machines";
+import { FORUM_OMNIS, FORUM_VEHICLES } from "./forum-machines";
 import { FUTURE_WARS_VEHICLES } from "./future-wars";
 import { GERMAN_MAGAZINE_VEHICLES } from "./german-magazines";
 import { BTBOOKS } from "./btbooks-mechs";
@@ -29,6 +29,10 @@ const LIONHEART = "Its page names no year, so ours is a guess. Its page makes it
 
 /** [id, chassis, model, tons, what a player should know of our build, its page where that is not LIVE_VEHICLES_PAGE, its designer: of the btbooks.ru workshop then, unless it names another site] */
 export type LiveVehicleRow = readonly [id: string, chassis: string, model: string, tons: number, remark?: string, page?: string, by?: string, site?: LiveMechSite];
+/** An OmniVehicle among them: its id, the ids of its configurations, the Primary first, and how many of the first items of each one's build are fixed in the base. */
+export type LiveOmniRow = readonly [id: string, configurations: readonly string[], fixed: number];
+/** The Omni a row is a configuration of, or that has this id. */
+export const liveOmniRow = (id: string): LiveOmniRow | undefined => FORUM_OMNIS.find(([omni, configurations]) => omni === id || configurations.includes(id));
 /** The site a row is from. */
 export const liveVehicleSite = ([, , , , , , by, site]: LiveVehicleRow): LiveMechSite => site ?? (by === undefined ? LIVE_VEHICLES_SITE : BTBOOKS);
 export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [

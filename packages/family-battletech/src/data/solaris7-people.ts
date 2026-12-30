@@ -22,7 +22,7 @@ export const DIGEST_PEOPLE: readonly (readonly [name: string, ...counts: number[
   ["Akagi",5,0,0,0,0,0,0,0,0,0,0,0],
   ["Akakiza",20,0,0,0,0,0,0,0,0,0,0,0],
   ["AlexKrycek",0,0,0,0,0,1,0,0,1,0,0,1],
-  ["AlphaMirage",0,0,0,0,0,0,0,1,0,0,0,0],
+  ["AlphaMirage",0,0,0,0,0,0,0,2,0,0,0,0],
   ["Amarai",0,0,0,0,0,1,0,0,0,0,0,1],
   ["Anarky",0,0,0,0,0,0,0,0,2,0,0,1],
   ["André",0,0,0,0,0,1,0,0,0,0,0,1],

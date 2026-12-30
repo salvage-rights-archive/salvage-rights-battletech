@@ -57,7 +57,7 @@ export interface FanSystem {
 }
 
 export const FAN_PLANETS_DIGEST = "list/fan-planets";
-export const FAN_SYSTEM_COUNT = 335;
+export const FAN_SYSTEM_COUNT = 336;
 
 /** Whose systems are from the forum of battletech.com. */
 export const FORUM_PLANET_MAKERS: readonly string[] = ["AlphaMirage", "Ramblefire", "Vehrec"];

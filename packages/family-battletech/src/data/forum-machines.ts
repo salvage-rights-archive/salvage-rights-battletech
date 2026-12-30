@@ -2,7 +2,7 @@
 // The owner read each topic by hand on 2026-12-29 and gave us its figures (AGENTS.md, "Before you take anything from a web site"): the wording here is ours. Light index only; what
 // each is made of is in the digests of the live vehicles and 'Mechs. The two "base" Goblins of topic 79344 are not here: they leave their guns out, and each finished version is.
 import type { LiveMechRow, LiveMechSite } from "./live-mechs";
-import type { LiveVehicleRow } from "./live-vehicles";
+import type { LiveOmniRow, LiveVehicleRow } from "./live-vehicles";
 
 export const BATTLETECH_FORUM: LiveMechSite = { id: "battletech_forum", maker: "BattleTech forum", edition: "total-warfare" };
 const topic = (id: number): string => `https://www.battletech.com/forums/index.php/topic,${String(id)}.0.html`;
@@ -10,6 +10,12 @@ const VERSION = "The topic describes this version in a sentence and gives its Ba
 const HOVER = "It is of its maker's own alternate universe, the Golden Lion, where Sorenson Dynamics of Torrence builds it; it is no official unit.";
 const hover = (id: string, chassis: string, remark: string): LiveVehicleRow => [`forum-sorenson-${id}`, chassis, "", 41, `${HOVER} ${remark}`, topic(87260), "AlphaMirage", BATTLETECH_FORUM];
 const tank = (id: string, model: string, remark?: string, by = "ANS Kamas P81", from = 79344, chassis = "Goblin", tons = 45): LiveVehicleRow => [`forum-${id}`, chassis, model, tons, remark, topic(from), by, BATTLETECH_FORUM];
+const NO_YEAR = "The topic names no year, so ours is a guess.";
+const SERPENTUS = "One of the Serpentus series, which Krupp builds on Terra for the Word of Blake in its maker's own alternate universe; it is no official unit.";
+const TYPHON = "A stealthy ambusher with an improved C3 computer and room for six tons of infantry.";
+const YUXA = "A fast hovertank with an armored skirt and an improved C3 computer.";
+const SKIRT = "The topic's Battle Values also count the armored skirt, which adds about 53; the book gives it no value.";
+const serpentus = (id: string, chassis: string, model: string, tons: number, remark: string): LiveVehicleRow => [`forum-${id}`, chassis, model, tons, `${SERPENTUS} ${remark}`, topic(87261), "AlphaMirage", BATTLETECH_FORUM];
 
 export const FORUM_VEHICLES: readonly LiveVehicleRow[] = [
   hover("falcon", "Falcon Hover Tank", "The first of its line: a well-armored scout with a sensor dispenser at the rear."),
@@ -41,6 +47,8 @@ export const FORUM_VEHICLES: readonly LiveVehicleRow[] = [
   tank("goblin-fusion-ppc", "Fusion PPC", VERSION),
   tank("goblin-fusion-laser", "Fusion Large Laser", VERSION),
   tank("goblin-fusion-blazer", "Fusion Blazer", VERSION),
+  tank("goblin-fusion-lrm", "Fusion LRM 20", VERSION),
+  tank("goblin-fusion-rockets", "Fusion PPC and Rockets", `${VERSION} Its seven launchers fire their 105 rockets once. The topic gives it a Battle Value of 845; with prototype rocket launchers we count 821.`),
   tank("goblin-casemate-ac20", "Fusion Casemate AC/20", `${VERSION} Where the topic leaves out where a weapon goes, that is our choice.`),
   tank("goblin-casemate-thumper", "Fusion Casemate Thumper", `${VERSION} Where the topic leaves out where a weapon goes, that is our choice.`),
   tank("goblin-casemate-field-base", "Fusion Casemate Mobile Field Base", VERSION),
@@ -49,6 +57,24 @@ export const FORUM_VEHICLES: readonly LiveVehicleRow[] = [
   tank("heavy-recovery-tracked", "(Tracked)", "It hauls a 'Mech of up to 95 tons over rough ground and through light woods.", undefined, 79436, "Heavy BattleMech Recovery Vehicle", 70),
   tank("ferret-artillery-scout", "Artillery Scout", "Taron Storm had the idea. It hides behind a hill, looks over it for the artillery, and sets down a squad of motorized infantry to do the same.", "ANS Kamas P81 and Taron Storm", 79430, "Ferret Light Scout VTOL", 5),
   tank("ferret-artillery-scout-sensors", "Artillery Scout (Sensors)", "Daryk's suggestion in the same topic: a foot squad and a remote sensor dispenser in place of the motorized squad. The topic gives no sheet and no Battle Value for it, so both are ours.", "Daryk, ANS Kamas P81 and Taron Storm", 79430, "Ferret Light Scout VTOL", 5),
+  serpentus("midgard", "Midgard Superheavy Tank", "", 175, "Two Gauss rifles, a wall of armor and two C3 masters. It has no ECM of its own, so an enemy's can cut its network. The topic prints a Battle Value of 2,697; we count 2,690."),
+  serpentus("typhon-prime", "Typhon Heavy OmniTank", "Prime Dominus", 85, `${TYPHON} This one is a missile boat.`),
+  serpentus("typhon-a", "Typhon Heavy OmniTank", "A Infernus", 85, `${TYPHON} This one fights up close.`),
+  serpentus("typhon-b", "Typhon Heavy OmniTank", "B Comminus", 85, `${TYPHON} This one has something for every target.`),
+  serpentus("yuxa-prime", "Yuxa Heavy Hover Tank", "Prime Dominus", 45, `${YUXA} ${SKIRT} This is the usual one, with a PPC.`),
+  serpentus("yuxa-a", "Yuxa Heavy Hover Tank", "A Infernus", 45, `${YUXA} ${SKIRT} This one hunts other hovertanks.`),
+  serpentus("yuxa-b", "Yuxa Heavy Hover Tank", "B Comminus", 45, `${YUXA} ${SKIRT} This one closes in for a single great volley.`),
+  serpentus("yuxa-c", "Yuxa Heavy Hover Tank", "C Luminos", 45, `${YUXA} ${SKIRT} This one brings missiles to the rest of its network.`),
+  tank("boobysub", "", "A drone that a controller steers beside its target, where it blows itself up.", "Lagrange", 89922, "Boobysub", 5),
+  tank("chaperone", "", "It has a crew, and its ECM suite opens a way through the enemy's for the Boobysub.", "Lagrange", 89922, "Chaperone Submarine", 5),
+  tank("caisson", "Bridging and Transport Vessel", `Two heavy bridgelayers, and room below decks for two foot platoons. ${NO_YEAR}`, "AlphaMirage", 90371, "Caisson", 40),
+  tank("willow", "Armored Cargo Transport", `A coastal carrier for costly freight. Its machine guns keep boarders off. ${NO_YEAR}`, "AlphaMirage", 90371, "Willow Class", 60),
+];
+
+/** The OmniVehicles among them, each one unit: [its id, its configurations, the Primary first, and how many of the first items of each build are fixed in the base]. */
+export const FORUM_OMNIS: readonly LiveOmniRow[] = [
+  ["forum-typhon", ["forum-typhon-prime", "forum-typhon-a", "forum-typhon-b"], 3],
+  ["forum-yuxa", ["forum-yuxa-prime", "forum-yuxa-a", "forum-yuxa-b", "forum-yuxa-c"], 2],
 ];
 
 export const FORUM_MECHS: readonly LiveMechRow[] = [

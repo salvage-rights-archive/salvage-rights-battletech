@@ -4,14 +4,15 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { ARCHAEOLOGY_LEADS } from "../../data/archaeology-leads";
 import ForumTopicsPage from "./ForumTopicsPage";
-import { FORUM_DIGEST, FORUM_ID, copyOf, copyWords, forumRows } from "./forum";
+import { FORUM_DIGEST, FORUM_ID, INDEX_WORDS, copyOf, copyWords, forumRows } from "./forum";
 import type { SharedWorks } from "./shared-sites";
 
 afterEach(cleanup);
 
 const people = (JSON.parse(readFileSync(`digests/${FORUM_DIGEST}.json`, "utf8")) as { data: SharedWorks }).data;
 const all = Object.values(people).flat();
-const works = all.filter((work) => work[4] === undefined);
+const works = all.filter((work) => work[3] !== undefined && work[4] === undefined);
+const indexed = all.filter((work) => work[3] === undefined);
 
 describe("the topics of the official BattleTech forums", () => {
   it("are each a link to the topic, once, with an archived copy and its date", () => {
@@ -36,6 +37,19 @@ describe("the topics of the official BattleTech forums", () => {
       expect(topic, title).toMatch(/^https:\/\/www\.battletech\.com\/forums\/index\.php\/topic,\d+\.0\.html$/);
     }
     expect(copyOf(["A", "Units", "https://www.battletech.com/forums/index.php/topic,1.0.html", null, "2026-12-29"])).toEqual({ words: "read there by hand 29 Dec 2026" });
+  });
+
+  it("say that they come from the index, where the owner read only that", () => {
+    expect(indexed.length).toBe(59);
+    const threads = new Set([...works, ...all.filter((work) => work[4] !== undefined)].map((work) => /topic,(\d+)/.exec(String(work[2]))?.[1]));
+    for (const work of indexed) {
+      const [title, , topic] = work;
+      const [, thread, post, anchor] = /^https:\/\/www\.battletech\.com\/forums\/index\.php\/topic,(\d+)\.(0|msg\d+)\.html(?:#(msg\d+))?$/.exec(String(topic)) ?? [];
+      expect(thread, title).toBeDefined();
+      expect(anchor ?? "0", title).toBe(post);
+      expect(threads.has(thread), title).toBe(false);
+      expect(copyOf(work), title).toEqual({ words: INDEX_WORDS });
+    }
   });
 
   it("have none of those that no archive holds", () => {

@@ -106,6 +106,19 @@ export const LIVE_SHIPS: readonly LiveShip[] = [
     remark: "The topic was read there by hand on 29 December 2026. A Fury made over to board ships and stations: beside its crew of 10 it carries 40 marines and 20 more in battle armor. They have quarters in steerage here, a choice of ours, and that leaves 36 tons free. It has 10 life boats and no escape pods.",
   },
   {
+    id: "forum-overlord-c-artillery", edition: DEFAULT_AERO_EDITION, from: { site: { id: "battletech_forum", maker: "BattleTech forum" }, page: "https://www.battletech.com/forums/index.php/topic,91089.0.html", by: "AlphaMirage" },
+    chassis: "Overlord C", model: "Airborne Artillery", unitType: "dropship", shape: "spheroid", year: 3073, tons: 11600, safe: 4, si: 22, fuelTons: 400, armor: { type: "heavy-ferro-aluminum", tons: 79, points: { NO: 492, LS: 414, RS: 414, AF: 335 } },
+    heatSinks: { type: "double", count: 207 }, crew: 52, systems: {}, quarters: { officers: 8, crew: 44 },
+    bays: [{ kind: "cargo", capacity: 901.5, doors: 1 }],
+    arms: [
+      ["NO FL FR", ["stingray-is", 1], ["ammo-stingray-is", 1, 180], ["er-ppc-is", 4], ["gauss-rifle-is", 3], ["ammo-gauss-rifle-is", 1, 12], ["ams-is", 4], ["ammo-ams-is", 1, 25]],
+      ["AL AR AF", ["heavy-scc-is", 2], ["ammo-heavy-scc-is", 1, 120], ["er-ppc-is", 4], ["ams-is", 4], ["ammo-ams-is", 1, 25]],
+      ["NO", ["escape-pod-aerospace-is", 3], ["lifeboat-aerospace-is", 3]],
+    ],
+    printedBv: 30938, bv: 21765,
+    remark: "Ours is counted by TechManual. The topic was read there by hand on 29 December 2026; it names no year, so ours is the first in which all its weapons were in production.",
+  },
+  {
     id: "froggie-intruder-ba", from: { site: { id: FROGGIE_ID, maker: FROGGIE }, page: "http://www.ajfroggie.com/battletech/at2/dropships/intruder-ba.htm", by: "Froggie" },
     chassis: "Intruder-BA", model: "Assault Ship", unitType: "dropship", shape: "spheroid", year: 3059, tons: 3200, safe: 4, si: 25, fuelTons: 500, armor: { type: "standard", tons: 90, points: { NO: 460, LS: 380, RS: 380, AF: 320 } },
     heatSinks: { type: "double", count: 50 }, crew: 30, systems: {}, quarters: { crew: 25, officers: 5 },
