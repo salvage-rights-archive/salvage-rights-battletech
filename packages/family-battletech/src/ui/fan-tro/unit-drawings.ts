@@ -269,6 +269,9 @@ const DRAWINGS: ReadonlyMap<string, string> = new Map([
 
 const LOOK_IDS: ReadonlySet<string> = new Set(LOOKS.map(({ id }) => id));
 /** Whether the look of a unit is the team's own idea of it, since its designer never pictured it. */
+/** The earlier picture that our look of the unit follows, where there was one. */
+export const lookAfter = (id: string): string | undefined => LOOKS.find((look) => look.id === id)?.after;
+
 export const isOurLook = (id: string): boolean => LOOK_IDS.has(id);
 
 /** The drawing of a fan unit, from the image list; undefined when we have drawn none. */

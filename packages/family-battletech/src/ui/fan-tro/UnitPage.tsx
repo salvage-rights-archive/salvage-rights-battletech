@@ -26,7 +26,7 @@ import RulesUsed, { rulesOfUnit } from "./RulesUsed";
 import { TeamUnit } from "./TeamParts";
 import { teamIdeaOf } from "./team-ideas";
 import { wiringWords } from "./WiringMark";
-import { isOurLook, unitModels, unitShapes } from "./unit-drawings";
+import { isOurLook, lookAfter, unitModels, unitShapes } from "./unit-drawings";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -325,9 +325,11 @@ export default function UnitPage() {
               <p>
                 {sample !== undefined && `Unit design: ${unit.maker}${idea === undefined ? "" : `, from an idea by ${idea.designer}`.replace(/\.$/, "")}. `}
                 {designer !== undefined && designer !== UNKNOWN_DESIGNER && `${isOurLook(unit.id) ? "Unit design" : "Idea and original design"}: ${sentence(designer)} `}
-                {isOurLook(unit.id) && "This unit had no picture. The look is our own idea, worked out from its tonnage, its movement and its weapons. "}
+                {isOurLook(unit.id) && (lookAfter(unit.id) === undefined
+                  ? "This unit had no picture. The look is our own idea, worked out from its tonnage, its movement and its weapons. "
+                  : `Our look follows ${lookAfter(unit.id) ?? ""}. `)}
                 {art !== undefined && `Original design art: ${art}. `}
-                {`New drawing: ${drawing.madeBy}, made from our own 3D model of the unit in our own pose${sample === undefined && !isOurLook(unit.id) ? ", not from the original picture" : ""}. Inked with ${drawing.tool ?? "no AI tool"}.`}
+                {`New drawing: ${drawing.madeBy}, made from our own 3D model of the unit in our own pose${sample === undefined && (!isOurLook(unit.id) || lookAfter(unit.id) !== undefined) ? ", not from the original picture" : ""}. Inked with ${drawing.tool ?? "no AI tool"}.`}
               </p>
               {drawing.prompt !== undefined && (
                 <details>

@@ -48,7 +48,7 @@ describe("the list of print files", () => {
     for (const row of PRINT_ROWS) {
       expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters|Transforming units|Ships|Battle armor|ProtoMechs)$/);
       for (const size of sizesOf("both")) {
-        const { name } = printFile(row.file, size);
+        const { name } = printFile(row.file, size, row.parts);
         expect(SIZES.sizes[name], row.file).toBeGreaterThan(0);
         expect(existsSync(`digests/model/${name}`), row.file).toBe(true);
       }
