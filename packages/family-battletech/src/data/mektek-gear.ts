@@ -11,7 +11,9 @@ import type { EquipmentGroup } from "../rules/catalog";
 
 export const MEKTEK = "Ashley of Paint it Pink";
 export const MEKTEK_CITE: Cite = { book: "MekTek 1: New Weapons Table", page: 17 };
-export const MEKTEK_GEAR_PAGE = "https://www.sarna.net/files/info/media/magazines/mektek_issue_1.pdf";
+/** What Ashley writes on their own blog about each issue, 1 to 4. We link these and not the copies of the magazine at Sarna, which went up without Ashley's knowledge or permission. */
+export const MEKTEK_POSTS = ["02/mektek-battletech-fanzine-1", "02/mektek-issue-2", "03/mektek-3-letters-of-comment-explode", "04/mektek-4-final-issue"].map((post) => `https://panther6actual.blogspot.com/2026/${post}.html`);
+export const MEKTEK_GEAR_PAGE = MEKTEK_POSTS[0] ?? "";
 const CREDIT = "Ashley of Paint it Pink's, from issue 1 of their fan magazine MekTek (1988). The Battle Value, the price, the Alpha Strike figures and the year are the Salvage Rights Archive Team's.";
 
 /** [Battle Value, that of a ton of its ammunition] */

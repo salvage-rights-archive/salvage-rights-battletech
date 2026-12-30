@@ -1,4 +1,5 @@
 // One chassis: its model to choose, the ways to open it, what its maker told of it, and where it came from.
+import { MEKTEK_POSTS } from "../../data/mektek-gear";
 import { MEX_PAGE } from "../../data/mex-aero";
 import { DigestStatus, EntryPage, RIGHTS_REQUEST_URL, imageAlt, useDigest } from "@salvage-rights/shared";
 import { useState, type ReactNode } from "react";
@@ -182,7 +183,7 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
           {unit.recovered === undefined && <p>{unit.gone === true ? "Its site is gone from the web. We built it from the figures its page printed; the Internet Archive has a copy." : `Its page is still online, with its story and pictures: read those there.${unit.rebuilt === undefined ? " We built it from the figures printed there." : ""}`}</p>}
           <p className="ft-links">
             <a className="bt-button bt-button--secondary" href={unit.origin} target="_blank" rel="noreferrer">
-              {unit.recovered !== undefined ? `The issue it is in (.${unit.origin.split(".").pop() ?? ""})` : unit.gone === true ? "Saved copy of its page" : "Original page"}
+              {MEKTEK_POSTS.includes(unit.origin) ? "Its maker's post about the issue" : unit.recovered !== undefined ? `The issue it is in (.${unit.origin.split(".").pop() ?? ""})` : unit.gone === true ? "Saved copy of its page" : "Original page"}
             </a>
             <Link className="bt-button bt-button--secondary" to={unit.about}>
               {`${unit.maker}: all its work`}

@@ -3,6 +3,8 @@
 // hand out our copy. A contents list is ours: titles and credits as the magazine's public page gives them. Links tested 2026-12-23.
 // Not here: magazines that companies sold, and MechForce North America's (FASA's own club).
 
+import { MEKTEK_POSTS } from "./mektek-gear";
+
 export type FanzineItemKind = "Story" | "Article" | "Art" | "Foreword" | "Afterword" | "Record sheet";
 export type FanzineItem = readonly [title: string, by: string, kind: FanzineItemKind];
 
@@ -29,6 +31,8 @@ export interface Fanzine {
   readonly run?: string;
   /** Its makers give its designs as MegaMek files too, which the app imports: what we tried. We link them and keep none (owner ruling 2026-12-24). */
   readonly unitFiles?: string;
+  /** The links are to what its maker writes about each issue, not to the issue itself. */
+  readonly posts?: true;
   readonly issues: readonly FanzineIssue[];
 }
 
@@ -352,9 +356,10 @@ export const FANZINES: readonly Fanzine[] = [
     title: "MekTek",
     by: "Ashley of Paint it Pink",
     about: "A British fanzine of 1988 with early house rules: construction, infantry and helicopters. In 2026 its maker looked back on each issue on their blog.",
-    home: { label: "Its maker's posts about it", url: "https://panther6actual.blogspot.com/2026/02/mektek-battletech-fanzine-1.html" },
+    home: { label: "Its maker's blog, Paint-it-Pink", url: "https://panther6actual.blogspot.com/" },
     language: "English",
-    issues: span(1, 4).map((n) => sarna(`Issue ${String(n)}`, `mektek_issue_${String(n)}`, "1988")),
+    posts: true,
+    issues: MEKTEK_POSTS.map((url, i) => ({ name: `Issue ${String(i + 1)}`, date: "1988", url })),
   },
   {
     id: "solaris-sentinel",

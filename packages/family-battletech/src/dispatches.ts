@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "patched",
+    title: "MekTek: links to its maker's own posts",
+    text: "The magazine's page, its 'Mechs and its weapons now link what Ashley Pollard writes about each issue on the Paint-it-Pink blog, and no longer the copies of the magazine at Sarna.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "patched",
     title: "Ashley Pollard's page has all of their work",
     text: "The maker of MekTek and the writer of the Paint-it-Pink blog stood in the list of creators as two people. They are one, and the page now has the magazine, the blog, the three 'Mechs and all twelve weapons.",
   },

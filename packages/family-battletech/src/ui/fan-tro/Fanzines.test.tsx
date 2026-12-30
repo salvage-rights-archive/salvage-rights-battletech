@@ -46,6 +46,14 @@ describe("fanzines", () => {
     for (const at of ["2023", "2024", "2025", "2026", ""]) expect(links).toContain(`https://prideanthology.itch.io/${at}`);
   });
 
+  it("links Ashley Pollard's own posts for MekTek, and no copy of the magazine", () => {
+    show(<FanzinePage />, "/?id=mektek");
+    const issues = within(screen.getByRole("list", { name: "Issues" })).getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(issues).toHaveLength(4);
+    expect(issues.every((href) => href?.startsWith("https://panther6actual.blogspot.com/2026/"))).toBe(true);
+    expect(screen.queryAllByRole("link").some((link) => link.getAttribute("href")?.includes("sarna.net"))).toBe(false);
+  });
+
   it("narrows the list by language and by what is online", () => {
     show(<FanzinesPage />, "/?language=Spanish");
     expect(screen.getByRole("list", { name: "Fanzines" }).textContent).toContain("Perditecnia");

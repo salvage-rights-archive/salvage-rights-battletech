@@ -1,6 +1,7 @@
 // One piece of fan-made gear: what its maker printed, its figures in our games, and where it came from.
 import { DigestStatus, EntryPage } from "@salvage-rights/shared";
 import { Link, Navigate, useLocation, useSearchParams } from "react-router";
+import { MEKTEK } from "../../data/mektek-gear";
 import { HEAVY_METAL_MAKER, SSW_LIST_MAKER } from "../../data/heavy-metal-gear";
 import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
 import { SITE_GEAR_NOTES } from "../../data/site-gear";
@@ -163,7 +164,7 @@ export default function GearItemPage() {
               </Link>
             )}
             <a className="bt-button bt-button--secondary" href={own} target="_blank" rel="noreferrer">
-              Where its figures are from
+              {maker === MEKTEK ? "Its maker's post about the issue" : "Where its figures are from"}
             </a>
           </p>
         }

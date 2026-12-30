@@ -98,7 +98,7 @@ export default function FanzinePage() {
       source={
         <>
           <p>
-            {missing < issues.length ? "Each issue is read where it is kept. The work belongs to its makers." : "We hold a copy, but found none online to link to."}
+            {zine.posts === true ? "Each link goes to what its maker writes about that issue. The magazine itself is not linked. The work belongs to its maker." : missing < issues.length ? "Each issue is read where it is kept. The work belongs to its makers." : "We hold a copy, but found none online to link to."}
             {missing > 0 && " We do not hand out ours."}
           </p>
           {language !== "English" && pages.length === 0 && (
