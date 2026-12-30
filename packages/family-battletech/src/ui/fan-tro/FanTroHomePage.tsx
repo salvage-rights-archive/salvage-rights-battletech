@@ -16,7 +16,7 @@ import "./fan-tro.scss";
 const tile = (id: string, to: string, name: string, picture: string, n: number, noun: string): LauncherTile => ({ id, to, name, picture: battletechImage(picture).src, note: `${n.toLocaleString("en-US")} ${noun}` });
 const TILES: readonly LauncherTile[] = [
   tile("units", FAN_UNITS_PAGE, "Units", "fan-units", UNIT_ROWS.length, "chassis"),
-  tile("print", PRINT_PAGE, "3D print files", "fan-print", PRINT_ROWS.length, "models"),
+  tile("print", PRINT_PAGE, "3D print files", "fan-print", PRINT_ROWS.length, `models, ${(PRINT_ROWS.length * 2).toLocaleString("en-US")} files`), // each comes in two sizes
   tile("gear", GEAR_PAGE, "Equipment", "fan-gear", GEAR_COUNT, "items"),
   tile("scenarios", SCENARIOS_PAGE, "Scenarios", "fan-scenarios", SCENARIO_ROWS.length, "to play"),
   tile("planets", PLANETS_PAGE, "Planets", "fan-planets", FAN_SYSTEM_COUNT, "fan systems"),

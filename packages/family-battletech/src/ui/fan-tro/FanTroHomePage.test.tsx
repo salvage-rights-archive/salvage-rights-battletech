@@ -5,6 +5,7 @@ import { loadDigest } from "@salvage-rights/shared";
 import { afterEach, describe, expect, it } from "vitest";
 import { GAME_ART } from "../../artwork/games";
 import { battletechImage } from "../../artwork/images";
+import { PRINT_SIZES } from "../../artwork/print-sizes";
 import { ARCHAEOLOGY_LEADS } from "../../data/archaeology-leads";
 import { DARK_PHOENIX_GEAR } from "../../data/dark-phoenix";
 import { CLAN_2830_GEAR } from "../../data/clan-2830";
@@ -42,6 +43,7 @@ import { CREATORS_PAGE, FAN_UNITS_PAGE, GEAR_PAGE, RULES_PAGE, SCENARIOS_PAGE, c
 import CreatorPage from "./CreatorPage";
 import FanTroHomePage from "./FanTroHomePage";
 import { CREATOR_ROWS, creatorByName } from "./creators";
+import { PRINT_ROWS } from "./print-files";
 import { AMMO_WEAPONS, EQUIPMENT_ROWS, GEAR_COUNT, GEAR_ROWS, PILOT_SUIT, RULE_ROWS, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS, UNIT_TYPES, unitRowTo, weaponRow } from "./fan-lists";
 import { FICTION_ROWS, storyRows } from "./fiction";
 import { factsOf, layoutsOfRow } from "./mech-facts";
@@ -90,6 +92,8 @@ describe("Fan TROs home", () => {
     const routes = manifest.games.find((game) => game.id === "fan-tros")?.routes.map((route) => `/battletech/fan-tros/${route.path}`);
     for (const tile of tiles) expect(routes).toContain(tile.getAttribute("href"));
     expect(tiles[0]?.textContent).toContain(`${UNIT_ROWS.length.toLocaleString("en-US")} chassis`);
+    const printFiles = Object.keys(PRINT_SIZES).length;
+    expect(tiles[1]?.textContent).toContain(`${PRINT_ROWS.length.toLocaleString("en-US")} models, ${printFiles.toLocaleString("en-US")} files`);
     expect(tiles[2]?.textContent).toContain(`${GEAR_COUNT.toLocaleString("en-US")} items`);
     expect(within(screen.getByRole("list", { name: "What the marks mean" })).getAllByRole("listitem")).toHaveLength(4);
   });
