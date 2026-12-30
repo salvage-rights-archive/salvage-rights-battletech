@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "MekTek: the rest of its weapons",
+    text: "The other eight weapons of the magazine's first issue are in the fan equipment: a Fusion Cannon that runs cooler than a PPC, the Small Auto-Flechette Shotgun, Medium Range Missiles in racks of 4, 6 and 8, and Heavy Missiles that are each fired with a roll of their own. Their ammunition also comes by the half ton, as the magazine allows.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "The machines of the Kapteyn Universe",
     text: "Our BattleTech's alternate history of the Fourth Succession War brings eleven designs from its two CISA yearbooks: the Magistracy's San Andreas in five versions, the King Crab KGC-1L with class 10 autocannons, the Combine's Yumi, a Firebee back in production, and the Corbie and Mohican VTOLs with the Smilodon infantry carrier.",
   },

@@ -18,6 +18,7 @@ export const GEAR_KIND_IDS = {
     "ppc-x-is",
     "beam-cannon-is",
     "mektek-disruptor-is",
+    "mektek-fusion-cannon-is",
     "gatling-laser-is",
     "long-range-flamer-is",
     "kin-sonic-gun-medium-clan",
@@ -107,6 +108,7 @@ export const GEAR_KIND_IDS = {
   ],
   Ballistic: [
     "mektek-gauss-gun-is",
+    "mektek-small-afs-is",
     "mektek-large-afs-is",
     "mektek-grenade-launcher-is",
     "rotary-ac-10-clan",
@@ -221,6 +223,12 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2784",
   ],
   Missile: [
+    "mektek-mrm-4-is",
+    "mektek-mrm-6-is",
+    "mektek-mrm-8-is",
+    "mektek-heavy-missile-4-is",
+    "mektek-heavy-missile-2-is",
+    "mektek-heavy-missile-1-is",
     "penetrator-launcher-is",
     "kin-missile-m-15-clan",
     "kin-missile-m-40-clan",
