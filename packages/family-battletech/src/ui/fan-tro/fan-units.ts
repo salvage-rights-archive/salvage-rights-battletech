@@ -727,6 +727,7 @@ const IIC_CHASSIS: Readonly<Record<string, string>> = {
   "solaris7-1364": "Highlander IIC",
   "solaris7-3118": "Hunchback IIC",
   "solaris7-file-panther3764": "Panther IIC",
+  "solaris7-12334": "Raven IIC",
   "solaris7-9107": "Vindicator IIC",
 };
 export const groupFanUnits = (units: readonly FanUnit[]): ChassisGroup<FanUnit>[] =>

@@ -3163,4 +3163,15 @@ mechquarterly-trebuchet-c3,c,3057,1,6,0,1989,5
 outreach-bmn-d1,i,3052,1,5,0,1539,7
 outreach-kgc-000b-bbk,m,3132,3,3,0,3305,6
 outreach-tdk-7b,i,3151,1,3,3,2703,6
-outreach-pxh-iic-mg1,m,3120,6,4,3,1890,5`;
+outreach-pxh-iic-mg1,m,3120,6,4,3,1890,5
+sentinel-dire-wolf-x,c,3050,1,3,0,3242,6
+sentinel-mad-cat-x,c,3054,1,5,0,2789,6
+sentinel-wvr-8r,i,3060,1,5,5,1692,5
+sentinel-ckn-1l,i,3063,1,5,0,2241,5
+sentinel-ckn-1l-prototype,i,3063,1,5,0,2102,6
+sentinel-grasshopper-iic,c,3062,1,4,4,2610,5
+sentinel-super-hopper,c,3062,1,5,5,2990,5
+sentinel-enf-6d,i,3060,1,5,5,1604,5
+sentinel-rvn-3k,i,3050,1,6,0,799,1
+sentinel-rvn-3d,i,3055,1,6,0,955,5
+sentinel-rvn-3s,i,3062,1,6,0,798,4`;

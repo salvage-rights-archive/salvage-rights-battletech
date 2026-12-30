@@ -64,6 +64,7 @@ const PRINTED: Readonly<Record<string, number>> = { "froggie-hbk-6g": 1283, "fro
   "tro42-pub-u2c-omni-d": 1535, "tro42-industries-osiris": 889,
   "puntonadir-dragon-ejecutor-drg-ent1": 1557, "puntonadir-yokozuna-ykz-a-01": 1094,
   "outreach-bmn-d1": 1539, "outreach-tdk-7b": 2703, "outreach-pxh-iic-mg1": 1890,
+  "sentinel-dire-wolf-x": 2784, "sentinel-wvr-8r": 1542, "sentinel-grasshopper-iic": 2648, "sentinel-enf-6d": 1555,
 };
 
 /** All the unit files are in one large digest: read once, not once for every 'Mech. */
@@ -162,6 +163,8 @@ describe("the text-only 'Mechs of sites still online", () => {
       ["magistracy-3160-dengier", 11],
       ["magistracy-3160-megalodon", 8],
       ["rgm-cbx-4jd", 4],
+      ["sentinel-dire-wolf", 1],
+      ["sentinel-mad-cat", 1],
     ]);
     for (const [omni, ids] of omnis) {
       const whole = await fanOmniMechOf(omni, catalog, readOnce);

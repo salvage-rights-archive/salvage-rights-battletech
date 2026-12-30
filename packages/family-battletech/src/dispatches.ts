@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Eleven 'Mechs from Solaris Sentinel",
+    text: "The online newsletter of 2000 to 2002 had a 'Mech of the month. Recovered from it: Clan Coyote's Dire Wolf X and Mad Cat X, the Wolverine WVR-8R, the stealthy Chu Ko Nu and its early prototype, two versions of a Grasshopper IIC, the Enforcer III ENF-6D with a rotary autocannon, and three Ravens built outside Capellan space. The newsletter gives the Ravens no armor figures, so we worked those out. If one is yours and you would like it taken down, let us know.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "The five 'Mechs of the Outreach Anthology",
     text: "The first issue of the Star League Discord's free anthology closes with a technical readout, and its five 'Mechs are now playable here: the Barramundi BMN-D1, the King Crab that its rebels call Kaiju, a Thunder Hawk with two Gauss rifles and four plasma rifles, the clawed Kiryu and the Arctotherium, a hundred-ton demolition machine. Each page links to the book.",
   },
