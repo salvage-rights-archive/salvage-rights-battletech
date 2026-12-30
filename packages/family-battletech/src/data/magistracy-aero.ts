@@ -1,4 +1,4 @@
-// The fighters and the ProtoMechs of Magistracy Monthly (data/magistracy-mechs.ts has its 'Mechs). Its WarShips and its space station are not here.
+// The fighters and the ProtoMechs of Magistracy Monthly (data/magistracy-mechs.ts has its 'Mechs). data/magistracy-ships.ts has its ships.
 import { DEFAULT_AERO_EDITION } from "./aero";
 import type { AeroPlace } from "./aero-ready-made";
 import type { LiveFighter } from "./live-aero";

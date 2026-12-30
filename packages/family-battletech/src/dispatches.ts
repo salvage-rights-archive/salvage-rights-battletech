@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "The big ships of Magistracy Monthly",
+    text: "The magazine's four WarShips and its space station open in the Workshop with record sheets and Alpha Strike cards: the refitted Vincent Emma Centrella, the 2.5-million-ton Blessed Word dreadnought, the Chengsao destroyer, the Marian raider Brutus and Babylon, a station with 50 docking collars. The dreadnought and the station come to the Battle Value the magazine prints, to the point.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "202 official units are on Mordel now",
     text: "We posted 159 official 'Mechs and vehicles to mordel.net, each with its book named, and 43 more were there already under other players' names. Under Ready-made they are now imported from Mordel like the rest. 62 'Mechs, vehicles and ProtoMechs stay here: Mordel's builder does not take trailers, superheavy vehicles or VTOLs over 30 tons, and for some it holds other figures or another model.",
   },

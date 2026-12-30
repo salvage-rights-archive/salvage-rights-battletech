@@ -7,6 +7,7 @@ import { DRAGONS_TEETH_DIGEST, DRAGONS_TEETH_SHIPS } from "../data/dragons-teeth
 import { LIVE_FIGHTERS } from "../data/live-aero";
 import { LIVE_CRAFT, LIVE_SHIPS, LIVE_SHIPS_PAGE } from "../data/live-ships";
 import { MEX_FIGHTERS } from "../data/mex-aero";
+import { MAGISTRACY_SHIPS } from "../data/magistracy-ships";
 import { SARNA_STORY_SHIPS } from "../data/sarna-stories";
 import { TRO42_BATTLESPACE_SHIPS, TRO42_SHIPS } from "../data/tro42-aero";
 import { capitalHeat, capitalTally, craftArmor, craftHeat, craftMaxThrust, craftTally, fighterArmorPoints, fighterTally, jumpSail, kfDrive } from "./aero";
@@ -235,6 +236,32 @@ describe("the Dragon's Teeth ships and fighters, of a site that is gone", () => 
       expect(ids.has(id), id).toBe(true);
       expect(Object.values(story).every((text) => text.length > 100), id).toBe(true);
     }
+  });
+});
+
+describe("the WarShips and the space station of Magistracy Monthly", () => {
+  it("have the drive, the sail and the heat sinks their tables print, break no rule and make a card", async () => {
+    // [K-F drive integrity, sail integrity, heat sinks, tons left over]
+    const page: Readonly<Record<string, readonly (number | undefined)[]>> = {
+      "magistracy-21-vincent-emma-centrella": [10, 4, 500, 0],
+      "magistracy-30-blessed-word": [48, 9, 1000, 910],
+      "magistracy-32-chengsao": [9, 4, 750, 0],
+      "magistracy-39-brutus": [4, 3, 264, 0],
+      "magistracy-41-babylon": [undefined, undefined, 13000, 11840.5],
+    };
+    expect(MAGISTRACY_SHIPS.map((ship) => ship.id)).toEqual(Object.keys(page));
+    const seen: unknown[] = [];
+    for (const { id, bv, from } of MAGISTRACY_SHIPS) {
+      const record = await fanAeroOf(id, noDigest);
+      if (record === undefined) throw new Error(id);
+      seen.push([id, kfDrive(record)?.integrity, jumpSail(record)?.integrity, capitalHeat(record)?.total, capitalTally(record, catalog).remaining, capitalTally(record, catalog).unknown]);
+      expect([id, aeroBattleValue(record, catalog)?.total, errorsOf(record)]).toEqual([id, bv, []]);
+      for (const text of ["Riley Centrella", from?.page ?? "no page"]) expect(record.notes.notes).toContain(text);
+      const { findings, unit } = convertAero(record, catalog);
+      expect([id, findings.filter((f) => CARD_FAULTS.includes(f.code)).map((f) => f.message)]).toEqual([id, []]);
+      expect(unit.card.pv, id).toBeGreaterThan(0);
+    }
+    expect(seen).toEqual(Object.entries(page).map(([id, row]) => [id, ...row, []]));
   });
 });
 

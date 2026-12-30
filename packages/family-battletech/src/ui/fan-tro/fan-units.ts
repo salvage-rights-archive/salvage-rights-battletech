@@ -582,7 +582,7 @@ const liveShipUnits = (): FanUnit[] => [
     const { site, page, by } = shipSource(ship);
     return {
       chassis,
-      type: unitType === "dropship" ? "DropShip" : unitType === "jumpship" ? "JumpShip" : "WarShip",
+      type: unitType === "dropship" ? "DropShip" : unitType === "jumpship" ? "JumpShip" : unitType === "space-station" ? "Space station" : "WarShip",
       mass: massText(tons),
       id,
       name: `${chassis} (${model})`,

@@ -6,6 +6,7 @@ import { DRAGONS_TEETH_SHIPS } from "./dragons-teeth-ships";
 import { FROGGIE, FROGGIE_ID } from "./froggie-gear";
 import { OPEN_TRO } from "./live-mechs";
 import type { LiveMechSite } from "./live-mechs";
+import { MAGISTRACY_SHIPS } from "./magistracy-ships";
 import { SARNA_STORY_SHIPS } from "./sarna-stories";
 import { TRO42_SHIPS } from "./tro42-aero";
 
@@ -14,11 +15,13 @@ export interface LiveShip extends Figures {
   readonly id: string;
   /** Its weapons and ammunition by arc; a line for two arcs gives what each of the two has. An arc with a star is a wing that fires aft. */
   readonly arms: readonly (readonly [arcs: string, ...items: readonly (readonly [id: string, count: number, tons?: number])[]])[];
-  readonly techBase?: "clan";
+  readonly techBase?: "clan" | "mixed";
+  /** Its page puts the weapons of an arc in bays by their class. */
+  readonly weaponBays?: true;
   /** The rules its page uses, where they are not AeroTech 2. */
   readonly edition?: typeof DEFAULT_AERO_EDITION;
   /** Where it is not a WarShip. */
-  readonly unitType?: "dropship" | "jumpship";
+  readonly unitType?: "dropship" | "jumpship" | "space-station";
   readonly shape?: "aerodyne" | "spheroid";
   /** Its site, page and designer, where it is not of the btbooks.ru workshop. */
   readonly from?: { readonly site: LiveMechSite; readonly page: string; readonly by?: string };
@@ -89,6 +92,7 @@ export const LIVE_SHIPS: readonly LiveShip[] = [
   ...TRO42_SHIPS,
   ...DRAGONS_TEETH_SHIPS,
   ...SARNA_STORY_SHIPS,
+  ...MAGISTRACY_SHIPS,
   {
     id: "forum-fury-boarding-craft", edition: DEFAULT_AERO_EDITION, from: { site: { id: "battletech_forum", maker: "BattleTech forum" }, page: "https://www.battletech.com/forums/index.php/topic,87650.0.html", by: "AlphaMirage" },
     chassis: "Fury", model: "Fast Boarding Craft", unitType: "dropship", shape: "aerodyne", year: 3086, tons: 1900, safe: 5, si: 12, fuelTons: 140, armor: { type: "ferro-aluminum", tons: 54, points: { NO: 302, LW: 254, RW: 254, AF: 205 } },
