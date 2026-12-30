@@ -5,6 +5,7 @@ import { DRAGONS_TEETH_MECHS } from "./dragons-teeth-mechs";
 import { DRAGONS_TEETH } from "./dragons-teeth-ships";
 import { HENDERSON, HENDERSON_MECHS, HENDERSON_WITHOUT_CARD } from "./henderson";
 import { MAGISTRACY, MAGISTRACY_MECHS, MAGISTRACY_WITHOUT_CARD } from "./magistracy-mechs";
+import { MECHQUARTERLY_MECHS, MECHQUARTERLY_SITE } from "./mechquarterly";
 import { OLD_BATTLETECH, OLD_BATTLETECH_MECHS } from "./old-battletech-mechs";
 import { GERMAN_MAGAZINE_MECHS, GERMAN_MAGAZINE_WITHOUT_CARD, HEAVY_BATTLE_SITE, TERRA_POST_SITE } from "./german-magazines";
 import { UBTN_MECHS, UBTN_SITE } from "./ubtn-mechs";
@@ -34,7 +35,7 @@ const FROGGIE: LiveMechSite = { id: "ajfroggie", maker: "Froggie's BattleTech Pa
 const INTO_THE_FUTURE: LiveMechSite = { id: "battletechfuture", maker: "Battletech Into The Future", edition: "total-warfare" };
 const COMSTAR_BLOG: LiveMechSite = { id: "comstar_home_blog", maker: "ComStar blog", edition: "total-warfare" };
 const PRIDE: LiveMechSite = { id: "prideanthology", maker: "BattleTech Pride Anthology", edition: "total-warfare" };
-export const LIVE_MECH_SITES: readonly LiveMechSite[] = [OPEN_TRO, FROGGIE, INTO_THE_FUTURE, COMSTAR_BLOG, PRIDE, OLD_BATTLETECH, BTBOOKS, TRO42, DRAGONS_TEETH, HENDERSON, SARNA_DOWNLOADS, PIRATE_POINT, CAVALIER, MAGISTRACY, PUNTO_NADIR_SITE, NEWSGROUP_SITE, UBTN_SITE, TERRA_POST_SITE, HEAVY_BATTLE_SITE];
+export const LIVE_MECH_SITES: readonly LiveMechSite[] = [OPEN_TRO, FROGGIE, INTO_THE_FUTURE, COMSTAR_BLOG, PRIDE, OLD_BATTLETECH, BTBOOKS, TRO42, DRAGONS_TEETH, HENDERSON, SARNA_DOWNLOADS, PIRATE_POINT, CAVALIER, MAGISTRACY, PUNTO_NADIR_SITE, NEWSGROUP_SITE, UBTN_SITE, TERRA_POST_SITE, HEAVY_BATTLE_SITE, MECHQUARTERLY_SITE];
 
 /** [id, chassis, model, tons, site, its page, designer where the page names one, what a player should know of our build, tons its page leaves unused, the OmniMech it is a configuration of] */
 export type LiveMechRow = readonly [id: string, chassis: string, model: string, tons: number, site: LiveMechSite, page: string, by?: string, remark?: string, unused?: number, omni?: string];
@@ -71,6 +72,7 @@ export const LIVE_MECHS: readonly LiveMechRow[] = [
   ...NEWSGROUP_MECHS,
   ...UBTN_MECHS,
   ...GERMAN_MAGAZINE_MECHS,
+  ...MECHQUARTERLY_MECHS,
 ];
 
 /** Those with an item or a body that the Alpha Strike conversion has no figure for: they have no complete card. */

@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Thirty 'Mechs from MechQuarterly III",
+    text: "In 1997 the German players' club MechForce Germany e.V. printed a whole book of new 'Mechs. The club is gone, so we recovered them: the Kingpin with two Gauss rifles, the jumping Tsunami, the quick Lightning, the Clans' Trebuchet IIC in three versions, and new versions of the Mercury, Javelin, Hunchback, Catapult, Atlas and more. If one is yours and you would like it taken down, let us know.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Fourteen designs from two German fan magazines",
     text: "MechForce Germany's Terra Post gives us eight 'Mechs, among them the Tschakan with its hatchet, the Lawman of the New Colony Region and a Phoenix Hawk with ten flamers that goes by Hot Girl. From Heavy Battle, a fanzine of the early nineties, come the Giant, the troop-carrying Kolossus on four legs, two Ashigaru hover transports and two Slasher fighters. If one is yours and you would like it taken down, let us know.",
   },

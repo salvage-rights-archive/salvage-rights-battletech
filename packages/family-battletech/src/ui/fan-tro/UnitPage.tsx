@@ -157,7 +157,7 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
           {unit.recovered === undefined && <p>{unit.gone === true ? "Its site is gone from the web. We built it from the figures its page printed; the Internet Archive has a copy." : `Its page is still online, with its story and pictures: read those there.${unit.rebuilt === undefined ? " We built it from the figures printed there." : ""}`}</p>}
           <p className="ft-links">
             <a className="bt-button bt-button--secondary" href={unit.origin} target="_blank" rel="noreferrer">
-              {unit.recovered !== undefined ? "The issue it is in (.zip)" : unit.gone === true ? "Saved copy of its page" : "Original page"}
+              {unit.recovered !== undefined ? `The issue it is in (.${unit.origin.split(".").pop() ?? ""})` : unit.gone === true ? "Saved copy of its page" : "Original page"}
             </a>
             <Link className="bt-button bt-button--secondary" to={unit.about}>
               {`${unit.maker}: all its work`}

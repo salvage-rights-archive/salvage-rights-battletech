@@ -1,5 +1,5 @@
 // The vehicles of sites still online (data/live-vehicles.ts) as Classic records, under the rules their pages were made for: Total Warfare, or Master Rules, Revised where the site names no other.
-import { liveCredit } from "./live-credit";
+import { liveCredit, siteCredit } from "./live-credit";
 import { LIVE_VEHICLES, LIVE_VEHICLES_DIGEST, LIVE_VEHICLES_PAGE, liveVehicleSite } from "../data/live-vehicles";
 import type { Solaris7VehicleBuild } from "../data/solaris7-vehicle-files";
 import type { Catalog } from "./catalog";
@@ -25,7 +25,7 @@ export async function liveVehicleOf(id: string, catalog: Catalog, read: DigestRe
   record.notes = {
     ...record.notes,
     notes: [
-      `${liveCredit(site.maker, by)}, and its page for this vehicle is there: ${page}`,
+      site.recovered === undefined ? `${liveCredit(site.maker, by)}, and its page for this vehicle is there: ${page}` : siteCredit(site, by, page),
       `Built here under ${site.edition === undefined ? "Master Rules, Revised" : "Total Warfare"}.`,
       ...(remark === undefined ? [] : [remark]),
     ].join(" "),
