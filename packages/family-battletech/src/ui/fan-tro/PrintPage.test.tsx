@@ -63,6 +63,12 @@ describe("the list of print files", () => {
 });
 
 describe("the print files page", () => {
+  it("names a DropShip's two sizes after the games they are for, and keeps its parts in their own zip", () => {
+    const rows = PRINT_ROWS.filter((row) => row.file === "cricket").map((row) => ({ ...row, parts: 8, heights: { mini: 20, display: 404 } }));
+    expect(rows).toHaveLength(1);
+    expect(printNotes(rows, "both")).toMatch(/cricket-mini\.stl: .*20 mm tall\..*\r\ncricket-battlemech\.zip: .*404 mm at its longest, in 8 parts\./);
+  });
+
   it("puts the ticked models in one zip, and keeps the ticks when it is opened again", async () => {
     const asked = site();
     const user = userEvent.setup();

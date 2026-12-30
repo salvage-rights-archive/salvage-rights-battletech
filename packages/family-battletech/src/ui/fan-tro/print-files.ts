@@ -4,7 +4,7 @@ import { UNIT_ROWS } from "./fan-lists";
 import { UNKNOWN_DESIGNER, designArtBy, designerOf } from "./fan-units";
 import { unitHref } from "./archaeology";
 import { teamIdeaOf } from "./team-ideas";
-import { printFile, printModels } from "./unit-drawings";
+import { measure, printFile, printModels } from "./unit-drawings";
 import type { PrintSize } from "./unit-drawings";
 
 export interface PrintRow extends ListRow {
@@ -14,6 +14,8 @@ export interface PrintRow extends ListRow {
   /** Who the unit is credited to, in words. */
   readonly credit: string;
   readonly heights: Readonly<Record<PrintSize, number>>;
+  /** For a DropShip: how many parts its BattleMech size comes in. */
+  readonly parts?: number;
 }
 
 const KINDS: Readonly<Record<string, string>> = { "'Mech": "'Mechs", Vehicle: "Vehicles", "Support vehicle": "Vehicles", "Aerospace fighter": "Fighters", "Conventional fighter": "Fighters", "Small craft": "Ships", DropShip: "Ships", JumpShip: "Ships", WarShip: "Ships", "Space station": "Ships", "Battle armor": "Battle armor", ProtoMech: "ProtoMechs", "Transforming unit": "Transforming units" };
@@ -23,7 +25,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
   ...new Map(
     UNIT_ROWS.flatMap((row) =>
       row.group.models.flatMap((unit) =>
-        printModels(unit.id).map(({ file, mini, display, variant }): [string, PrintRow] => {
+        printModels(unit.id).map(({ file, mini, display, variant, parts }): [string, PrintRow] => {
           // A unit of the team's own has no designer beside its maker.
           const designer = designerOf(unit) ?? unit.maker;
           const idea = teamIdeaOf(unit.id);
@@ -38,6 +40,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
               meta: designer !== UNKNOWN_DESIGNER ? `By ${designer}` : art === undefined ? "Designer unknown" : `Original design art: ${art}`,
               credit: `Unit designer: ${designer}.${art === undefined ? "" : ` Original design art: ${art}.`}${idea === undefined ? "" : ` From an idea by ${idea.designer}.`}`,
               heights: { mini, display },
+              ...(parts !== undefined && { parts }),
               values: { kind: [KINDS[row.group.type] ?? row.group.type] },
             },
           ];
@@ -56,7 +59,7 @@ export function bytesOf(rows: readonly PrintRow[], choice: SizeChoice, sizes: Re
   let sum = 0;
   for (const row of rows) {
     for (const size of sizesOf(choice)) {
-      const bytes = sizes?.[printFile(row.file, size).name];
+      const bytes = sizes?.[printFile(row.file, size, row.parts).name];
       if (bytes === undefined) return undefined;
       sum += bytes;
     }
@@ -64,8 +67,13 @@ export function bytesOf(rows: readonly PrintRow[], choice: SizeChoice, sizes: Re
   return sum;
 }
 
+/** Whether this file is a zip of many parts, which goes in as it is. */
+const inParts = (row: PrintRow, size: PrintSize): boolean => row.parts !== undefined && size === "display";
 /** The name of the model itself, which is published in a zip of its own. */
-const stlName = (name: string): string => name.replace(/\.zip$/, ".stl");
+const nameIn = (row: PrintRow, size: PrintSize): string => {
+  const { name } = printFile(row.file, size, row.parts);
+  return inParts(row, size) ? name : name.replace(/\.zip$/, ".stl");
+};
 
 /** The text file that goes in the zip: what each file is and whose design it was. */
 export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): string {
@@ -76,7 +84,7 @@ export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): strin
     "Nobody has test-printed the models yet. Print the minis in resin, and add supports under the parts that hang free.",
     "This is an unofficial fan project. BattleTech, BattleMech and 'Mech are trademarks of The Topps Company, Inc.",
     "",
-    ...rows.flatMap((row) => sizesOf(choice).map((size) => `${stlName(printFile(row.file, size).name)}: ${row.name}, ${String(row.heights[size])} mm tall. ${row.credit}`)),
+    ...rows.flatMap((row) => sizesOf(choice).map((size) => `${nameIn(row, size)}: ${row.name}, ${measure(row.heights[size], size, row.parts)}. ${row.credit}`)),
     "",
   ].join("\r\n");
 }
@@ -85,7 +93,7 @@ const AT_ONCE = 4;
 /** Fetches the files, a few at a time, and packs them. `stop` ends it, and the first file that fails ends the rest: a zip with a file missing would look whole. */
 export async function zipPrintFiles(rows: readonly PrintRow[], choice: SizeChoice, stop: AbortController, onDone: (files: number) => void): Promise<Blob> {
   const { packEntry, unpackOne, zipOf } = await import("./zip");
-  const wanted = rows.flatMap((row) => sizesOf(choice).map((size) => printFile(row.file, size)));
+  const wanted = rows.flatMap((row) => sizesOf(choice).map((size) => ({ url: printFile(row.file, size, row.parts).url, name: nameIn(row, size), whole: inParts(row, size) })));
   const packed: Awaited<ReturnType<typeof packEntry>>[] = [];
   let next = 0;
   let done = 0;
@@ -96,7 +104,7 @@ export async function zipPrintFiles(rows: readonly PrintRow[], choice: SizeChoic
       const answer = await fetch(file.url, { credentials: "omit", signal: stop.signal });
       if (!answer.ok) throw new Error(`${file.name}: ${String(answer.status)}`);
       const bytes = new Uint8Array(await answer.arrayBuffer());
-      packed[at] = await packEntry(stlName(file.name), await unpackOne(bytes));
+      packed[at] = await packEntry(file.name, file.whole ? bytes : await unpackOne(bytes));
       stop.signal.throwIfAborted();
       done += 1;
       onDone(done);

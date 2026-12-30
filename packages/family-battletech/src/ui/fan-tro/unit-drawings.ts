@@ -301,6 +301,8 @@ export interface PrintModel {
   mini: number;
   display: number;
   variant?: string;
+  /** Only for a DropShip: `mini` is AeroTech size, and `display` is BattleMech size (1:285), a zip of this many parts to put together; its height is then the longest side. */
+  parts?: number;
   /** The variant is another shape of the same unit (a fighter mode, an emplacement), not another version. */
   shape?: true;
 }
@@ -572,24 +574,30 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["team-redoubt-rdt-1-mech", [{ file: "redoubt", mini: 44, display: 159 }]],
   ["team-redoubt-rdt-1-shuttle", [{ file: "redoubts", mini: 26, display: 90 }]],
   ["team-perigrine-falcon-pgfl-1sr", [{ file: "perigrine", mini: 38, display: 135 }, { file: "perigrinef", mini: 19, display: 66, variant: "Fighter mode", shape: true }, { file: "perigrinea", mini: 26, display: 92, variant: "AirMech mode", shape: true }]],
-  ...LOOKS.flatMap(({ id, mini, display }): [string, readonly PrintModel[]][] => (mini === undefined || display === undefined ? [] : [[id, [{ file: id, mini, display }]]])),
+  ...LOOKS.flatMap(({ id, mini, display, parts }): [string, readonly PrintModel[]][] => (mini === undefined || display === undefined ? [] : [[id, [{ file: id, mini, display, ...(parts !== undefined && { parts }) }]]])),
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */
 export function unitModels(id: string): readonly { variant?: string; shape?: true; files: readonly { size: string; url: string }[] }[] {
-  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant, shape }) => ({
+  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant, shape, parts }) => ({
     ...(variant !== undefined && { variant }),
     ...(shape !== undefined && { shape }),
     files: [
-      { size: `Mini, ${String(mini)} mm tall`, url: printFile(file, "mini").url },
-      { size: `Display, ${String(display)} mm tall`, url: printFile(file, "display").url },
+      { size: `${sizeName("mini", parts)}, ${String(mini)} mm tall`, url: printFile(file, "mini").url },
+      { size: `${sizeName("display", parts)}, ${measure(display, "display", parts)}`, url: printFile(file, "display", parts).url },
     ],
   }));
 }
 
-/** One print file as it is published, an STL in a zip of its own: its name in the digests' `model/` folder, and its address. */
-export const printFile = (file: string, size: PrintSize): { readonly name: string; readonly url: string } => {
-  const name = `${file}-${size}.zip`;
+/** What a size is called; a DropShip (`parts` given) has sizes of its own. */
+export const sizeName = (size: PrintSize, parts?: number): string => (parts === undefined ? (size === "mini" ? "Mini" : "Display") : size === "mini" ? "AeroTech size" : "BattleMech size");
+/** How large a file's model is, in words. */
+export const measure = (mm: number, size: PrintSize, parts?: number): string =>
+  parts === undefined || size === "mini" ? `${String(mm)} mm tall` : `${String(mm)} mm at its longest, in ${String(parts)} ${parts === 1 ? "part" : "parts"}`;
+
+/** One print file as it is published, an STL in a zip of its own, or a large DropShip's parts in one zip: its name in the digests' `model/` folder, and its address. */
+export const printFile = (file: string, size: PrintSize, parts?: number): { readonly name: string; readonly url: string } => {
+  const name = `${file}-${parts !== undefined && size === "display" ? "battlemech" : size}.zip`;
   return { name, url: `${DIGESTS_URL}model/${name}` };
 };
 

@@ -16,6 +16,8 @@ export interface Look {
   /** How tall the two print files stand, in millimetres; left out where there are none yet. */
   readonly mini?: number;
   readonly display?: number;
+  /** For a DropShip: `display` is then its longest side at BattleMech scale, and this is how many parts it comes in. */
+  readonly parts?: number;
   readonly made: string;
 }
 

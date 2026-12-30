@@ -7,18 +7,16 @@ import { downloadBlob } from "../storage";
 import { FAN_TRO_HOME } from "./archaeology";
 import { PRINT_ROWS, bytesOf, sizesOf, zipPrintFiles } from "./print-files";
 import type { SizeChoice } from "./print-files";
-import { printFile } from "./unit-drawings";
-import type { PrintSize } from "./unit-drawings";
+import { measure, printFile, sizeName } from "./unit-drawings";
 import "../classic.scss";
 import "./fan-tro.scss";
 
 const KINDS = filterOptions(PRINT_ROWS, "kind", ["'Mechs", "Vehicles", "Fighters", "Transforming units", "Ships", "Battle armor", "ProtoMechs"]);
 const CHOICES: readonly { readonly value: SizeChoice; readonly name: string }[] = [
   { value: "mini", name: "Minis" },
-  { value: "display", name: "Display models" },
+  { value: "display", name: "Display models, large DropShips" },
   { value: "both", name: "Both sizes" },
 ];
-const SIZE_NAMES: Readonly<Record<PrintSize, string>> = { mini: "Mini", display: "Display" };
 const WIDE_ROWS = 20;
 const PHONE_ROWS = 6;
 const NONE: ReadonlySet<string> = new Set();
@@ -168,10 +166,10 @@ export default function PrintPage() {
                 <Link to={row.to} state={{ from: `${pathname}${search}`, label: "3D print files" }}>{row.name}</Link> <span>{row.meta}</span>
               </span>
               {(["mini", "display"] as const).map((size) => {
-                const { name, url } = printFile(row.file, size);
+                const { name, url } = printFile(row.file, size, row.parts);
                 return (
-                  <a key={size} href={url} download aria-label={`${row.name}: ${SIZE_NAMES[size]}, ${String(row.heights[size])} mm tall, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
-                    {SIZE_NAMES[size]} <span>{`${String(row.heights[size])} mm`}</span>
+                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(row.heights[size], size, row.parts)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
+                    {sizeName(size, row.parts)} <span>{`${String(row.heights[size])} mm`}</span>
                   </a>
                 );
               })}
@@ -192,6 +190,10 @@ export default function PrintPage() {
           <p>
             Each unit is the idea and original design of the person named with it. The 3D models are new work of the Salvage Rights Archive Team, as STL files, each in a small zip. A mini
             stands on a 32 mm hex base for the map, a display model on one of 116 mm. The heights include the base.
+          </p>
+          <p>
+            A DropShip comes in AeroTech size, on the 32 mm base, and in BattleMech size (1:285), to stand beside the &apos;Mechs. The large one is cut into parts for a 220 x 220 mm printer
+            bed, with dowels to join them and a guide in its zip. Most designs give no size, so we worked it out from the ship&apos;s tonnage.
           </p>
           <p>The front edge of the base has the make and model, and the underside names the team and the unit&apos;s designer.</p>
           <p>Nobody has test-printed them yet. Print the minis in resin, and add supports under the arms, the guns and other parts that hang free.</p>
