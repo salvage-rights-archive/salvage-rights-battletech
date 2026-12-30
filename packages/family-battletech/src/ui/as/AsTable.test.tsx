@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { openStore } from "@salvage-rights/shared";
 import { newAsForce } from "../../rules/as-force";
-import { newAsUnit } from "../../rules/as-unit";
+import { newAsUnit, parseSpecials } from "../../rules/as-unit";
 import type { AsCard } from "../../rules/as-unit";
 import AsTablePage from "./AsTablePage";
 import { openAsStorage } from "./storage";
@@ -137,5 +137,14 @@ describe("Alpha Strike table", () => {
     await waitFor(() => expect(request).toHaveBeenCalledWith("screen"));
     await user.click(screen.getByLabelText("Keep the screen on"));
     await waitFor(() => expect(release).toHaveBeenCalled());
+  });
+
+  it("digs an old tank in once the house rule is on", async () => {
+    const { user } = await seed({ type: "CV", size: 3, move: [{ mode: "t", inches: 8 }], specials: parseSpecials("TUR(2/2/1)") });
+    expect(screen.queryByLabelText("Dig in Test Walker TW-1")).toBeNull();
+    await user.click(screen.getByLabelText("Tank bunkers (house rule)"));
+    await user.selectOptions(await screen.findByLabelText("Dig in Test Walker TW-1"), "deliberate");
+    expect(await screen.findByRole("heading", { name: "Test Walker TW-1 (tank bunker, deliberate works)" })).toBeTruthy();
+    expect(screen.queryByText("Roll motive damage for me")).toBeNull();
   });
 });

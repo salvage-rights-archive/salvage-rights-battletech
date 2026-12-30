@@ -77,6 +77,8 @@ export interface TableState {
   ejection?: boolean;
   /** Optional Morale (ASCE pp. 169-170): morale checks in the End Phase, routed units withdraw until they recover. */
   morale?: boolean;
+  /** Tank bunkers, our house rule (rules/as-bunker.ts): an old tank may be dug in before the first turn. */
+  bunkers?: boolean;
   /** The units' design quirks count in this game (Alpha Strike Companion pp. 59-67). Absent: they are shown but change nothing. */
   quirks?: boolean;
 }
@@ -280,7 +282,7 @@ export const withUnitGround = (table: TableState, index: number, ground: TableUn
 export function resetTable(table: TableState, cards: readonly AsCard[]): TableState {
   const env: Environment = { ...(table.environment ?? {}) };
   delete env.quake;
-  const next: TableState = { ...newTable(table.forceId, cards), ...(table.engineExplosions ? { engineExplosions: true } : {}), ...(table.morale ? { morale: true } : {}), ...(table.ejection ? { ejection: true } : {}) };
+  const next: TableState = { ...newTable(table.forceId, cards), ...(table.engineExplosions ? { engineExplosions: true } : {}), ...(table.morale ? { morale: true } : {}), ...(table.ejection ? { ejection: true } : {}), ...(table.bunkers ? { bunkers: true } : {}) };
   return withQuirks(withEnvironment(withAutorotation(withAtmosphere(next, table.atmosphere), table.autorotation), env), table.units.map((u) => u.play.quirks ?? []), table.quirks === true);
 }
 

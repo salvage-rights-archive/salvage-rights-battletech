@@ -3,6 +3,8 @@
  * runs it for a shared table, so the two cannot differ. Pure: the dice come from the seed given, and the board given is
  * never changed.
  */
+import { BUNKER_CITE, bunkerProblem, withBunker, type BunkerWorks } from "./bunker";
+import { bunkersOn } from "./options/tank-bunker";
 import { TURRET_CITE, turretDown, turretProblem, withTurret } from "./extendable-turret";
 import { scenarioById } from "../scenarios/library";
 import type { ClassicBoard } from "../table/games/classic";
@@ -17,10 +19,10 @@ import { boardMap, withLog } from "./board-state";
 import { gyroState, legState, legsOf } from "./critical";
 import { endPhase } from "./endphase";
 import { shoot, shotProblem } from "./fire";
-import { terrainAt, type HexCoord, type MapFile } from "./format";
+import { hexAt, terrainAt, type HexCoord, type MapFile } from "./format";
 import { movePending, fall, groundEvent, pilotingRoll } from "./pilot";
 import { moveUnit, payTurn, remaining, stepCost, stuckProblem, turnProblem } from "./move";
-import { groundedBy } from "./play-options";
+import { groundedBy, rulesForUnit } from "./play-options";
 import { rulesFor } from "./play-options-registry";
 import { readSelection, type PlayOptionSelection, type PlayRules } from "./play-options";
 import { endTurn, initiativeLine, rollInitiative, startTurn, type BoardTurn } from "./turn";
@@ -45,6 +47,7 @@ export type BoardOrder =
   | { kind: "turret"; at: Hex; value: -1 | 1 }
   | { kind: "flip"; at: Hex }
   | { kind: "raise"; at: Hex; up: boolean }
+  | { kind: "dig"; at: Hex; works: BunkerWorks | null }
   | { kind: "stand"; at: Hex }
   | { kind: "mode"; at: Hex; to: string }
   | { kind: "fire"; from: Hex; to: Hex }
@@ -56,7 +59,7 @@ export type BoardOrder =
 
 export type BoardResult = { board: ClassicBoard; lines: string[] } | { error: string };
 
-type PlayOrder = Extract<BoardOrder, { kind: "initiative" | "endTurn" | "move" | "turn" | "twist" | "turret" | "flip" | "raise" | "stand" | "mode" | "fire" }> | ClubOrder | InfantryOrder | SalvageOrder | EjectionOrder | AirOrder;
+type PlayOrder = Extract<BoardOrder, { kind: "initiative" | "endTurn" | "move" | "turn" | "twist" | "turret" | "flip" | "raise" | "dig" | "stand" | "mode" | "fire" }> | ClubOrder | InfantryOrder | SalvageOrder | EjectionOrder | AirOrder;
 type SetupOrder = Exclude<BoardOrder, PlayOrder>;
 
 /** What a play order reads and changes. */
@@ -162,6 +165,14 @@ function unitOrder(play: Play, order: Exclude<PlayOrder, AirOrder | { kind: "ini
       const problem = turretProblem(held, order.up);
       if (problem !== null) return { error: problem };
       return { units: replaced(units, held, withTurret(held, order.up)), lines: [`${held.name} ${order.up ? "raises" : "lowers"} its turret (${TURRET_CITE}, rule C).`] };
+    }
+    case "dig": {
+      if (!bunkersOn(rulesForUnit(rules, held))) return { error: "This table does not play with tank bunkers." };
+      if (order.works !== null && order.works !== "hasty" && order.works !== "deliberate") return { error: "That is not an order." };
+      const problem = bunkerProblem(held, order.works, turn.turn, hexAt(map, column, row)?.terrain ?? null);
+      if (problem !== null) return { error: problem };
+      const dug = withBunker(held, order.works);
+      return { units: replaced(units, held, dug), lines: [order.works === null ? `${held.name} is dug out again (${BUNKER_CITE}, rule B).` : `${held.name} is dug in as a tank bunker, ${order.works} works of ${String(dug.vehicle?.bunker?.full ?? 0)} (${BUNKER_CITE}, rule B).`] };
     }
     case "flip": {
       const flip = held.armsFlipped !== true;

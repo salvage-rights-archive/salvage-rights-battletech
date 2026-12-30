@@ -43,6 +43,7 @@ import { affects, plantsPlatoon, platoonVolley, platoonWeaponProblem } from "./p
 import { levelOf, moveMode, waterMotive } from "./move";
 import { pilotGunnery } from "./pilot";
 import { TURRET_CITE, inTurret, turretSights, type TurretSight } from "./extendable-turret";
+import { buriedWeapon } from "./bunker";
 import { stabilizerHit, strikeVehicle, vehicleFireModifier, vehicleFireProblem, vehicleWeaponWorks } from "./vehicles";
 
 export { armourLeft, isOut } from "./damage";
@@ -279,6 +280,7 @@ const inArm = (weapon: BoardWeapon): boolean => weapon.location === "LA" || weap
  */
 export function weaponWorks(unit: BoardUnit, weapon: BoardWeapon): boolean {
   if (unit.troopers !== undefined) return platoonWeaponProblem(unit, weapon) === null;
+  if (buriedWeapon(unit, weapon)) return false;
   if (unit.vehicle !== undefined && !onMechSheet(unit)) return vehicleWeaponWorks(unit, weapon);
   // A shoulder locked by an overhead swing stops its arm's weapons, and arms used up or at work on it fire nothing (maps/clubbing.ts).
   if (inArm(weapon) && (unit.frozen === weapon.location || unit.arms === "spent" || unit.arms === "thawing")) return false;

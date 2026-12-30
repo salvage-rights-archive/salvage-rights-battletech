@@ -36,6 +36,9 @@ import { LEVEL_ORDER } from "../../rules/levels";
 import { usePlaySettings } from "./playSettings";
 import LeaveConfirm from "../editor/LeaveConfirm";
 import { readPicture } from "../picture";
+import { AS_BUNKER_WORKS, bunkerUnit, canBeAsBunker } from "../../rules/as-bunker";
+import type { AsBunkerWorks } from "../../rules/as-bunker";
+import { ruleHref } from "../fan-tro/archaeology";
 import { withDrawing } from "../fan-tro/unit-drawings";
 import { STORAGE_READ_FAILED, STORAGE_WRITE_FAILED } from "../storage";
 import { isUnofficialUnit, printArcs } from "../../rules/as-print";
@@ -429,6 +432,21 @@ function UnitForm({ initial, isNew, review, storage }: { initial: AsUnit; isNew:
     }
   };
 
+  /** The tank dug in, saved beside it as a unit of its own (rules/as-bunker.ts). */
+  const saveBunker = async (works: AsBunkerWorks) => {
+    const dug = bunkerUnit(unit, works, crypto.randomUUID());
+    if (dug === null) return;
+    try {
+      await storage.save(dug);
+    } catch {
+      setStatus("");
+      setProblem(STORAGE_WRITE_FAILED);
+      return;
+    }
+    setProblem("");
+    setStatus(`Saved to your units: ${unitTitle(dug)}.`);
+  };
+
   const remove = async () => {
     try {
       await storage.remove(unit.id);
@@ -498,6 +516,16 @@ function UnitForm({ initial, isNew, review, storage }: { initial: AsUnit; isNew:
             </button>
           )}
         </div>
+        {!isNew && !dirty && canBeAsBunker(unit.card) && (
+          <div className="bt-actions">
+            {AS_BUNKER_WORKS.map((works) => (
+              <button key={works} type="button" className="bt-button bt-button--secondary" onClick={() => void saveBunker(works)}>
+                {`Save as a tank bunker, ${works} works`}
+              </button>
+            ))}
+            <Link to={ruleHref("tank-bunker")}>The house rule</Link>
+          </div>
+        )}
         {dirty && <p className="bt-hint">You have changes that are not saved.</p>}
         {invalid && <p className="bt-hint">Fix the marked fields to save or export.</p>}
       </header>

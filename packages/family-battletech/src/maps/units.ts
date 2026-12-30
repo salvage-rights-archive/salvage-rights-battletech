@@ -214,6 +214,8 @@ export interface VehicleState {
   tandemRotor?: boolean;
   /** True for a vehicle with an amphibious chassis or a flotation hull (TO:AUE), which may enter water a ground vehicle may not. */
   amphibious?: boolean;
+  /** Dug in as a tank bunker (maps/bunker.ts): the Construction Factor its earthworks have left, of how much. */
+  bunker?: { works: number; full: number };
 }
 
 /** A platoon's troopers: how many are left of how many, its damage divisor, and whether it is mechanized (p. 216). */
@@ -721,6 +723,8 @@ function readUnit(map: MapFile, value: unknown): BoardUnit | null {
       ...(v.tandemRotor === true ? { tandemRotor: true } : {}),
       ...(v.amphibious === true ? { amphibious: true } : {}),
     };
+    const bunker = isObject(v.bunker) ? { works: count(v.bunker.works), full: count(v.bunker.full) } : undefined;
+    if (bunker?.works !== undefined && bunker.full !== undefined && bunker.full > 0) unit.vehicle.bunker = { works: Math.min(bunker.works, bunker.full), full: bunker.full };
   }
   if (isObject(value.troopers)) {
     const t = value.troopers;

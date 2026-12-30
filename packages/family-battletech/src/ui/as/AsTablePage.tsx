@@ -5,6 +5,7 @@ import type { Store } from "@salvage-rights/shared";
 import { AS_PLAY_CITES } from "../../data/alpha-strike";
 import type { AsForce } from "../../rules/as-force";
 import { earthquake, endTurn, fitTable, isTable, newTable, resetTable, withAtmosphere, withAutorotation, withEjection, withEngineExplosions, withEnvironment, withMorale, withQuirks } from "../../rules/as-table";
+import { withBunkers } from "../../rules/as-bunker";
 import { quirkIds } from "../../rules/as-quirks";
 import { spaIds } from "../../rules/as-spa";
 import { initiativeBonuses, spaActions, spendSpa } from "../../rules/as-spa-table";
@@ -16,6 +17,7 @@ import { newAsUnit, unitTitle } from "../../rules/as-unit";
 import type { AsCard, AsUnit } from "../../rules/as-unit";
 import { STORAGE_READ_FAILED, STORAGE_WRITE_FAILED } from "../storage";
 import { useWakeLock } from "../useWakeLock";
+import { ruleHref } from "../fan-tro/archaeology";
 import AsInitiative from "./AsInitiative";
 import AsScore from "./AsScore";
 import { EnvironmentFields, environmentWords } from "./AsEnvironment";
@@ -182,6 +184,12 @@ function Table({ store, force, units, roster, table: initial }: { store: Store; 
           <input id="as-table-ejection" type="checkbox" checked={table.ejection === true} onChange={(event) => { change(withEjection(table, event.target.checked)); }} /> Ejection and self-destruct (optional, ASCE pp. 161-162)
         </label>
         <span className="bt-hint">{" A crew may leave its unit, which then stands immobile, or set its engine to blow at the end of the next turn. The crew of a 'Mech or fighter lost to an ammunition hit gets out by itself."}</span>
+      </p>
+      <p>
+        <label className="bt-check" htmlFor="as-table-bunkers">
+          <input id="as-table-bunkers" type="checkbox" checked={table.bunkers === true} onChange={(event) => { change(withBunkers(table, cards, event.target.checked)); }} /> Tank bunkers (house rule)
+        </label>
+        <span className="bt-hint">{" Before the first turn, a tracked, wheeled or hover vehicle with a turret may be dug in: it never moves and fires with its turret alone, and its earthworks add armor. "}<Link to={ruleHref("tank-bunker")}>The rule</Link></span>
       </p>
       <details>
         <summary>{`Battlefield conditions: ${environmentWords(table.environment)}`}</summary>

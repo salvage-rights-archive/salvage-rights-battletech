@@ -37,6 +37,7 @@ import {
   type VehicleHit,
 } from "../data/tw-damage-tables";
 import type { ShotArc } from "./arcs";
+import { BUNKER_CITE, onWorks } from "./bunker";
 import { LOCATION_WORDS, type Strike } from "./damage";
 import type { TerrainKind } from "./format";
 import { pilotPiloting } from "./pilot";
@@ -422,7 +423,15 @@ export function strikeVehicle(target: BoardUnit, groups: readonly number[], dire
     if (state === undefined) continue;
     // Damage to a rotor is a tenth of the grouping, rounding up, and slows the VTOL (p. 196).
     const rotor = code === "rot";
-    const points = rotor ? Math.ceil(group / 10) : group;
+    let points = rotor ? Math.ceil(group / 10) : group;
+    // A tank bunker's works take a hit on its buried hull; what they cannot hold goes through to it.
+    const works = onWorks(unit, code, points);
+    if (works.taken > 0) {
+      unit = works.unit;
+      points -= works.taken;
+      places.push(`${String(works.taken)} on the earthworks, ${works.left === 0 ? "which are gone" : `${String(works.left)} left`} (${BUNKER_CITE}, rule E)`);
+      if (points === 0) continue;
+    }
     const onArmor = Math.min(state.armor, points);
     const onInside = Math.min(state.structure, points - onArmor);
     const after: LocationState = { armor: state.armor - onArmor, structure: state.structure - onInside };
@@ -438,7 +447,7 @@ export function strikeVehicle(target: BoardUnit, groups: readonly number[], dire
       }
       break;
     }
-    if (hit.motive === true && !isVtol(unit)) {
+    if (hit.motive === true && !isVtol(unit) && unit.vehicle?.bunker === undefined) {
       const motive = motiveRoll(unit, direction, next);
       unit = motive.unit;
       next = motive.seed;

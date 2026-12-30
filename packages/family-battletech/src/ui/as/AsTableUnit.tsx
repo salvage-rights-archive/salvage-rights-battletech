@@ -1,4 +1,5 @@
 // One unit's card at the table: bubbles, what the hits have done to its numbers, the crippled numbers, and the orders for this turn.
+import { AS_BUNKER_ARMOR, AS_BUNKER_WORKS, bunkerAt, bunkerModeName, digIn, mayDig } from "../../rules/as-bunker";
 import { useState } from "react";
 import { AS_CRIT_EFFECTS, AS_CRIT_TABLES, AS_CRIT_TABLE_OF } from "../../data/alpha-strike";
 import type { CritKind } from "../../data/alpha-strike";
@@ -269,6 +270,17 @@ export default function AsTableUnit({ index, unit, member, table, change, modes 
             </button>
           </p>
           {staged.length > 0 && <p role="status">{`Waiting for the End Phase: ${staged.join(" + ")} = ${String(stagedTotal)}.`}</p>}
+          {table.bunkers === true && mayDig(table, index, unit.card) && (
+            <div className="bt-field">
+              <label htmlFor={id("bunker")}>{`Dig in ${name}`}</label>{" "}
+              <select id={id("bunker")} value={bunkerAt(table, index) ?? ""} onChange={(event) => { change(digIn(table, index, unit.card, AS_BUNKER_WORKS.find((works) => works === event.target.value) ?? null)); }}>
+                <option value="">No, it moves</option>
+                {AS_BUNKER_WORKS.map((works) => (
+                  <option key={works} value={works}>{`As a ${bunkerModeName(works)} (+${String(AS_BUNKER_ARMOR[works])} armor)`}</option>
+                ))}
+              </select>
+            </div>
+          )}
           {others.length > 0 && chosen && (
             <div className="bt-field" role="group" aria-label={`Mode change for ${name}`}>
               {entry.changing ? (

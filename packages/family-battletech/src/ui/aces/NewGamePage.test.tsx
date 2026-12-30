@@ -5,7 +5,7 @@ import { IDBFactory } from "fake-indexeddb";
 import { RouterProvider, createMemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { newAcesCard } from "../../rules/aces-card";
-import { newAsUnit } from "../../rules/as-unit";
+import { newAsUnit, parseSpecials } from "../../rules/as-unit";
 import { openAsStorage } from "../as/storage";
 import AcesHomePage from "./AcesHomePage";
 import GamePage from "./GamePage";
@@ -69,5 +69,23 @@ describe("New Aces game page", () => {
     await user.click(await screen.findByRole("button", { name: "Delete New game" }));
     await user.click(within(screen.getByRole("group", { name: "Confirm delete" })).getByRole("button", { name: "Delete" }));
     expect(await screen.findByText("No games saved on this device yet.")).toBeTruthy();
+  });
+
+  it("fields an old tank as a tank bunker, which has no deck", async () => {
+    const as = await openAsStorage();
+    const unit = newAsUnit("tank");
+    await as.save({ ...unit, name: { chassis: "Old Tank", model: "" }, card: { ...unit.card, type: "CV", role: "Brawler", pv: 20, armor: 3, structure: 3, move: [{ inches: 8, mode: "t" }], specials: parseSpecials("TUR(2/2/1)") } });
+    const user = userEvent.setup();
+    const router = createMemoryRouter([{ path: ACES_NEW_GAME, element: <NewGamePage /> }], { initialEntries: [ACES_NEW_GAME] });
+    render(<RouterProvider router={router} />);
+    await user.selectOptions(await screen.findByLabelText("Add a unit to automated force"), "Old Tank (PV 20)");
+    await user.click(screen.getByRole("button", { name: "Add to automated force" }));
+    expect(screen.getByLabelText("Aces deck of Old Tank")).toBeTruthy();
+    const choice = screen.getByLabelText("Tank bunker (house rule): Old Tank");
+    await user.selectOptions(choice, "hasty");
+    expect(screen.getByText("Old Tank (tank bunker, hasty works)", { selector: "strong" })).toBeTruthy();
+    expect(screen.queryByLabelText(/^Aces deck of/)).toBeNull();
+    await user.selectOptions(choice, "");
+    expect(screen.getByText("Automated force: 1 unit, 20 PV.")).toBeTruthy();
   });
 });

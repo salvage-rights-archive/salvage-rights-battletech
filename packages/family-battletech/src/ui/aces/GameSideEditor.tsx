@@ -2,13 +2,16 @@
 // automated unit from the decks the player has recorded. Emplacements get no deck (Aces p. 31).
 import { useState } from "react";
 import { AS_SKILL_NAMES, SKILLS } from "../../data/alpha-strike";
+import { AS_BUNKER_ARMOR, AS_BUNKER_WORKS, bunkerCard, bunkerModeName, canBeAsBunker } from "../../rules/as-bunker";
+import type { AsBunkerWorks } from "../../rules/as-bunker";
 import { clampSkill, skillAdjustedPv } from "../../rules/as-force";
 import type { AsForce } from "../../rules/as-force";
 import { isEmplacement, defaultDeck, unitFromRoster, unitsFromForce } from "../../rules/aces-game";
 import type { SetupUnit } from "../../rules/aces-game";
 import type { AsUnit } from "../../rules/as-unit";
 
-export type Row = SetupUnit & { key: string; pv: number };
+/** `tank` is the unit's own name and card while it is played as a tank bunker (rules/as-bunker.ts). */
+export type Row = SetupUnit & { key: string; pv: number; tank?: Pick<SetupUnit, "name" | "card">; works?: AsBunkerWorks };
 
 let counter = 0;
 export const newRow = (unit: SetupUnit): Row => ({ ...unit, key: `row-${String((counter += 1))}`, pv: unit.pv ?? skillAdjustedPv(unit.card.pv, unit.skill) });
@@ -36,6 +39,16 @@ export default function GameSideEditor({ id, title, automated, state, onChange, 
   const [unitChoice, setUnitChoice] = useState("");
   const setRow = (key: string, patch: Partial<Row>) => {
     onChange({ ...state, rows: state.rows.map((r) => (r.key === key ? { ...r, ...patch } : r)) });
+  };
+  const dig = (row: Row, works: AsBunkerWorks | undefined) => {
+    const tank = row.tank ?? { name: row.name, card: row.card };
+    const card = works === undefined ? tank.card : bunkerCard(tank.card, works);
+    if (card === null) return;
+    // An emplacement plays by no deck and is nobody's ally with one.
+    const { tank: _tank, works: _works, deck: _deck, automated: _ally, ...rest } = row;
+    void [_tank, _works, _deck, _ally];
+    const next: Row = { ...rest, card, name: works === undefined ? tank.name : `${tank.name} (${bunkerModeName(works)})`, pv: skillAdjustedPv(card.pv, row.skill), ...(works === undefined ? {} : { tank, works }) };
+    onChange({ ...state, rows: state.rows.map((r) => (r.key === row.key ? next : r)) });
   };
   const total = state.rows.reduce((sum, r) => sum + r.pv, 0);
 
@@ -116,6 +129,17 @@ export default function GameSideEditor({ id, title, automated, state, onChange, 
                       ))}
                     </select>
                   </div>
+                  {canBeAsBunker(row.tank?.card ?? row.card) && (
+                    <div className="bt-field">
+                      <label htmlFor={`${row.key}-bunker`}>{`Tank bunker (house rule): ${row.tank?.name ?? row.name}`}</label>
+                      <select id={`${row.key}-bunker`} value={row.works ?? ""} onChange={(e) => { dig(row, AS_BUNKER_WORKS.find((works) => works === e.target.value)); }}>
+                        <option value="">No, it moves</option>
+                        {AS_BUNKER_WORKS.map((works) => (
+                          <option key={works} value={works}>{`Dug in, ${works} works (+${String(AS_BUNKER_ARMOR[works])} armor)`}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                   {!automated && !emplacement && (
                     <label className="bt-check" htmlFor={`${row.key}-ally`}>
                       <input id={`${row.key}-ally`} type="checkbox" checked={row.automated === true} onChange={(e) => { setRow(row.key, { automated: e.target.checked }); }} />

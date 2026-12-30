@@ -11,7 +11,7 @@ import { SOLARIS7_COMMANDS_DIGEST, SOLARIS7_COMMAND_COUNT } from "../../data/sol
 import type { Solaris7Command } from "../../data/solaris7-commands";
 import { ARMORY_BLURB, armoryTotalLine, armoryTotals } from "./armories";
 import { CommandList, Fields } from "./ArchaeologyEntries";
-import { HOUSE_RULES } from "./house-rules";
+import { SOLARIS7_RULES } from "./house-rules";
 import { OwnersNote } from "./OwnersNote";
 import { BayEmblem, SiteEmblem, Tiles } from "./ArchaeologyTiles";
 import RulesUsed, { HouseCampaigns } from "./RulesUsed";
@@ -137,7 +137,7 @@ export default function Solaris7Page() {
           <Solaris7Weapons />
         </PagePart>
         <PagePart id="rules" name="Rules">
-          <RulesUsed rules={HOUSE_RULES} />
+          <RulesUsed rules={SOLARIS7_RULES} />
           <HouseCampaigns />
         </PagePart>
         <PagePart id="writings" name="Stories, articles and tools">

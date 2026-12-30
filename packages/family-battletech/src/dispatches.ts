@@ -7,6 +7,12 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "added",
+    title: "Tank bunkers",
+    text: "An old tank can be buried to its turret and fight on as a bunker. It is a new house rule for Classic, Alpha Strike and Aces, from an idea by PuppyLikesLaserPointers on the BattleTech forums, with truetanker's figures for the earthworks. Switch it on at the map board or the Alpha Strike table, or choose it when you set up an Aces game. The rule is under Rules, House rules.",
+  },
+  {
+    date: "2026-12-30",
     kind: "patched",
     title: "MekTek: links to its maker's own posts",
     text: "The magazine's page, its 'Mechs and its weapons now link what Ashley Pollard writes about each issue on the Paint-it-Pink blog, and no longer the copies of the magazine at Sarna.net, which went up there without Ashley's permission.",

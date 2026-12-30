@@ -17,6 +17,7 @@ import NotFound from "./NotFound";
 import SiteRulesText from "./SiteRulesText";
 import Solaris7MechRules from "./Solaris7MechRules";
 import Solaris7VehicleRules from "./Solaris7VehicleRules";
+import TankBunkerRules from "./TankBunkerRules";
 import "../classic.scss";
 import "./fan-tro.scss";
 
@@ -27,6 +28,7 @@ const WRITE_UPS: Readonly<Record<(typeof HOUSE_RULES)[number]["id"], ComponentTy
   "extendable-turret": ExtendableTurretRules,
   "solaris7-mechs": Solaris7MechRules,
   "solaris7-vehicles": Solaris7VehicleRules,
+  "tank-bunker": TankBunkerRules,
 };
 
 function ClassPage({ type }: { type: FanTroClass }) {
@@ -99,7 +101,7 @@ export default function RulePage() {
   if (rule === undefined) return <NotFound back={BACK} what="rule" />;
   const WriteUp = WRITE_UPS[rule.id];
   return (
-    <EntryPage back={BACK} title={rule.name} by={<Link to={SOLARIS7_HOME}>From the players of Solaris7</Link>} line={rule.line}>
+    <EntryPage back={BACK} title={rule.name} by={rule.site === undefined ? <Link to={SOLARIS7_HOME}>From the players of Solaris7</Link> : <Link to={siteHref(rule.site)}>From the BattleTech forums</Link>} line={rule.line}>
       <WriteUp top />
     </EntryPage>
   );

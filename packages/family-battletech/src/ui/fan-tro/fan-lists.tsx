@@ -239,7 +239,7 @@ export const useWeaponPages = (wanted = true) => useDigest<readonly Solaris7Weap
 // Rules: the team's write-ups of players' ideas and of other sites' table rules, and the rules of the team's own unit classes.
 
 export const RULE_ROWS: readonly ListRow[] = [
-  ...HOUSE_RULES.map(({ id, name, line }) => ({ id, name, meta: line, to: ruleHref(id), values: { maker: [SOLARIS7] } })),
+  ...HOUSE_RULES.map(({ id, name, line, site }) => ({ id, name, meta: line, to: ruleHref(id), values: { maker: [site === undefined ? SOLARIS7 : "BattleTech forum"] } })),
   { id: `solaris7-page-${String(EXPERIENCE_TABLE)}`, name: "MechWarrior experience table", meta: "Experience from battles, and what it buys. By a player of Solaris7.", to: gearHref(`solaris7-page-${String(EXPERIENCE_TABLE)}`), values: { maker: [SOLARIS7] } },
   ...SITE_RULES.filter((site) => site.game === undefined && site.tool === undefined).map((site) => ({ id: rulePageOf(site), name: site.name, meta: site.line, to: ruleHref(rulePageOf(site)), search: site.rules.map((one) => one.title).join(" "), values: { maker: [site.maker] } })),
   ...SALVAGE_RIGHTS_PUBLISHER.classes.map((type) => ({ id: type.id, name: type.name, meta: `Unit class: ${type.short} · ${TEAM}`, to: ruleHref(type.id), search: [type.summary, ...(type.others ?? []).flatMap(({ name, by }) => [name, by])].join(" "), values: { maker: [TEAM] } })),

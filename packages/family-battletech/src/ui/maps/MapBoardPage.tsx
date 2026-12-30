@@ -43,6 +43,7 @@ import { catalogFigures, loadScenario, scenarioMapOf, type HeldUnit, type Loaded
 import { PagePart, PageTabs } from "../frame/PageTabs";
 import ScenarioCard from "./ScenarioCard";
 import BoardSetup from "./BoardSetup";
+import DigButtons from "./DigButtons";
 import OptionalOrders, { optionWords, type Aim } from "./OptionalOrders";
 import AirStrikes from "./AirStrikes";
 import { armourWords, describe, weaponsLine } from "./unitWords";
@@ -89,7 +90,8 @@ function damageWords(unit: BoardUnit): string {
     const crits = [...(unit.vehicle.motiveHits ?? []).map((one) => `${one} motive damage`), ...(unit.vehicle.crits ?? [])];
     if (crits.length > 0) parts.push(crits.join(", "));
     if (unit.vehicle.stunned === true) parts.push("crew stunned");
-    if (unit.vehicle.immobile === true) parts.push("immobile");
+    if (unit.vehicle.bunker !== undefined) parts.push(`dug in, earthworks ${String(unit.vehicle.bunker.works)} of ${String(unit.vehicle.bunker.full)}`);
+    else if (unit.vehicle.immobile === true) parts.push("immobile");
   }
   if ((unit.pilotHits ?? 0) > 0) parts.push(`warrior hits ${String(unit.pilotHits)}`);
   if (unit.unconscious === true) parts.push("warrior unconscious");
@@ -1305,6 +1307,17 @@ export default function MapBoardPage() {
                               </button>{" "}
                             </>
                           )}
+                          <DigButtons
+                            held={held}
+                            turn={turnState.turn}
+                            map={map}
+                            rules={rules}
+                            onDig={(works) => {
+                              orderFor(held, { kind: "dig", at: { column: held.column, row: held.row }, works }, (lines) => {
+                                setBoardNotice(lines.join(" "));
+                              });
+                            }}
+                          />
                           {held.turret === undefined ? null : (
                             <>
                               <button

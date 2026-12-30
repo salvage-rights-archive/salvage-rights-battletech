@@ -122,7 +122,7 @@ function used(unit: BoardUnit, allowed: number): boolean {
     (unit.weapons ?? []).some((weapon) => weapon.jammed === true || (weapon.lost ?? 0) > 0) ||
     (unit.troopers !== undefined && (unit.troopers.left !== unit.troopers.full || unit.troopers.hurt === true)) ||
     (unit.vehicle !== undefined &&
-      ((unit.vehicle.motiveHits?.length ?? 0) > 0 || (unit.vehicle.crits?.length ?? 0) > 0 || unit.vehicle.stunned === true || unit.vehicle.destroyed === true || unit.vehicle.immobile === true))
+      ((unit.vehicle.motiveHits?.length ?? 0) > 0 || (unit.vehicle.crits?.length ?? 0) > 0 || unit.vehicle.stunned === true || unit.vehicle.destroyed === true || unit.vehicle.immobile === true || unit.vehicle.bunker !== undefined))
   );
 }
 

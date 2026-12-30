@@ -26,7 +26,7 @@ const SECTIONS: readonly HubSection[] = [
   },
   {
     name: "House rules",
-    line: "Rules from players of the old Solaris7 site.",
+    line: "Rules from players' ideas, most of them from the old Solaris7 site.",
     links: HOUSE_RULES.map(({ id, name }) => ({ name, to: ruleHref(id) })),
   },
   {
