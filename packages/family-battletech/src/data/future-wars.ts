@@ -1,15 +1,21 @@
-// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 27, 28, 29 and 36, built from the sheets it prints. It is recovered here for others and
+// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 27, 28, 29, 32, 34 and 36, built from the sheets it prints. It is recovered here for others and
 // asks its makers to tell us if the designs should go. Not here: the Rook RK-BU3, Rattler RT-L3R, Superhawk SHP-3P, Birdman BDM-1A, Ogre OGR-3E, Ice Man III ICMN-3, Grand Reaver GND-1R, Butterfly and
-// Stormbringer STB-3R, which mordel.net has; the Rafael C3 Command HQ, whose 25 items are far over what a vehicle of 75 tons may hold; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; and the designs of issue 33, which
+// Stormbringer STB-3R, which mordel.net has; the Rafael C3 Command HQ, whose 25 items are far over what a vehicle of 75 tons may hold; issue 32's Equalizer, Fire Ant, Patrolman, Pulsar and Rifleman-II, and issue 34's Aggressor, Ripper, Skull Hunter and three Hell Cats, which it has too; issue 32's Garrison, around two AC/30 of the
+// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; and the designs of issue 33, which
 // Sarna's Downloads have as files that can be imported.
 import type { LiveMechRow, LiveMechSite } from "./live-mechs";
 import type { LiveVehicleRow } from "./live-vehicles";
 
 export const FUTURE_WARS_SITE: LiveMechSite = { id: "future-wars", maker: "Future Wars", gone: true, recovered: "It was in the magazine Future Wars, which ended in the 1990s. Sarna's Downloads have a copy." };
+/** For a design with extended LRMs, which are in Tactical Operations and not in the magazine's own rules. */
+const FUTURE_WARS_NOW: LiveMechSite = { ...FUTURE_WARS_SITE, edition: "total-warfare" };
 const pdf = (issue: number): string => `https://www.sarna.net/files/info/media/magazines/future_wars_${String(issue)}.pdf`;
-const row = (id: string, issue: number, chassis: string, model: string, tons: number, by?: string, remark?: string, unused?: number, omni?: string): LiveMechRow =>
-  [`fw-${id}`, chassis, model, tons, FUTURE_WARS_SITE, pdf(issue), by, `It is in issue ${String(issue)}.${remark === undefined ? "" : ` ${remark}`}`, unused, omni];
+const row = (id: string, issue: number, chassis: string, model: string, tons: number, by?: string, remark?: string, unused?: number, omni?: string, site = FUTURE_WARS_SITE): LiveMechRow =>
+  [`fw-${id}`, chassis, model, tons, site, pdf(issue), by, `It is in issue ${String(issue)}.${remark === undefined ? "" : ` ${remark}`}`, unused, omni];
 const OTTAWA = "The magazine only describes this one: what each of its weapons is, their places and their ammunition are ours.";
+const NO_ARTEMIS = "Its sheet gives its extended LRMs Artemis IV, which the rules do not allow, so ours has none.";
+const NEEDLER = "Its table counts its engine half a ton too light, so ours has half a ton less armor.";
+const NAGINATA = "The rules give its missile racks a slot more than its sheet does, so its C3 computer is in the other torso here and its right arm has no hand.";
 
 export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("arc-6l", 27, "Archer II", "ARC-6L", 85, "D. L.", "The magazine also calls it the Havoc. Its sheet shows about five tons of armor more than its tonnage has room for, so ours has less, placed by us, and some of its ammunition is in its legs."),
@@ -30,6 +36,19 @@ export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("ottawa-b", 36, "Ottawa", "Bravo", 70, "T. M.", OTTAWA, 0.5, "fw-ottawa"),
   row("ottawa-c", 36, "Ottawa", "Charlie", 70, "T. M.", OTTAWA, 0.5, "fw-ottawa"),
   row("ottawa-d", 36, "Ottawa", "Delta", 70, "T. M.", OTTAWA, 0.5, "fw-ottawa"),
+  row("swb-1b", 32, "Swashbuckler", "SWB-1B", 45, "V. E.", "It jumps with strap-on boosters of the magazine's own rules, which weigh nothing and are dropped after use; ours walks and runs only."),
+  row("clm-5r", 32, "Claymore", "CLM-5R", 60, "V. E.", "Two of its points of armor are on each leg instead of each side torso, which has no room for them. Its sheet leaves 3 tons unused.", 3),
+  row("cmd-70", 32, "Commander", "CMD-70", 70, "V. E.", "Its cruise missile launcher is the magazine's own; the Arrow IV has the same weight, size and ammunition, so ours has that. Its table counts more tons than a 'Mech of its weight may have; ours has the ferro-fibrous armor of its sheet, 12 tons of it."),
+  row("bl-8d", 32, "Blade", "BL-8D", 75, "J. W.", "Its article gives it the 375 engine that its speed needs, and its table a lighter one; with the right one its armor is a ton less. It has no room left for the triple-strength myomer of its article."),
+  row("sting-a1", 32, "Bushmaster", "STING-A1", 100, "R. A.", "Its table calls its engine extra-light, but its sheet shows a standard one, and with that it weighs 100 tons exactly."),
+  row("pgs-100tko", 32, "Pugilist", "PGS-100TKO", 45, undefined, "Its sheet leaves 3.5 tons unused.", 3.5),
+  row("blr-3sc", 34, "BattleMaster", "BLR-3SC", 85, "G. D.", `Its record sheet calls it the BLR-5D. ${NO_ARTEMIS} That leaves a ton unused.`, 1, undefined, FUTURE_WARS_NOW),
+  row("blr-3mc", 34, "BattleMaster", "BLR-3MC", 85, "G. D.", "Its article describes it. The places of its weapons, its four jump jets and its two more heat sinks are ours."),
+  row("ndr-3l", 34, "Needler", "NDR-3L", 20, "V. E.", NEEDLER),
+  row("ndr-3e", 34, "Needler", "NDR-3E", 20, "V. E.", `Its article describes it: medium lasers for the pulse lasers, a second small laser and Guardian ECM. ${NEEDLER}`),
+  row("ndr-3c", 34, "Needler", "NDR-3C", 20, "V. E.", `Its article describes it: two medium lasers, Guardian ECM and a C3 slave unit. ${NEEDLER}`),
+  row("ngt-5d", 34, "Naginata", "NGT-5D", 95, "B. S.", `${NO_ARTEMIS} That leaves 3 tons unused. ${NAGINATA}`, 3, undefined, FUTURE_WARS_NOW),
+  row("ngt-5e", 34, "Naginata", "NGT-5E", 95, "B. S.", `Its article describes it: three medium lasers in place of the Artemis IV systems. ${NAGINATA}`, undefined, undefined, FUTURE_WARS_NOW),
 ];
 const tank = (id: string, chassis: string, model: string, tons: number, remark: string): LiveVehicleRow => [`fw-${id}`, chassis, model, tons, `It is in issue 28. ${remark}`, pdf(28), undefined, FUTURE_WARS_SITE];
 export const FUTURE_WARS_VEHICLES: readonly LiveVehicleRow[] = [

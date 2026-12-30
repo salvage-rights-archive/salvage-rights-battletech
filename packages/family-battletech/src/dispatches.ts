@@ -12,6 +12,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     text: "The Workshop's Ready-made part now lists every official and fan-made unit of its kind that your edition has the parts for, by era, tech base and rules level. About 3,000 official fighters, ships, suits of battle armor, platoons and support vehicles that mordel.net does not have open from our own copy, thanks to the MegaMek Team's open data. On the import page you can now find an official 'Mech or vehicle by name and get its Classic design and its Alpha Strike card together.",
   },
   {
+    date: "2026-12-30",
+    kind: "added",
+    title: "Thirteen more 'Mechs from Future Wars",
+    text: "Two more issues of the old fan magazine: the hatchet-swinging Pugilist and Blade, the 100-ton Bushmaster, the Commander with its cruise missile, the Swashbuckler, the Claymore, two BattleMasters, the 20-ton Needler in three versions, and the Naginata, a 95-ton missile boat that commands a C3 network. Each page says what we had to change to make it legal.",
+  },
+  {
     date: "2026-12-29",
     kind: "added",
     title: "Sixteen designs from Future Wars",
