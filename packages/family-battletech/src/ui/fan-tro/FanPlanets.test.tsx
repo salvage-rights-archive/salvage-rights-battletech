@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { MemoryRouter } from "react-router";
 import { loadDigest } from "@salvage-rights/shared";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { FAN_PLANETS_DIGEST, FAN_SYSTEM_COUNT } from "../../data/fan-planets";
+import { FAN_PLANETS_DIGEST, FAN_SYSTEM_COUNT, FORUM_PLANET_MAKERS } from "../../data/fan-planets";
 import type { FanBody, FanSystem } from "../../data/fan-planets";
 import { MAP_ERAS, STAR_MAP_DIGEST } from "../../data/star-map";
 import type { StarMapData } from "../../data/star-map";
@@ -37,12 +37,15 @@ describe("the data of the fan planets", () => {
     expect(all).toHaveLength(FAN_SYSTEM_COUNT);
     expect(new Set(all.map((one) => one.id)).size).toBe(all.length);
     for (const one of all) {
-      expect(one.read === undefined, one.name).toBe(one.kind === "lost");
+      expect(one.read === undefined, one.name).toBe(one.kind === "lost" || one.live !== undefined);
+      expect(one.live !== undefined || one.kind !== "extended", one.name).toBe(true);
+      if (one.live !== undefined) expect([one.words, one.live]).toEqual(["ours", [expect.stringMatching(/^https:\/\/www\.battletech\.com\/forums\/index\.php\/topic,\d+\.0\.html$/), expect.stringMatching(/^\d{4}-\d\d-\d\d$/)]]);
       if (one.read !== undefined) expect(one.read).toMatch(/^https:\/\/web\.archive\.org\/web\/\d{4,14}\//);
       expect((one.bodies ?? []).length > 0, one.name).toBe(one.kind !== "lost");
       // A place in a fan's system is ours; one in an official system is not.
-      expect(one.guess !== undefined, one.name).toBe(one.kind !== "official" && one.at !== undefined);
+      expect(one.guess !== undefined, one.name).toBe(one.kind !== "official" && one.kind !== "extended" && one.at !== undefined);
     }
+    expect([...new Set(all.filter((one) => one.live !== undefined).map((one) => one.maker))].sort()).toEqual(FORUM_PLANET_MAKERS);
     expect(JSON.stringify(all)).not.toMatch(/[\w.]+@[\w-]+\.\w/);
   });
 
@@ -83,7 +86,7 @@ describe("the data of the star map", () => {
     const stars = buildStars(map, fans);
     expect(stars).toHaveLength(map.systems.length + fans.length - joined.length);
     expect(new Set(stars.map((star) => star.id)).size).toBe(stars.length);
-    expect(stars.filter((star) => star.at === undefined).map((star) => star.name)).toEqual(["Haven (S101)", "Nelson", "New Ireland", "New Narius", "S127"]);
+    expect(stars.filter((star) => star.at === undefined).map((star) => star.name)).toEqual(["Erusan", "Haven (S101)", "Nelson", "New Ireland", "New Narius", "S127"]);
   });
 });
 
@@ -202,6 +205,15 @@ describe("the map page", () => {
     expect(await within(card()).findByRole("heading", { level: 2 })).toBeTruthy();
   });
 
+  it("keeps an official star on the map without what a hidden creator added", async () => {
+    await opened(PlanetsPage, "/?at=cambiano");
+    expect(within(card()).getByRole("link", { name: "Open Cambiano" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Custom planets" }));
+    expect(within(card()).getByRole("heading", { name: "Cambiano" })).toBeTruthy();
+    expect(within(card()).getByText("Nothing here from the fans so far.")).toBeTruthy();
+    expect(within(card()).queryByRole("link", { name: "Open Cambiano" })).toBeNull();
+  });
+
   it("follows a year, typed or chosen, and says so where the map has no such year", async () => {
     await opened(PlanetsPage, "/?at=luthien");
     search("luthien 3049");
@@ -220,12 +232,12 @@ describe("the map page", () => {
     expect(screen.getByRole("button", { name: /^Omi / })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /^Choose creators/ }));
     const dialog = await screen.findByRole("dialog", { name: "Whose planets to show" });
-    expect(within(dialog).getAllByRole("checkbox")).toHaveLength(6);
+    expect(within(dialog).getAllByRole("checkbox")).toHaveLength(9);
     fireEvent.click(within(dialog).getByRole("checkbox", { name: /^James the Dark/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Done" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.queryByRole("button", { name: /^Omi / })).toBeNull();
-    expect(screen.getByRole("button", { name: "Choose creators (5 of 6)" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Choose creators (8 of 9)" })).toBeTruthy();
     cleanup();
     resetMapMakers();
     await opened(PlanetsPage, "/?at=omi");
@@ -263,6 +275,14 @@ describe("the page of a system", () => {
     const panel = screen.getByRole("region", { name: body.name });
     expect(within(panel).getAllByRole("link", { name: armory.name })[0]?.getAttribute("href")).toBe(armoryAuthorHref(armory.key!));
     expect(screen.getByText(/copy none of it/)).toBeTruthy();
+  });
+
+  it("shows an official star that a fan filled in, with the topic and the day it was read by hand", async () => {
+    await opened(StarSystemPage, "/?id=cambiano");
+    expect(screen.getByText("Official system · its worlds by Ramblefire · 17 bodies")).toBeTruthy();
+    expect(screen.getByText(/The star and its place are official\. .* the work of Ramblefire, .*read there by hand 29 Dec 2026/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "The topic on the forum" }).getAttribute("href")).toContain("topic,87650.0");
+    expect(screen.queryByRole("link", { name: "Saved copy of the page" })).toBeNull();
   });
 
   it("says so when only a title is left, and when there is no such system", async () => {

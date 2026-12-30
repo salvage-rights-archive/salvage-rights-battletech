@@ -1,4 +1,5 @@
 // The WarShips that the btbooks.ru workshop gives as text, under AeroTech 2, the rules it builds them by: with credit and a link, and none of their story kept. Those of tro42.com (data/tro42-aero.ts) are built the same way.
+import { DEFAULT_AERO_EDITION } from "./aero";
 import type { AeroPlace, AeroReadyMadeSpec } from "./aero-ready-made";
 import { BTBOOKS } from "./btbooks-mechs";
 import { DRAGONS_TEETH_SHIPS } from "./dragons-teeth-ships";
@@ -14,6 +15,8 @@ export interface LiveShip extends Figures {
   /** Its weapons and ammunition by arc; a line for two arcs gives what each of the two has. An arc with a star is a wing that fires aft. */
   readonly arms: readonly (readonly [arcs: string, ...items: readonly (readonly [id: string, count: number, tons?: number])[]])[];
   readonly techBase?: "clan";
+  /** The rules its page uses, where they are not AeroTech 2. */
+  readonly edition?: typeof DEFAULT_AERO_EDITION;
   /** Where it is not a WarShip. */
   readonly unitType?: "dropship" | "jumpship";
   readonly shape?: "aerodyne" | "spheroid";
@@ -86,6 +89,22 @@ export const LIVE_SHIPS: readonly LiveShip[] = [
   ...TRO42_SHIPS,
   ...DRAGONS_TEETH_SHIPS,
   ...SARNA_STORY_SHIPS,
+  {
+    id: "forum-fury-boarding-craft", edition: DEFAULT_AERO_EDITION, from: { site: { id: "battletech_forum", maker: "BattleTech forum" }, page: "https://www.battletech.com/forums/index.php/topic,87650.0.html", by: "AlphaMirage" },
+    chassis: "Fury", model: "Fast Boarding Craft", unitType: "dropship", shape: "aerodyne", year: 3086, tons: 1900, safe: 5, si: 12, fuelTons: 140, armor: { type: "ferro-aluminum", tons: 54, points: { NO: 302, LW: 254, RW: 254, AF: 205 } },
+    // 76 double heat sinks, 30 of them free with the engine.
+    heatSinks: { type: "double", count: 46 }, crew: 10, systems: {}, quarters: { officers: 2, crew: 8, steerage: 60 },
+    bays: [{ kind: "cargo", capacity: 238.5, doors: 4 }],
+    arms: [
+      ["NO", ["medium-laser-is", 4], ["er-ppc-is", 3], ["ams-is", 5], ["ammo-ams-is", 1, 10]],
+      ["LW RW", ["lrm-20-is", 3], ["artemis-iv-is", 3], ["ammo-lrm-20-is", 1, 7], ["medium-laser-is", 3], ["ams-is", 3], ["ammo-ams-is", 1, 4]],
+      ["LW* RW*", ["ams-is", 3], ["ammo-ams-is", 1, 4]],
+      ["AF", ["medium-laser-is", 4], ["ac-10-is", 1], ["ammo-ac-10-is", 1, 2], ["ams-is", 5], ["ammo-ams-is", 1, 10], ["er-ppc-is", 2]],
+      ["NO", ["lifeboat-aerospace-is", 10]],
+    ],
+    printedBv: 6932, bv: 7081,
+    remark: "The topic was read there by hand on 29 December 2026. A Fury made over to board ships and stations: beside its crew of 10 it carries 40 marines and 20 more in battle armor. They have quarters in steerage here, a choice of ours, and that leaves 36 tons free. It has 10 life boats and no escape pods.",
+  },
   {
     id: "froggie-intruder-ba", from: { site: { id: FROGGIE_ID, maker: FROGGIE }, page: "http://www.ajfroggie.com/battletech/at2/dropships/intruder-ba.htm", by: "Froggie" },
     chassis: "Intruder-BA", model: "Assault Ship", unitType: "dropship", shape: "spheroid", year: 3059, tons: 3200, safe: 4, si: 25, fuelTons: 500, armor: { type: "standard", tons: 90, points: { NO: 460, LS: 380, RS: 380, AF: 320 } },

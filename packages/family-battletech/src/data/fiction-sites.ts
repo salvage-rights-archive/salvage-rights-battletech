@@ -3,6 +3,19 @@
 import { LIVE_FICTION } from "./live-fiction";
 import type { LiveFictionSite } from "./live-fiction";
 
+const MECHSTRATEGEN = "https://mechstrategen.de/wp-content/uploads/";
+/** The campaign booklets of MechStrategen (its campaigns page, 29 December 2026). Its imprint allows copies for private use only, so each is a link. */
+const MECHSTRATEGEN_CAMPAIGNS: LiveFictionSite["works"] = [
+  ["Battle for Brixtania", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2025/12/BT_AS_Schlacht_Brixtania-en-GB_1_1.pdf`],
+  ["Broken Sword", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2025/12/BT_AS_Broken_sword-en-GB_1_1.pdf`],
+  ["Battle for Damian", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2025/12/BT_AS_damian-en-GB_1_1.pdf`],
+  ["Die Schlacht um Luthien 3052 (The Battle of Luthien)", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2025/12/die-schlacht-um-luthien-3052-operation-dragonslayer.pdf`],
+  ["Die Falle von Wolcott (The Wolcott Trap)", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2026/01/die-falle-von-wolcott.pdf`],
+  ["Abspaltung von Andurien 3030-3040 (The Secession of Andurien)", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2026/04/abspaltung-von-andurien-3030-3040.pdf`],
+  ["Die Schlacht von New Avalon (The Battle of New Avalon)", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2026/05/die-schlacht-von-new-avalon.pdf`],
+  ["Der Krieg von 3039 (The War of 3039)", "Sören Spieckermann (MechStrategen)", "Alpha Strike campaign", `${MECHSTRATEGEN}2026/07/der-krieg-von-3039.pdf`],
+];
+
 const FOUND_SINCE: readonly LiveFictionSite[] = [
   { id: "evilnet_fanfic", title: "The Official UNofficial BattleTech Fan Fiction Archive", url: "https://web.archive.org/web/2/http://www.evilnet.net/~fanfic/", works: [
     ["[Alt Univ] A New History, Part One", "Lerxst", "Fan fiction", "https://web.archive.org/web/2/http://www.evilnet.net/~fanfic/fiction/althist1v1.html"],
@@ -317,7 +330,7 @@ const FOUND_SINCE: readonly LiveFictionSite[] = [
 
 /** The survey took one site for a comic: it shows painted miniatures. */
 const TITLES: Readonly<Record<string, string>> = { greggles: "Greggles: painted 'Mechs" };
-export const FICTION_SITES: readonly LiveFictionSite[] = [...LIVE_FICTION, ...FOUND_SINCE].map((site) => ({ ...site, title: TITLES[site.id] ?? site.title }));
+export const FICTION_SITES: readonly LiveFictionSite[] = [...LIVE_FICTION, ...FOUND_SINCE].map((site) => ({ ...site, title: TITLES[site.id] ?? site.title, ...(site.id === "mechstrategen" ? { works: [...site.works, ...MECHSTRATEGEN_CAMPAIGNS] } : {}) }));
 
 /** The stories that players of the present Solaris7 posted on its forum, each on its writer's page here: [title, writer]. */
 export const SOLARIS7_LORE: readonly (readonly [title: string, author: string])[] = [

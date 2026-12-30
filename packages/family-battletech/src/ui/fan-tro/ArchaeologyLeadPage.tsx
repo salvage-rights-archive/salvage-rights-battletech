@@ -12,6 +12,7 @@ import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_ID, HEDGEHOG_ID } from "../../data/dra
 import { DRAGONS_HOBBIES_UNITS } from "../../data/dragons-hobbies-units";
 import { BCG3025, BCG3025_ID, BCG3025_MECHS, BCG3025_VEHICLES } from "../../data/bcg3025";
 import { FICTION_SITES } from "../../data/fiction-sites";
+import { languageOf } from "../../data/not-stories";
 import { TABLE_GEAR } from "../../data/site-gear";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
@@ -236,7 +237,7 @@ export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead })
           </p>
           <ul className="ft-live-works" aria-labelledby="ft-lead-fiction">
             {fiction.works.map((work) => (
-              <LiveWork key={work[3]} work={work} language={fiction.language} />
+              <LiveWork key={work[3]} work={work} language={languageOf(work[3], fiction.language)} />
             ))}
           </ul>
         </section>

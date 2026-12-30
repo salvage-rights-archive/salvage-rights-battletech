@@ -21,8 +21,8 @@ const siteOf = (id: string): SharedSite => {
 };
 export const SHARED_SITES: readonly SharedSite[] = Object.keys(SHARED_SITE_PEOPLE).map(siteOf);
 
-/** A work as the digest has it: a unit's name, with its type, tons and number where Mordel serves it, or a work's title, its kind, its page where it has one, and the archived copy of that (forum.ts). */
-export type SharedWork = readonly [title: string, kind?: string, tonsOrPage?: number | string, idOrCopy?: number | string];
+/** A work as the digest has it: a unit's name, with its type, tons and number where Mordel serves it, or a work's title, its kind, its page where it has one, and the archived copy of that, or null and the day the owner read it there by hand (forum.ts). */
+export type SharedWork = readonly [title: string, kind?: string, tonsOrPage?: number | string, idOrCopy?: number | string | null, readOn?: string];
 export type SharedWorks = Readonly<Record<string, readonly SharedWork[]>>;
 
 export const sameName = (a: string, b: string): boolean => (plainName(a) || a) === (plainName(b) || b);

@@ -1,5 +1,5 @@
 // The topics of the official BattleTech forums that hold fan work, each a link. The forums' terms forbid crawling and scraping, so nothing is collected there: a topic
-// is listed only when a web archive has a copy of it, and its row says which and from when. We keep the title, who started it and the links, and no text.
+// is listed only when a web archive has a copy of it, and its row says which and from when, or when the owner read it there by hand, and its row says that and the day. We keep the title, who started it and the links, and no text.
 import { useDigest } from "@salvage-rights/shared";
 import type { ListRow } from "@salvage-rights/shared";
 import { SHARED_SITE_PEOPLE } from "../../data/shared-site-people";
@@ -18,10 +18,16 @@ export function copyWords(copy: string): string {
   if (year === undefined) return "Common Crawl copy";
   return `archive.org copy of ${String(Number(day))} ${MONTHS[Number(month) - 1] ?? ""} ${year}`;
 }
+/** "read there by hand 29 Dec 2026", from the day. */
+export function readWords(day: string): string {
+  const [year, month, date] = day.split("-");
+  return `read there by hand ${String(Number(date))} ${MONTHS[Number(month) - 1] ?? ""} ${year ?? ""}`;
+}
 /** The same, in a row's second line. */
-export const COPY_WORDS = /archive\.org copy of \d+ \w+ \d{4}|Common Crawl copy/;
+export const COPY_WORDS = /read there by hand \d+ \w+ \d{4}|archive\.org copy of \d+ \w+ \d{4}|Common Crawl copy/;
 /** What a row of a topic says of its archived copy, and the way there. A topic whose number nobody knows opens the copy itself. */
-export function copyOf([title, , topic, copy]: SharedWork): { words: string; also?: NonNullable<ListRow["also"]> } | undefined {
+export function copyOf([title, , topic, copy, readOn]: SharedWork): { words: string; also?: NonNullable<ListRow["also"]> } | undefined {
+  if (readOn !== undefined) return { words: readWords(readOn) };
   if (typeof copy !== "string") return undefined;
   return { words: copyWords(copy), ...(topic === copy ? {} : { also: { label: "Archived copy", about: title, href: copy } }) };
 }

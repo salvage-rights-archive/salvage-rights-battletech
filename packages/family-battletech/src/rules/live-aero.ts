@@ -35,20 +35,21 @@ export const isLiveShip = (id: string): boolean => LIVE_SHIPS.some((one) => one.
 export async function liveShipOf(id: string): Promise<AeroRecord | undefined> {
   const design = LIVE_SHIPS.find((one) => one.id === id);
   if (design === undefined) return undefined;
-  const { arms, printedBv, bv, remark, from, unitType = "warship", ...figures } = design;
+  const { arms, printedBv, bv, remark, from, unitType = "warship", edition = LIVE_SHIPS_EDITION, ...figures } = design;
   const { site, page, by } = shipSource(design);
-  const record = aeroSpecRecord({ ...figures, edition: LIVE_SHIPS_EDITION, mounts: shipMounts(arms), book: site.maker, page: 1, unitType, ...(unitType === "dropship" ? { use: "military" as const } : {}) }, await loadCatalog());
+  const record = aeroSpecRecord({ ...figures, edition, mounts: shipMounts(arms), book: site.maker, page: 1, unitType, ...(unitType === "dropship" ? { use: "military" as const } : {}) }, await loadCatalog());
   // An arc with a star is a wing that fires aft.
   record.mounts = record.mounts.map((mount) => (mount.arc.endsWith("*") ? { ...mount, arc: mount.arc.slice(0, -1), aft: true } : mount));
   delete record.official;
   record.id = id;
+  if (edition === DEFAULT_AERO_EDITION) record.rulesLevel = "fan-made";
   record.notes = {
     notes: [
       siteCredit(site, by, page),
       from === undefined
         ? "Built here under AeroTech 2. Its spare parts are in the cargo bay; its food, life boats and escape pods are the tons left over."
         : Object.keys(figures.quarters).length > 0
-          ? `Built here under AeroTech 2${unitType === "dropship" ? ", with every ton its page prints" : ""}.`
+          ? `Built here under ${edition === DEFAULT_AERO_EDITION ? "the current rules" : "AeroTech 2"}${unitType === "dropship" && edition === LIVE_SHIPS_EDITION ? ", with every ton its page prints" : ""}.`
           : "Built here under AeroTech 2. Its quarters, life boats and escape pods are the tons left over.",
       ...(printedBv === undefined || printedBv === bv ? [] : [`Its page prints a Battle Value of ${printedBv.toLocaleString("en-US")}.`]),
       ...(remark === undefined ? [] : [remark]),

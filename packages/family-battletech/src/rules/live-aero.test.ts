@@ -153,6 +153,20 @@ describe("the ships of the DropShipCommand Tech Readout", () => {
   });
 });
 
+describe("the Fury Fast Boarding Craft of the forum", () => {
+  it("has the heat sinks and armor of its topic, breaks no current rule and makes a card", async () => {
+    const id = "forum-fury-boarding-craft";
+    const record = await fanAeroOf(id, noDigest);
+    if (record === undefined) throw new Error(id);
+    const { findings, unit } = convertAero(record, catalog);
+    expect([record.editionId, record.rulesLevel, craftHeat(record)?.total, craftArmor(record)?.allocated, craftTally(record, catalog).remaining]).toEqual([DEFAULT_AERO_EDITION, "fan-made", 76, 1015, 36]);
+    expect([aeroBattleValue(record, catalog)?.total, errorsOf(record), findings.filter((f) => CARD_FAULTS.includes(f.code)).map((f) => f.message)]).toEqual([LIVE_SHIPS.find((one) => one.id === id)?.bv, [], []]);
+    expect(unit.card.pv).toBeGreaterThan(0);
+    expect(record.notes.notes).toContain("AlphaMirage");
+    expect(record.notes.notes).toContain("Its page prints a Battle Value of 6,932.");
+  });
+});
+
 describe("the Dragon's Teeth ships and fighters, of a site that is gone", () => {
   it("have the drive, the heat sinks and the armor their pages print, break no rule, now or under AeroTech 2, and make a card", async () => {
     // [K-F drive integrity, heat sinks, armor of all facings, tons left over]; a DropShip has no drive. The Victory's page has drive integrity 19: it rounds up what the book rounds off.

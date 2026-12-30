@@ -5,6 +5,7 @@ import type { FanBody, FanSystem } from "../../data/fan-planets";
 import { PLANETS_PAGE } from "./archaeology";
 import { Fields } from "./ArchaeologyEntries";
 import { bodyType, inOrder, systemMeta, useSystems } from "./fan-planets";
+import { readWords } from "./forum";
 import NotFound from "./NotFound";
 import { armoryAuthorHref } from "./solaris7-authors";
 import "../classic.scss";
@@ -14,7 +15,11 @@ const BACK = { to: PLANETS_PAGE, label: "Fan planets" };
 
 const place = (value: number, plus: string, minus: string): string => `${String(Math.abs(value))} light years to ${value < 0 ? minus : plus}`;
 
-function sourceText({ kind, words, maker }: FanSystem): string {
+function sourceText({ kind, words, maker, live }: FanSystem): string {
+  if (live !== undefined) {
+    const whose = kind === "extended" ? `The star and its place are official. Its worlds and people are the work of ${maker}` : `This system is the work of ${maker}`;
+    return `${whose}, from a topic on the forum of battletech.com, ${readWords(live[1])}. The wording here is ours, and the topic has more.`;
+  }
   if (kind === "lost") return "The old Solaris7 site is gone, and this page of it was never saved. If you have it, tell us.";
   if (kind === "official") return "The old Solaris7 site is gone. The armories are from its page of this world. Its description of the world came from the published books, so we link the saved page and copy none of it.";
   return `This system is the work of ${maker}. The site is no longer online. ${words === "ours" ? "The wording here is ours, and the link opens a saved copy of the page." : "The text is as its maker wrote it, and the link opens a saved copy of the page."}`;
@@ -60,7 +65,7 @@ export default function StarSystemPage() {
   }
   const system = data.find((one) => one.id === params.get("id"));
   if (system === undefined) return <NotFound back={BACK} what="star system" />;
-  const { id, name, at, guess, star, facts = [], text = [], bodies = [], read } = system;
+  const { id, name, at, guess, star, facts = [], text = [], bodies = [], read, live } = system;
   const fields = [
     ...(star === undefined ? [] : [{ label: "Star", value: star }]),
     ...facts.map(([label, value]) => ({ label, value })),
@@ -83,6 +88,13 @@ export default function StarSystemPage() {
       source={
         <>
           <p>{sourceText(system)}</p>
+          {live !== undefined && (
+            <p className="ft-links">
+              <a className="bt-button bt-button--secondary" href={live[0]} target="_blank" rel="noreferrer">
+                The topic on the forum
+              </a>
+            </p>
+          )}
           {read !== undefined && (
             <p className="ft-links">
               <a className="bt-button bt-button--secondary" href={read} target="_blank" rel="noreferrer">

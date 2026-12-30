@@ -22,7 +22,7 @@ export interface Star {
   readonly points: readonly Point[];
 }
 
-export const KINDS = { fan: "With something made by fans", invented: "Made up by a fan", armories: "Official, with fan armories" } as const;
+export const KINDS = { fan: "With something made by fans", invented: "Made up by a fan", extended: "Official, filled in by a fan", armories: "Official, with fan armories" } as const;
 export type Kind = keyof typeof KINDS;
 export const SIGHTS = { armory: "An armory", station: "A station or shipyard", capital: "A capital", moon: "A moon", belt: "An asteroid belt" } as const;
 export type Sight = keyof typeof SIGHTS;
@@ -108,7 +108,7 @@ export interface Found {
 }
 
 const ofKind = ({ fan }: Star, kind: Kind | undefined): boolean =>
-  kind === undefined || (fan !== undefined && (kind === "fan" || (kind === "invented" ? fan.kind !== "official" : fan.kind === "official")));
+  kind === undefined || (fan !== undefined && (kind === "fan" || (kind === "invented" ? fan.kind === "invented" || fan.kind === "lost" : fan.kind === (kind === "armories" ? "official" : kind))));
 
 function hasSight({ fan }: Star, sight: Sight | undefined): boolean {
   if (sight === undefined) return true;

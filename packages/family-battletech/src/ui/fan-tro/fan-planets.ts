@@ -11,6 +11,7 @@ export const systemMeta = (system: FanSystem): string => {
   const { kind, setting, maker, bodies = [] } = system;
   const held = bodies.length === 0 ? "" : count(bodies.length, "body", "bodies");
   if (kind === "official") return ["Official system", held, count(armoriesOf(system), "armory", "armories")].filter((part) => part !== "").join(" · ");
+  if (kind === "extended") return ["Official system", `its worlds by ${maker}`, held].join(" · ");
   const who = maker === setting ? "" : `by ${maker}`;
   return [setting, who, held, kind === "lost" ? "only the title is left" : ""].filter((part) => part !== "").join(" · ");
 };

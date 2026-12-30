@@ -4,6 +4,7 @@ export type OtherWork = "Campaign" | "Article" | "Magazine" | "Book" | "Rules" |
 
 const HQ = "https://battletechhq.com/articles/";
 const LEGIONNAIRE = "https://theblackpantslegion.com/";
+const MECHSTRATEGEN = "https://mechstrategen.de/wp-content/uploads/";
 const KAPTEYN = "https://web.archive.org/web/";
 
 export const NOT_STORIES: Readonly<Record<string, OtherWork>> = {
@@ -12,6 +13,14 @@ export const NOT_STORIES: Readonly<Record<string, OtherWork>> = {
   "https://snordirregulars.blogspot.com/2009/06/estalla-la-guerra-en-el-concordato.html": "Campaign",
   "https://snordirregulars.blogspot.com/2009/03/incidente-zeus-en-summer.html": "Campaign",
   "https://meditacionesdeuncaballoloco.blogspot.com/2010/09/la-historia-hasta-ahora.html": "Campaign",
+  [`${MECHSTRATEGEN}2025/12/BT_AS_Schlacht_Brixtania-en-GB_1_1.pdf`]: "Campaign",
+  [`${MECHSTRATEGEN}2025/12/BT_AS_Broken_sword-en-GB_1_1.pdf`]: "Campaign",
+  [`${MECHSTRATEGEN}2025/12/BT_AS_damian-en-GB_1_1.pdf`]: "Campaign",
+  [`${MECHSTRATEGEN}2025/12/die-schlacht-um-luthien-3052-operation-dragonslayer.pdf`]: "Campaign",
+  [`${MECHSTRATEGEN}2026/01/die-falle-von-wolcott.pdf`]: "Campaign",
+  [`${MECHSTRATEGEN}2026/04/abspaltung-von-andurien-3030-3040.pdf`]: "Campaign",
+  [`${MECHSTRATEGEN}2026/05/die-schlacht-von-new-avalon.pdf`]: "Campaign",
+  [`${MECHSTRATEGEN}2026/07/der-krieg-von-3039.pdf`]: "Campaign",
 
   "https://secretsofbattletech.substack.com/archive": "Index",
   "https://secretsofbattletech.substack.com/p/battletech-as-grimdark": "Article",
@@ -74,4 +83,16 @@ export const CAMPAIGN_LINES: Readonly<Record<string, string>> = {
   "https://snordirregulars.blogspot.com/2009/06/estalla-la-guerra-en-el-concordato.html": "Battle reports of a campaign on St. Gabriel",
   "https://snordirregulars.blogspot.com/2009/03/incidente-zeus-en-summer.html": "A battle report: three young Davion pilots try to stop a Zeus",
   "https://meditacionesdeuncaballoloco.blogspot.com/2010/09/la-historia-hasta-ahora.html": "The timeline that a campaign for new players starts from",
+  [`${MECHSTRATEGEN}2025/12/BT_AS_Schlacht_Brixtania-en-GB_1_1.pdf`]: "An Alpha Strike campaign to play as attacker or defender",
+  [`${MECHSTRATEGEN}2025/12/BT_AS_Broken_sword-en-GB_1_1.pdf`]: "The Iron Revenants against House Kurita on Valentina: take the spaceport and get away",
+  [`${MECHSTRATEGEN}2025/12/BT_AS_damian-en-GB_1_1.pdf`]: "A first campaign for Alpha Strike, in the years after the Clan Invasion began",
+  [`${MECHSTRATEGEN}2025/12/die-schlacht-um-luthien-3052-operation-dragonslayer.pdf`]: "Four Alpha Strike missions on the defense of Luthien in January 3052",
+  [`${MECHSTRATEGEN}2026/01/die-falle-von-wolcott.pdf`]: "Four Alpha Strike missions in the mud and rain of Wolcott",
+  [`${MECHSTRATEGEN}2026/04/abspaltung-von-andurien-3030-3040.pdf`]: "Four linked Alpha Strike missions on the duchy's break from the Free Worlds League",
+  [`${MECHSTRATEGEN}2026/05/die-schlacht-von-new-avalon.pdf`]: "Five Alpha Strike missions of the FedCom Civil War, from 150 to 400 PV",
+  [`${MECHSTRATEGEN}2026/07/der-krieg-von-3039.pdf`]: "Five Alpha Strike missions on the attack on the Draconis Combine",
 };
+
+/** Works in English on a site whose others are not. */
+const IN_ENGLISH = new Set([`${MECHSTRATEGEN}2025/12/BT_AS_Schlacht_Brixtania-en-GB_1_1.pdf`, `${MECHSTRATEGEN}2025/12/BT_AS_Broken_sword-en-GB_1_1.pdf`, `${MECHSTRATEGEN}2025/12/BT_AS_damian-en-GB_1_1.pdf`]);
+export const languageOf = (url: string, site: string | undefined): string | undefined => (IN_ENGLISH.has(url) ? undefined : site);

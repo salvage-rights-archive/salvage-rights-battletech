@@ -4,6 +4,7 @@ import type { ListRow, ListSort } from "@salvage-rights/shared";
 import { ARCHAEOLOGY_LEADS, LEAD_KINDS } from "../../data/archaeology-leads";
 import { ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
+import { FORUM_PLANET_MAKERS } from "../../data/fan-planets";
 import { FANZINES } from "../../data/fanzines";
 import { FICTION_SITES } from "../../data/fiction-sites";
 import { otherWork } from "../../data/not-stories";
@@ -127,7 +128,8 @@ for (const [name, ...counts] of DIGEST_PEOPLE) {
   DIGEST_KINDS.forEach((kind, i) => {
     if ((counts[i] ?? 0) === 0) return;
     // The planets are from several sites.
-    if (kind === "Planets") add(creator(name), HERE, kind, counts[i]);
+    if (kind === "Planets" && FORUM_PLANET_MAKERS.includes(name)) add(creatorOn("battletech_forum", name), "battletech_forum", kind, counts[i]);
+    else if (kind === "Planets") add(creator(name), HERE, kind, counts[i]);
     else add(creatorOn(ON_SOLARIS7, name), SOLARIS7, kind, counts[i]);
   });
 }

@@ -171,7 +171,7 @@ export const useWiki = () => useDigest<SharedWorks>(WIKI_DIGEST);
 const SOLARIS7_TALES = 332;
 const WIKI_TALES = 364;
 /** The stories on the official forums that neither has. */
-export const FORUM_TALES = 213;
+export const FORUM_TALES = 215;
 /** How many works the page lists. */
 export const FICTION_COUNT = FICTION_STORIES.length + SOLARIS7_TALES + WIKI_TALES + FORUM_TALES;
 

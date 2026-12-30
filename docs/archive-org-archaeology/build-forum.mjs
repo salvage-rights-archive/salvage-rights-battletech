@@ -1,7 +1,7 @@
 // Writes the list of fan topics on the official BattleTech forums from data/forum-topics.tsv: number, title, who started it, what it is and its archived copy.
 // Nothing is read from the forums themselves: their terms forbid crawling and scraping. A topic is in the table only when a web archive has a copy, which its row
-// names, and we keep no text of a post. A topic whose number is not known opens its archived copy.
-//   - digests/list/makers-battletech-forum.json: each person's topics, as [title, kind, the topic, its archived copy]; "*" has those whose copy does not say who started them;
+// names, or in data/forum-read-by-hand.tsv, which has those the owner opened and read there in a browser, with the day. We keep no text of a post. A topic whose number is not known opens its archived copy.
+//   - digests/list/makers-battletech-forum.json: each person's topics, as [title, kind, the topic, its archived copy], or [title, kind, the topic, null, the day it was read by hand]; "*" has those whose copy does not say who started them;
 //   - digests/lead/battletech-forum.json: the titles, without the stories and books;
 //   - the forum's part of packages/family-battletech/src/data/shared-site-people.ts, the light index of names and counts.
 // Run it after build-makers.mjs, which writes an older forum list. After it: `node check.mjs --write` in digests/, and the counts it prints go in archaeology-leads.ts.
@@ -20,12 +20,17 @@ const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 const makers = new Map();
 const titles = Object.fromEntries(KINDS.map((kind) => [kind, []]));
-for (const line of readFileSync(join(import.meta.dirname, "data/forum-topics.tsv"), "utf8").trimEnd().split("\n").slice(1)) {
+const table = (file) => readFileSync(join(import.meta.dirname, "data", file), "utf8").trimEnd().split("\n").slice(1);
+const archived = table("forum-topics.tsv");
+const numbers = new Set(archived.map((line) => line.split("\t")[0]));
+// A topic that has an archived copy keeps that, also if it was read by hand.
+for (const line of [...archived, ...table("forum-read-by-hand.tsv").filter((one) => !numbers.has(one.split("\t")[0]))]) {
   const [topic, title, by, kind, copy] = line.split("\t");
-  if (!KINDS.includes(kind) || !COPY.test(copy ?? "") || !/^\d*$/.test(topic)) throw new Error(`forum-topics.tsv: ${line}`);
+  const isRead = /^20\d\d-\d\d-\d\d$/.test(copy ?? "") && topic !== "";
+  if (!KINDS.includes(kind) || !(isRead || COPY.test(copy ?? "")) || !/^\d*$/.test(topic)) throw new Error(`forum topics: ${line}`);
   const name = by || NOBODY;
   const one = makers.get(plain(name)) ?? { name, works: [] };
-  one.works.push([title, kind, topic === "" ? copy : `https://www.battletech.com/forums/index.php/topic,${topic}.0.html`, copy]);
+  one.works.push([title, kind, topic === "" ? copy : `https://www.battletech.com/forums/index.php/topic,${topic}.0.html`, ...(isRead ? [null, copy] : [copy])]);
   makers.set(plain(name), one);
   titles[kind].push(title);
 }

@@ -213,7 +213,7 @@ describe("The sites found but not built yet", () => {
       show(ScenarioPage, `/?id=${one.id}`);
       expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(one.name);
       expect(screen.getByRole("link", { name: `From ${one.maker}` }).getAttribute("href")).toBe(siteHref(one.site));
-      expect(screen.getByRole("link", { name: /^(?:Original page|Saved copy of the page)/ }).getAttribute("href")).toBe(one.url);
+      expect(screen.getByRole("link", { name: /^(?:Original page|Saved copy of the page|The topic on the forum)/ }).getAttribute("href")).toBe(one.url);
       expect(screen.queryAllByRole("link", { name: "In English, by Google" })).toHaveLength(one.language === undefined || one.url.endsWith(".pdf") ? 0 : 1); // Google does not open a PDF by its address.
       expect(screen.queryAllByRole("link", { name: /: its page$/ }).map((link) => link.getAttribute("href")), one.id).toEqual((one.pages ?? []).map(([, url]) => url));
       cleanup();

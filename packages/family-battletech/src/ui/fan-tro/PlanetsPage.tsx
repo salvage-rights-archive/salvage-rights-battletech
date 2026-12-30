@@ -38,6 +38,12 @@ const rowsPerPage = (): number => (typeof window.matchMedia !== "function" || wi
 const NONE: readonly Found[] = [];
 const isKey = <K extends string>(names: Readonly<Record<K, string>>, value: string | null): value is K => value !== null && Object.hasOwn(names, value);
 const isCustom = ({ fan }: Star): boolean => fan !== undefined && fan.kind !== "official";
+/** Where a creator is hidden, a star that the creator made up goes, and an official star stays without what was added. */
+const withoutFan = (star: Star): Star[] => {
+  if (star.fan?.kind !== "extended") return [];
+  const { id, name, at, held } = star;
+  return [{ id, name, ...(at === undefined ? {} : { at }), ...(held === undefined ? {} : { held }), points: [] }];
+};
 
 function makersOf(systems: readonly FanSystem[]): Maker[] {
   const makers = new Map<string, { systems: number; settings: Set<string> }>();
@@ -92,7 +98,7 @@ function Atlas({ map, systems }: { map: StarMapData; systems: readonly FanSystem
 
   const all = useMemo(() => buildStars(map, systems), [map, systems]);
   const makers = useMemo(() => makersOf(systems), [systems]);
-  const stars = useMemo(() => all.filter((star) => !isCustom(star) || (custom && !hidden.includes(star.fan?.maker ?? ""))), [all, custom, hidden]);
+  const stars = useMemo(() => all.flatMap((star) => (!isCustom(star) || (custom && !hidden.includes(star.fan?.maker ?? "")) ? [star] : withoutFan(star))), [all, custom, hidden]);
 
   const query = params.get("q") ?? "";
   const typed = useMemo(() => readSearch(query), [query]);

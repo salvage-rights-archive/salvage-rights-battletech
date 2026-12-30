@@ -1,9 +1,9 @@
 // Star systems of the fans, each with its planets, moons, belts and stations: systems players made up, and official systems in which players of the old Solaris7
-// site set their armories. The list is a Dig Digest, fetched when a page of it is opened. What the old site said about official worlds was the publisher's text,
+// site set their armories, and official systems whose worlds a fan filled in. The list is a Dig Digest, fetched when a page of it is opened. What the old site said about official worlds was the publisher's text,
 // so that is linked and never copied. The stars and bodies of official systems are facts that MegaMek's data cites to a published book (see NOTICE.md).
 
-/** "lost": only the title and the line of an old list are left. */
-export type FanSystemKind = "invented" | "official" | "lost";
+/** "extended": an official star, with worlds and people a fan gave it. "lost": only the title and the line of an old list are left. */
+export type FanSystemKind = "invented" | "extended" | "official" | "lost";
 export type FanBodyType = "planet" | "gas giant" | "moon" | "belt" | "station";
 
 export interface FanPlanetArmory {
@@ -52,10 +52,15 @@ export interface FanSystem {
   readonly bodies?: readonly FanBody[];
   /** The Internet Archive's copy of the page. */
   readonly read?: string;
+  /** The page itself, where the owner read it by hand on a site that no program may read, and the day. */
+  readonly live?: readonly [page: string, readOn: string];
 }
 
 export const FAN_PLANETS_DIGEST = "list/fan-planets";
-export const FAN_SYSTEM_COUNT = 331;
+export const FAN_SYSTEM_COUNT = 335;
+
+/** Whose systems are from the forum of battletech.com. */
+export const FORUM_PLANET_MAKERS: readonly string[] = ["AlphaMirage", "Ramblefire", "Vehrec"];
 
 /** A player's tables for making up a world of the Periphery, posted on Solaris7 by Coalition. */
 export const PLANET_TABLES = "https://web.archive.org/web/20090103104627/http://www.solaris7.com/Fiction/FictionInfo.asp?ID=725";

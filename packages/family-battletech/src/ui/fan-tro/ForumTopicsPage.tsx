@@ -25,8 +25,8 @@ export default function ForumTopicsPage() {
       about={
         <>
           <p>
-            We do not collect anything from the forums, because their terms forbid it. This list was made from copies of the forums at the Internet Archive. Each entry gives the date of a
-            copy there, and we keep only the title, the name that started the topic and the links.
+            We do not collect anything from the forums, because their terms forbid it. This list was made from copies of the forums at the Internet Archive, and each entry gives the date of its
+            copy. A few topics have none: we opened those ourselves in a browser, and they give that day. We keep only the title, the name that started the topic and the links.
           </p>
           <p>The list is not complete. The kinds were sorted by title and board, so some may be wrong. A topic whose number we do not know opens its archived copy.</p>
         </>

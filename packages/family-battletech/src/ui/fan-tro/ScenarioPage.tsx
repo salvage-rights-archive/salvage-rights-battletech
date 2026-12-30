@@ -6,6 +6,7 @@ import { siteRules } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
 import { SCENARIOS_PAGE, SOLARIS7_HOME, siteHref } from "./archaeology";
 import { RuleList } from "./HexapodRules";
+import { readWords } from "./forum";
 import { HOUSE_CAMPAIGNS } from "./house-rules";
 import NotFound from "./NotFound";
 import SiteRulesText from "./SiteRulesText";
@@ -38,7 +39,7 @@ export default function ScenarioPage() {
   }
   const scenario = SITE_SCENARIOS.find((one) => one.id === id);
   if (scenario === undefined) return <NotFound back={BACK} what="scenario" />;
-  const { site, maker, name, line, url, language, pages, parts, ours } = scenario;
+  const { site, maker, name, line, url, language, pages, parts, ours, readOn } = scenario;
   const gone = ARCHAEOLOGY_LEADS.find((lead) => lead.id === site)?.offline === true;
   const english = language === undefined ? undefined : translated(url);
   return (
@@ -49,10 +50,10 @@ export default function ScenarioPage() {
       line={line}
       source={
         <>
-          <p>{gone ? "The site is no longer online. The wording here is ours, and the link opens a saved copy of its page." : "The site is still online, so the wording here is ours. Its page has the story and any pictures."}</p>
+          <p>{readOn !== undefined ? `This is from a topic on the forum of battletech.com, ${readWords(readOn)}. The wording here is ours, and the topic has the rest.` : gone ? "The site is no longer online. The wording here is ours, and the link opens a saved copy of its page." : "The site is still online, so the wording here is ours. Its page has the story and any pictures."}</p>
           <p className="ft-links">
             <a className="bt-button bt-button--secondary" href={url} target="_blank" rel="noreferrer">
-              {gone ? "Saved copy of the page" : language === undefined ? "Original page" : `Original page, in ${language}`}
+              {gone ? "Saved copy of the page" : readOn !== undefined ? "The topic on the forum" : language === undefined ? "Original page" : `Original page, in ${language}`}
             </a>
             {english !== undefined && (
               <a className="bt-button bt-button--secondary" href={english} target="_blank" rel="noreferrer">

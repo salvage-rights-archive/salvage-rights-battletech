@@ -24,7 +24,7 @@ import { FANZINES } from "../../data/fanzines";
 import type { Fanzine, FanzineIssue } from "../../data/fanzines";
 import { familyState, itemWiring, wiringState } from "../../data/fan-tro-wiring";
 import { FICTION_SITES } from "../../data/fiction-sites";
-import { CAMPAIGN_LINES, otherWork } from "../../data/not-stories";
+import { CAMPAIGN_LINES, languageOf, otherWork } from "../../data/not-stories";
 import type { OtherWork } from "../../data/not-stories";
 import { peopleOf } from "../../data/people";
 import { PLEIADES_PILOT_SUIT } from "../../data/pleiades-mechworks";
@@ -248,7 +248,7 @@ export const BATTLE = "Battles";
 export const CAMPAIGN = "Campaigns";
 export const TOURNAMENT = "Tournaments";
 const CAMPAIGNS = new Set([
-  "mercenarys-pride", "operation-red-array", "outworlds-renorsal", "outworlds-linden", "outworlds-interstellar-expeditions", "periphery-chasing-shadows",
+  "mercenarys-pride", "operation-red-array", "forum-ciampino", "forum-sldf-grand-campaign", "forum-battle-of-tukayyid", "outworlds-renorsal", "outworlds-linden", "outworlds-interstellar-expeditions", "periphery-chasing-shadows",
   "historias-first-contracts", "historias-davion-returns", "historias-exodus", "singapore-escorts", "singapore-raids", "singapore-hunts", "singapore-early",
   "new-earth", "war-of-3039", "aldebaran", "betelgeuse-1", "betelgeuse-2", "betelgeuse-3", "eruptio-1", "eruptio-2", "eruptio-3", "booker",
 ]);
@@ -260,7 +260,7 @@ export const SCENARIO_ROWS: readonly ListRow[] = [
     site.works.filter((work) => otherWork(work[3]) === "Campaign").map(([title, credit, , url]) => ({
       id: url,
       name: title,
-      meta: [CAMPAIGN_LINES[url], peopleOf(credit).join(" and ") || site.title, ...(site.language === undefined ? [] : [`in ${site.language}`]), "on its own site"].filter((part) => part !== undefined).join(" · "),
+      meta: [CAMPAIGN_LINES[url], peopleOf(credit).join(" and ") || site.title, ...(languageOf(url, site.language) === undefined ? [] : [`in ${String(site.language)}`]), "on its own site"].filter((part) => part !== undefined).join(" · "),
       href: url,
       search: `${site.title} campaign`,
       values: { maker: [site.title], kind: [CAMPAIGN] },
