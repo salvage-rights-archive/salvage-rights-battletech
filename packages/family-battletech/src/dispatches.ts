@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "Future Wars: the first issues, read from the scans",
+    text: "Forty-eight designs of issues 3 to 10, 21 and 41, whose text copies were too poor to use. Among them are the Prometheus, the Cross Bow, the Bushido with its sword, two Battle Axes, a 25-ton Flea in four versions, the Meatgrinder with a hatchet in each hand, Wolf's Wolfhound, the Dragon's Breath and Dragon's Tongue, and the Zeda, a tank with twelve SRM 6 launchers.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "Future Wars' own weapons, and what carries them",
     text: "Eight weapons of the magazine are in the fan equipment: the Gatling Laser, which fires six small beams at once, and the Kin's Sonic Guns, Plasma Cannons, big M-15 and M-40 missiles and Penetrator Missile. Eleven designs that had to wait for them can now be played: the Broad Jump, two Spitfires, the Fury Missile, the Elemental Air, the Velcro Fly, the Death Speedster and four Missile Launchers.",
   },

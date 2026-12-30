@@ -1,8 +1,8 @@
-// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 11 to 32 and 34 to 40, built from the sheets it prints. It is recovered here for others and
+// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 3 to 32 and 34 to 41, built from the sheets it prints. It is recovered here for others and
 // asks its makers to tell us if the designs should go. Not here: the Alliance ALI-1A, Screaming Hawk SCR-1A and Zulu Z4-6, the Rook RK-BU3, Toast Master BLR-1F, Sphinx SPN-9X, Cavalier CAV-5L, Blood Tiger, Rattler RT-L3R, Superhawk SHP-3P, Birdman BDM-1A, Ogre OGR-3E, Ice Man III ICMN-3, Grand Reaver GND-1R, Butterfly and
 // Stormbringer STB-3R, which mordel.net has; the Rafael C3 Command HQ, whose 25 items are far over what a vehicle of 75 tons may hold; issue 32's Equalizer, Fire Ant, Patrolman, Pulsar and Rifleman-II, issue 31's three fighters, which are in mex-aero.ts; issue 34's Aggressor, Ripper, Skull Hunter and three Hell Cats, which it has too; issue 32's Garrison, around two AC/30 of the
-// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 11's three Super Mechs of 125 and 150 tons and issue 12's Amhurst, whose frames weigh half of what the rules ask; its Catapult CPLT-CK, which is the official CPLT-K2 with a wrong weight; issue 14's Marauder 2, TPA-2 and 1-1-1, which have a sheet without readable armor; issue 41's six, whose armor no copy at hand shows clearly.
-// Issue 17's Raven RVN-1A turns into a hovercraft; 18's Super Hawk is on mordel.net; 21's Stryker STH-1B and Wolf's Wolfhound have no readable armor and Natasha's Dashi is official; 22's Mech Pecker has a Penetrator launcher that no text at hand gives figures for; 24's Padilla and Urbanmech UM-A60L are official and its Wolfhound without legs is a joke; Weapons of the magazine's own are in future-wars-gear.ts. The designs of issue 33
+// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 11's three Super Mechs of 125 and 150 tons and issue 12's Amhurst, whose frames weigh half of what the rules ask; its Catapult CPLT-CK, which is the official CPLT-K2 with a wrong weight; issue 14's Marauder 2 MAD-4RM, and its 'Mechs of 10 and 15 tons, whose parts outweigh them before any armor; issue 5's Driller, of 15 tons, around a drill of the magazine's own; issue 7's Legionairre, whose engine is too small for its speed; the Mauler AAB-100, Blackfoot, Blaster, Blower, Hornet and Fire Bee of issues 3 to 7, which later issues print again.
+// Issue 17's Raven RVN-1A turns into a hovercraft; 18's Super Hawk is on mordel.net; 21's Natasha's Dashi is official; 22's Mech Pecker has a Penetrator launcher whose figures are in issue 3; 24's Padilla and Urbanmech UM-A60L are official and its Wolfhound without legs is a joke; Weapons of the magazine's own are in future-wars-gear.ts. The designs of issue 33
 // Sarna's Downloads have as files that can be imported.
 import { DEFAULT_AERO_EDITION } from "./aero";
 import type { AeroPlace } from "./aero-ready-made";
@@ -159,6 +159,32 @@ export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("spitfire-aams", 25, "Spitfire", "AAMS", 40, undefined, "It is one of the magazine's \"Kin\", a people with weapons like the Clans', so ours is Clan built. It jumps farther than it walks in the magazine, which the rules do not let ordinary jump jets do, and has more armor than they allow, so ours jumps 150 meters, has the 137 points they allow, and 4 tons are unused. Its clippers and the longer reach of its anti-missile systems are left out.", 4),
   row("fury-missile", 25, "Fury", "Missile", 45, undefined, "It is one of the magazine's \"Kin\", a people with weapons like the Clans', so ours is Clan built. It fires two of the Kin's M-40 missiles. The rules place its armor a little differently, and the saw on its arm is left out."),
   row("elemental-air", 25, "Elemental", "Air", 85, undefined, "It is one of the magazine's \"Kin\", a people with weapons like the Clans', so ours is Clan built. It is a 'Mech, not the Clans' battle armor, with the Kin's sonic gun. Its targeting computer has to be a ton heavier than in its table, so ours has a ton of armor less."),
+  // Issue 41, and 3 to 10 and 21 from the scans.
+  row("ext-2c", 41, "Exterminator", "EXT-2C", 50, "G. B.", "It is not the official Exterminator, which weighs 65 tons."),
+  row("frb-r5n", 41, "Firebrand", "FRB-R5N", 70, "M. B."),
+  row("frb-r6n", 41, "Firebrand", "FRB-R6N", 70, "M. B.", "The issue describes it under the Exterminator, by its number only: the R5N without jump jets, with ER PPCs for its extended range lasers."),
+  row("bue-01d", 41, "Bullseye", "BUE-01D", 55, undefined, "It is from the story Morning Glory; the publisher worked out the design."),
+  row("drb-4xt", 41, "Drillbit", "DRB-4XT", 45, undefined, "It is from the story Morning Glory; the publisher worked out the design."),
+  row("mgr-7c", 41, "Meatgrinder", "MGR-7C", 45, undefined, "It is from the story Morning Glory; the publisher worked out the design. It has a hatchet in each hand."),
+  row("mad-2d", 41, "Maraudette", "MAD-2D", 40, undefined, "It is from the story Morning Glory; the publisher worked out the design."),
+  row("flea-25", 3, "Flea", "Variant 25", 25, undefined, "It is a heavier Flea than the official one. Its list leaves half a ton unused.", 0.5),
+  row("flea-26", 3, "Flea", "Variant 26", 25, undefined, "It is a heavier Flea than the official one, with 700 rounds for its two machine guns."),
+  row("flea-27", 3, "Flea", "Variant 27", 25, undefined, "It is a heavier Flea than the official one. Where the ammunition lies is ours."),
+  row("flea-28", 3, "Flea", "Variant 28", 25, undefined, "It is a heavier Flea than the official one. Where the ammunition lies is ours."),
+  row("bb-2", 3, "Cross Bow", "BB-2", 90, undefined, "In the magazine it jumps farther than it walks, which the rules do not allow, so ours jumps 90 meters and 2 tons are unused. Its table places more armor than its tons buy, so its side torsos have less.", 2),
+  row("arc-4r", 5, "Super Archer", "ARC-4R", 90, "C. T.", "Its sheet draws more armor than its weight leaves room for, and more on its side torsos than they hold, so ours has 248 points and not 260."),
+  row("prc-1a", 5, "Paracite", "PRC-1A", 50, "J. B.", "Its table gives the side torsos a point more than they hold; the legs have it here."),
+  row("mos-2q", 6, "Mosquito", "MOS-2Q", 25),
+  row("widow-maker", 6, "Widow Maker", "", 75, "K. B.", "Its parts weigh a ton too much, and its side torsos have more armor than they hold, so ours has 168 points and not 184."),
+  row("trt1b", 7, "Terrorist", "TRT1B", 50, "K. S.", "Its parts weigh 2 tons too much, so ours has 96 points of armor and not 128. Its missiles are infernos in the magazine, and the places of its jump jets are ours."),
+  row("tor-1a", 8, "Thor", "TOR-1A", 75, undefined, "It is not the Clans' Thor. The magazine gives it a better cooled PPC on a mount that turns all the way around, and some better heat sinks; ours has common ones. Its table places 4 points of armor more than its tons buy."),
+  row("ps2-b", 8, "Prometheus", "PS2-B", 100),
+  row("cgr-1k2", 8, "Charger", "CGR-1K2", 80, "C. T."),
+  row("battle-axe-ac-1", 9, "Battle Axe", "AC-1", 80, "H. B."),
+  row("battle-axe-2la", 9, "Battle Axe", "2LA", 75, "K. S.", "Its parts weigh a ton too much, so ours has 200 points of armor and not 216."),
+  row("bsh-4d", 10, "Bushido", "BSH-4D", 55, "C. T.", "Its table counts its jump jets 2 tons too heavy, so 2 tons are unused here. Its sword does 2 more points of damage in the magazine.", 2),
+  row("sth-1b", 21, "Stryker", "STH-1B", 80, undefined, "Its sheet draws the armor of the STH-1A, for which its other parts leave no room, so ours has 184 points and not 216, placed by us."),
+  row("wolfs-wolfhound", 21, "Wolf's Wolfhound", "", 35, undefined, "Its armor is counted from its sheet, which draws more on the side torsos than they hold; we moved the rest."),
 ];
 /** Torpedo racks have no Battle Value in the magazine's own rules, so this one has no complete card. */
 export const FUTURE_WARS_WITHOUT_CARD: readonly string[] = ["fw-drg-3n"];
@@ -203,12 +229,35 @@ export const FUTURE_WARS_VEHICLES: readonly LiveVehicleRow[] = [
   tank("long-tom-lt7a4", "Long Tom", "LT7A4", 100, "Its table puts two of its SRM racks on the right side; ours has one on each side.", 23, "K. S."),
   tank("sniper-stx4", "Sniper Artillery", "STX4", 75, "Half a ton that its table leaves over is cargo space here.", 24, "K. S."),
   tank("venus-fly-trap", "Venus Fly Trap", "", 25, "Its parts add up to more than 27 tons, so ours has 40 points of armor and not 72, placed by us, and half of its ammunition. The longer reach of its four anti-missile systems is the magazine's own.", 25),
-  tank("velcro-fly", "Velcro Fly", "", 25, "It has two Gatling lasers, a weapon of the magazine's own. Today's rules round its engine and its controls up, so half a ton of its cargo is gone.", 12),
+  tank("velcro-fly", "Velcro Fly", "", 25, "It has two Gatling lasers, a weapon of the magazine's own. Today's rules round its engine and its controls up, so half a ton of its cargo is gone.", 12, "K. S."),
   tank("death-speedster", "Death Speedster", "", 50, "It has eight Penetrator missiles, a weapon of the magazine's own.", 25),
   tank("missile-launcher-t-m15", "Missile Launcher", "Tracked, M-15", 50, "Its article calls it both wheeled and tracked, and armed with either four M-15 or two M-40 missiles of the Kin's own.", 25),
   tank("missile-launcher-t-m40", "Missile Launcher", "Tracked, M-40", 50, "Its article calls it both wheeled and tracked, and armed with either four M-15 or two M-40 missiles of the Kin's own.", 25),
   tank("missile-launcher-w-m15", "Missile Launcher", "Wheeled, M-15", 50, "Its article calls it both wheeled and tracked, and armed with either four M-15 or two M-40 missiles of the Kin's own. The rules ask a smaller engine of a wheeled one, so 4 tons are unused.", 25),
   tank("missile-launcher-w-m40", "Missile Launcher", "Wheeled, M-40", 50, "Its article calls it both wheeled and tracked, and armed with either four M-15 or two M-40 missiles of the Kin's own. The rules ask a smaller engine of a wheeled one, so 4 tons are unused.", 25),
+  tank("buzzer", "Buzzer", "", 20, "Its sheet leaves a ton unused, which is cargo space here.", 3),
+  tank("spider", "Spider", "", 35, "", 3),
+  tank("twin", "Twin", "", 40, "Today's rules round its engine and controls up, so it has 8 points of armor less than its table.", 3),
+  tank("quad", "Quad", "", 60, "Today's rules round its engine and controls up, so it has 8 points of armor less than its table.", 3),
+  tank("ottawa", "Ottawa", "", 25, "", 3),
+  tank("moth", "Moth", "", 25, "Today's rules round its engine and controls up, so it has 8 points of armor less than its table.", 4),
+  tank("long-arm", "Long Arm", "", 35, "It has half a ton of its ammunition as cargo space here.", 4),
+  tank("thrush", "Thrush", "", 5, "Today's rules round its engine and controls up, so there is no weight left for its 8 points of armor.", 4),
+  tank("thunderer", "Thunderer", "", 30, "", 4, "J. B."),
+  tank("dragons-breath", "Dragon's Breath", "", 35, "Today's rules round its engine and controls up, so it has 8 points of armor less than its table.", 5),
+  tank("dragons-tongue", "Dragon's Tongue", "", 70, "", 5),
+  tank("stinger-strike", "Stinger Strike", "", 30, "It has half a ton of its ammunition as cargo space here.", 5),
+  tank("lighting-strike", "Lighting Strike", "", 30, "The spelling of its name is the magazine's. It has half a ton of its ammunition as cargo space here.", 5),
+  tank("zhukov-ml", "Zhukov", "Missile Launcher", 65, "It is the magazine's version of the official Zhukov. Half a ton is left for cargo.", 5, "J. T."),
+  tank("zeda", "Zeda", "", 100, "", 6),
+  tank("zeda-2", "Zeda", "SRM 2 variant", 100, "The issue describes it as a variant and gives it no name.", 6),
+  tank("mcauliffe", "McAuliffe", "", 65, "It is a version of the official Rommel. Its electronics against aircraft are left out. Their half ton is cargo space here.", 6, "J. T."),
+  tank("mongoose", "Mongoose", "", 25, "", 6),
+  tank("gueridan", "Gueridan", "", 65, "Today's rules round its parts up, so it has 16 points of armor less than its table.", 9, "C. T."),
+  tank("dragon-lady", "Dragon Lady", "", 30, "Its flamer has no ammunition in the magazine; ours has a ton, and half a ton less room for its infantry.", 10, "H. B."),
+  tank("rth-1", "Rapid Transit Hover Tank", "RTH-1", 50, "", 10, "K. S."),
+  tank("fat", "Fast Attack Transport", "", 35, "What its table leaves over is room for its infantry.", 10, "H. B."),
+  tank("fat-a-1", "Fast Attack Transport", "A-1", 35, "What its table leaves over is room for its infantry.", 10, "H. B."),
 ];
 
 const guns = (n: number, place: string): AeroPlace[] => Array.from({ length: n }, () => [place, "medium-laser-is"] as AeroPlace);
