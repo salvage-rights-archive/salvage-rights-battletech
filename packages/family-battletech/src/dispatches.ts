@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "Future Wars: the Kin and the last of the issues",
+    text: "Twenty designs of issues 23 to 25. The Kin, a people of the magazine's own, bring the Fury, Hunter, Typhoon, Tempest, Black Widow and Elemental 'Mechs, with weapons like the Clans'. From the issues before come the Dark Knight, the Fire Storm, the Solar Flare with its flamers, the Ice Man, a 'Mech with a combustion engine and no heat sinks, and tanks around seven light autocannons, a Long Tom and a Sniper.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "More of Future Wars: the Big Mac and its kin",
     text: "Twenty-eight designs of issues 17 to 22. Eleven 'Mechs, among them the Stiletto, the Cerberus with its Gauss rifle, the Leviathan, a Stryker built for garrisons and the Achilles, and seventeen vehicles: the Big Mac and Mini Mac tanks, the Hammer and Anvil, the twin-barreled Thumper II, a howitzer of five Gauss rifles and another of six LRM 20s, and transports that fly and hover.",
   },

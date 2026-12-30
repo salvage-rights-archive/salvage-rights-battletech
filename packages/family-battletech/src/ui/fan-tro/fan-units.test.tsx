@@ -233,7 +233,7 @@ describe("the chassis rule", () => {
       ["Shuriken", "'Mech", 5],
       ["SideWinder", "'Mech", 6],
       ["Skirmisher", "'Mech", 2],
-      ["Thunderbolt", "'Mech", 7],
+      ["Thunderbolt", "'Mech", 8],
       ["Mongoose IIC", "'Mech", 5],
       ["Supernova II", "'Mech", 7],
       ["Super Phoenix Hawk", "'Mech", 4],
@@ -347,11 +347,14 @@ describe("the chassis rule", () => {
       ["Necromancer", "'Mech", 2],
       ["Spectre", "'Mech", 3],
       ["Stalwart", "'Mech", 2],
-      ["Marauder", "'Mech", 2],
+      ["Marauder", "'Mech", 3],
       ["Black Gorilla", "'Mech", 4],
       ["Labyrinth", "'Mech", 3],
       ["Slam Cat", "'Mech", 4],
       ["Hornet", "'Mech", 2],
+      ["Fury", "'Mech", 2],
+      ["Typhoon", "'Mech", 2],
+      ["Elemental", "'Mech", 2],
       ["Mechanized Infantry Carrier (Hover)", "Vehicle", 2],
       ["Mechanized Infantry Carrier (Tracked)", "Vehicle", 7],
       ["Mechanized Infantry Carrier (VTOL)", "Vehicle", 2],
@@ -422,7 +425,7 @@ describe("the chassis rule", () => {
       ["Buttress", "Transforming unit", 4],
       ["Moat", "Transforming unit", 4],
     ]);
-    expect(MAKERS.filter((group) => group.chassis === "Black Widow").map((group) => group.mass)).toEqual(["75 t", "50 t", "50 t"]);
+    expect(MAKERS.filter((group) => group.chassis === "Black Widow").map((group) => group.mass)).toEqual(["75 t", "50 t", "50 t", "65 t"]);
     expect(new Set(FAN_UNITS.map((one) => one.id)).size).toBe(FAN_UNITS.length);
     for (const group of GROUPS) expect([group.chassis, new Set(group.models.map((one) => optionLabel(one, group))).size]).toEqual([group.chassis, group.models.length]);
   });

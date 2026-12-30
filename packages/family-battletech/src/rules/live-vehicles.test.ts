@@ -183,6 +183,10 @@ const BV: Readonly<Record<string, number>> = {
   "fw-thumper-ii": 420,
   "fw-hammer-anvil": 681,
   "fw-big-mac": 886,
+  "fw-buzz-saw": 437,
+  "fw-long-tom-lt7a4": 568,
+  "fw-sniper-stx4": 383,
+  "fw-venus-fly-trap": 359,
 };
 
 /** Tons free: the first Lionheart's left-out weapon, half a ton its C does not use, and what the parts on the pages of tro42.com leave. */
@@ -226,8 +230,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(236);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(236);
+    expect(LIVE_VEHICLES.length).toBe(240);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(240);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {
