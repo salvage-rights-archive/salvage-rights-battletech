@@ -3181,6 +3181,4 @@ battletec-hd1-hntr-d,i,3062,1,6,6,1616,5
 argent-hbk-5d,i,3067,1,4,0,1284,1
 xolara-jwf-1d,i,3032,1,4,0,1369,1
 irregulars-arc-00k,m,3067,3,4,0,2568,5
-irregulars-keg-stand,c,3067,6,3,3,3289,3
-irregulars-shd-wotd1-lam,i,3067,4,5,5,2294
-irregulars-zro-wotd1-lam,m,3067,4,6,6,3873`;
+irregulars-keg-stand,c,3067,6,3,3,3289,3`;
