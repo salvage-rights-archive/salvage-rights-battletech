@@ -7,6 +7,12 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "added",
+    title: "Future Wars: nine more weapons, and its fighters",
+    text: "The magazine's Penetrator Launcher, Hell Borer, Rapid Fire Autocannons of four sizes, Long Range Flamer and two Vibra Swords are in the fan equipment. The Mech Pecker hovercraft, a Blaster, a Rifleman and an Atlas carry them. The Phantom II and Viper fighters are new too, with the Viper's PPC variant.",
+  },
+  {
+    date: "2026-12-30",
     kind: "patched",
     title: "Support vehicles and infantry checked against their books",
     text: "We wrote 110 more official support vehicles and 45 infantry platoons ourselves, from the figures the books print, and each names its book and page under Ready-made. The page numbers of 24 fighters from Technical Readout: 3067 were 21 too low in the last version; they are right now.",

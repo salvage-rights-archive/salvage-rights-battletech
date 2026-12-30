@@ -25,7 +25,7 @@ import {
 import { ASSAULT_GAUSS_ID, CLAN_2830_CITE, GAA_22_ID, HAAC_ID } from "./clan-2830";
 import { HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, IS_HEAVY_LASER_CITE, ONE_SHOT_THUNDERBOLT_CITE, RAIL_GUN_CITE, RECON_POD_CITE } from "./solaris7-mech-gear";
-import { FUTURE_WARS_25_CITE, FUTURE_WARS_8_CITE } from "./future-wars-gear";
+import { FUTURE_WARS_25_CITE, FUTURE_WARS_3_CITE, FUTURE_WARS_7_CITE, FUTURE_WARS_8_CITE, FUTURE_WARS_9_CITE } from "./future-wars-gear";
 import { IZZY193_CITE } from "./izzy193-weapons";
 import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, PPC_X_CITE } from "./video-game-weapons";
@@ -131,6 +131,14 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   fan("energy", "COIL-L", 9, [0.7, 0.7, null, null], true, [], false, post(COIL_CITE.book)),
   fan("energy", "PPC-X", 10, [0.945, 0.945, null, null], false, [], false, post(PPC_X_CITE.book)),
   // Future Wars (data/future-wars-gear.ts): six beams as an SRM 6's missiles; the Kin's guns at the damage of each bracket; what fires once at a tenth.
+  // Two autocannons each; the Hell Borer at half for every other turn and 0.46 for +3 to hit; the flamer at 0.69 for its penalties; the Penetrator Launcher as the Kin's missile.
+  fan("missile", "Penetrator Launcher", 0, [0.15, 0.45, 0.35, 0.25], false, [], false, post(FUTURE_WARS_3_CITE.book)),
+  fan("ballistic", "Hell Borer", 20, [0.15, 0.92, 0.92, 0.92], true, [], false, post(FUTURE_WARS_7_CITE.book)),
+  fan("ballistic", "Rapid Fire Autocannon/2", 2, [0.267, 0.4, 0.4, null], true, [], false, post(FUTURE_WARS_9_CITE.book)),
+  fan("ballistic", "Rapid Fire Autocannon/5", 2, [0.75, 1, null, null], true, [], false, post(FUTURE_WARS_9_CITE.book)),
+  fan("ballistic", "Rapid Fire Autocannon/10", 6, [2, 2, null, null], true, [], false, post(FUTURE_WARS_9_CITE.book)),
+  fan("ballistic", "Rapid Fire Autocannon/20", 14, [4, 4, null, null], true, [], false, post(FUTURE_WARS_9_CITE.book)),
+  fan("energy", "Long Range Flamer", 8, [0.48, 0.48, null, null], true, ["Heat"], false, post(FUTURE_WARS_9_CITE.book)),
   fan("energy", "Gatling Laser", 4, [0.8, 0.8, null, null], true, [], false, post(FUTURE_WARS_8_CITE.book)),
   { ...fan("energy", "Medium Sonic Gun (Kin)", 4, [1.05, 0.7, 0.35, null], true, [], false, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
   { ...fan("energy", "Small Sonic Gun (Kin)", 2, [0.7, 0.175, null, null], true, [], false, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
@@ -281,6 +289,13 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   { id: "coil-m-is", tech: "is", name: "COIL-M" },
   { id: "coil-l-is", tech: "is", name: "COIL-L" },
   { id: "ppc-x-is", tech: "is", name: "PPC-X" },
+  { id: "penetrator-launcher-is", tech: "is", name: "Penetrator Launcher" },
+  { id: "hell-borer-is", tech: "is", name: "Hell Borer" },
+  { id: "rapid-fire-ac-2-is", tech: "is", name: "Rapid Fire Autocannon/2" },
+  { id: "rapid-fire-ac-5-is", tech: "is", name: "Rapid Fire Autocannon/5" },
+  { id: "rapid-fire-ac-10-is", tech: "is", name: "Rapid Fire Autocannon/10" },
+  { id: "rapid-fire-ac-20-is", tech: "is", name: "Rapid Fire Autocannon/20" },
+  { id: "long-range-flamer-is", tech: "is", name: "Long Range Flamer" },
   { id: "gatling-laser-is", tech: "is", name: "Gatling Laser" },
   { id: "kin-sonic-gun-medium-clan", tech: "clan", name: "Medium Sonic Gun (Kin)" },
   { id: "kin-sonic-gun-small-clan", tech: "clan", name: "Small Sonic Gun (Kin)" },

@@ -3298,6 +3298,9 @@ fw-battle-axe-2la,i,3025,1,4,0,1446,1
 fw-bsh-4d,i,3025,1,4,4,1186,5
 fw-sth-1b,i,3050,1,4,4,1848,5
 fw-wolfs-wolfhound,c,3055,1,6,0,1593,5
+fw-blaster-penetrator,i,3025,5,4,0,1479,1
+fw-rifleman-rapid,i,3025,5,3,0,966,0
+fw-atlas-rapid,i,3025,5,3,0,1902,3
 fwbw-shd-1s,,3058,,5,5,1703,
 fwbw-blaster,,3067,,7,4,1594,
 fwbw-hammerer,,3069,,6,0,1131,

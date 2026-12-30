@@ -15,7 +15,7 @@ import { HEAVY_METAL_INVENTIONS } from "./heavy-metal-gear-rows";
 import { HEDGEHOG_BV, HEDGEHOG_ID } from "./dragons-hobbies";
 import { SOLARIS7_MECH_GEAR_BV } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
-import { FUTURE_WARS_BV_25, FUTURE_WARS_BV_8 } from "./future-wars-gear";
+import { FUTURE_WARS_BV_25, FUTURE_WARS_BV_8, FUTURE_WARS_FED_BV, futureWarsAmmoBv1 } from "./future-wars-gear";
 import { IZZY193_BV } from "./izzy193-weapons";
 import { MORDEL_FORUM_BV, MORDEL_FORUM_INERT_AMMO, PICK_FACTOR, mordelForumAmmoBv1 } from "./mordel-forum-gear";
 import { VIDEO_GAME_BV } from "./video-game-weapons";
@@ -452,6 +452,7 @@ const SOLARIS7_BV1 = new Map<string, Bv1Entry>([
   ...Object.entries(FROGGIE_BV).map(([id, [bv, ammoBv]]): [string, Bv1Entry] => [id, { bv, ...(ammoBv === undefined ? {} : { ammoBv }), pages: [] }]),
   ...Object.entries(ORION_BV).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
   ...Object.entries({ ...VIDEO_GAME_BV, ...IZZY193_BV, ...FUTURE_WARS_BV_8, ...FUTURE_WARS_BV_25 }).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
+  ...Object.values(FUTURE_WARS_FED_BV).flatMap((rows) => Object.entries(rows).map(([id, [bv, ammoBv]]): [string, Bv1Entry] => [id, { bv, ...(ammoBv === undefined ? {} : { ammoBv: futureWarsAmmoBv1(bv) }), pages: [] }])),
   ...Object.entries(MORDEL_FORUM_BV).filter(([, v]) => v.ammoOnly !== true).map(([id, v]): [string, Bv1Entry] => [id, { bv: v.bv, ...(v.ammoBv === undefined ? {} : { ammoBv: mordelForumAmmoBv1(v.bv) }), pages: [] }]),
   // What players added by hand to the Heavy Metal programs: the files' own figures, which are of the old system.
   ...HEAVY_METAL_INVENTIONS.map((one): [string, Bv1Entry] => [one.id, { bv: one.bv, ...(one.ammoBv === undefined ? {} : { ammoBv: one.ammoBv }), pages: [] }]),
@@ -466,6 +467,7 @@ const SOLARIS7_BV1_AMMO = new Map<string, Bv1AmmoEntry>([
   ...["is", "clan"].map((tech): [string, Bv1AmmoEntry] => [`ammo-${HEDGEHOG_ID}-${tech}`, { ammoBv: HEDGEHOG_BV[1], pages: [] }]),
   ...Object.entries(SOLARIS7_MECH_GEAR_BV).flatMap(([id, [, ammoBv]]): [string, Bv1AmmoEntry][] => (ammoBv === undefined ? [] : [[`ammo-${id}`, { ammoBv, pages: [] }]])),
   ...Object.entries(SOLARIS7_WEAPON_VALUES).flatMap(([id, v]): [string, Bv1AmmoEntry][] => (v.ammoBv1 === undefined ? [] : [[`ammo-${id}`, { ammoBv: v.ammoBv1, pages: [] }]])),
+  ...Object.values(FUTURE_WARS_FED_BV).flatMap((rows) => Object.entries(rows).flatMap(([id, [bv, ammoBv]]): [string, Bv1AmmoEntry][] => (ammoBv === undefined ? [] : [[`ammo-${id}`, { ammoBv: futureWarsAmmoBv1(bv), pages: [] }]]))),
   ...Object.entries(MORDEL_FORUM_BV).flatMap(([id, v]): [string, Bv1AmmoEntry][] => {
     if (v.ammoOnly === true) return v.ammoBv1 === undefined ? [] : [[id, { ammoBv: v.ammoBv1, pages: [] }]];
     return v.ammoBv === undefined ? [] : [[`ammo-${id}`, { ammoBv: mordelForumAmmoBv1(v.bv), pages: [] }]];

@@ -731,7 +731,7 @@ export const WEAPONS_NOT_ADDED: { ids: string[]; why: "artillery" | "melee" | "a
     ids: [
       ...["backhoe", "chainsaw", "combine", "dual-saw", "heavy-duty-pile-driver", "mining-drill", "rock-cutter", "spot-welder", "wrecking-ball"].flatMap((s) => [`${s}-is`, `${s}-clan`]),
       "hatchet-is", "spear-is", "pick-is", "sword-is", "chain-whip-is", "flail-is", "spikes-is", "retractable-blade-is", "retractable-blade-clan",
-      "shield-small-is", "shield-medium-is", "shield-large-is", "vibroblade-small-is", "vibroblade-medium-is", "vibroblade-large-is",
+      "shield-small-is", "shield-medium-is", "shield-large-is", "vibroblade-small-is", "vibroblade-medium-is", "vibroblade-large-is", "vibra-sword-long-is", "vibra-sword-short-is",
     ],
     why: "melee",
     ability: "Melee (MEL)",

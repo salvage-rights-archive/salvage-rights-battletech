@@ -2,7 +2,7 @@
 // asks its makers to tell us if the designs should go. Not here: the Alliance ALI-1A, Screaming Hawk SCR-1A and Zulu Z4-6, the Rook RK-BU3, Toast Master BLR-1F, Sphinx SPN-9X, Cavalier CAV-5L, Blood Tiger, Rattler RT-L3R, Superhawk SHP-3P, Birdman BDM-1A, Ogre OGR-3E, Ice Man III ICMN-3, Grand Reaver GND-1R, Butterfly and
 // Stormbringer STB-3R, which mordel.net has; the Rafael C3 Command HQ, whose 25 items are far over what a vehicle of 75 tons may hold; issue 32's Equalizer, Fire Ant, Patrolman, Pulsar and Rifleman-II, issue 31's three fighters, which are in mex-aero.ts; issue 34's Aggressor, Ripper, Skull Hunter and three Hell Cats, which it has too; issue 32's Garrison, around two AC/30 of the
 // magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 11's three Super Mechs of 125 and 150 tons and issue 12's Amhurst, whose frames weigh half of what the rules ask; its Catapult CPLT-CK, which is the official CPLT-K2 with a wrong weight; issue 14's Marauder 2 MAD-4RM, and its 'Mechs of 10 and 15 tons, whose parts outweigh them before any armor; issue 5's Driller, of 15 tons, around a drill of the magazine's own; issue 7's Legionairre, whose engine is too small for its speed; the Mauler AAB-100, Blackfoot, Blaster, Blower, Hornet and Fire Bee of issues 3 to 7, which later issues print again.
-// Issue 17's Raven RVN-1A turns into a hovercraft; 18's Super Hawk is on mordel.net; 21's Natasha's Dashi is official; 22's Mech Pecker has a Penetrator launcher whose figures are in issue 3; 24's Padilla and Urbanmech UM-A60L are official and its Wolfhound without legs is a joke; Weapons of the magazine's own are in future-wars-gear.ts. The designs of issue 33
+// Issue 17's Raven RVN-1A turns into a hovercraft; 18's Super Hawk is on mordel.net; 21's Natasha's Dashi is official; 7's Samurai is official; 24's Padilla and Urbanmech UM-A60L are official and its Wolfhound without legs is a joke; Weapons of the magazine's own are in future-wars-gear.ts. The designs of issue 33
 // Sarna's Downloads have as files that can be imported.
 import { DEFAULT_AERO_EDITION } from "./aero";
 import type { AeroPlace } from "./aero-ready-made";
@@ -185,6 +185,9 @@ export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("bsh-4d", 10, "Bushido", "BSH-4D", 55, "C. T.", "Its table counts its jump jets 2 tons too heavy, so 2 tons are unused here. Its sword does 2 more points of damage in the magazine.", 2),
   row("sth-1b", 21, "Stryker", "STH-1B", 80, undefined, "Its sheet draws the armor of the STH-1A, for which its other parts leave no room, so ours has 184 points and not 216, placed by us."),
   row("wolfs-wolfhound", 21, "Wolf's Wolfhound", "", 35, undefined, "Its armor is counted from its sheet, which draws more on the side torsos than they hold; we moved the rest."),
+  row("blaster-penetrator", 3, "Blaster", "Penetrator", 75, "H. B.", "This is the Blaster as issue 3 found it, with the magazine's own Penetrator launcher and four missiles in place of its SRM 6. Its arms and center torso have more armor than the rules allow, so some of it is on its legs here."),
+  row("rifleman-rapid", 9, "Rifleman", "Rapid Fire Autocannons", 60, "K. S.", "The issue only describes this one: a Rifleman with a smaller engine, no large lasers, two rapid fire autocannons of the magazine's own and 110 rounds. The engine, the places and half a ton of armor are ours, and it has 120 rounds, since the rules want whole tons."),
+  row("atlas-rapid", 9, "Atlas", "Rapid Fire Autocannon/20", 100, "K. S.", "The issue only describes this one: an Atlas that gave up its SRM 6, that rack's ammunition and two medium lasers for the magazine's own rapid fire autocannon and a ton more of its rounds. That the two lasers are the ones to the rear is our reading, and the places are ours."),
 ];
 /** Torpedo racks have no Battle Value in the magazine's own rules, so this one has no complete card. */
 export const FUTURE_WARS_WITHOUT_CARD: readonly string[] = ["fw-drg-3n"];
@@ -258,13 +261,35 @@ export const FUTURE_WARS_VEHICLES: readonly LiveVehicleRow[] = [
   tank("rth-1", "Rapid Transit Hover Tank", "RTH-1", 50, "", 10, "K. S."),
   tank("fat", "Fast Attack Transport", "", 35, "What its table leaves over is room for its infantry.", 10, "H. B."),
   tank("fat-a-1", "Fast Attack Transport", "A-1", 35, "What its table leaves over is room for its infantry.", 10, "H. B."),
+  tank("mech-pecker", "Mech Pecker", "", 40, "Its launcher is the magazine's own Penetrator, from issue 3.", 22, "J. B."),
 ];
 
 const guns = (n: number, place: string): AeroPlace[] => Array.from({ length: n }, () => [place, "medium-laser-is"] as AeroPlace);
+const FOLDED = "Its cockpit and fuselage armor is on the nose and the aft here, as the current rules have it, without the ten points that the cockpits of old aerospace fighters gave for free.";
+const GUESSED = "Its source names no year, so ours is a guess.";
+const VIPER = { chassis: "Viper", site: FUTURE_WARS_SITE, page: pdf(7), source: `Designer unknown. From Future Wars 7, pages 23 to 25, which Sarna.net keeps: ${pdf(7)}.`, edition: DEFAULT_AERO_EDITION, year: 3018, tons: 75, safe: 6 } as const;
+const VIPER_GUNS: readonly AeroPlace[] = [...guns(2, "NO"), ...guns(1, "LW"), ...guns(1, "RW"), ["NO", "lrm-5-is"], ["AF", "srm-2-is"], ["AF", "ammo-srm-2-is", 1]];
+
 export const FUTURE_WARS_FIGHTERS: readonly LiveFighter[] = [
   {
     id: "fw-arg-666", chassis: "Armageddon", model: "ARG-666", site: FUTURE_WARS_SITE, page: pdf(16), source: `Designer unknown. From Future Wars 16, which Sarna.net keeps: ${pdf(16)}.`, edition: DEFAULT_AERO_EDITION, year: 3025, tons: 80, safe: 5, fuelTons: 10,
     armor: { type: "standard", tons: 13.5, points: { NO: 66, LW: 40, RW: 40, AF: 70 } }, heatSinks: { type: "single", count: 29 }, mounts: [...guns(3, "NO"), ...guns(5, "LW"), ...guns(5, "RW")],
     bv: 1486, remark: "Its cockpit armor is on the nose and its fuselage and engine armor on the aft here, as the current rules have it, with one point more than its sheet places. Its source names no year, so ours is a guess.",
+  },
+  {
+    id: "fw-phantom-ii", chassis: "Phantom II", model: "", site: FUTURE_WARS_SITE, page: pdf(6), by: "K. S.", source: `Designed by K. S., from Future Wars 6, page 20, which Sarna.net keeps: ${pdf(6)}.`, edition: DEFAULT_AERO_EDITION, year: 3025, tons: 75, safe: 5, fuelTons: 9,
+    armor: { type: "standard", tons: 15, points: { NO: 70, LW: 40, RW: 40, AF: 90 } }, heatSinks: { type: "single", count: 15 },
+    mounts: [["NO", "ppc-is"], ...guns(2, "NO"), ["LW", "large-laser-is"], ["RW", "large-laser-is"], ...guns(1, "LW"), ...guns(1, "RW"), ...guns(2, "AF")],
+    bv: 1536, remark: `${FOLDED} A ton that its table leaves over is fuel here. ${GUESSED}`,
+  },
+  {
+    ...VIPER, id: "fw-viper-vpr-3r", model: "VPR-3R", fuelTons: 5, armor: { type: "standard", tons: 12, points: { NO: 34, LW: 40, RW: 40, AF: 78 } }, heatSinks: { type: "single", count: 10 },
+    mounts: [["NO", "ac-20-is"], ["NO", "ammo-ac-20-is", 3], ...VIPER_GUNS, ["NO", "ammo-lrm-5-is", 1]],
+    bv: 1278, remark: `${FOLDED} Its engine of 270 is too small for its speed at 75 tons; ours is 300, which is 4.5 tons heavier. For that it gives up a ton and a half of armor that its table counts and does not place, a ton of its autocannon rounds, a ton of its missiles and a ton of fuel.`,
+  },
+  {
+    ...VIPER, id: "fw-viper-ppc", model: "PPC variant", fuelTons: 7, armor: { type: "standard", tons: 12, points: { NO: 34, LW: 40, RW: 40, AF: 78 } }, heatSinks: { type: "single", count: 17 },
+    mounts: [["NO", "ppc-is"], ...VIPER_GUNS, ["NO", "ammo-lrm-5-is", 2]],
+    bv: 1203, remark: `The issue only says that the Draconis Combine and the Capellan Confederation build a Viper with a PPC in place of the autocannon. The rest is the VPR-3R's, with the right engine for its speed; what weight is left is ours, in seven more heat sinks and a ton of fuel.`,
   },
 ];
