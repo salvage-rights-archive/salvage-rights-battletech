@@ -12,7 +12,8 @@ import { SOLARIS7_STORY_COUNT } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { unitHref } from "./archaeology";
 import { CREATORS } from "./creators";
-import { FICTION_COUNT, FICTION_ROWS, FICTION_STORIES, SOLARIS7_STORIES, TITLE_ONLY, WIKI_DIGEST, WITH_UNIT, storyRows, wikiRows } from "./fiction";
+import { FICTION_COUNT, FICTION_ROWS, FICTION_STORIES, SOLARIS7_STORIES, TITLE_ONLY, WIKI_DIGEST, WITH_UNIT, forumStories, storyRows, wikiRows } from "./fiction";
+import { FORUM_DIGEST } from "./forum";
 import type { SharedWorks } from "./shared-sites";
 import { plainName } from "./solaris7-authors";
 import LiveFictionPage from "./LiveFictionPage";
@@ -96,7 +97,8 @@ describe("Fan fiction on live sites", () => {
   it("has every story of every creator we list, and each once", () => {
     const writings = digest<readonly Solaris7Writing[]>("list/solaris7-writings");
     expect(storyRows(writings)).toHaveLength(SOLARIS7_STORY_COUNT);
-    const rows = [...FICTION_ROWS, ...storyRows(writings), ...wikiRows(digest<SharedWorks>(WIKI_DIGEST))];
+    const [wiki, forum] = [digest<SharedWorks>(WIKI_DIGEST), digest<SharedWorks>(FORUM_DIGEST)];
+    const rows = [...FICTION_ROWS, ...storyRows(writings), ...wikiRows(wiki, forum), ...forumStories(forum, wiki)];
     const stories = storiesOf(rows);
     expect(stories.filter(canRead)).toHaveLength(FICTION_COUNT);
     // Every work is a story, or a chapter of one.
@@ -106,7 +108,9 @@ describe("Fan fiction on live sites", () => {
     const writers = new Set(rows.flatMap((row) => row.values?.["writer"] ?? []).map((name) => plainName(name) || name));
     // Someone with another name on a site is under that name there.
     for (const { name, on } of SAME_PEOPLE) if (Object.values(on).some((other) => writers.has(plainName(other) || other))) writers.add(plainName(name) || name);
-    const lacking = CREATORS.filter((who) => who.counts.Fiction !== undefined && !writers.has(plainName(who.called) || who.called) && !writers.has(plainName(who.solaris7 ?? who.name)) && !who.sites.some((site) => FICTION_SITES.some((one) => one.id === site.id)));
+    // A story on the forum that the wiki lists under another name is found by both.
+    const beside = new Set(rows.filter((row) => row.id.startsWith("wiki ")).flatMap((row) => (row.search ?? "").split(` ${row.values?.["kind"]?.[0] ?? ""} `).slice(1)).map((name) => plainName(name) || name));
+    const lacking = CREATORS.filter((who) => who.counts.Fiction !== undefined && !beside.has(plainName(who.called) || who.called) && !writers.has(plainName(who.called) || who.called) && !writers.has(plainName(who.solaris7 ?? who.name)) && !who.sites.some((site) => FICTION_SITES.some((one) => one.id === site.id)));
     expect(lacking.map((who) => who.name)).toEqual([]);
     for (const [title, author] of SOLARIS7_LORE) {
       const { bay } = digest<{ bay: { works: readonly { title: string }[] } }>(`bay/${author.toLowerCase()}`);

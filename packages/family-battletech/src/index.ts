@@ -94,6 +94,7 @@ const fanTroRoutes: FamilyRoute[] = [
   { path: "fanzines", label: "BattleTech: Fanzines", section: "archive", load: () => import("./ui/fan-tro/FanzinesPage") },
   { path: "fanzines/fanzine", label: "Fan TROs: one fanzine", section: "archive", load: () => import("./ui/fan-tro/FanzinePage") },
   { path: "sites", label: "BattleTech: Recovered fan sites", section: "archive", load: () => import("./ui/fan-tro/SitesPage") },
+  { path: "sites/forum-topics", label: "Fan TROs: topics on the BattleTech forums", section: "archive", load: () => import("./ui/fan-tro/ForumTopicsPage") },
   { path: "creators", label: "BattleTech: Fan creators", section: "archive", load: () => import("./ui/fan-tro/CreatorsPage") },
   { path: "creators/creator", label: "Fan TROs: one creator", section: "archive", load: () => import("./ui/fan-tro/CreatorPage") },
   { path: "creators/works", label: "Fan TROs: one creator's works on a shared site", section: "archive", load: () => import("./ui/fan-tro/MakerWorksPage") },

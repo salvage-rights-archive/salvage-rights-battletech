@@ -15,7 +15,8 @@ import { FICTION_SITES } from "../../data/fiction-sites";
 import { TABLE_GEAR } from "../../data/site-gear";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
-import { FAN_UNITS_PAGE, GEAR_PAGE, LIVE_FICTION_PAGE, SITES_PAGE, bayHref, designWords, gearHref, leadDigest, leadKinds, leadMeta, leadState, leadWiring, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
+import { FORUM_ID } from "./forum";
+import { FAN_UNITS_PAGE, FORUM_PAGE, GEAR_PAGE, LIVE_FICTION_PAGE, SITES_PAGE, bayHref, designWords, gearHref, leadDigest, leadKinds, leadMeta, leadState, leadWiring, ruleHref, scenarioHref, siteHref, unitHref } from "./archaeology";
 import { LiveWork } from "./LiveFictionPage";
 import { Fields } from "./ArchaeologyEntries";
 import type { Field } from "./ArchaeologyEntries";
@@ -118,6 +119,11 @@ export default function ArchaeologyLeadPage({ lead }: { lead: ArchaeologyLead })
           <a className="bt-button bt-button--secondary" href={lead.url} target="_blank" rel="noreferrer">
             Original page
           </a>
+          {lead.id === FORUM_ID && (
+            <Link className="bt-button bt-button--secondary" to={FORUM_PAGE}>
+              Its fan topics
+            </Link>
+          )}
           {lead.book !== undefined && (
             <a className="bt-button bt-button--secondary" href={lead.book} target="_blank" rel="noreferrer">
               The book (PDF)

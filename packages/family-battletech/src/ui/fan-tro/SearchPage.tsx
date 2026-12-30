@@ -25,7 +25,7 @@ export default function SearchPage() {
     <ListPage
       back={{ to: FAN_TRO_HOME, label: "Fan TROs" }}
       title="Search the Fan TROs"
-      line="The planets and Solaris7's weapons and stories are not searched here: look in Planets, Equipment and Fiction."
+      line="The planets, Solaris7's weapons and stories, and the topics of the BattleTech forums are not searched here: look in Planets, Equipment, Fiction and Sites."
       searchLabel="Search by name, maker or kind"
       noun={["result", "results"]}
       rows={ROWS}

@@ -4,8 +4,9 @@ import type { ListRow } from "@salvage-rights/shared";
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import { LIVE_FICTION_PAGE } from "./archaeology";
-import { FICTION_STORIES, TITLE_ONLY, solaris7Stories, useWiki, useWritings, wikiRows } from "./fiction";
+import { FICTION_STORIES, TITLE_ONLY, forumStories, solaris7Stories, useWiki, useWritings, wikiRows } from "./fiction";
 import { storiesOf } from "./chapters";
+import { COPY_WORDS, useForum } from "./forum";
 import NotFound from "./NotFound";
 import "../classic.scss";
 import "./fan-tro.scss";
@@ -14,7 +15,8 @@ import "./fan-tro.scss";
 const LONG_RUN = 20;
 const BACK = { to: LIVE_FICTION_PAGE, label: "Fan fiction" };
 
-function Chapter({ row: { name, href, to, also } }: { row: ListRow }) {
+function Chapter({ row: { name, meta, href, to, also } }: { row: ListRow }) {
+  const copy = COPY_WORDS.exec(meta)?.[0];
   return (
     <li>
       {to !== undefined ? (
@@ -29,6 +31,7 @@ function Chapter({ row: { name, href, to, also } }: { row: ListRow }) {
           <span className="ft-entry__meta">{TITLE_ONLY}</span>
         </span>
       )}
+      {copy !== undefined && <span className="ft-entry__meta">{copy}</span>}
       {also !== undefined && <AlsoLink also={also} />}
     </li>
   );
@@ -38,10 +41,14 @@ export default function StoryPage() {
   const id = useSearchParams()[0].get("id");
   const writings = useWritings();
   const wiki = useWiki();
-  const stories = useMemo(() => [...FICTION_STORIES, ...solaris7Stories(writings.data ?? []), ...storiesOf(wikiRows(wiki.data ?? {}))], [writings.data, wiki.data]);
+  const forum = useForum();
+  const stories = useMemo(
+    () => [...FICTION_STORIES, ...solaris7Stories(writings.data ?? []), ...storiesOf(wikiRows(wiki.data ?? {}, forum.data)), ...(wiki.data === undefined ? [] : storiesOf(forumStories(forum.data ?? {}, wiki.data)))],
+    [writings.data, wiki.data, forum.data],
+  );
   const story = stories.find((one) => one.row.id === id && one.chapters.length > 0);
   if (story === undefined) {
-    const waiting = [writings, wiki].find((one) => one.data === undefined);
+    const waiting = [writings, wiki, forum].find((one) => one.data === undefined);
     return waiting === undefined ? <NotFound back={BACK} what="story" /> : <DigestStatus what="the story" problem={waiting.problem} retry={waiting.retry} />;
   }
   const { row, chapters } = story;

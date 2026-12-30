@@ -7,6 +7,7 @@ import { CREATORS_PAGE, makerHref, siteHref } from "./archaeology";
 import { CREATORS } from "./creators";
 import type { Creator } from "./creators";
 import { Namesakes } from "./CreatorPage";
+import { copyOf } from "./forum";
 import NotFound from "./NotFound";
 import { MORDEL, SHARED_SITES, sameName, sharedDigest, sharedHref, sharedWork } from "./shared-sites";
 import type { SharedSite, SharedWorks } from "./shared-sites";
@@ -25,7 +26,9 @@ function Works({ name, site, who }: { name: string; site: SharedSite; who: Creat
     const works = Object.entries(data ?? {}).find(([one]) => sameName(one, name))?.[1] ?? [];
     return works.map((work, i) => {
       const { title, kind, tons, href } = sharedWork(work);
-      return { id: String(i), name: title, meta: tons === undefined ? kind : `${String(tons)} tons · ${kind}`, ...(href === undefined ? {} : { href }), values: { kind: [kind] } };
+      const copy = copyOf(work);
+      const meta = tons === undefined ? kind : `${String(tons)} tons · ${kind}`;
+      return { id: String(i), name: title, meta: copy === undefined ? meta : `${meta} · ${copy.words}`, ...(copy?.also === undefined ? {} : { also: copy.also }), ...(href === undefined ? {} : { href }), values: { kind: [kind] } };
     });
   }, [data, name]);
   const kinds = [...new Set(rows.flatMap((row) => row.values?.["kind"] ?? []))];

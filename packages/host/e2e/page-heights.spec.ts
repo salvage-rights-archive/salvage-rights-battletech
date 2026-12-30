@@ -28,6 +28,7 @@ const PAGES: Readonly<Record<string, number | typeof GAME | undefined>> = {
   [`${FAN}/fanzines/fanzine?id=terra-post`]: LIST,
   [`${FAN}/fanzines/fanzine?id=future-wars`]: LIST,
   [`${FAN}/sites`]: LIST,
+  [`${FAN}/sites/forum-topics`]: LIST,
   [`${FAN}/creators`]: LIST,
   [`${FAN}/search`]: LIST,
   [`${FAN}/creators/creator?id=pleiades`]: LIST,

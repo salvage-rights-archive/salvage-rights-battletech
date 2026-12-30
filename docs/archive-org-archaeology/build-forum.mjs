@@ -1,0 +1,47 @@
+// Writes the list of fan topics on the official BattleTech forums from data/forum-topics.tsv: number, title, who started it, what it is and its archived copy.
+// Nothing is read from the forums themselves: their terms forbid crawling and scraping. A topic is in the table only when a web archive has a copy, which its row
+// names, and we keep no text of a post. A topic whose number is not known opens its archived copy.
+//   - digests/list/makers-battletech-forum.json: each person's topics, as [title, kind, the topic, its archived copy]; "*" has those whose copy does not say who started them;
+//   - digests/lead/battletech-forum.json: the titles, without the stories and books;
+//   - the forum's part of packages/family-battletech/src/data/shared-site-people.ts, the light index of names and counts.
+// Run it after build-makers.mjs, which writes an older forum list. After it: `node check.mjs --write` in digests/, and the counts it prints go in archaeology-leads.ts.
+//
+//   node docs/archive-org-archaeology/build-forum.mjs
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = join(import.meta.dirname, "../..");
+const people = join(root, "packages/family-battletech/src/data/shared-site-people.ts");
+const KINDS = ["Units", "Equipment", "Rules", "Scenarios", "Campaigns", "Factions", "Maps", "RPG", "Tools", "Fiction", "Books"];
+const NOBODY = "*";
+const COPY = /^https:\/\/(web\.archive\.org\/web\/\d{14}|data\.commoncrawl\.org)\//;
+const plain = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "") || text;
+const order = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+const makers = new Map();
+const titles = Object.fromEntries(KINDS.map((kind) => [kind, []]));
+for (const line of readFileSync(join(import.meta.dirname, "data/forum-topics.tsv"), "utf8").trimEnd().split("\n").slice(1)) {
+  const [topic, title, by, kind, copy] = line.split("\t");
+  if (!KINDS.includes(kind) || !COPY.test(copy ?? "") || !/^\d*$/.test(topic)) throw new Error(`forum-topics.tsv: ${line}`);
+  const name = by || NOBODY;
+  const one = makers.get(plain(name)) ?? { name, works: [] };
+  one.works.push([title, kind, topic === "" ? copy : `https://www.battletech.com/forums/index.php/topic,${topic}.0.html`, copy]);
+  makers.set(plain(name), one);
+  titles[kind].push(title);
+}
+const rows = [...makers.values()].sort((a, b) => order(a.name, b.name));
+for (const one of rows) one.works.sort((a, b) => order(a[0], b[0]));
+const write = (file, digest) => writeFileSync(join(root, "digests", file), `${JSON.stringify(digest)}\n`);
+write("list/makers-battletech-forum.json", { format: 1, id: "list/makers-battletech-forum", title: "Designs by designer: battletech_forum", data: Object.fromEntries(rows.map((one) => [one.name, one.works])) });
+const works = KINDS.filter((kind) => kind !== "Fiction" && kind !== "Books" && titles[kind].length > 0);
+write("lead/battletech-forum.json", { format: 1, id: "lead/battletech-forum", title: "BattleTech official forum: fan boards", data: Object.fromEntries(works.map((kind) => [kind, titles[kind]])) });
+
+const kinds = KINDS.filter((kind) => titles[kind].length > 0);
+const named = rows.filter((one) => one.name !== NOBODY);
+const part = `  "battletech_forum": {\n    parts: 1,\n    kinds: ${JSON.stringify(kinds)},\n    people: [\n${named.map((one) => `      ${JSON.stringify([one.name, ...kinds.map((kind) => one.works.filter((work) => work[1] === kind).length)])},`).join("\n")}\n    ],\n  },`;
+const source = readFileSync(people, "utf8");
+const next = source.replace(/ {2}"battletech_forum": \{\n[\s\S]*?\n {2}\},/, () => part);
+if (next === source && !source.includes(part)) throw new Error("shared-site-people.ts has no part for the forum");
+writeFileSync(people, next);
+console.log(named.length, "people", rows.reduce((sum, one) => sum + one.works.length, 0), "topics");
+console.log(`counts: { ${works.map((kind) => `${kind}: ${String(titles[kind].length)}`).join(", ")} }`);

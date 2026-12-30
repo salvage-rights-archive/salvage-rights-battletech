@@ -2,7 +2,7 @@
 import { Link } from "react-router";
 import { battletechImage } from "../../artwork/images";
 import { unitPicture } from "../../artwork/unit-pictures";
-import { FAN_UNITS_PAGE, MORDEL_UNITS_PAGE } from "./archaeology";
+import { FAN_UNITS_PAGE, FORUM_PAGE, MORDEL_UNITS_PAGE } from "./archaeology";
 import BrowsePage from "./BrowsePage";
 import { UNIT_ROWS, unitRowTo } from "./fan-lists";
 import type { UnitRow } from "./fan-lists";
@@ -45,7 +45,7 @@ export default function FanUnitsPage() {
           </p>
           <p>
             Vehicles are sorted by how they move.{" "}
-            <Link to={MORDEL_UNITS_PAGE}>Search mordel.net</Link>
+            <Link to={MORDEL_UNITS_PAGE}>Search mordel.net</Link> · <Link to={`${FORUM_PAGE}?kind=Units`}>On the BattleTech forums</Link>
           </p>
           <p>
             BattleMechs can be narrowed and ordered by figures the app worked out from each design. The era is that of its year. The rules level is the

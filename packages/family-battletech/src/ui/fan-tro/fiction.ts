@@ -6,7 +6,7 @@ import { FANZINES } from "../../data/fanzines";
 import type { Fanzine } from "../../data/fanzines";
 import { FICTION_SITES, SOLARIS7_LORE } from "../../data/fiction-sites";
 import { otherWork } from "../../data/not-stories";
-import { peopleOf } from "../../data/people";
+import { AND_OTHERS, peopleOf } from "../../data/people";
 import { SOLARIS7_WRITINGS_DIGEST } from "../../data/solaris7-writings";
 import type { Solaris7Writing } from "../../data/solaris7-writings";
 import { STORY_UNITS } from "../../data/sarna-stories";
@@ -16,6 +16,7 @@ import { bayHref, fanzineHref, unitHref } from "./archaeology";
 import { canRead, storiesOf } from "./chapters";
 import type { Story } from "./chapters";
 import { count } from "./fan-lists";
+import { copyOf } from "./forum";
 import { SHARED_SITES, sharedWork } from "./shared-sites";
 import type { SharedWorks } from "./shared-sites";
 import { translated } from "./translate";
@@ -134,7 +135,12 @@ export const useWritings = () => useDigest<readonly Solaris7Writing[]>(SOLARIS7_
 /** The one site that many share whose stories say who wrote them. */
 const WIKI = SHARED_SITES.find((site) => site.id === "fanonwiki");
 export const WIKI_DIGEST = "list/makers-fanonwiki";
-export const wikiRows = (people: SharedWorks): ListRow[] => {
+/** A title without what is in brackets, for the forum and the wiki add different notes to one. */
+const storyKey = (title: string): string => title.replace(/\s*[([][^)\]]*[)\]]\s*/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "") || title;
+const forumTales = (people: SharedWorks) =>
+  Object.entries(people).flatMap(([name, works]) => works.flatMap((work) => (work[1] === "Fiction" && typeof work[2] === "string" ? [{ title: work[0], name, topic: work[2], copy: copyOf(work) }] : [])));
+export const wikiRows = (people: SharedWorks, forum: SharedWorks = {}): ListRow[] => {
+  const topics = new Map(forumTales(forum).map((tale) => [storyKey(tale.title), tale]));
   // A story by two writers is under each of them there, and is one story here.
   const stories = new Map<string, { title: string; href: string | undefined; writers: string[] }>();
   for (const [name, works] of Object.entries(people)) {
@@ -146,17 +152,28 @@ export const wikiRows = (people: SharedWorks): ListRow[] => {
     }
   }
   return [...stories.values()].map(({ title, href, writers }) => {
-    const one = row({ id: `wiki ${title}`, title, kind: STORY, site: WIKI?.title ?? "", read: ON_ITS_SITE, ...(href === undefined ? {} : { href }) });
-    return { ...one, meta: `${writers.join(" and ")} · ${WIKI?.title ?? ""}`, values: { ...one.values, writer: writers } };
+    const topic = topics.get(storyKey(title));
+    const there = topic === undefined ? {} : { also: { label: "Forum topic", about: title, href: topic.topic }, search: topic.name };
+    const one = row({ id: `wiki ${title}`, title, kind: STORY, site: WIKI?.title ?? "", read: ON_ITS_SITE, ...(href === undefined ? {} : { href }), ...there });
+    return { ...one, meta: `${writers.join(" and ")} · ${WIKI?.title ?? ""}${topic?.copy === undefined ? "" : ` · forum topic, ${topic.copy.words}`}`, values: { ...one.values, writer: writers } };
   });
+};
+/** The stories on the official forums that the wiki does not list: those it does have their topic beside them (wikiRows). */
+export const forumStories = (people: SharedWorks, wiki: SharedWorks): ListRow[] => {
+  const listed = new Set(Object.values(wiki).flatMap((works) => works.filter(([, kind]) => kind === "Fiction").map(([title]) => storyKey(title))));
+  return forumTales(people).filter(({ title }) => !listed.has(storyKey(title))).map(({ title, name, topic, copy }) =>
+    row({ id: `forum ${topic}`, title, ...(name === AND_OTHERS ? {} : { credit: name }), kind: STORY, notes: copy === undefined ? [] : [copy.words], site: "BattleTech forums", read: readingOf(topic), href: topic, ...(copy?.also === undefined ? {} : { also: copy.also }) }),
+  );
 };
 export const useWiki = () => useDigest<SharedWorks>(WIKI_DIGEST);
 
 /** The stories of the old Solaris7 that can be read, and those of the wiki, a story in chapters once (the test compares both with the digests). */
 const SOLARIS7_TALES = 332;
 const WIKI_TALES = 364;
+/** The stories on the official forums that neither has. */
+export const FORUM_TALES = 213;
 /** How many works the page lists. */
-export const FICTION_COUNT = FICTION_STORIES.length + SOLARIS7_TALES + WIKI_TALES;
+export const FICTION_COUNT = FICTION_STORIES.length + SOLARIS7_TALES + WIKI_TALES + FORUM_TALES;
 
 const NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 /** "Part Two" comes after "Part One" and before "Part Three". */

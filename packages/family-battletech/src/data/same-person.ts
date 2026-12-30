@@ -34,7 +34,7 @@ export const SAME_PEOPLE: readonly SamePerson[] = [
   { name: "tgsofgc", on: { "geo-tgsofgc": "tgsofgc", sarna_designs: "tgsofgc" }, proof: "The site's address is their name on the Sarna forums, and its title spells it out." },
   { name: "Jason Weiser", on: { fanonwiki: "Jason Weiser", battletech_forum: "panzerfaust150" }, aka: ["panzerfaust150"], proof: "The Fanon Wiki and the credits of the FanPro Commandos' books give both names, Jason Weiser and panzerfaust150." },
   { name: "JA Baker", on: { fanonwiki: "JA Baker" }, aka: ["Starbug"], proof: "The Fanon Wiki gives JA Baker and Starbug as one person." },
-  { name: "Daniel Morgan", on: { fanonwiki: "Daniel Morgan" }, aka: ["The MadScot"], proof: "The Fanon Wiki gives Daniel Morgan and The MadScot as one person." },
+  { name: "Daniel Morgan", on: { fanonwiki: "Daniel Morgan", battletech_forum: "The MadScot" }, aka: ["The MadScot"], proof: "The Fanon Wiki gives Daniel Morgan and The MadScot as one person." },
   { name: "Steve Cross", on: { fanonwiki: "Steve Cross", battletechfanon_fandom: "Steve Cross" }, aka: ["marauder648"], proof: "The Delranes books are theirs on both wikis. The Fanon Wiki also gives their other name, marauder648." },
   { name: "John Luther", on: { fanonwiki: "John Luther", battletechfanon_fandom: "John Luther" }, aka: ["Takiro"], proof: "The Shattered Dawn books are theirs on both wikis. The Fanon Wiki also gives their other name, Takiro." },
   { name: "John Sisk", on: { fanonwiki: "John Sisk", battletechfanon_fandom: "John Sisk" }, aka: ["Kasaga"], proof: "The Terran Hegemony readout is theirs on both wikis. The Fanon Wiki also gives their other name, Kasaga." },

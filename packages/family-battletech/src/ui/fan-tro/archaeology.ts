@@ -26,6 +26,7 @@ export const PLANETS_PAGE = "/battletech/fan-tros/planets";
 export const LIVE_FICTION_PAGE = "/battletech/fan-tros/fiction";
 export const FANZINES_PAGE = "/battletech/fan-tros/fanzines";
 export const SITES_PAGE = "/battletech/fan-tros/sites";
+export const FORUM_PAGE = "/battletech/fan-tros/sites/forum-topics";
 export const CREATORS_PAGE = "/battletech/fan-tros/creators";
 export const FAN_SEARCH_PAGE = "/battletech/fan-tros/search";
 export const unitHref = (id: string): string => `${FAN_UNITS_PAGE}/unit?id=${encodeURIComponent(id)}`;

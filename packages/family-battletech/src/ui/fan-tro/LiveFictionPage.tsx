@@ -6,7 +6,8 @@ import { Link } from "react-router";
 import type { LiveFictionWork } from "../../data/live-fiction";
 import { CREATORS_PAGE, FAN_TRO_HOME } from "./archaeology";
 import { storiesOf } from "./chapters";
-import { FICTION_KINDS, FICTION_STORIES, FICTION_SORTS, READING, WITH_UNIT, solaris7Stories, useWiki, useWritings, wikiRows } from "./fiction";
+import { FICTION_KINDS, FICTION_STORIES, FICTION_SORTS, READING, WITH_UNIT, forumStories, solaris7Stories, useWiki, useWritings, wikiRows } from "./fiction";
+import { useForum } from "./forum";
 import { translated } from "./translate";
 import "../classic.scss";
 import "./fan-tro.scss";
@@ -44,8 +45,13 @@ function MissingStory({ sought }: { sought: string }) {
 export default function LiveFictionPage() {
   const writings = useWritings();
   const wiki = useWiki();
-  const rows = useMemo(() => [...FICTION_STORIES, ...solaris7Stories(writings.data ?? []), ...storiesOf(wikiRows(wiki.data ?? {}))].map((story) => story.row), [writings.data, wiki.data]);
-  const loading = writings.data === undefined || wiki.data === undefined;
+  const forum = useForum();
+  const rows = useMemo(
+    // Which of the forum's stories the wiki has too is known only when both are here.
+    () => [...FICTION_STORIES, ...solaris7Stories(writings.data ?? []), ...storiesOf(wikiRows(wiki.data ?? {}, forum.data)), ...(wiki.data === undefined ? [] : storiesOf(forumStories(forum.data ?? {}, wiki.data)))].map((story) => story.row),
+    [writings.data, wiki.data, forum.data],
+  );
+  const loading = writings.data === undefined || wiki.data === undefined || forum.data === undefined;
   return (
     <ListPage
       back={{ to: FAN_TRO_HOME, label: "Fan TROs" }}
@@ -66,6 +72,7 @@ export default function LiveFictionPage() {
           <>
             {writings.data === undefined && <DigestStatus what="the old Solaris7 site's stories" problem={writings.problem} retry={writings.retry} />}
             {wiki.data === undefined && <DigestStatus what="the Fanon Wiki's stories" problem={wiki.problem} retry={wiki.retry} />}
+            {forum.data === undefined && <DigestStatus what="the BattleTech forums' stories" problem={forum.problem} retry={forum.retry} />}
           </>
         ) : undefined
       }

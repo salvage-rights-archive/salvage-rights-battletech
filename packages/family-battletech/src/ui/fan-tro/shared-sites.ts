@@ -21,8 +21,8 @@ const siteOf = (id: string): SharedSite => {
 };
 export const SHARED_SITES: readonly SharedSite[] = Object.keys(SHARED_SITE_PEOPLE).map(siteOf);
 
-/** A work as the digest has it: a unit's name, with its type, tons and number where Mordel serves it, or a work's title, its kind and its page where it has one. */
-export type SharedWork = readonly [title: string, kind?: string, tonsOrPage?: number | string, id?: number];
+/** A work as the digest has it: a unit's name, with its type, tons and number where Mordel serves it, or a work's title, its kind, its page where it has one, and the archived copy of that (forum.ts). */
+export type SharedWork = readonly [title: string, kind?: string, tonsOrPage?: number | string, idOrCopy?: number | string];
 export type SharedWorks = Readonly<Record<string, readonly SharedWork[]>>;
 
 export const sameName = (a: string, b: string): boolean => (plainName(a) || a) === (plainName(b) || b);
@@ -37,6 +37,6 @@ export const sharedHref = (site: string, name: string): string => `${CREATORS_PA
 /** What a work is, and where it opens. */
 export function sharedWork([title, kind, tons, id]: SharedWork): { title: string; kind: string; tons?: number; href?: string } {
   if (typeof tons === "string") return { title, kind: kind ?? "Units", href: tons };
-  if (tons === undefined || id === undefined || kind === undefined) return { title, kind: (kind as SharedKind | undefined) ?? "Units" };
+  if (tons === undefined || typeof id !== "number" || kind === undefined) return { title, kind: (kind as SharedKind | undefined) ?? "Units" };
   return { title, kind: MORDEL_KINDS[kind] ?? kind, tons, href: mordelUnitPage({ unitType: kind, id }) };
 }
