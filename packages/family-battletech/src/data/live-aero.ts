@@ -9,6 +9,7 @@ import { MEX_FIGHTERS } from "./mex-aero";
 import { GERMAN_MAGAZINE_FIGHTERS } from "./german-magazines";
 import { PUNTO_NADIR_FIGHTERS } from "./punto-nadir-mechs";
 import { SARNA_STORY_FIGHTERS } from "./sarna-stories";
+import { SMALL_MAGAZINE_FIGHTERS } from "./small-magazines";
 import { TRO42_FIGHTERS } from "./tro42-aero";
 
 export interface LiveFighter {
@@ -25,6 +26,8 @@ export interface LiveFighter {
   readonly unitType?: "conventional-fighter";
   /** A conventional fighter with vertical takeoff gear. */
   readonly vstol?: true;
+  /** Left out for an Inner Sphere design. */
+  readonly techBase?: "clan" | "mixed";
   /** The AeroTech edition its page builds it under. */
   readonly edition: string;
   /** It breaks a rule as its page prints it, and is built so at Unlimited; the remark says which rule. */
@@ -104,4 +107,5 @@ export const LIVE_FIGHTERS: readonly LiveFighter[] = [
   ...MAGISTRACY_FIGHTERS,
   ...PUNTO_NADIR_FIGHTERS,
   ...GERMAN_MAGAZINE_FIGHTERS,
+  ...SMALL_MAGAZINE_FIGHTERS,
 ];

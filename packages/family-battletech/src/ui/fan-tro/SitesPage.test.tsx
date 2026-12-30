@@ -42,7 +42,9 @@ describe("the list of sites", () => {
     expect(byName).toEqual([...byName].sort((a, b) => a.localeCompare(b, "en", { ignorePunctuation: true, numeric: true })));
     choose("Sort by", "newest");
     const newest = [...SITE_ROWS].map(siteDate).filter((date) => date !== undefined).sort().at(-1);
-    expect(siteDate(SITE_ROWS.find((row) => names()[0]?.startsWith(row.name)) ?? { id: "", name: "", meta: "" })).toBe(newest);
+    // The longest name that fits: BattleTec is not BattleTech Future.
+    const first = SITE_ROWS.filter((row) => names()[0]?.startsWith(row.name) === true).sort((a, b) => b.name.length - a.name.length)[0];
+    expect(siteDate(first ?? { id: "", name: "", meta: "" })).toBe(newest);
     choose("Sort by", "status");
     choose("Then by", "oldest");
     const metas = [...document.querySelectorAll(".sr-row__meta")].map((node) => node.textContent ?? "");

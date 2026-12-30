@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Ten designs from three e-zines and the Dropship Irregulars",
+    text: "Recovered from sources that have ended: BattleTec's Head Hunter, a 60-ton hatchet 'Mech, with its stealth and targeting computer versions; Argent Fire's Hunchback HBK-5D with a rotary autocannon; Xolara's Jagerwolf, a sturdier JagerMech of 3032; and from the Dropship Irregulars a Zero and a Shadow Hawk Land-Air 'Mech, an Archer IIC, the Stingray F-94S fighter and the Defiler Keg Stand, which carries its own beer. If one is yours and you would like it taken down, let us know.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Eleven 'Mechs from Solaris Sentinel",
     text: "The online newsletter of 2000 to 2002 had a 'Mech of the month. Recovered from it: Clan Coyote's Dire Wolf X and Mad Cat X, the Wolverine WVR-8R, the stealthy Chu Ko Nu and its early prototype, two versions of a Grasshopper IIC, the Enforcer III ENF-6D with a rotary autocannon, and three Ravens built outside Capellan space. The newsletter gives the Ravens no armor figures, so we worked those out. If one is yours and you would like it taken down, let us know.",
   },

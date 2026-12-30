@@ -248,6 +248,8 @@ export const UNIT_KIND_IDS = {
     "rgm-phx-lam-3055",
     "rgm-stg-lam-iic",
     "rgm-tdf-1-lm",
+    "irregulars-shd-wotd1-lam",
+    "irregulars-zro-wotd1-lam",
     "tro42-pub-uberurbie",
     "tro42-pub-rac-of-lam1",
     "dragons-teeth-valkyrie-ii",

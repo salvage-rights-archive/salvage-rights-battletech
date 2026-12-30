@@ -65,6 +65,7 @@ const PRINTED: Readonly<Record<string, number>> = { "froggie-hbk-6g": 1283, "fro
   "puntonadir-dragon-ejecutor-drg-ent1": 1557, "puntonadir-yokozuna-ykz-a-01": 1094,
   "outreach-bmn-d1": 1539, "outreach-tdk-7b": 2703, "outreach-pxh-iic-mg1": 1890,
   "sentinel-dire-wolf-x": 2784, "sentinel-wvr-8r": 1542, "sentinel-grasshopper-iic": 2648, "sentinel-enf-6d": 1555,
+  "battletec-hd1-hntr": 1332, "argent-hbk-5d": 1072, "irregulars-keg-stand": 3044,
 };
 
 /** All the unit files are in one large digest: read once, not once for every 'Mech. */

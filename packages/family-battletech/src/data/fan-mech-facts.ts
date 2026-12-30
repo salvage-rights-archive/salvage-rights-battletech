@@ -3174,4 +3174,13 @@ sentinel-super-hopper,c,3062,1,5,5,2990,5
 sentinel-enf-6d,i,3060,1,5,5,1604,5
 sentinel-rvn-3k,i,3050,1,6,0,799,1
 sentinel-rvn-3d,i,3055,1,6,0,955,5
-sentinel-rvn-3s,i,3062,1,6,0,798,4`;
+sentinel-rvn-3s,i,3062,1,6,0,798,4
+battletec-hd1-hntr,i,3058,1,6,6,1632,5
+battletec-hd1-hntr-c,i,3063,1,6,3,1486,5
+battletec-hd1-hntr-d,i,3062,1,6,6,1616,5
+argent-hbk-5d,i,3067,1,4,0,1284,1
+xolara-jwf-1d,i,3032,1,4,0,1369,1
+irregulars-arc-00k,m,3067,3,4,0,2568,5
+irregulars-keg-stand,c,3067,6,3,3,3289,3
+irregulars-shd-wotd1-lam,i,3067,4,5,5,2294
+irregulars-zro-wotd1-lam,m,3067,4,6,6,3873`;

@@ -36,7 +36,7 @@ export interface AeroReadyMadeSpec {
   use?: "civilian" | "military";
   /** The year the book gives, where it gives one. */
   year?: number;
-  techBase?: "inner-sphere" | "clan";
+  techBase?: "inner-sphere" | "clan" | "mixed";
   tons: number;
   /** Safe Thrust (AeroTech 1986's Thrust). */
   safe: number;
