@@ -3837,6 +3837,14 @@ forum-nth-stg-3r,,3060,,6,6,436,
 forum-nth-jvn-10n-c3m,,3060,,6,6,644,
 forum-nth-cp-15-z,,3060,,4,0,1767,
 forum-nth-stg-3rj,,3062,,6,6,449,
+kapteyn-san-01a,i,3023,1,4,0,1409,1
+kapteyn-san-01b,i,3023,1,3,0,1628,2
+kapteyn-san-01c,i,3024,1,3,0,1910,6
+kapteyn-san-01d,i,3024,1,3,0,1899,6
+kapteyn-san-01e,i,3024,1,3,0,1933,6
+kapteyn-kgc-1l,i,3025,1,3,0,1789,6
+kapteyn-ym-1a,i,3025,1,5,5,932,1
+kapteyn-frb-2a,i,3025,1,5,5,773,1
 fwbw-sparrow-omni,,3052,,7,7,1102,
 fwbw-sparrow-omni,,3052,,7,7,1559,
 fwbw-sparrow-omni,,3057,,7,7,1025,

@@ -5,6 +5,7 @@ import { FUTURE_WARS_VEHICLES } from "./future-wars";
 import { GERMAN_MAGAZINE_VEHICLES } from "./german-magazines";
 import { BTBOOKS } from "./btbooks-mechs";
 import type { LiveMechSite } from "./live-mechs";
+import { KAPTEYN_VEHICLES } from "./kapteyn";
 import { MAGISTRACY_VEHICLES } from "./magistracy-vehicles";
 import { SARNA_STORY_VEHICLES } from "./sarna-stories";
 import { TRO42_VEHICLES, TRO42_VEHICLES_WITHOUT_CARD } from "./tro42-vehicles";
@@ -80,4 +81,5 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ...GERMAN_MAGAZINE_VEHICLES,
   ...FUTURE_WARS_VEHICLES,
   ...FORUM_VEHICLES,
+  ...KAPTEYN_VEHICLES,
 ];

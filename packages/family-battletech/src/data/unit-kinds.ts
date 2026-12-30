@@ -150,6 +150,8 @@ export const UNIT_KIND_IDS = {
     "team-buttress-bts-1e-vehicle",
   ],
   VTOLs: [
+    "kapteyn-cor-1b",
+    "kapteyn-moh-1c",
     "dbx-electron",
     "dbx-skyeye",
     "dbx-silverstreak",

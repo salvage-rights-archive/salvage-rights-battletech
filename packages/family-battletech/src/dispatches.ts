@@ -7,6 +7,12 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "added",
+    title: "The machines of the Kapteyn Universe",
+    text: "Our BattleTech's alternate history of the Fourth Succession War brings eleven designs from its two CISA yearbooks: the Magistracy's San Andreas in five versions, the King Crab KGC-1L with class 10 autocannons, the Combine's Yumi, a Firebee back in production, and the Corbie and Mohican VTOLs with the Smilodon infantry carrier.",
+  },
+  {
+    date: "2026-12-30",
     kind: "patched",
     title: "Vehicles and more fighters checked against their books",
     text: "We wrote 91 official combat vehicles and 54 more fighters ourselves, from the Technical Readouts and the record sheet books, and each names its book and page under Ready-made. A record sheet does not print the armor type; where we worked it out from the weight or the base model, the unit's note says so. Eight vehicles changed to what the book prints, most of them in their ammunition: the Hawk Moth II, for one, now carries two tons for its SRMs.",
