@@ -493,8 +493,15 @@
 // The model chooser of a chassis entry, no wider than its names need.
 .ft-model {
   flex: 0 1 24rem;
-  max-width: 24rem;
+  min-width: 0;
+  max-width: min(24rem, 100%);
   margin: 0;
+
+  // A long model name is cut by the select, and never widens the page.
+  select {
+    min-width: 0;
+    max-width: 100%;
+  }
 }
 
 .ft-all {
@@ -654,6 +661,8 @@
   &--long {
     grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
     gap: var(--sr-space-1);
+    font-size: .875rem;
+    line-height: 1.25;
   }
 }
 

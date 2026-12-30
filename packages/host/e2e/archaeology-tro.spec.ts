@@ -11,7 +11,11 @@ const openUnit = async (page: Page, words: string, name: string, model?: string)
   await page.getByRole("searchbox").fill(words);
   await page.getByRole("list", { name: "Fan units" }).getByRole("link", { name: new RegExp(`^${exactly(name)} `) }).first().click();
   await expect(page.getByRole("heading", { level: 1, name, exact: true })).toBeVisible();
-  if (model !== undefined) await page.getByRole("combobox").selectOption(model);
+  if (model === undefined) return;
+  // A chassis with models of several designers names each one's designer after the model: "HMH-4P (Pleiades Mechworks)".
+  const models = page.getByRole("combobox");
+  const option = models.getByRole("option", { name: new RegExp(`^${exactly(model)}( \\(|$)`) });
+  await models.selectOption((await option.getAttribute("value")) ?? "");
 };
 
 // Once the offline worker runs, WebKit lets it fetch the Dig Digests past the fixture, from the live site, which has no new ones yet.

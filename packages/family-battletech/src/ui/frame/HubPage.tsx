@@ -42,7 +42,7 @@ function Section({ name, line, picture, links }: HubSection) {
                   {link.name}
                 </Link>
               )}
-              {link.note !== undefined && ` ${link.note}`}
+              {link.note !== undefined && <span className="bt-hub__note">{` ${link.note}`}</span>}
             </li>
           ))}
         </ul>

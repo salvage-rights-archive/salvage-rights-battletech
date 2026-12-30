@@ -42,7 +42,9 @@ test("a unit with abilities lists them at the table with what they do", async ({
   await page.getByLabel("Add a pilot ability", { exact: false }).first().selectOption("speed-demon");
   await page.getByRole("button", { name: /Add ability for/ }).click();
   await page.getByRole("link", { name: "Play at the table" }).click();
-  await expectPage(page.getByRole("heading", { name: "Pilot abilities" })).toBeVisible();
+  // The force's page has a heading with these words too, so the table's own title comes first.
+  await expectPage(page.getByRole("heading", { level: 1, name: /: turn 1$/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Pilot abilities", exact: true })).toBeVisible();
   await expect(page.getByText(/Speed Demon/).first()).toBeVisible();
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations, "table").toEqual([]);
