@@ -121,8 +121,8 @@ describe("reading a Support Vehicle file", () => {
     }
     {
       // keeps a small cargo bay's own weight, and does not take a fraction for a count of seats
-      const { record, notes } = recordOf(HAULER.replace("standardseats:4.0:0:-1::-1:0", "standardseats:0.45:0:-1::-1:0").replace("cargobay:3.5:", "cargobay:0.04:"));
-      expect(mounts(record).slice(5)).toEqual(["?standardseats@body x0.45", "cargo-standard-is@body x0.04", "compartment-infantry-is@body x2"]);
+      const { record, notes } = recordOf(HAULER.replace("standardseats:4.0:0:-1::-1:0", "standardseats:0.44:0:-1::-1:0\nstandardseats:0.975:0:-1::-1:0").replace("cargobay:3.5:", "cargobay:0.04:"));
+      expect(mounts(record).slice(5)).toEqual(["?standardseats@body x0.44", "seating-standard-is@body n13", "cargo-standard-is@body x0.04", "compartment-infantry-is@body x2"]);
       expect(notes.join(" ")).toContain("standardseats");
       expect(recordOf(toSvBlk(record, catalog).text).record).toEqual(record);
     }

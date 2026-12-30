@@ -88,6 +88,8 @@ export function lineMarks(line: string): LineMarks {
   const name = line
     .replace(/:SIZE:[\d.]+/i, "")
     .replace(/\s*\((?:R|T|OMNIPOD|ARMORED)\)/gi, "")
+    // MegaMek numbers the runs of a weapon laid over several locations ("ISThumper#1").
+    .replace(/#\d+$/, "")
     .trim();
   const amount = size ? Number(size[1]) : undefined;
   return { name, rear: has("R"), turret: has("T"), pod: has("OMNIPOD"), armored: has("ARMORED"), ...(amount !== undefined && Number.isFinite(amount) && amount > 0 ? { size: amount } : {}) };

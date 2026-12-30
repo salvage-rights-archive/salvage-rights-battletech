@@ -106,6 +106,8 @@ const ITEMS: Named[] = [
   same("ba-power-pack", "BAPowerpack"),
   ["ba-remote-sensor-dispenser", "ISBARemoteSensorDispenser", "CLBARemoteSensorDispenser"],
   same("ba-searchlight", "BASearchlight"),
+  // One suit's file gives it the hand-held searchlight; its book prints the battle armor one (one slot, 5 kg: Technical Readout: Golden Century, Water Elemental).
+  same("ba-searchlight", "HHSearchlight"),
   same("ba-space-operations-adaptation", "ISBASpaceOperationsAdaptation"),
   inner("ba-c3", "BattleArmorC3"),
   inner("ba-c3i", "ISBC3i"),

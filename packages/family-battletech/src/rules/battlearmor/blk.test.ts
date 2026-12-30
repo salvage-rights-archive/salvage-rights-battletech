@@ -108,6 +108,7 @@ describe("battle armor .blk files", () => {
           "CLBASRM2OS:Body",
           "BACargoLifter:RA:SIZE:2.0",
           "HHSearchlight:Body",
+          "Gear Nobody Lists:Body",
           "Clan BA Fire Resistant:Body",
           "Clan BA Fire Resistant:Body",
           "Clan BA Fire Resistant:Body",
@@ -123,10 +124,11 @@ describe("battle armor .blk files", () => {
     expect(record.mounts[1]).toMatchObject({ equipmentId: "ba-flamer-clan", location: "la", squadSupport: true });
     expect(record.mounts[2]).toMatchObject({ equipmentId: "ba-ap-mount-clan", location: "la" });
     expect(record.mounts[3]).toMatchObject({ equipmentId: "inf-auto-rifle-clan", apm: true });
-    expect(record.mounts[5]).toMatchObject({ equipmentId: null, name: "HHSearchlight" });
+    expect(record.mounts[5]).toMatchObject({ equipmentId: "ba-searchlight-clan" });
+    expect(record.mounts[6]).toMatchObject({ equipmentId: null, name: "Gear Nobody Lists" });
     expect(record.manipulators).toMatchObject({ ra: "cargo-lifter", raSize: 2 });
-    expect(record.mounts).toHaveLength(6);
-    expect(notes.join(" ")).toContain("HHSearchlight");
+    expect(record.mounts).toHaveLength(7);
+    expect(notes.join(" ")).toContain("Gear Nobody Lists");
     expect(toBaBlk(record, catalog).text).toContain("<Point Equipment>");
     expect(roundTrip(record)).toEqual(bare(record));
   });

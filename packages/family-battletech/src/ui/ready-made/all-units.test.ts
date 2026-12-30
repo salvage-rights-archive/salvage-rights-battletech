@@ -46,6 +46,15 @@ describe("the Ready-made lists", () => {
     }
   }, 30_000);
 
+  it("name the page of a unit whose file we wrote from its book, and hold that file", async () => {
+    const elemental = readyEntries("battle-armor", listOf("battle-armor")).flatMap(({ models }) => models).find(({ name }) => name === "Elemental Battle Armor [Laser](Sqd5)");
+    expect(elemental?.source).toMatchObject({ book: "Technical Readout: 3058 Upgrade", page: 45 });
+    if (elemental?.source.official !== true || elemental.source.file === undefined) throw new Error("no file");
+    const { digest, key } = elemental.source.file;
+    // The book has the claw on the right arm.
+    expect((await loadDigest<Record<string, string>>(digest))[key]).toContain("BABattleClaw:RA");
+  });
+
   it("list every fan unit under one kind", () => {
     expect(FAN_UNITS.filter((unit) => fanType(unit) === undefined).map(({ id }) => id)).toEqual([]);
     const listed = TYPES.reduce((sum, type) => sum + readyEntries(type, listOf(type)).filter(({ official }) => !official).reduce((n, { models }) => n + models.length, 0), 0);

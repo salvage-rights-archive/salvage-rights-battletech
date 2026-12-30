@@ -342,8 +342,12 @@ function readTransporters(lines: string[], record: SupportVehicleRecord, catalog
     };
     const withDoors = Number.isFinite(doors) && fields.length > 2 ? { doors } : {};
     const seat = SEATS.find(([, k]) => k === keyword);
-    // A seat line gives how many seats. Some files give a fraction there (their weight): that is not a count, so the line is kept as it is.
-    if (seat && Number.isInteger(size) && add(seat[0], { qty: size })) continue;
+    // A seat line gives how many seats. Some files give their weight there instead: a fraction that is whole seats of the kind (0.975 tons is 13 standard
+    // seats, as Technical Readout: Vehicle Annex prints for the Dillinger). Any other fraction is no count, so the line is kept as it is.
+    const seatTons = seat ? catalog.byId(`${seat[0]}-${techWord(tech)}`)?.tons : undefined;
+    const bySeatTons = typeof seatTons === "number" && seatTons > 0 ? size / seatTons : NaN;
+    const seats = Number.isInteger(size) ? size : Math.abs(bySeatTons - Math.round(bySeatTons)) < 1e-6 ? Math.round(bySeatTons) : 0;
+    if (seat && seats > 0 && add(seat[0], { qty: seats })) continue;
     const quarters = QUARTERS.find(([, k]) => k === keyword);
     // Quarters: the line gives their tons, then how many. Some files give 0 for how many; MegaMek counts those by the tons, and so do we where the
     // tons are whole quarters.

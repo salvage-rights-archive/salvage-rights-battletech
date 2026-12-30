@@ -100,6 +100,7 @@ describe("the .mtf file in the Mordel import", () => {
 describe("lineMarks", () => {
   it("takes each mark off a slot line wherever MegaMek puts it", () => {
     expect(lineMarks("ISERMediumLaser (R) (OMNIPOD)")).toEqual({ name: "ISERMediumLaser", rear: true, turret: false, pod: true, armored: false });
+    expect(lineMarks("ISThumper#1").name).toBe("ISThumper");
     expect(lineMarks("Cargo (ARMORED):SIZE:1.5")).toEqual({ name: "Cargo", rear: false, turret: false, pod: false, armored: true, size: 1.5 });
     expect(lineMarks("IS PPC (T)")).toMatchObject({ name: "IS PPC", turret: true });
     expect(lineMarks("Heat Sink:SIZE:0")).not.toHaveProperty("size");

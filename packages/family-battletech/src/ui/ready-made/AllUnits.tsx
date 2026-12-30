@@ -47,6 +47,7 @@ function Choice({ label, all, options, value, onChange }: { label: string; all: 
   );
 }
 
+const bookPage = ({ book, page }: { readonly book: string; readonly page?: number }): string => (page === undefined ? book : `${book}, p. ${String(page)}`);
 const metaOf = (entry: ReadyEntry, model: ReadyModel): string =>
   [
     entry.kind,
@@ -54,7 +55,7 @@ const metaOf = (entry: ReadyEntry, model: ReadyModel): string =>
     TECH_NAMES.find(([tech]) => tech === model.tech)?.[1] ?? "",
     model.year === undefined ? "" : String(model.year),
     model.level === undefined ? "" : (RULES_LEVELS[model.level]?.label ?? ""),
-    model.source.official ? model.source.book : [model.source.fan.maker, designerOf(model.source.fan) ?? ""].filter((text, at, all) => text !== "" && all.indexOf(text) === at).join(", "),
+    model.source.official ? bookPage(model.source) : [model.source.fan.maker, designerOf(model.source.fan) ?? ""].filter((text, at, all) => text !== "" && all.indexOf(text) === at).join(", "),
   ]
     .filter((text) => text !== "")
     .join(" · ");
@@ -103,6 +104,12 @@ function Row({ entry, busy, onOpen }: { entry: ReadyEntry; busy: boolean; onOpen
         {source.official ? (sure ? ", OFFICIAL" : ", on mordel.net's official list; we found no Master Unit List number for it") : ", Fan-made, not OFFICIAL"}
         <br />
         {metaOf(entry, model)}
+        {source.official && source.file !== undefined && (
+          <>
+            <br />
+            <span className="bt-hint">{source.page === undefined ? "File from MegaMek Data" : `Written by us from the book.${source.note === undefined ? "" : ` ${source.note}`}`}</span>
+          </>
+        )}
       </span>
       <span className="bt-row__actions">
         {actions}
@@ -219,7 +226,7 @@ export default function AllUnits({ type, edition, editionName, levels, eras, onF
           )}
           <p className="bt-hint">
             {classicTypeRow(type).mordel.length > 0 && "An official unit that mordel.net has is imported from there with your own Mordel key; the others open here. "}
-            A fan-made unit opens under the rules it was built for; copy it to another edition in its editor. The files, years and sources of the official units come from{" "}
+            A fan-made unit opens under the rules it was built for; copy it to another edition in its editor. An official unit with a page number was checked against that page, and we wrote its file ourselves. The other files, and the years and source books of the list, come from{" "}
             <a href="https://github.com/MegaMek/mm-data" target="_blank" rel="noreferrer">
               MegaMek Data
             </a>{" "}
@@ -227,7 +234,7 @@ export default function AllUnits({ type, edition, editionName, levels, eras, onF
             <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">
               CC BY-NC-SA 4.0
             </a>
-            ; we removed the write-ups and worked out the rules levels and editions ourselves.
+            ; we removed the write-ups from its files and worked out the rules levels and editions ourselves.
           </p>
         </>
       )}

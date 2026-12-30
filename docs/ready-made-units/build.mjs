@@ -4,6 +4,8 @@
 // An official unit is one that mordel.net lists under Catalyst's name, or one whose MegaMek file carries a Master Unit List number (AGENTS.md, "Is it official?").
 // "Mordel first": a unit found there is a line with its Mordel number and no file. The files, the years, the sources and the Master Unit List numbers are from MegaMek Data
 // (https://github.com/MegaMek/mm-data, CC BY-NC-SA 4.0). A file is cut down to what builds the unit: no write-up, history or other text of a book is kept.
+// Units checked against their book: books/<type>.json, by name, holds a file of our own written from the figures on that page (the app's writer made it), with
+// the book, the page and a note where the book has a misprint. Such a file takes the place of MegaMek's, and the unit's line gives the page: no page, still MegaMek's file.
 // The tech base, the rules level and the editions are worked out here by the app's own readers. No site is read by this script.
 //
 //   MM_DATA=<checkout of mm-data> node docs/ready-made-units/build.mjs [--report <file>]
@@ -206,7 +208,8 @@ function recordOf(unit, text) {
 }
 /** How many letters at the start of a name are its chassis: units of one chassis and tonnage are one entry in the app's list. */
 const chassisIn = (name, model) => (model !== "" && name.endsWith(` ${model}`) ? name.length - model.length - 1 : name.replace(/ \[BASE\].*$/, "").length);
-const unmatched = (record) => (record.mounts ?? record.weapons ?? []).filter((mount) => mount.equipmentId === null && mount.part === undefined).map((mount) => mount.name);
+/** An empty pintle mount weighs nothing and is no item of ours: it is not a part we lack (rules/support-vehicle/blk.ts). */
+const unmatched = (record) => (record.mounts ?? record.weapons ?? []).filter((mount) => mount.equipmentId === null && mount.part === undefined && !/^pintleturret$/i.test(mount.name)).map((mount) => mount.name);
 for (const row of mordel) {
   const type = TYPE_OF[row.unit_type_short];
   const unit = byRow.get(row.id + row.unit_type_short);
@@ -220,13 +223,17 @@ const KINDS = { aerospacefighter: "Aerospace fighter", convfighter: "Conventiona
 const order = new Intl.Collator("en", { numeric: true }).compare;
 const hosted = units.filter((unit) => unit.mul > 0 && unit.mordel !== true && !unit.path.startsWith("meks/unofficial/")).sort((a, b) => order(`${a.chassis} ${a.model}`, `${b.chassis} ${b.model}`));
 const shards = {};
+/** Our own files, written from the books. */
+const BOOK_FILES = Object.fromEntries(readdirSync(join(import.meta.dirname, "books")).map((name) => [name.replace(".json", ""), JSON.parse(readFileSync(join(import.meta.dirname, "books", name), "utf8"))]));
+report.fromBook = {};
 for (const unit of hosted) {
-  const text = unit.mtf ? trimMtf(unit.text) : trimBlk(unit.text);
+  const own = BOOK_FILES[unit.type]?.[`${unit.chassis} ${unit.model}`.trim()];
+  const text = own !== undefined ? own.text.replace(/^#.*\n+/, "").trim() : unit.mtf ? trimMtf(unit.text) : trimBlk(unit.text);
   const record = recordOf(unit, text);
   if (record === undefined) continue;
   // The file cut down reads as the whole one does, but for its write-up.
   const whole = READERS[unit.type](unit.text);
-  if (JSON.stringify({ ...whole.record, notes: {} }) !== JSON.stringify({ ...record, notes: {} })) throw new Error(`${unit.path}: the cut-down file reads differently`);
+  if (own === undefined && JSON.stringify({ ...whole.record, notes: {} }) !== JSON.stringify({ ...record, notes: {} })) throw new Error(`${unit.path}: the cut-down file reads differently`);
   const lost = unmatched(record);
   if (lost.length > 0) report.unmatchedItems.push(`${unit.path}: ${[...new Set(lost)].join(", ")}`);
   const pages = (shards[unit.type] ??= [{}]);
@@ -237,7 +244,8 @@ for (const unit of hosted) {
   const [year, tech, level, mask] = factsOf(unit.type, record);
   const tons = unit.type === "battle-armor" || unit.type === "infantry" ? null : (record.tons ?? unit.tons ?? null);
   const kind = KINDS[unit.kind.toLowerCase()];
-  lists[unit.type].official.push([`${unit.chassis} ${unit.model}`.trim(), tons, year, tech, level, mask, `${unit.type}-${String(pages.length)}/${key}`, 1, bookOf(unit.book), unit.chassis.length, ...(kind === undefined ? [] : [kind])]);
+  lists[unit.type].official.push([`${unit.chassis} ${unit.model}`.trim(), tons, year, tech, level, mask, `${unit.type}-${String(pages.length)}/${key}`, 1, own?.book ?? bookOf(unit.book), unit.chassis.length, ...(own === undefined ? (kind === undefined ? [] : [kind]) : [kind ?? null, own.page, ...(own.note === undefined ? [] : [own.note])])]);
+  if (own !== undefined) report.fromBook[unit.type] = (report.fromBook[unit.type] ?? 0) + 1;
   report.hosted[unit.type] = (report.hosted[unit.type] ?? 0) + 1;
 }
 
@@ -287,5 +295,5 @@ for (const [type, data] of Object.entries(lists)) {
   write(`list/ready-made-${type}`, `Ready-made units: ${type}`, data);
 }
 rmSync(folder, { recursive: true });
-console.log(JSON.stringify({ onMordel: report.onMordel, hosted: report.hosted, noFacts: report.noFacts, unread: report.unread.length, unmatchedItems: report.unmatchedItems.length, fan: Object.fromEntries(Object.entries(lists).map(([type, { fan }]) => [type, Object.keys(fan).length])), fanWithout: without.length, missingBooks: [...missingBooks] }, null, 1));
+console.log(JSON.stringify({ onMordel: report.onMordel, hosted: report.hosted, fromBook: report.fromBook, noFacts: report.noFacts, unread: report.unread.length, unmatchedItems: report.unmatchedItems.length, fan: Object.fromEntries(Object.entries(lists).map(([type, { fan }]) => [type, Object.keys(fan).length])), fanWithout: without.length, missingBooks: [...missingBooks] }, null, 1));
 if (reportTo !== undefined) writeFileSync(reportTo, `${JSON.stringify({ ...report, without }, null, 1)}\n`);

@@ -7,6 +7,12 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "patched",
+    title: "A thousand official units checked against their books",
+    text: "We went through the Technical Readouts and wrote 786 official suits of battle armor and 220 fighters and ships ourselves, from the figures the books print. Under Ready-made each of them names its book and page. Where the book and the file we had did not agree, the book won, and a plain misprint has a note. The other files are still the MegaMek Team's. Ten units that opened with a part missing, among them the Deusenberg and the Water Elemental Mining Suit, now open whole.",
+  },
+  {
+    date: "2026-12-30",
     kind: "added",
     title: "Future Wars: the first issues, read from the scans",
     text: "Forty-eight designs of issues 3 to 10, 21 and 41, whose text copies were too poor to use. Among them are the Prometheus, the Cross Bow, the Bushido with its sword, two Battle Axes, a 25-ton Flea in four versions, the Meatgrinder with a hatchet in each hand, Wolf's Wolfhound, the Dragon's Breath and Dragon's Tongue, and the Zeda, a tank with twelve SRM 6 launchers.",

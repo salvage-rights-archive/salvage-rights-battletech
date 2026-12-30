@@ -9,8 +9,9 @@ import type { FanUnit } from "../fan-tro/fan-units";
 
 /** Year, tech base (i, c or m), place among the rules levels and the editions it fits, one bit each in the order of the list. An empty text, null or -1 is not known. */
 type Figures = readonly [year: number | null, tech: string, level: number, editions: number];
-/** `where` is a Mordel number ("bm 474"), or the digest that holds the unit's file and its key there ("aero-3/3671"). `chassis` counts the letters of the name that are its chassis. */
-export type OfficialLine = readonly [name: string, tons: number | null, ...figures: Figures, where: string, inMul: 0 | 1, book: string, chassis: number, kind?: string];
+/** `where` is a Mordel number ("bm 474"), or the digest that holds the unit's file and its key there ("aero-3/3671"). `chassis` counts the letters of the name that are its chassis.
+ * `page`: we wrote the file ourselves from that page of `book`, and `note` says where the book has a misprint; without a page the file is MegaMek's. */
+export type OfficialLine = readonly [name: string, tons: number | null, ...figures: Figures, where: string, inMul: 0 | 1, book: string, chassis: number, kind?: string | null, page?: number, note?: string];
 export interface ReadyMadeDigest {
   readonly editions: readonly string[];
   readonly official: readonly OfficialLine[];
@@ -36,7 +37,7 @@ export interface ReadyModel {
   readonly editions?: readonly string[];
   /** The bare base of an Omni, which is shown with any of its configurations. */
   readonly base?: true;
-  readonly source: { readonly official: true; readonly mordel?: { readonly unitType: string; readonly id: number }; readonly file?: { readonly digest: string; readonly key: string }; readonly mul: boolean; readonly book: string } | { readonly official: false; readonly fan: FanUnit };
+  readonly source: { readonly official: true; readonly mordel?: { readonly unitType: string; readonly id: number }; readonly file?: { readonly digest: string; readonly key: string }; readonly mul: boolean; readonly book: string; readonly page?: number; readonly note?: string } | { readonly official: false; readonly fan: FanUnit };
 }
 /** Units of one chassis and tonnage, official or fan-made: one entry of the list. */
 export interface ReadyEntry {
@@ -77,7 +78,7 @@ const figures = ([year, tech, level, mask]: Figures, editions: readonly string[]
 const baseFirst = (a: ReadyModel, b: ReadyModel): number => Number(b.base === true) - Number(a.base === true);
 const order = new Intl.Collator("en", { numeric: true }).compare;
 
-function officialModel([name, , year, tech, level, mask, where, mul, book, chassis]: OfficialLine, editions: readonly string[]): ReadyModel {
+function officialModel([name, , year, tech, level, mask, where, mul, book, chassis, , page, note]: OfficialLine, editions: readonly string[]): ReadyModel {
   const number = /^([a-z]+) (\d+)$/.exec(where);
   const [digest = "", key = ""] = where.split("/");
   const base = name.includes("[BASE]");
@@ -87,7 +88,7 @@ function officialModel([name, , year, tech, level, mask, where, mul, book, chass
     label: base ? "Base" : name.slice(chassis).trim() || name,
     ...figures([year, tech, level, mask], editions),
     ...(base ? { base } : {}),
-    source: { official: true, ...(number === null ? { file: { digest: `official/${digest}`, key } } : { mordel: { unitType: number[1] ?? "", id: Number(number[2]) } }), mul: mul === 1, book },
+    source: { official: true, ...(number === null ? { file: { digest: `official/${digest}`, key } } : { mordel: { unitType: number[1] ?? "", id: Number(number[2]) } }), mul: mul === 1, book, ...(page === undefined ? {} : { page }), ...(note === undefined ? {} : { note }) },
   };
 }
 
