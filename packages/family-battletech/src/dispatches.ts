@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "patched",
+    title: "Support vehicles and infantry checked against their books",
+    text: "We wrote 110 more official support vehicles and 45 infantry platoons ourselves, from the figures the books print, and each names its book and page under Ready-made. The page numbers of 24 fighters from Technical Readout: 3067 were 21 too low in the last version; they are right now.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "patched",
     title: "A thousand official units checked against their books",
     text: "We went through the Technical Readouts and wrote 786 official suits of battle armor and 220 fighters and ships ourselves, from the figures the books print. Under Ready-made each of them names its book and page. Where the book and the file we had did not agree, the book won, and a plain misprint has a note. The other files are still the MegaMek Team's. Ten units that opened with a part missing, among them the Deusenberg and the Water Elemental Mining Suit, now open whole.",
   },
