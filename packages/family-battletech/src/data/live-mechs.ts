@@ -6,7 +6,7 @@ import { DRAGONS_TEETH } from "./dragons-teeth-ships";
 import { HENDERSON, HENDERSON_MECHS, HENDERSON_WITHOUT_CARD } from "./henderson";
 import { MAGISTRACY, MAGISTRACY_MECHS, MAGISTRACY_WITHOUT_CARD } from "./magistracy-mechs";
 import { FORUM_MECHS } from "./forum-machines";
-import { FUTURE_WARS_MECHS, FUTURE_WARS_SITE } from "./future-wars";
+import { FUTURE_WARS_MECHS, FUTURE_WARS_SITE, FUTURE_WARS_WITHOUT_CARD } from "./future-wars";
 import { ARGENT_FIRE_SITE, BATTLETEC_SITE, IRREGULARS_SITE, SMALL_MAGAZINE_MECHS, SMALL_MAGAZINE_WITHOUT_CARD, XOLARA_SITE } from "./small-magazines";
 import { SENTINEL_MECHS, SENTINEL_SITE } from "./solaris-sentinel";
 import { OUTREACH_MECHS, OUTREACH_SITE } from "./outreach-mechs";
@@ -86,4 +86,4 @@ export const LIVE_MECHS: readonly LiveMechRow[] = [
 ];
 
 /** Those with an item or a body that the Alpha Strike conversion has no figure for: they have no complete card. */
-export const LIVE_MECHS_WITHOUT_CARD: ReadonlySet<string> = new Set([...BTBOOKS_WITHOUT_CARD, ...TRO42_WITHOUT_CARD, ...HENDERSON_WITHOUT_CARD, ...MAGISTRACY_WITHOUT_CARD, ...NEWSGROUP_WITHOUT_CARD, ...GERMAN_MAGAZINE_WITHOUT_CARD, ...SMALL_MAGAZINE_WITHOUT_CARD]);
+export const LIVE_MECHS_WITHOUT_CARD: ReadonlySet<string> = new Set([...BTBOOKS_WITHOUT_CARD, ...TRO42_WITHOUT_CARD, ...HENDERSON_WITHOUT_CARD, ...MAGISTRACY_WITHOUT_CARD, ...NEWSGROUP_WITHOUT_CARD, ...GERMAN_MAGAZINE_WITHOUT_CARD, ...SMALL_MAGAZINE_WITHOUT_CARD, ...FUTURE_WARS_WITHOUT_CARD]);

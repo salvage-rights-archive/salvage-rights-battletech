@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "Thirty-five more designs from Future Wars",
+    text: "Issues 26, 31, 39 and 40 of the old fan magazine: the 100-ton Spectre, a Clan OmniMech with a hatchet, the sword-bearing Silver Saint and Penetrate, the four-legged Loper, the Chimera and its variants, the Necromancer, Ninja, Stalwart, Bloodhound and many more, the tiny Killer Rabbit with its AC/20, and the Hellfire and TripWire vehicles.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "Every official unit, ready made",
     text: "The Workshop's Ready-made part now lists every official and fan-made unit of its kind that your edition has the parts for, by era, tech base and rules level. About 3,000 official fighters, ships, suits of battle armor, platoons and support vehicles that mordel.net does not have open from our own copy, thanks to the MegaMek Team's open data. On the import page you can now find an official 'Mech or vehicle by name and get its Classic design and its Alpha Strike card together.",
   },
@@ -21,7 +27,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-29",
     kind: "added",
     title: "Sixteen designs from Future Wars",
-    text: "Four issues of the longest-running fan magazine of the 1990s, recovered from the copies at Sarna.net: Clan OmniMechs with their other configurations (the 45-ton ManSlayer and the 70-ton Ottawa), the flame-throwing Toast Master, the Berserker of the arenas, the Awesome Jager, the Marauder III, the Tempest and six more 'Mechs, and three support vehicles: the Montgomery, the Jericho and the Vengeance Long Tom Carrier.",
+    text: "Four issues of the longest-running fan magazine of the 1990s, recovered from the copies at Sarna.net: Clan OmniMechs with their other configurations (the 45-ton ManSlayer and the 70-ton Ottawa), the Berserker of the arenas, the Awesome Jager, the Marauder III, the Tempest and six more 'Mechs, and three support vehicles: the Montgomery, the Jericho and the Vengeance Long Tom Carrier.",
   },
   {
     date: "2026-12-29",
