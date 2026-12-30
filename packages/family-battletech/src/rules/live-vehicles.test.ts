@@ -15,6 +15,11 @@ import { vehicleTally } from "./vehicle/vehicle";
 const BLOCKS = ["no-table-row", "no-ammunition-row", "unknown-mount", "jump-equipment", "pv-needs-card", "damage-blocked"];
 // The two VTOLs' sheets say 54 and 82, a few points over TechManual's sum. The trailer's says 137, for a Cruising MP that a trailer does not have; that is also why it has no card.
 const BV: Readonly<Record<string, number>> = {
+  // The four pages of Sorenson Dynamics print these same values.
+  "forum-sorenson-falcon": 752,
+  "forum-sorenson-peregrine": 948,
+  "forum-sorenson-kestrel": 918,
+  "forum-sorenson-pelican": 696,
   ...MAGISTRACY_VEHICLE_VALUES,
   "sarna-churchill-prime": 1214,
   "sarna-churchill-a": 758,
@@ -156,8 +161,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(168);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(168);
+    expect(LIVE_VEHICLES.length).toBe(172);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(172);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {

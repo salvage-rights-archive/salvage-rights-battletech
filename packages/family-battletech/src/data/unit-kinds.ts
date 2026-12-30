@@ -201,6 +201,7 @@ export const UNIT_KIND_IDS = {
   WiGEs: [
     "pleiades-dart-sct",
     "pleiades-dart-sct-i",
+    "forum-sorenson-pelican",
   ],
   Airships: [
     "solaris7-bay-support-autobot-warden",
