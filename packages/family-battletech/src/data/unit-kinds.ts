@@ -4,6 +4,20 @@
 // the Ankt, the Bolo Prime and the Stooge Pigeon by the one on their mordel.net pages. Combat Vehicles holds only these: tracked, wheeled and hover.
 export const UNIT_KIND_IDS = {
   "Combat Vehicles": [
+    "dbx-lrmc",
+    "dbx-rogue",
+    "mex-cv-rgm-95-crusher",
+    "mex-cv-rgm-95-cybertank-mark-i",
+    "mex-cv-rgm-95-cybertank-mark-ia",
+    "mex-cv-rgm-95-doom",
+    "mex-cv-rgm-95-kraken",
+    "mex-cv-rgm-95-persecutor",
+    "mex-cv-rgm-95-schrek-clan",
+    "mex-cv-rgm-archive-92-01-cavap",
+    "mex-cv-rgm-archive-95-02-palomino",
+    "forum-nth-gal-100f-ac2",
+    "forum-nth-gal-100f-srm",
+    "forum-nth-fury-ferro",
     "solaris7-vehicle-1413",
     "solaris7-vehicle-1599",
     "solaris7-bay-armored-car-type-d",
@@ -136,6 +150,14 @@ export const UNIT_KIND_IDS = {
     "team-buttress-bts-1e-vehicle",
   ],
   VTOLs: [
+    "dbx-electron",
+    "dbx-skyeye",
+    "dbx-silverstreak",
+    "dbx-skyblaster-omni",
+    "mex-cv-rgm-archive-95-02-h-8a",
+    "mex-cv-rgm-archive-95-02-h-8b",
+    "forum-nth-tercel",
+    "forum-nth-weedwhacker",
     "magistracy-19-nighthawk-stealth-helicopter",
     "magistracy-24-interdictor-vtol",
     "magistracy-35-lu-lei-attack-helicopter",
@@ -213,6 +235,7 @@ export const UNIT_KIND_IDS = {
     "solaris7-bay-support-airship-laser",
   ],
   Surface: [
+    "mex-cv-rgm-95-frigate",
     "magistracy-26-clearview-fast-attack-craft",
     "magistracy-26-clearview-fast-attack-craft-xl",
     "magistracy-26-clearview-stealth-attack-craft",

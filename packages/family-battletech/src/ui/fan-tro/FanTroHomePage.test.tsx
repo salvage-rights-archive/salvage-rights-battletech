@@ -392,11 +392,19 @@ describe("a unit's page", () => {
   });
 
   it("asks the maker of a unit we recovered to tell us if it should be taken down", async () => {
-    show(UnitPage, unitHref("rgm-arb-4t"));
+    show(UnitPage, unitHref("rgm-fastdraw"));
     expect(await screen.findByText(/posted it to the newsgroup rec\.games\.mecha.*would like it taken down/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "let us know" }).getAttribute("href")).toMatch(/template=rights\.yml$/);
-    expect(screen.getByRole("link", { name: "The issue it is in (.zip)" }).getAttribute("href")).toMatch(/rec\.games\.mecha\/93-02\.zip$/);
+    expect(screen.getByRole("link", { name: "The issue it is in (.zip)" }).getAttribute("href")).toMatch(/rec\.games\.mecha\/93-03\.zip$/);
     expect(screen.queryByText(/still online|Internet Archive/)).toBeNull();
+  });
+
+  it("says who put a design of an old site on Mordel, and links the page there and the place we found it", async () => {
+    show(UnitPage, unitHref("rgm-arb-4t"));
+    expect(await screen.findByText(/meX's library.*our team entered it there for its maker.*would like it taken down/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "The library it is in (.gz)" }).getAttribute("href")).toMatch(/mex-951009\.tar\.gz$/);
+    expect(document.querySelector('a[href="https://www.mordel.net/tro.php?a=vt&ut=bm&id=104254"]')).not.toBeNull();
+    expect(screen.queryByRole("link", { name: /Record sheet/ })).toBeNull();
   });
 
   it("says so when nothing is at the address", () => {

@@ -2,7 +2,9 @@
 import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { expect, it } from "vitest";
-import { mordelRefImport, servedOf, SOLARIS7_SERVED } from "../data/solaris7-mordel";
+import { SITE_POSTED } from "../data/site-posted";
+import { mordelRefImport, mordelRefOf, servedOf, SOLARIS7_SERVED } from "../data/solaris7-mordel";
+import { LIVE_MECHS } from "../data/live-mechs";
 import { SOLARIS7_PROTOS, SOLARIS7_UNITS, SOLARIS7_VEHICLES } from "../data/solaris7-units";
 import { orServed } from "./served";
 
@@ -12,6 +14,17 @@ it("are in one list only, and each has a page of its own on Mordel", () => {
   expect(new Set(SOLARIS7_SERVED.map((one) => `${one.ref.unitType} ${String(one.ref.id)}`)).size).toBe(SOLARIS7_SERVED.length);
   const ours = new Set([...SOLARIS7_UNITS, ...SOLARIS7_VEHICLES, ...SOLARIS7_PROTOS].map((row) => row[0]));
   expect(ids.filter((id) => ours.has(id))).toEqual([]);
+});
+
+it("hold those of the other old sites too, under ids that nothing of ours has", () => {
+  const rows = Object.values(SITE_POSTED).flat();
+  const ids = rows.flatMap((row) => [row[0], ...(row[9] ?? [])]);
+  expect(new Set(ids).size).toBe(ids.length);
+  expect(new Set(rows.map((row) => `${row[5]} ${String(row[6])}`)).size).toBe(rows.length);
+  const taken = new Set([...LIVE_MECHS.map((row) => row[0]), ...SOLARIS7_SERVED.map((one) => one.row[0])]);
+  expect(ids.filter((id) => taken.has(id))).toEqual([]);
+  // A layout that was here before opens its Omni.
+  expect(mordelRefOf("rgm-hrm-3a-large-laser")?.id).toBe(104612);
 });
 
 const at = async (url: string) => {

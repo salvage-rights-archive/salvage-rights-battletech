@@ -2,6 +2,7 @@
 // where the same person holds it there, and its cost and Battle Value, or its whole build, agree; a design that only shares a name is not. `note` says where the two differ.
 // The figures stay on Mordel: the entry links its page and opens our import, which loads it with the player's own key.
 
+import { SITE_POSTED } from "./site-posted";
 import { SOLARIS7_POSTED } from "./solaris7-posted";
 import type { Solaris7UnitRow } from "./solaris7-units";
 
@@ -70,6 +71,11 @@ export const SOLARIS7_SERVED: readonly Solaris7Served[] = [
 const SERVED_BY_ID = new Map(SOLARIS7_SERVED.flatMap((one) => [one.row[0], ...(one.layouts ?? [])].map((id) => [id, one] as const)));
 /** The served design that has this id, or had it as one of its layouts. */
 export const servedOf = (id: string): Solaris7Served | undefined => SERVED_BY_ID.get(id);
+const SITE_REFS = new Map(
+  Object.values(SITE_POSTED).flatMap((rows) => rows.flatMap(([id, chassis, model, , designer, unitType, mordelId, , , was = []]) => [id, ...was].map((one) => [one, { unitType, id: mordelId, name: `${chassis} ${model}`.trim(), designer }] as const))),
+);
+/** Where Mordel has the design with this id, be it of the old Solaris7 or of another old site (./site-posted.ts). */
+export const mordelRefOf = (id: string): MordelRef | undefined => SERVED_BY_ID.get(id)?.ref ?? SITE_REFS.get(id);
 
 export const mordelPage = (ref: Pick<MordelRef, "unitType" | "id">): string => `https://www.mordel.net/tro.php?a=vt&ut=${ref.unitType}&id=${String(ref.id)}`;
 

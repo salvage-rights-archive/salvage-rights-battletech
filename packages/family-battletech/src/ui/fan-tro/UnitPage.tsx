@@ -1,4 +1,5 @@
 // One chassis: its model to choose, the ways to open it, what its maker told of it, and where it came from.
+import { MEX_PAGE } from "../../data/mex-aero";
 import { DigestStatus, EntryPage, RIGHTS_REQUEST_URL, imageAlt, useDigest } from "@salvage-rights/shared";
 import { useState, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
@@ -129,6 +130,30 @@ function told(unit: FanUnit, models: readonly FanUnit[], name: string): Told {
           <p className="ft-links">
             <a className="bt-button bt-button--secondary" href={held.story} target="_blank" rel="noreferrer">
               {zipped ? "The story (zip)" : "The story"}
+            </a>
+            <Link className="bt-button bt-button--secondary" to={unit.about}>
+              {`${unit.maker}: all its work`}
+            </Link>
+          </p>
+        </>
+      ),
+    };
+  }
+  if (unit.origin !== undefined && unit.mordel !== undefined) {
+    const saved = unit.origin.includes("web.archive.org/");
+    return {
+      source: (
+        <>
+          <p>
+            {`${unit.origin === MEX_PAGE ? "We found it in meX's library of 1995, a program for BattleTech designs that Sarna.net keeps." : saved ? "Its site is gone from the web; the Internet Archive has a copy of its page." : "Its maker posted it on this site."} Mordel.net has it now: our team entered it there for its maker, so its sheet and card come from there.${unit.configurations === undefined ? "" : ` The import brings its ${String(unit.configurations)} configurations along.`} If you made it and would like it taken down, please `}
+            <a href={RIGHTS_REQUEST_URL} target="_blank" rel="noreferrer">
+              let us know
+            </a>
+            .
+          </p>
+          <p className="ft-links">
+            <a className="bt-button bt-button--secondary" href={unit.origin} target="_blank" rel="noreferrer">
+              {unit.origin === MEX_PAGE ? "The library it is in (.gz)" : saved ? "Saved copy of its page" : "Original page"}
             </a>
             <Link className="bt-button bt-button--secondary" to={unit.about}>
               {`${unit.maker}: all its work`}

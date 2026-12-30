@@ -33,6 +33,8 @@ import { SOLARIS7_INFANTRY } from "../../data/solaris7-infantry";
 import { SOLARIS7_SUPPORT } from "../../data/solaris7-support";
 import { SOLARIS7_FIGHTERS, SOLARIS7_OMNIS, SOLARIS7_PROTOS, SOLARIS7_SUITS, SOLARIS7_UNITS, SOLARIS7_VEHICLES } from "../../data/solaris7-units";
 import type { Solaris7OmniRow, Solaris7UnitRow } from "../../data/solaris7-units";
+import { MEX_PAGE } from "../../data/mex-aero";
+import { SITE_POSTED } from "../../data/site-posted";
 import { SOLARIS7_SERVED, mordelPage, mordelRefImport } from "../../data/solaris7-mordel";
 import type { Solaris7Served } from "../../data/solaris7-mordel";
 import { REBUILT_SOLARIS7 } from "../../data/story-mechs";
@@ -42,7 +44,7 @@ import { AERO_EDITOR, AERO_SHEET, editorHref, sheetHref } from "../aero/routes";
 import { PROTO_EDITOR, PROTO_SHEET } from "../protomech/routes";
 import { INFANTRY_EDITOR, INFANTRY_SHEET } from "../infantry/routes";
 import { SV_EDITOR, SV_SHEET } from "../support-vehicle/routes";
-import { creatorHref, siteHref } from "./archaeology";
+import { creatorHref, leadById, siteHref } from "./archaeology";
 import { UNNAMED_DESIGNER, armoryAuthorHref, authorHref, isLoose, plainName } from "./solaris7-authors";
 import { groupByChassis, massText } from "./chassis-groups";
 import type { ChassisGroup, ChassisKey } from "./chassis-groups";
@@ -77,6 +79,8 @@ export interface FanUnit extends ChassisKey {
   readonly wiring: Wiring;
   /** Its page on Mordel, where Mordel holds the design: `editor` is then our import, and we store no sheet or card. */
   readonly mordel?: string;
+  /** An Omni that Mordel holds: how many configurations it has there. */
+  readonly configurations?: number;
   /** The Omni it is a configuration or the base of. */
   readonly omni?: string;
   /** The bare base of an Omni: no unit to play, so it has no card. */
@@ -687,7 +691,36 @@ const liveVehicleUnits = (): FanUnit[] =>
     };
   });
 
-export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveProtoUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...solaris7Units(() => true)];
+/** The designs of old sites that Mordel holds because the team entered them there for their makers (data/site-posted.ts). */
+const sitePostedUnits = (): FanUnit[] =>
+  Object.entries(SITE_POSTED).flatMap(([site, rows]) => {
+    const maker = leadById(site)?.title ?? site;
+    return rows.map(([id, chassis, model, tons, by, unitType, mordelId, page, configurations]): FanUnit => {
+      const name = `${chassis} ${model}`.trim();
+      const ref = { unitType, id: mordelId, name, designer: by };
+      return {
+        chassis,
+        type: SERVED_AS[unitType][1],
+        mass: massText(tons),
+        id,
+        name,
+        model: modelOf({ model, name }),
+        maker,
+        about: siteHref(site),
+        ...(by === "" ? {} : { by }),
+        origin: page === "" ? MEX_PAGE : page,
+        ...(configurations === undefined ? {} : { configurations }),
+        editor: mordelRefImport(ref),
+        mordel: mordelPage(ref),
+        wiring: [
+          { game: "Classic", wired: true },
+          { game: "Alpha Strike", wired: true },
+        ],
+      };
+    });
+  });
+
+export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveProtoUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...sitePostedUnits(), ...solaris7Units(() => true)];
 export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) => unit.maker))];
 
 /** Units whose chassis only shares its name, type and tonnage with another's, each with the creator it goes under (its model code where nobody is named).
@@ -721,6 +754,7 @@ const OWN_CHASSIS: Readonly<Record<string, string>> = {
 };
 /** Units stored as a "IIC" model of an Inner Sphere chassis. The Clans' IIC is a chassis of its own, as the app's other IIC units are. */
 const IIC_CHASSIS: Readonly<Record<string, string>> = {
+  "solaris7-14618": "Cyclops IIC",
   "solaris7-14629": "Akuma IIC",
   "solaris7-vehicle-513": "Burke IIC",
   "solaris7-9052": "Dervish IIC",

@@ -22,11 +22,11 @@ describe("an entry with several designers", () => {
     const group = entry("solaris7-1682");
     expect(designersIn(group)).toEqual(expect.arrayContaining(["Wolfshadow", "cmstea0", "Prince"]));
     const prince = group.models.find((unit) => unit.by === "Prince") ?? expect.fail("no UrbanMech by Prince");
-    expect(designerLine(prince, group)).toMatch(/^Designers: Grey's Shadow, Hailey Saint, Wolfshadow, cmstea0, Prince.*\. This model: Prince$/);
+    expect(designerLine(prince, group)).toMatch(/^Designers: Grey's Shadow, Hailey Saint, A\.K\., Wolfshadow, cmstea0, Prince.*\. This model: Prince$/);
     expect(optionLabel(prince, group)).toContain("Prince");
     render(<MemoryRouter initialEntries={[`/battletech/fan-tros/units/unit?id=${prince.id}`]}><UnitPage /></MemoryRouter>);
-    expect(document.body.textContent).toContain("Designers: Grey's Shadow, Hailey Saint, Wolfshadow, cmstea0, Prince");
-    expect(UNIT_ROWS.find((row) => row.group.models.some((unit) => unit.id === prince.id))?.by).toContain("Grey's Shadow, Hailey Saint, Wolfshadow and 2 more");
+    expect(document.body.textContent).toContain("Designers: Grey's Shadow, Hailey Saint, A.K., Wolfshadow, cmstea0, Prince");
+    expect(UNIT_ROWS.find((row) => row.group.models.some((unit) => unit.id === prince.id))?.by).toContain("Grey's Shadow, Hailey Saint, A.K. and 3 more");
   });
 
   it("says one designer once", () => {

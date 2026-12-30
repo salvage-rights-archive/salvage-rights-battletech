@@ -24,7 +24,7 @@ afterEach(cleanup);
 
 const GROUPS = groupFanUnits(FAN_UNITS);
 /** The makers' units without the armories' hundreds. */
-const MAKERS = groupFanUnits(FAN_UNITS.filter((one) => one.maker !== SOLARIS7_MAKER));
+const MAKERS = groupFanUnits(FAN_UNITS.filter((one) => one.maker !== SOLARIS7_MAKER && one.mordel === undefined));
 const unit = (over: Partial<FanUnit>): FanUnit => ({ chassis: "Atlas", type: "'Mech", mass: "100 t", id: "a", name: "Atlas A", model: "A", maker: "One", about: "/", editor: "/", wiring: [], ...over });
 
 describe("our drawings", () => {
@@ -323,18 +323,11 @@ describe("the chassis rule", () => {
       ["Megalodon", "'Mech", 9],
       ["Ranger", "'Mech", 4],
       ["New Dawn", "'Mech", 6],
-      ["Heavy Hammer", "'Mech", 2],
-      ["Crossbow", "'Mech", 2],
       ["Fire Salamander", "'Mech", 2],
       ["Elemental", "'Mech", 2],
-      ["Hiram", "'Mech", 2],
-      ["Juggernaut", "'Mech", 2],
-      ["Cicada Light", "'Mech", 2],
       ["Wasp LAM", "'Mech", 3],
       ["Phoenix Hawk LAM", "'Mech", 2],
       ["Crossbow", "'Mech", 5],
-      ["Scout", "'Mech", 4],
-      ["Phoenix Hawk", "'Mech", 2],
       ["Lightning", "'Mech", 3],
       ["Javelin", "'Mech", 2],
       ["Thunderbird", "'Mech", 2],

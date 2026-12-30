@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "583 designs from twelve old sites, by way of Mordel",
+    text: "The Fan units list now has the 'Mechs and vehicles that we entered on Mordel.net for the makers of old sites: DBX Industries, Dragon's Teeth, Henderson Armaments, Marauder's site, the newsgroup rec.games.mecha, meX's library and more. Each is under its maker and its site, with its page on Mordel and our import. Four sites are new here: Fianna Wolf BattleWorks, Mad Kow, BattleTech.org.uk and Quantum-Tech Industries. Forty-five newsgroup 'Mechs that we had built twice now come from Mordel alone. If one is yours and you would like it taken down, let us know.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "Thirty-five more designs from Future Wars",
     text: "Issues 26, 31, 39 and 40 of the old fan magazine: the 100-ton Spectre, a Clan OmniMech with a hatchet, the sword-bearing Silver Saint and Penetrate, the four-legged Loper, the Chimera and its variants, the Necromancer, Ninja, Stalwart, Bloodhound and many more, the tiny Killer Rabbit with its AC/20, and the Hellfire and TripWire vehicles.",
   },
