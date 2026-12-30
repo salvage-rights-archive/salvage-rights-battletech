@@ -355,7 +355,7 @@ export const FANZINES: readonly Fanzine[] = [
     id: "mektek",
     title: "MekTek",
     by: "Ashley of Paint it Pink",
-    about: "A British fanzine of 1988 with early house rules: construction, infantry and helicopters. In 2026 its maker looked back on each issue on their blog.",
+    about: "A British fanzine of 1988 with early house rules: construction, infantry and helicopters. In 2026 its maker, Ashley Pollard, looked back on each issue on their blog. Copies of the issues can be found at Sarna.net, but Ashley did not give permission for them to be posted there, so we do not link them.",
     home: { label: "Its maker's blog, Paint-it-Pink", url: "https://panther6actual.blogspot.com/" },
     language: "English",
     posts: true,

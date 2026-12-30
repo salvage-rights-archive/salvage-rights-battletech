@@ -16,7 +16,7 @@ export const IRREGULARS_SITE: LiveMechSite = {
   recovered: "It was on the Dropship Irregulars' pages of pryderockindustries.com. That site is gone; the Internet Archive has a copy.",
 };
 /** Its maker's blog looks back on it, and that is what we link (data/mektek-gear.ts). */
-export const MEKTEK_SITE: LiveMechSite = { id: "mektek", maker: "MekTek", edition: "total-warfare", gone: true, recovered: "Its maker, Ashley Pollard, looks back on issue 2 of MekTek, a British fan magazine of 1988, on their blog. The design was in that issue, and we read it in the copy at Sarna." };
+export const MEKTEK_SITE: LiveMechSite = { id: "mektek", maker: "MekTek", edition: "total-warfare", gone: true, recovered: "Its maker, Ashley Pollard, looks back on issue 2 of MekTek, a British fan magazine of 1988, on their blog. The design was in that issue, and we read it in the copy at Sarna.net, which Ashley did not give permission to post." };
 const PDF = "https://www.sarna.net/files/info/media/magazines/";
 const IRREGULARS = "http://www.pryderockindustries.com/downloads/creative/dropship_irregulars/";
 const HUNTER = `${PDF}battletec_issue_06.pdf`;

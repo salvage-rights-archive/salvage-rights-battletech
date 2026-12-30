@@ -52,6 +52,7 @@ describe("fanzines", () => {
     expect(issues).toHaveLength(4);
     expect(issues.every((href) => href?.startsWith("https://panther6actual.blogspot.com/2026/"))).toBe(true);
     expect(screen.queryAllByRole("link").some((link) => link.getAttribute("href")?.includes("sarna.net"))).toBe(false);
+    expect(screen.getByText(/can be found at Sarna\.net, but Ashley did not give permission/)).toBeTruthy();
   });
 
   it("narrows the list by language and by what is online", () => {

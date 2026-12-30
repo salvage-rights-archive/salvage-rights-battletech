@@ -9,7 +9,7 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
     date: "2026-12-30",
     kind: "patched",
     title: "MekTek: links to its maker's own posts",
-    text: "The magazine's page, its 'Mechs and its weapons now link what Ashley Pollard writes about each issue on the Paint-it-Pink blog, and no longer the copies of the magazine at Sarna.",
+    text: "The magazine's page, its 'Mechs and its weapons now link what Ashley Pollard writes about each issue on the Paint-it-Pink blog, and no longer the copies of the magazine at Sarna.net, which went up there without Ashley's permission.",
   },
   {
     date: "2026-12-30",
