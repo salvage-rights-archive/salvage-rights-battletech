@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "202 official units are on Mordel now",
+    text: "We posted 159 official 'Mechs and vehicles to mordel.net, each with its book named, and 43 more were there already under other players' names. Under Ready-made they are now imported from Mordel like the rest. 62 'Mechs, vehicles and ProtoMechs stay here: Mordel's builder does not take trailers, superheavy vehicles or VTOLs over 30 tons, and for some it holds other figures or another model.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "Four more vehicles, and room for their ammunition",
     text: "Four vehicles of Magistracy Monthly that seemed to carry too much now fit: the Kato Tank MML, the Beagle Jump Hover Scout, the Interdictor MML VTOL and the Eventide Urban Assault Vehicle. The Vehicle Workshop now reads TechManual p. 107 as printed: all the ammunition for one kind of weapon goes in one bin and takes one item slot. Nineteen fan VTOLs also show the two points of armor on their rotors again.",
   },

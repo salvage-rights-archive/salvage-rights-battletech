@@ -226,6 +226,9 @@ const shards = {};
 /** Our own files, written from the books. */
 const BOOK_FILES = Object.fromEntries(readdirSync(join(import.meta.dirname, "books")).map((name) => [name.replace(".json", ""), JSON.parse(readFileSync(join(import.meta.dirname, "books", name), "utf8"))]));
 report.fromBook = {};
+/** The units mordel.net has beside its own Catalyst list: those we posted, each read back there, and those other players had posted with the same layout: the Master Unit List number, then Mordel's. They are lines like any other design of Mordel's, with no file here. */
+const POSTED = JSON.parse(readFileSync(join(import.meta.dirname, "posted.json"), "utf8"));
+report.posted = 0;
 for (const unit of hosted) {
   const own = BOOK_FILES[unit.type]?.[`${unit.chassis} ${unit.model}`.trim()];
   const text = own !== undefined ? own.text.replace(/^#.*\n+/, "").trim() : unit.mtf ? trimMtf(unit.text) : trimBlk(unit.text);
@@ -236,6 +239,13 @@ for (const unit of hosted) {
   if (own === undefined && JSON.stringify({ ...whole.record, notes: {} }) !== JSON.stringify({ ...record, notes: {} })) throw new Error(`${unit.path}: the cut-down file reads differently`);
   const lost = unmatched(record);
   if (lost.length > 0) report.unmatchedItems.push(`${unit.path}: ${[...new Set(lost)].join(", ")}`);
+  const posted = POSTED[String(unit.mul)];
+  if (posted !== undefined) {
+    if (TYPE_OF[posted.split(" ")[0]] !== unit.type) throw new Error(`posted.json: ${posted} is no ${unit.type}`);
+    lists[unit.type].official.push([`${unit.chassis} ${unit.model}`.trim(), record.tons, ...factsOf(unit.type, record), posted, 1, bookOf(unit.book), unit.chassis.length]);
+    report.posted += 1;
+    continue;
+  }
   const pages = (shards[unit.type] ??= [{}]);
   if (Object.keys(pages.at(-1)).length >= SHARD) pages.push({});
   const page = pages.at(-1);
