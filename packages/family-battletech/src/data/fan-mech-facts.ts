@@ -3159,4 +3159,8 @@ mechquarterly-anh-3a1,i,3056,1,3,0,1967,6
 mechquarterly-as8-k,i,3058,1,3,0,2457,6
 mechquarterly-trebuchet-c,c,3057,1,6,0,2272,5
 mechquarterly-trebuchet-c2,c,3057,1,6,6,2717,5
-mechquarterly-trebuchet-c3,c,3057,1,6,0,1989,5`;
+mechquarterly-trebuchet-c3,c,3057,1,6,0,1989,5
+outreach-bmn-d1,i,3052,1,5,0,1539,7
+outreach-kgc-000b-bbk,m,3132,3,3,0,3305,6
+outreach-tdk-7b,i,3151,1,3,3,2703,6
+outreach-pxh-iic-mg1,m,3120,6,4,3,1890,5`;

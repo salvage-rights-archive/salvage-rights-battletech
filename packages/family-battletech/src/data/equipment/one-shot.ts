@@ -29,6 +29,8 @@ export const ONE_SHOT = {
   launchers: /^((lrm|mrm|srm|streak-srm)-\d+|narc-missile-beacon|improved-narc-launcher)-(is|clan)$/,
   /** Launchers the book does not list that get the standard one-shot row anyway, at the Unlimited level (owner ruling, 2026-12-07). */
   unlisted: /^(srt|lrt)-\d+-(is|clan)$/,
+  /** The same for the improved kind: the Clan Streak LRM 5 that MegaMekLab offers, on the printed sheet of the fan 'Mech Kiryu (Outreach Anthology, issue 1). */
+  unlistedImproved: /^streak-lrm-5-clan$/,
   /** The unit types that may not mount either kind. */
   barredUnits: ["protomech", "abomination"],
   standard: {
@@ -78,7 +80,8 @@ export function oneShotGroups(groups: EquipmentGroup[]): EquipmentGroup[] {
   for (const group of groups) {
     for (const item of group.items) {
       const unlisted = ONE_SHOT.unlisted.test(item.id);
-      if (!ONE_SHOT.launchers.test(item.id) && !unlisted) continue;
+      const improvedOnly = ONE_SHOT.unlistedImproved.test(item.id);
+      if (!ONE_SHOT.launchers.test(item.id) && !unlisted && !improvedOnly) continue;
       const base = { ...group.defaults, ...item };
       const { tons, techBase, availability } = base;
       if (typeof tons !== "number" || techBase === undefined || availability === undefined) continue;
@@ -99,21 +102,24 @@ export function oneShotGroups(groups: EquipmentGroup[]): EquipmentGroup[] {
         aliases: [`${item.name} ${rule.label}`, `${item.name} ${rule.words}`, `${item.name} (${rule.words})`],
       });
       const clan = techBase === "clan";
-      standard.items.push({
-        ...shared,
-        ...named(ONE_SHOT.standard),
-        tons: tons + ONE_SHOT.standard.addTons,
-        availability: clan ? availability : overlap(availability, ONE_SHOT.standard.innerSphere),
-        ...(clan ? { yearsInferred: true } : {}),
-        ...(unlisted ? { rulesLevel: "unlimited" as const } : base.rulesLevel ? { rulesLevel: base.rulesLevel } : {}),
-        oneShot: { of: item.id },
-      });
+      if (!improvedOnly) {
+        standard.items.push({
+          ...shared,
+          ...named(ONE_SHOT.standard),
+          tons: tons + ONE_SHOT.standard.addTons,
+          availability: clan ? availability : overlap(availability, ONE_SHOT.standard.innerSphere),
+          ...(clan ? { yearsInferred: true } : {}),
+          ...(unlisted ? { rulesLevel: "unlimited" as const } : base.rulesLevel ? { rulesLevel: base.rulesLevel } : {}),
+          oneShot: { of: item.id },
+        });
+      }
       if (unlisted) continue;
       improved.items.push({
         ...shared,
         ...named(ONE_SHOT.improved),
         tons: Math.max(ONE_SHOT.improved.minTons[techBase], tons + ONE_SHOT.improved.addTons),
         availability: overlap(availability, [{ from: ONE_SHOT.improved.from[techBase] }]),
+        ...(improvedOnly ? { rulesLevel: "unlimited" as const } : {}),
         oneShot: { of: item.id, improved: true },
       });
     }

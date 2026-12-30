@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "The five 'Mechs of the Outreach Anthology",
+    text: "The first issue of the Star League Discord's free anthology closes with a technical readout, and its five 'Mechs are now playable here: the Barramundi BMN-D1, the King Crab that its rebels call Kaiju, a Thunder Hawk with two Gauss rifles and four plasma rifles, the clawed Kiryu and the Arctotherium, a hundred-ton demolition machine. Each page links to the book.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Thirty 'Mechs from MechQuarterly III",
     text: "In 1997 the German players' club MechForce Germany e.V. printed a whole book of new 'Mechs. The club is gone, so we recovered them: the Kingpin with two Gauss rifles, the jumping Tsunami, the quick Lightning, the Clans' Trebuchet IIC in three versions, and new versions of the Mercury, Javelin, Hunchback, Catapult, Atlas and more. If one is yours and you would like it taken down, let us know.",
   },

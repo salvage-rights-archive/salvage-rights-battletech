@@ -108,6 +108,7 @@ export const UNIT_KIND_IDS = {
   ],
   IndustrialMechs: [
     "magistracy-23-retriever-rtv-3r",
+    "outreach-atm-k-02",
     "magistracy-3160-walker-wlk-b2",
     "magistracy-3160-pythagoras-pyg-c22",
     "magistracy-3160-pythagoras-pyg-c24",

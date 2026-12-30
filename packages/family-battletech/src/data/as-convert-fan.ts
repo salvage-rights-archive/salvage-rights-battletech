@@ -83,6 +83,10 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   fan("missile", "Disposable Thunderbolt", 0, [0.029, 0.05, 0.05, null], false, ["Indirect Fire"], true, post(ONE_SHOT_THUNDERBOLT_CITE.book)),
   // A one-shot SRM 2: a tenth of the book's SRM 2 (0.2 at Short and Medium), and no heat.
   fan("missile", "SRM 2 (one-shot)", 0, [0.02, 0.02, null, null], false, [], true, { ...ONE_SHOT.standard.cite, checked: "text" as const }),
+  // The same tenth for the improved one-shot Clan SRM 4 (0.6 at Short and Medium).
+  { ...fan("missile", "SRM 4 (one-shot)", 0, [0.06, 0.06, null, null], false, [], true, { ...ONE_SHOT.improved.cite, checked: "text" as const }), tech: "clan" },
+  // And for the improved one-shot Clan Streak LRM 5 (0.5 at Short, Medium and Long).
+  { ...fan("missile", "Streak LRM 5 (one-shot)", 0, [0.05, 0.05, 0.05, null], false, [], true, { ...ONE_SHOT.improved.cite, checked: "text" as const }), tech: "clan" },
   // The two of Technical Readout 2830: 25 damage at 2/4/7 with a minimum of 1, and 50 at 2/4/8.
   { ...fan("ballistic", "Assault Gauss Rifle", 2, [2.292, 2.5, null, null], true, [], false, post(CLAN_2830_CITE.book)), tech: "clan" },
   { ...fan("ballistic", "Heavy Assault Autocannon/50", 30, [5, 5, null, null], true, [], false, post(CLAN_2830_CITE.book)), tech: "clan" },
@@ -240,6 +244,8 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   { id: "rotary-ac-20-clan", tech: "clan", name: "Rotary Autocannon/20" },
   { id: "thunderbolt-5-one-shot-is", tech: "is", name: "Disposable Thunderbolt" },
   { id: "srm-2-os-is", tech: "is", name: "SRM 2 (one-shot)" },
+  { id: "srm-4-ios-clan", tech: "clan", name: "SRM 4 (one-shot)" },
+  { id: "streak-lrm-5-ios-clan", tech: "clan", name: "Streak LRM 5 (one-shot)" },
   { id: "rail-gun-is", tech: "is", name: "Rail Gun" },
   { id: "inner-sphere-heavy-laser-is", tech: "is", name: "Inner Sphere Heavy Laser" },
   { id: "captain-railgun-is", tech: "is", name: "Railgun" },

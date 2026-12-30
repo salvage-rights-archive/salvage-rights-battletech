@@ -646,6 +646,8 @@ export const ONE_SHOT_BV: Sourced & { tags: string[]; rows: Record<string, numbe
     "srm-2-clan": 4, "srm-4-clan": 8, "srm-6-clan": 12,
     "streak-srm-2-clan": 8, "streak-srm-4-clan": 16, "streak-srm-6-clan": 24,
     "narc-missile-beacon-clan": 6,
+    // Not in the TechManual's tables: a fifth of the launcher's 86, as for the Clan LRMs and Streak SRMs beside it. The printed sheet of the Kiryu, the one design with it, comes out right with this.
+    "streak-lrm-5-clan": 17,
   },
 };
 
