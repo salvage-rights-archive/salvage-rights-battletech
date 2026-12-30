@@ -17,6 +17,7 @@ export const GEAR_KIND_IDS = {
     "coil-l-is",
     "ppc-x-is",
     "beam-cannon-is",
+    "mektek-disruptor-is",
     "gatling-laser-is",
     "long-range-flamer-is",
     "kin-sonic-gun-medium-clan",
@@ -105,6 +106,9 @@ export const GEAR_KIND_IDS = {
     "solaris7-page-2665",
   ],
   Ballistic: [
+    "mektek-gauss-gun-is",
+    "mektek-large-afs-is",
+    "mektek-grenade-launcher-is",
     "rotary-ac-10-clan",
     "rotary-ac-20-clan",
     "rail-gun-is",

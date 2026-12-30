@@ -15,6 +15,7 @@ import { HEDGEHOG_BV, HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { ANTI_AIR_LRM_CITE, CAPTAIN_RAILGUN_CITE, IS_HEAVY_LASER_CITE, RAIL_GUN_CITE, CLAN_ROTARY_CITE, ONE_SHOT_THUNDERBOLT_CITE, RECON_POD_CITE, SCABBARD_CITE, SOLARIS7_MECH_GEAR_BV, SUPPORT_MOUNT_CITE } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_CITE, SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
 import { FUTURE_WARS_25_CITE, FUTURE_WARS_3_CITE, FUTURE_WARS_7_CITE, FUTURE_WARS_8_CITE, FUTURE_WARS_9_CITE, FUTURE_WARS_BV_25, FUTURE_WARS_BV_8, FUTURE_WARS_FED_BV } from "./future-wars-gear";
+import { MEKTEK_BV, MEKTEK_CITE, MEKTEK_GEAR } from "./mektek-gear";
 import { IZZY193_BV, IZZY193_CITE } from "./izzy193-weapons";
 import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE, HIBF_CITE, LONG_RANGE_AMMO_CITE, MORDEL_FORUM_BV, PICK_FACTOR, TALL_ENGINE_CITE, VGMS_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, COIL_IDS, PPC_X_CITE, VIDEO_GAME_BV } from "./video-game-weapons";
@@ -722,6 +723,7 @@ export const WEAPON_BV: BvGroup[] = [
   { cite: PPC_X_CITE, checked: "text", rows: [["ppc-x-is", VIDEO_GAME_BV["ppc-x-is"] ?? 0]] },
   ...([[FUTURE_WARS_3_CITE, 3], [FUTURE_WARS_7_CITE, 7], [FUTURE_WARS_9_CITE, 9]] as const).map(([cite, issue]): BvGroup => ({ cite, checked: "text", rows: Object.entries(FUTURE_WARS_FED_BV[issue]).map(([id, [bv, ammoBv]]): BvRow => (ammoBv === undefined ? [id, bv] : [id, bv, ammoBv])) })),
   { cite: FUTURE_WARS_7_CITE, checked: "text", rows: [["vibra-sword-coupling-is", 0, undefined, { none: true }]] },
+  { cite: MEKTEK_CITE, checked: "page", rows: Object.entries(MEKTEK_BV).map(([id, [bv, ammo]]) => (ammo === undefined ? [id, bv] : [id, bv, ammo, { ammo: MEKTEK_GEAR.flatMap((group) => group.items.map((item) => item.id)).filter((bin) => bin.startsWith(`ammo-${id.replace(/-is$/, "")}-`)) }])) },
   { cite: FUTURE_WARS_8_CITE, checked: "text", rows: Object.entries(FUTURE_WARS_BV_8) },
   { cite: FUTURE_WARS_25_CITE, checked: "text", rows: Object.entries(FUTURE_WARS_BV_25).map(([id, bv]) => (id.includes("missile") ? [id, bv, undefined, { heat: "oneShot" }] : [id, bv])) },
   { cite: IZZY193_CITE, checked: "text", rows: Object.entries(IZZY193_BV) },

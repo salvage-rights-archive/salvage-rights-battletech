@@ -14,15 +14,25 @@ export const IRREGULARS_SITE: LiveMechSite = {
   id: "dropship_irregulars", maker: "Dropship Irregulars", gone: true,
   recovered: "It was on the Dropship Irregulars' pages of pryderockindustries.com. That site is gone; the Internet Archive has a copy.",
 };
+/** Its maker, whose blog looks back on it, is still online; the magazine is not. */
+export const MEKTEK_SITE: LiveMechSite = { id: "mektek", maker: "MekTek", edition: "total-warfare", gone: true, recovered: "It was in issue 2 of MekTek, a British fan magazine of 1988. Sarna's Downloads have a copy." };
 const PDF = "https://www.sarna.net/files/info/media/magazines/";
 const IRREGULARS = "http://www.pryderockindustries.com/downloads/creative/dropship_irregulars/";
 const HUNTER = `${PDF}battletec_issue_06.pdf`;
 const LAM = "The newest rules do not let a Land-Air 'Mech have XL engine and endo steel, so ours is built under the older book and has no Alpha Strike card.";
 
+/** Of MekTek's three, the ones without arms, by the magazine's own rule. */
+export const ARMLESS_MECHS: ReadonlySet<string> = new Set(["mektek-speedy"]);
+const PLACES = "The magazine leaves the places of its weapons to the players, so they are ours, and so is the year: it says only that the Succession Wars are over.";
+const OWN_GUNS = "weapons of the magazine's first issue";
+
 export const SMALL_MAGAZINE_MECHS: readonly LiveMechRow[] = [
   ["battletec-hd1-hntr", "Head Hunter", "HD1-HNTR", 60, BATTLETEC_SITE, HUNTER, undefined, "Its vibro hatchet is a hatchet here, by its weight. The sheet places two of its six jump jets; the places of the others are ours."],
   ["battletec-hd1-hntr-c", "Head Hunter", "HD1-HNTR-C", 60, BATTLETEC_SITE, HUNTER, undefined, "Its article describes it: stealth armor and a large pulse laser in place of three jump jets, the myomer and two medium pulse lasers."],
   ["battletec-hd1-hntr-d", "Head Hunter", "HD1-HNTR-D", 60, BATTLETEC_SITE, HUNTER, undefined, "Its article describes it: a targeting computer in place of the Guardian ECM and half a ton of armor. Where the armor is thinner is our choice."],
+  ["mektek-comet", "Comet", "", 60, MEKTEK_SITE, `${PDF}mektek_issue_2.pdf`, "Ashley of Paint it Pink", `It has a Disruptor, two Large Auto-Flechette Shotguns and a Grenade Launcher, ${OWN_GUNS}. ${PLACES} It prints 23 grenades in half a ton, and by its own table that is 20.`],
+  ["mektek-peacemaker", "Peacemaker", "", 45, MEKTEK_SITE, `${PDF}mektek_issue_2.pdf`, "Ashley of Paint it Pink", `Its Gauss Gun is one of the ${OWN_GUNS}. ${PLACES} Its table leaves half a ton unused.`, 0.5],
+  ["mektek-speedy", "Speedy", "", 35, MEKTEK_SITE, `${PDF}mektek_issue_2.pdf`, "Ashley of Paint it Pink", `It has no arms, by the magazine's own rule for 'Mechs of up to 55 tons: a hit on an arm goes to the torso or the leg beside it, and it goes prone by kneeling and can still fire everything. Its Large Auto-Flechette Shotgun is one of the ${OWN_GUNS}. ${PLACES} The magazine also shares the arms' structure among the side torsos and the legs: 11 points each by its rule, though it prints 13 for the torsos. Ours has the 8 that the BattleTech rules give.`],
   ["argent-hbk-5d", "Hunchback", "HBK-5D", 50, ARGENT_FIRE_SITE, `${PDF}argent_fire_volume_2_2.pdf`],
   ["xolara-jwf-1d", "Jagerwolf", "JWF-1D", 65, XOLARA_SITE, `${PDF}xolara0_0.pdf`, "H. G."],
   ["irregulars-arc-00k", "Archer IIC", "ARC-00K", 70, IRREGULARS_SITE, IRREGULARS, undefined, "Its page prints a Battle Value of 2,190, and we count 2,164."],

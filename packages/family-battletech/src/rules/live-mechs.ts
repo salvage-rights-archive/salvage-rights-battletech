@@ -3,6 +3,7 @@
 import { siteCredit } from "./live-credit";
 import { LIVE_MECHS, LIVE_MECHS_DIGEST } from "../data/live-mechs";
 import type { LiveMechRow } from "../data/live-mechs";
+import { ARMLESS_MECHS } from "../data/small-magazines";
 import type { Catalog } from "./catalog";
 import type { MechRecord } from "./mech";
 import { fromMtf } from "./mordel-files";
@@ -38,6 +39,11 @@ function recordOf(row: LiveMechRow, file: string, catalog: Catalog): { record: M
   delete record.source;
   unmarkOfficial(record);
   record.rulesLevel = site.joke === true ? "unlimited" : "fan-made";
+  if (ARMLESS_MECHS.has(id)) {
+    record.levelThree = { ...record.levelThree, armless: true };
+    delete record.armor.LA;
+    delete record.armor.RA;
+  }
   if (unused !== undefined) record.asDesigned = { unusedTons: unused };
   record.notes = { ...record.notes, overview: notesOf(row) };
   return { record, fixedIds: result.fixedIds ?? [] };

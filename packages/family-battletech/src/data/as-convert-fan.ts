@@ -26,6 +26,7 @@ import { ASSAULT_GAUSS_ID, CLAN_2830_CITE, GAA_22_ID, HAAC_ID } from "./clan-283
 import { HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, IS_HEAVY_LASER_CITE, ONE_SHOT_THUNDERBOLT_CITE, RAIL_GUN_CITE, RECON_POD_CITE } from "./solaris7-mech-gear";
 import { FUTURE_WARS_25_CITE, FUTURE_WARS_3_CITE, FUTURE_WARS_7_CITE, FUTURE_WARS_8_CITE, FUTURE_WARS_9_CITE } from "./future-wars-gear";
+import { MEKTEK_CITE } from "./mektek-gear";
 import { IZZY193_CITE } from "./izzy193-weapons";
 import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, PPC_X_CITE } from "./video-game-weapons";
@@ -130,6 +131,11 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   fan("energy", "COIL-M", 4, [0.5, 0.5, null, null], true, [], false, post(COIL_CITE.book)),
   fan("energy", "COIL-L", 9, [0.7, 0.7, null, null], true, [], false, post(COIL_CITE.book)),
   fan("energy", "PPC-X", 10, [0.945, 0.945, null, null], false, [], false, post(PPC_X_CITE.book)),
+  // MekTek (data/mektek-gear.ts).
+  fan("ballistic", "Gauss Gun (MekTek)", 3, [0.6, 0.6, null, null], true, [], false, post(MEKTEK_CITE.book)),
+  fan("energy", "Disruptor (MekTek)", 5, [0.6, 0.6, null, null], true, [], false, post(MEKTEK_CITE.book)),
+  fan("ballistic", "Large Auto-Flechette Shotgun (MekTek)", 0, [0.9, 0.9, null, null], true, [], false, post(MEKTEK_CITE.book)),
+  fan("ballistic", "Grenade Launcher (MekTek)", 0, [0.2, null, null, null], true, [], false, post(MEKTEK_CITE.book)),
   // Future Wars (data/future-wars-gear.ts): six beams as an SRM 6's missiles; the Kin's guns at the damage of each bracket; what fires once at a tenth.
   // Two autocannons each; the Hell Borer at half for every other turn and 0.46 for +3 to hit; the flamer at 0.69 for its penalties; the Penetrator Launcher as the Kin's missile.
   fan("missile", "Penetrator Launcher", 0, [0.15, 0.45, 0.35, 0.25], false, [], false, post(FUTURE_WARS_3_CITE.book)),
@@ -296,6 +302,10 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   { id: "rapid-fire-ac-10-is", tech: "is", name: "Rapid Fire Autocannon/10" },
   { id: "rapid-fire-ac-20-is", tech: "is", name: "Rapid Fire Autocannon/20" },
   { id: "long-range-flamer-is", tech: "is", name: "Long Range Flamer" },
+  { id: "mektek-gauss-gun-is", tech: "is", name: "Gauss Gun (MekTek)" },
+  { id: "mektek-disruptor-is", tech: "is", name: "Disruptor (MekTek)" },
+  { id: "mektek-large-afs-is", tech: "is", name: "Large Auto-Flechette Shotgun (MekTek)" },
+  { id: "mektek-grenade-launcher-is", tech: "is", name: "Grenade Launcher (MekTek)" },
   { id: "gatling-laser-is", tech: "is", name: "Gatling Laser" },
   { id: "kin-sonic-gun-medium-clan", tech: "clan", name: "Medium Sonic Gun (Kin)" },
   { id: "kin-sonic-gun-small-clan", tech: "clan", name: "Small Sonic Gun (Kin)" },

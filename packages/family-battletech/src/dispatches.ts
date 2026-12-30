@@ -14,6 +14,18 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "MekTek: three 'Mechs and four weapons of 1988",
+    text: "From Ashley of Paint it Pink's fan magazine come the Comet, the Peacemaker and the Speedy, a 35-ton 'Mech without arms. They carry weapons of the magazine's own, which are in the fan equipment too: the Gauss Gun, the Disruptor, the Large Auto-Flechette Shotgun and the Grenade Launcher. The magazine left the places of the weapons to the players, so those are ours.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
+    title: "From the BattleTech forum: swamp boats, submarines and a gunship of a DropShip",
+    text: "New among the fan units, each with a link to its topic: the vessels that work the swamps of Okefenokee, the Boobysub and its Chaperone, the Ruslan and Mriya transports, the Midgard, Typhon and Yuxa tanks, two more Goblins and an Overlord C built as airborne artillery. The planet Okefenokee is among the fan planets, and 59 more topics are linked.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "Future Wars: nine more weapons, and its fighters",
     text: "The magazine's Penetrator Launcher, Hell Borer, Rapid Fire Autocannons of four sizes, Long Range Flamer and two Vibra Swords are in the fan equipment. The Mech Pecker hovercraft, a Blaster, a Rifleman and an Atlas carry them. The Phantom II and Viper fighters are new too, with the Viper's PPC variant.",
   },

@@ -3135,6 +3135,9 @@ battletec-hd1-hntr,i,3058,1,6,6,1632,5
 battletec-hd1-hntr-c,i,3063,1,6,3,1486,5
 battletec-hd1-hntr-d,i,3062,1,6,6,1616,5
 argent-hbk-5d,i,3067,1,4,0,1284,1
+mektek-comet,i,3050,5,5,5,1397,5
+mektek-peacemaker,i,3050,5,6,6,922,7
+mektek-speedy,i,3050,5,7,7,830,4
 xolara-jwf-1d,i,3032,1,4,0,1369,1
 irregulars-arc-00k,m,3067,3,4,0,2568,5
 irregulars-keg-stand,c,3067,6,3,3,3289,3

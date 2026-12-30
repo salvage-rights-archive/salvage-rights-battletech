@@ -19,6 +19,7 @@ import { HEDGEHOG_CITE, HEDGEHOG_ID, HEDGEHOG_PRICE } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, RAIL_GUN_CITE } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPONS_CITE, SOLARIS7_WEAPON_PRICES } from "./solaris7-weapon-figures";
 import { FUTURE_WARS_25_CITE, FUTURE_WARS_3_CITE, FUTURE_WARS_7_CITE, FUTURE_WARS_8_CITE, FUTURE_WARS_9_CITE, FUTURE_WARS_FED_PRICES, FUTURE_WARS_PRICES_25, FUTURE_WARS_PRICES_8 } from "./future-wars-gear";
+import { MEKTEK_CITE, MEKTEK_PRICES } from "./mektek-gear";
 import { IZZY193_CITE, IZZY193_PRICES } from "./izzy193-weapons";
 import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE, PICK_CITE, TALL_ENGINE_CITE, VGMS_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, COIL_PRICES, PPC_X_CITE, PPC_X_PRICES } from "./video-game-weapons";
@@ -720,6 +721,7 @@ export const EQUIPMENT_COST: PriceGroup[] = [
   { cite: FUTURE_WARS_3_CITE, checked: "text", prices: FUTURE_WARS_FED_PRICES[3] },
   { cite: FUTURE_WARS_7_CITE, checked: "text", prices: FUTURE_WARS_FED_PRICES[7] },
   { cite: FUTURE_WARS_9_CITE, checked: "text", prices: FUTURE_WARS_FED_PRICES[9] },
+  { cite: MEKTEK_CITE, checked: "page", prices: MEKTEK_PRICES },
   { cite: FUTURE_WARS_8_CITE, checked: "text", prices: FUTURE_WARS_PRICES_8 },
   { cite: FUTURE_WARS_25_CITE, checked: "text", prices: FUTURE_WARS_PRICES_25 },
   { cite: IZZY193_CITE, checked: "text", prices: IZZY193_PRICES },
