@@ -194,7 +194,7 @@ describe("the chassis rule", () => {
       ["Tyr", "Aerospace fighter", 4],
       ["Vincent Mk 43", "WarShip", 2],
       ["JagerMech", "'Mech", 9],
-      ["King Crab", "'Mech", 4],
+      ["King Crab", "'Mech", 5],
       ["Shadow Hawk", "'Mech", 10],
       ["Hunchback", "'Mech", 6],
       ["Crab", "'Mech", 4],

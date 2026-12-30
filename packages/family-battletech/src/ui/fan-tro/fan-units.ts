@@ -27,6 +27,7 @@ import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_ID, dragonsHobbiesPage } from "../../d
 import { DRAGONS_HOBBIES_OMNIS, DRAGONS_HOBBIES_UNITS } from "../../data/dragons-hobbies-units";
 import type { DragonsHobbiesRow } from "../../data/dragons-hobbies-units";
 import { GAUSS_BEAR, GAUSS_BEAR_ID } from "../../data/old-site-gear";
+import { SHATTERED_DAWN_BY, SHATTERED_DAWN_PAGE, SHATTERED_DAWN_SHIPS, SHATTERED_DAWN_SITE } from "../../data/shattered-dawn-ships";
 import { GAUSS_BEAR_SHIPS, MARAUDER, MARAUDER_ID, MARAUDER_SHIPS, MARAUDER_SHIPS_PAGE, gaussBearShipPage } from "../../data/old-site-ships";
 import { peopleOf } from "../../data/people";
 import { SOLARIS7_INFANTRY } from "../../data/solaris7-infantry";
@@ -420,6 +421,28 @@ const oldSiteShips = (): FanUnit[] =>
     ],
   }));
 
+/** The ships of BattleTech Shattered Dawn (rules/shattered-dawn-ships.ts). A test holds every card to be complete. */
+const shatteredDawnShips = (): FanUnit[] =>
+  SHATTERED_DAWN_SHIPS.map(([id, chassis, role, type, tons]) => ({
+    chassis,
+    type,
+    mass: massText(tons),
+    id,
+    name: `${chassis} (${role})`,
+    model: role,
+    maker: SHATTERED_DAWN_SITE.maker,
+    about: siteHref(SHATTERED_DAWN_SITE.id),
+    by: SHATTERED_DAWN_BY,
+    origin: SHATTERED_DAWN_PAGE,
+    editor: editorHref(id),
+    sheet: sheetHref(id),
+    card: cardHref(id),
+    wiring: [
+      { game: "AeroTech", wired: true },
+      { game: "Alpha Strike", wired: true },
+    ],
+  }));
+
 /** The designs of BCG3025 (rules/bcg3025.ts). A test holds every card to be complete, but for the one marked without. */
 const bcg3025Units = (): FanUnit[] => {
   const unit =
@@ -723,7 +746,7 @@ const sitePostedUnits = (): FanUnit[] =>
     });
   });
 
-export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveProtoUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...sitePostedUnits(), ...solaris7Units(() => true)];
+export const FAN_UNITS: readonly FanUnit[] = [...SAMPSON_UNITS.map(sampsonUnit), ...pleiadesUnits(), ...dragonsHobbiesUnits(), ...clan2830Units(), ...aberUnits(), ...oldSiteShips(), ...shatteredDawnShips(), ...liveMechUnits(), ...liveVehicleUnits(), ...liveSupportUnits(), ...liveInfantryUnits(), ...liveSuitUnits(), ...liveFighterUnits(), ...liveProtoUnits(), ...liveShipUnits(), ...liveCraftUnits(), ...bcg3025Units(), ...TEAM_SAMPLES.map(teamUnit), ...sitePostedUnits(), ...solaris7Units(() => true)];
 export const FAN_MAKERS: readonly string[] = [...new Set(FAN_UNITS.map((unit) => unit.maker))];
 
 /** Units whose chassis only shares its name, type and tonnage with another's, each with the creator it goes under (its model code where nobody is named).

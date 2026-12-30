@@ -2762,6 +2762,7 @@ btbooks-ultimech,c,3052,6,3,0,4961,6
 cavalier-mshl-3f,i,3055,1,4,4,2004,5
 pirate-bj-1-ol-jackie,i,3025,0,4,3,825,5
 pride-lgb-7q-c-kit,c,3150,3,3,0,2131,2
+pride-kgc-0010m,i,3133,1,3,0,2483,2
 magistracy-17-charger-cgr-1ex,i,3029,3,4,0,1353,1
 magistracy-19-guppy-prime,c,3153,4,7,0,408,4
 magistracy-19-urbanmech-um-trs-pnd,i,3025,0,2,2,468,6

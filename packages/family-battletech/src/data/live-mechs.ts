@@ -73,6 +73,7 @@ export const LIVE_MECHS: readonly LiveMechRow[] = [
   ...SARNA_STORY_MECHS,
   ...STORY_MECHS,
   ["pride-lgb-7q-c-kit", "Longbow", "LGB-7Q C-Kit", 85, PRIDE, "https://prideanthology.itch.io/2024", undefined, "A field kit for the LGB-7Q, with a sheet in the anthology of 2024. The sheet names no year, so ours is a guess. It counts one ton of ATM ammunition in the left torso as two; ours has the ton that its tonnage buys."],
+  ["pride-kgc-0010m", "King Crab", "KGC-0010M", 100, PRIDE, "https://prideanthology.itch.io/2026", "zabuzauz", "In the anthology of 2026. Its table prints a structure of 8.5 tons and an engine of 6.5; with the right weights it comes to exactly 100 tons, all the same."],
   ...MAGISTRACY_MECHS,
   ...PUNTO_NADIR_MECHS,
   ...NEWSGROUP_MECHS,

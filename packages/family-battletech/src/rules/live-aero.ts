@@ -3,6 +3,7 @@ import { liveCredit, siteCredit } from "./live-credit";
 import { DEFAULT_AERO_EDITION } from "../data/aero";
 import { LIVE_FIGHTERS } from "../data/live-aero";
 import { LIVE_CRAFT, LIVE_SHIPS, LIVE_SHIPS_EDITION, shipMounts, shipSource } from "../data/live-ships";
+import type { LiveShip } from "../data/live-ships";
 import { TRO42_BATTLESPACE_SHIPS } from "../data/tro42-aero";
 import { TRO42 } from "../data/tro42-mechs";
 import type { AeroRecord } from "./aero";
@@ -31,17 +32,24 @@ export async function liveFighterOf(id: string): Promise<AeroRecord | undefined>
 
 export const isLiveShip = (id: string): boolean => LIVE_SHIPS.some((one) => one.id === id);
 
-/** Undefined for an id that is not one of the WarShips, JumpShips and DropShips. */
-export async function liveShipOf(id: string): Promise<AeroRecord | undefined> {
-  const design = LIVE_SHIPS.find((one) => one.id === id);
-  if (design === undefined) return undefined;
-  const { arms, printedBv, bv, remark, from, unitType = "warship", edition = LIVE_SHIPS_EDITION, ...figures } = design;
-  const { site, page, by } = shipSource(design);
-  const record = aeroSpecRecord({ ...figures, edition, mounts: shipMounts(arms), book: site.maker, page: 1, unitType, ...(unitType === "dropship" ? { use: "military" as const } : {}) }, await loadCatalog());
+/** A ship's figures as a record: never OFFICIAL, and with no notes yet. */
+export async function shipRecord(design: Omit<LiveShip, "bv"> & { readonly use?: "civilian" }, book: string): Promise<AeroRecord> {
+  const { id, arms, unitType = "warship", edition = LIVE_SHIPS_EDITION, use = "military", ...figures } = design;
+  const record = aeroSpecRecord({ ...figures, edition, mounts: shipMounts(arms), book, page: 1, unitType, ...(unitType === "dropship" ? { use } : {}) }, await loadCatalog());
   // An arc with a star is a wing that fires aft.
   record.mounts = record.mounts.map((mount) => (mount.arc.endsWith("*") ? { ...mount, arc: mount.arc.slice(0, -1), aft: true } : mount));
   delete record.official;
   record.id = id;
+  return record;
+}
+
+/** Undefined for an id that is not one of the WarShips, JumpShips and DropShips. */
+export async function liveShipOf(id: string): Promise<AeroRecord | undefined> {
+  const design = LIVE_SHIPS.find((one) => one.id === id);
+  if (design === undefined) return undefined;
+  const { printedBv, bv, remark, from, unitType = "warship", edition = LIVE_SHIPS_EDITION, ...figures } = design;
+  const { site, page, by } = shipSource(design);
+  const record = await shipRecord(design, site.maker);
   if (edition === DEFAULT_AERO_EDITION) record.rulesLevel = "fan-made";
   record.notes = {
     notes: [

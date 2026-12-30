@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "110 ships of 2800",
+    text: "Record Sheets 2800, a fanpack of BattleTech Shattered Dawn from 2008, brings a whole navy list for an alternate Succession War: 8 JumpShips, 16 DropShips and 86 WarShips, from the 60,000-ton Cargo to the 1.8-million-ton Royal Sovereign. Every one opens in the Workshop with its weapons, armor and bays, under AeroTech 2, and has an Alpha Strike card. Also new: the King Crab KGC-0010M of the 2026 Pride Anthology, with four plasma rifles.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "MekTek: the rest of its weapons",
     text: "The other eight weapons of the magazine's first issue are in the fan equipment: a Fusion Cannon that runs cooler than a PPC, the Small Auto-Flechette Shotgun, Medium Range Missiles in racks of 4, 6 and 8, and Heavy Missiles that are each fired with a roll of their own. Their ammunition also comes by the half ton, as the magazine allows.",
   },
