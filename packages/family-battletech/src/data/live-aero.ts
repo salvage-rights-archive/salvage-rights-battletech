@@ -6,6 +6,7 @@ import { DRAGONS_TEETH_FIGHTERS } from "./dragons-teeth-fighters";
 import type { LiveMechSite } from "./live-mechs";
 import { MAGISTRACY_FIGHTERS } from "./magistracy-aero";
 import { MEX_FIGHTERS } from "./mex-aero";
+import { GERMAN_MAGAZINE_FIGHTERS } from "./german-magazines";
 import { PUNTO_NADIR_FIGHTERS } from "./punto-nadir-mechs";
 import { SARNA_STORY_FIGHTERS } from "./sarna-stories";
 import { TRO42_FIGHTERS } from "./tro42-aero";
@@ -102,4 +103,5 @@ export const LIVE_FIGHTERS: readonly LiveFighter[] = [
   ...SARNA_STORY_FIGHTERS,
   ...MAGISTRACY_FIGHTERS,
   ...PUNTO_NADIR_FIGHTERS,
+  ...GERMAN_MAGAZINE_FIGHTERS,
 ];

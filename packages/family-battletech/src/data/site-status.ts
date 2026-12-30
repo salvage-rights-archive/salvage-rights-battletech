@@ -110,6 +110,7 @@ export const SITE_STATUS: Readonly<Record<string, SiteStatus>> = {
   "habemusludum": { state: "Stale", updated: "2018-11-28" },
   "hangarbay": { state: "Stale", updated: "2010-03-13" },
   "hastaelultimocartucho": { state: "Stale", updated: "2013-08-03" },
+  "heavy-battle": { state: "Stale", updated: "1993" },
   "henderson": { state: "Dead", saved: "2008-02-16" },
   "hexening": { state: "Stale" },
   "hpgnet": { state: "Live", updated: "2026-12-10" },

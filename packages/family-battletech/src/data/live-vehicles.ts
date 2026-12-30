@@ -1,5 +1,6 @@
 // The vehicles that the ComStar blog gives only as printed sheets, and those of the btbooks.ru workshop (data/btbooks-mechs.ts), which gives them as text, as does the DropShipCommand Tech Readout (data/tro42-vehicles.ts). Light index only; what each is made of is in the Dig Digests (rules/live-vehicles.ts).
 // The site is still online, so each links to its page. The blog's rules for them are linked in data/site-rules.ts. Its Heavy Tracked APC (MG) is an official design: not here.
+import { GERMAN_MAGAZINE_VEHICLES } from "./german-magazines";
 import { BTBOOKS } from "./btbooks-mechs";
 import type { LiveMechSite } from "./live-mechs";
 import { MAGISTRACY_VEHICLES } from "./magistracy-vehicles";
@@ -70,4 +71,5 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ["mordel-forum-kickapoo", "Kickapoo", "", 30, "Its page lists an engine and shielding of 3.38 and 1.69 tons; counted once, as the rules round them, they come to 5.06 tons, so 0.01 tons are free. We put its mast mount and probe on the rotor.", forum(10042), "Kraken", MORDEL_FORUM_SITE],
   ["mordel-forum-priest-m17", "Priest", "M-17", 45, undefined, forum(10089), "Kraken", MORDEL_FORUM_SITE],
   ...MAGISTRACY_VEHICLES,
+  ...GERMAN_MAGAZINE_VEHICLES,
 ];

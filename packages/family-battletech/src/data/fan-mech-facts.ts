@@ -3119,4 +3119,14 @@ ubtn-jor-4p,i,3062,1,4,0,1444,1
 rgm-cbx-4jd-prime,c,3050,1,4,4,2916,5
 rgm-cbx-4jd-a,c,3050,1,4,4,2881,5
 rgm-cbx-4jd-b,c,3050,1,4,4,2329,5
-rgm-cbx-4jd-c,c,3050,1,4,4,2300,3`;
+rgm-cbx-4jd-c,c,3050,1,4,4,2300,3
+terrapost-cub-1x,c,3054,1,4,4,2189,6
+terrapost-tkn-8b,i,3025,1,3,3,1446,2
+terrapost-law-8m,i,3060,1,4,4,1920,5
+terrapost-pxh-hgx,i,3054,1,6,6,771
+terrapost-jag-1z,i,2783,1,5,5,1103,5
+terrapost-mag-a6,i,3062,1,4,0,1844,5
+terrapost-eng-ds1,i,3040,1,4,4,1756,5
+terrapost-ah-1mus,i,3062,1,7,0,784,4
+heavybattle-giant,i,3050,1,2,0,1831,6
+heavybattle-kol-2a,i,3021,1,2,0,1314,2`;

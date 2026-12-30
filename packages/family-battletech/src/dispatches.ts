@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Fourteen designs from two German fan magazines",
+    text: "MechForce Germany's Terra Post gives us eight 'Mechs, among them the Tschakan with its hatchet, the Lawman of the New Colony Region and a Phoenix Hawk with ten flamers that goes by Hot Girl. From Heavy Battle, a fanzine of the early nineties, come the Giant, the troop-carrying Kolossus on four legs, two Ashigaru hover transports and two Slasher fighters. If one is yours and you would like it taken down, let us know.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Land-Air 'Mechs of 1993, and a Clan Crossbow",
     text: "The newsgroup's players also rebuilt the Land-Air 'Mechs with the new technology of their day: the Stinger, Wasp and Phoenix Hawk of 3050 and 3055, a Clan Stinger LAM IIC and a Tomahawk that flies with a Gauss rifle. With them comes the Clans' OmniMech Crossbow CBX-4JD and its four configurations. The newest rules are stricter on what may fly, so the Land-Air 'Mechs are built under the older book.",
   },
