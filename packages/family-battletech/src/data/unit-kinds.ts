@@ -190,6 +190,7 @@ export const UNIT_KIND_IDS = {
     "fw-gazelle-gz-5",
     "fw-gazelle-gz-6",
     "fw-gazelle-gz-8",
+    "fw-velcro-fly",
     "team-bartizan-btz-1-vtol",
     "team-bartizan-btz-1c-vtol",
     "team-bartizan-btz-1-wige",

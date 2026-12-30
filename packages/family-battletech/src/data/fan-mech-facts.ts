@@ -3268,6 +3268,11 @@ fw-tempest-kin,c,3055,1,5,5,2634,5
 fw-black-widow,c,3055,1,6,0,1987,5
 fw-elemental-earth,c,3055,1,4,0,2545,1
 fw-elemental-water,c,3055,1,4,0,2764,1
+fw-broad-jump,i,3025,5,3,3,1901,6
+fw-spitfire-narc,c,3055,5,5,5,1334,5
+fw-spitfire-aams,c,3055,5,5,5,1453,5
+fw-fury-missile,c,3055,5,5,4,1650,5
+fw-elemental-air,c,3055,5,4,0,2608,3
 fwbw-shd-1s,,3058,,5,5,1703,
 fwbw-blaster,,3067,,7,4,1594,
 fwbw-hammerer,,3069,,6,0,1131,

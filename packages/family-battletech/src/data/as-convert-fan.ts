@@ -25,6 +25,7 @@ import {
 import { ASSAULT_GAUSS_ID, CLAN_2830_CITE, GAA_22_ID, HAAC_ID } from "./clan-2830";
 import { HEDGEHOG_CITE, HEDGEHOG_ID } from "./dragons-hobbies";
 import { CAPTAIN_RAILGUN_CITE, CLAN_ROTARY_CITE, IS_HEAVY_LASER_CITE, ONE_SHOT_THUNDERBOLT_CITE, RAIL_GUN_CITE, RECON_POD_CITE } from "./solaris7-mech-gear";
+import { FUTURE_WARS_25_CITE, FUTURE_WARS_8_CITE } from "./future-wars-gear";
 import { IZZY193_CITE } from "./izzy193-weapons";
 import { BEAM_CANNON_CITE, BOLTER_CITE, DRAGONFIRE_CITE, GAU_88A_CITE, HEAVY_TAG_CITE } from "./mordel-forum-gear";
 import { COIL_CITE, PPC_X_CITE } from "./video-game-weapons";
@@ -129,6 +130,15 @@ export const FAN_AS_WEAPON_TABLE: AsWeaponRow[] = [
   fan("energy", "COIL-M", 4, [0.5, 0.5, null, null], true, [], false, post(COIL_CITE.book)),
   fan("energy", "COIL-L", 9, [0.7, 0.7, null, null], true, [], false, post(COIL_CITE.book)),
   fan("energy", "PPC-X", 10, [0.945, 0.945, null, null], false, [], false, post(PPC_X_CITE.book)),
+  // Future Wars (data/future-wars-gear.ts): six beams as an SRM 6's missiles; the Kin's guns at the damage of each bracket; what fires once at a tenth.
+  fan("energy", "Gatling Laser", 4, [0.8, 0.8, null, null], true, [], false, post(FUTURE_WARS_8_CITE.book)),
+  { ...fan("energy", "Medium Sonic Gun (Kin)", 4, [1.05, 0.7, 0.35, null], true, [], false, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
+  { ...fan("energy", "Small Sonic Gun (Kin)", 2, [0.7, 0.175, null, null], true, [], false, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
+  { ...fan("energy", "Medium Plasma Cannon (Kin)", 8, [1, 0.9, 0.5, null], true, [], false, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
+  { ...fan("energy", "Small Plasma Cannon (Kin)", 4, [0.6, 0.5, null, null], true, [], false, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
+  { ...fan("missile", "M-15 Missile (Kin)", 1, [0.15, 0.15, 0.15, 0.15], false, [], true, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
+  { ...fan("missile", "M-40 Missile (Kin)", 3, [0.4, 0.4, 0.4, 0.4], false, [], true, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
+  { ...fan("missile", "Penetrator Missile (Kin)", 0, [0.045, 0.045, 0.035, 0.025], false, [], true, post(FUTURE_WARS_25_CITE.book)), tech: "clan" },
   // Izzy193's: a COIL's damage grows with the range (data/izzy193-weapons.ts), at the 1.1 of a weapon with -1 to hit.
   fan("energy", "COIL-L (Izzy193)", 4, [0.33, 0.825, null, null], true, [], false, post(IZZY193_CITE.book)),
   fan("energy", "COIL-M (Izzy193)", 8, [0.44, 1.1, null, null], true, [], false, post(IZZY193_CITE.book)),
@@ -271,6 +281,14 @@ export const FAN_WEAPON_ROW_OF: { id: string; tech: "is" | "clan"; name: string 
   { id: "coil-m-is", tech: "is", name: "COIL-M" },
   { id: "coil-l-is", tech: "is", name: "COIL-L" },
   { id: "ppc-x-is", tech: "is", name: "PPC-X" },
+  { id: "gatling-laser-is", tech: "is", name: "Gatling Laser" },
+  { id: "kin-sonic-gun-medium-clan", tech: "clan", name: "Medium Sonic Gun (Kin)" },
+  { id: "kin-sonic-gun-small-clan", tech: "clan", name: "Small Sonic Gun (Kin)" },
+  { id: "kin-plasma-cannon-medium-clan", tech: "clan", name: "Medium Plasma Cannon (Kin)" },
+  { id: "kin-plasma-cannon-small-clan", tech: "clan", name: "Small Plasma Cannon (Kin)" },
+  { id: "kin-missile-m-15-clan", tech: "clan", name: "M-15 Missile (Kin)" },
+  { id: "kin-missile-m-40-clan", tech: "clan", name: "M-40 Missile (Kin)" },
+  { id: "kin-penetrator-missile-clan", tech: "clan", name: "Penetrator Missile (Kin)" },
   { id: "coil-light-is", tech: "is", name: "COIL-L (Izzy193)" },
   { id: "coil-medium-is", tech: "is", name: "COIL-M (Izzy193)" },
   { id: "coil-heavy-is", tech: "is", name: "COIL-H (Izzy193)" },

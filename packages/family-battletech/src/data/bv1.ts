@@ -15,6 +15,7 @@ import { HEAVY_METAL_INVENTIONS } from "./heavy-metal-gear-rows";
 import { HEDGEHOG_BV, HEDGEHOG_ID } from "./dragons-hobbies";
 import { SOLARIS7_MECH_GEAR_BV } from "./solaris7-mech-gear";
 import { SOLARIS7_WEAPON_VALUES } from "./solaris7-weapon-figures";
+import { FUTURE_WARS_BV_25, FUTURE_WARS_BV_8 } from "./future-wars-gear";
 import { IZZY193_BV } from "./izzy193-weapons";
 import { MORDEL_FORUM_BV, MORDEL_FORUM_INERT_AMMO, PICK_FACTOR, mordelForumAmmoBv1 } from "./mordel-forum-gear";
 import { VIDEO_GAME_BV } from "./video-game-weapons";
@@ -450,7 +451,7 @@ const SOLARIS7_BV1 = new Map<string, Bv1Entry>([
   // Froggie's BattleTech Page and the video games' weapons: the same figure under both systems.
   ...Object.entries(FROGGIE_BV).map(([id, [bv, ammoBv]]): [string, Bv1Entry] => [id, { bv, ...(ammoBv === undefined ? {} : { ammoBv }), pages: [] }]),
   ...Object.entries(ORION_BV).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
-  ...Object.entries({ ...VIDEO_GAME_BV, ...IZZY193_BV }).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
+  ...Object.entries({ ...VIDEO_GAME_BV, ...IZZY193_BV, ...FUTURE_WARS_BV_8, ...FUTURE_WARS_BV_25 }).map(([id, bv]): [string, Bv1Entry] => [id, { bv, pages: [] }]),
   ...Object.entries(MORDEL_FORUM_BV).filter(([, v]) => v.ammoOnly !== true).map(([id, v]): [string, Bv1Entry] => [id, { bv: v.bv, ...(v.ammoBv === undefined ? {} : { ammoBv: mordelForumAmmoBv1(v.bv) }), pages: [] }]),
   // What players added by hand to the Heavy Metal programs: the files' own figures, which are of the old system.
   ...HEAVY_METAL_INVENTIONS.map((one): [string, Bv1Entry] => [one.id, { bv: one.bv, ...(one.ammoBv === undefined ? {} : { ammoBv: one.ammoBv }), pages: [] }]),

@@ -8,6 +8,7 @@ import { ARCHAEOLOGY_EQUIPMENT, ARCHAEOLOGY_SITES } from "../../data/archaeology
 import { DARK_PHOENIX, DARK_PHOENIX_GEAR, DARK_PHOENIX_ID } from "../../data/dark-phoenix";
 import { CAVALIER_ID, CLAN_2830, CLAN_2830_GEAR } from "../../data/clan-2830";
 import { DRAGONS_HOBBIES, DRAGONS_HOBBIES_GEAR, DRAGONS_HOBBIES_ID } from "../../data/dragons-hobbies";
+import { FUTURE_WARS, FUTURE_WARS_GEAR, futureWarsGearPage } from "../../data/future-wars-gear";
 import { IZZY193, IZZY193_GEAR, IZZY193_THREAD } from "../../data/izzy193-weapons";
 import { MORDEL_FORUM, MORDEL_FORUM_GEAR, mordelForumThread } from "../../data/mordel-forum-gear";
 import { VIDEO_GAMES, VIDEO_GAME_GEAR, videoGameThread } from "../../data/video-game-weapons";
@@ -149,6 +150,7 @@ const MADE: readonly Gear[] = [
   ...expand(DRAGONS_HOBBIES_GEAR).map((row) => ({ row, maker: DRAGONS_HOBBIES, site: DRAGONS_HOBBIES_ID })),
   ...expand(DARK_PHOENIX_GEAR).map((row) => ({ row, maker: DARK_PHOENIX, site: DARK_PHOENIX_ID })),
   ...expand(VIDEO_GAME_GEAR).map((row) => ({ row, maker: VIDEO_GAMES, page: videoGameThread(row.id) })),
+  ...expand(FUTURE_WARS_GEAR).map((row) => ({ row, maker: FUTURE_WARS, page: futureWarsGearPage(row.id) })),
   ...expand(IZZY193_GEAR).map((row) => ({ row, maker: IZZY193, page: IZZY193_THREAD })),
   ...expand(MORDEL_FORUM_GEAR).map((row) => ({ row, maker: MORDEL_FORUM, page: mordelForumThread(row.id) })),
   ...expand(FROGGIE_GEAR).map((row) => ({ row, maker: FROGGIE, site: FROGGIE_ID, page: froggiePage(row.id) })),

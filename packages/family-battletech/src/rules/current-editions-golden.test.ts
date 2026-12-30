@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { DARK_PHOENIX_GEAR } from "../data/dark-phoenix";
 import { CLAN_2830_GEAR } from "../data/clan-2830";
 import { DRAGONS_HOBBIES_GEAR } from "../data/dragons-hobbies";
+import { FUTURE_WARS_GEAR } from "../data/future-wars-gear";
 import { IZZY193_GEAR } from "../data/izzy193-weapons";
 import { MORDEL_FORUM_GEAR } from "../data/mordel-forum-gear";
 import { VIDEO_GAME_GEAR } from "../data/video-game-weapons";
@@ -44,7 +45,7 @@ const ADDED_SINCE = new Set([
   ...DARK_PHOENIX_GEAR.flatMap((group) => group.items.map((item) => item.id)), // and the C4 of ReggNet (data/dark-phoenix.ts)
   ...CLAN_2830_GEAR.flatMap((group) => group.items.map((item) => item.id)), // the weapons of Technical Readout 2830 (data/clan-2830.ts)
   ...DRAGONS_HOBBIES_GEAR.flatMap((group) => group.items.map((item) => item.id)),
-  ...[...VIDEO_GAME_GEAR, ...IZZY193_GEAR, ...MORDEL_FORUM_GEAR].flatMap((group) => group.items.map((item) => item.id)),
+  ...[...VIDEO_GAME_GEAR, ...IZZY193_GEAR, ...FUTURE_WARS_GEAR, ...MORDEL_FORUM_GEAR].flatMap((group) => group.items.map((item) => item.id)),
   ...ORION_GEAR.flatMap((group) => group.items.map((item) => item.id)),
   ...[...FROGGIE_GEAR, ...DAMAGE_INC_GEAR, ...GAUSS_BEAR_GEAR, ...HEAVY_METAL_GEAR].flatMap((group) => group.items.map((item) => item.id)),
   // The Enhanced LRT (TO:AUE), held by rules/video-game-weapons.test.ts.

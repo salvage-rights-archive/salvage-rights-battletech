@@ -187,12 +187,19 @@ const BV: Readonly<Record<string, number>> = {
   "fw-long-tom-lt7a4": 568,
   "fw-sniper-stx4": 383,
   "fw-venus-fly-trap": 359,
+  "fw-velcro-fly": 521,
+  "fw-death-speedster": 1177,
+  "fw-missile-launcher-t-m15": 299,
+  "fw-missile-launcher-t-m40": 365,
+  "fw-missile-launcher-w-m15": 286,
+  "fw-missile-launcher-w-m40": 352,
 };
 
 /** Tons free: the first Lionheart's left-out weapon, half a ton its C does not use, and what the parts on the pages of tro42.com leave. */
 const FREE: Readonly<Record<string, number>> = {
   "magistracy-22-aesir-anti-aircraft-vehicle-rac": 0.5,
   "btbooks-lionheart": 1.5,
+  "fw-missile-launcher-w-m15": 4, "fw-missile-launcher-w-m40": 4,
   "mordel-forum-kickapoo": 0.01,
   "tro42-dsca-is-armadillo1": 0.5,
   "tro42-dsca-is-armadillo2": 0.5,
@@ -230,8 +237,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(240);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(240);
+    expect(LIVE_VEHICLES.length).toBe(246);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(246);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {

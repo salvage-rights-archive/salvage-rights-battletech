@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "Future Wars' own weapons, and what carries them",
+    text: "Eight weapons of the magazine are in the fan equipment: the Gatling Laser, which fires six small beams at once, and the Kin's Sonic Guns, Plasma Cannons, big M-15 and M-40 missiles and Penetrator Missile. Eleven designs that had to wait for them can now be played: the Broad Jump, two Spitfires, the Fury Missile, the Elemental Air, the Velcro Fly, the Death Speedster and four Missile Launchers.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "Future Wars: the Kin and the last of the issues",
     text: "Twenty designs of issues 23 to 25. The Kin, a people of the magazine's own, bring the Fury, Hunter, Typhoon, Tempest, Black Widow and Elemental 'Mechs, with weapons like the Clans'. From the issues before come the Dark Knight, the Fire Storm, the Solar Flare with its flamers, the Ice Man, a 'Mech with a combustion engine and no heat sinks, and tanks around seven light autocannons, a Long Tom and a Sniper.",
   },
