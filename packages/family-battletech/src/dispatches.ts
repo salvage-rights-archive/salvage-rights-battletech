@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Land-Air 'Mechs of 1993, and a Clan Crossbow",
+    text: "The newsgroup's players also rebuilt the Land-Air 'Mechs with the new technology of their day: the Stinger, Wasp and Phoenix Hawk of 3050 and 3055, a Clan Stinger LAM IIC and a Tomahawk that flies with a Gauss rifle. With them comes the Clans' OmniMech Crossbow CBX-4JD and its four configurations. The newest rules are stricter on what may fly, so the Land-Air 'Mechs are built under the older book.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Three 'Mechs from United BattleTech News, and the Mark IV",
     text: "The German fan magazine United BattleTech News printed three 'Mechs of its own in 2003: a Centurion CN10-BH with an LB 20-X, the Lineholder II and the pirates' Jolly Roger. Its site is gone, so we recovered them. The newsgroup's Mark IV joins them: 100 tons, four AC/20s and ten rounds. If one is yours and you would like it taken down, let us know.",
   },

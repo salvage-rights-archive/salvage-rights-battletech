@@ -1,6 +1,6 @@
 // 'Mechs that players posted to the newsgroup rec.games.mecha from 1992 to 1995, built from the sheets in The Completely Unofficial Rec.Games.Mecha Archive. Its first home is gone and only
 // Sarna.net keeps a copy, so they are recovered here for others (owner's ruling, 29 December 2026), and each asks its maker to tell us if it should go. Makers are named by handle, or by initials
-// where they signed with their own name. Not here yet: its Land-Air 'Mechs, its aircraft, the Crossbow CBX-4JD with its other configurations, and those whose sheets lack a figure or break a rule.
+// where they signed with their own name. Not here: its aircraft, the Stinger LAM 3055 (three tons over once it has conversion equipment), and those whose sheets lack a figure or break a rule.
 import type { LiveMechRow, LiveMechSite } from "./live-mechs";
 
 export const NEWSGROUP_SITE: LiveMechSite = {
@@ -9,10 +9,10 @@ export const NEWSGROUP_SITE: LiveMechSite = {
 };
 
 /** `volume` is the issue of the archive it is in. */
-const row = (id: string, chassis: string, model: string, tons: number, volume: string, by?: string, remark?: string, unused?: number): LiveMechRow =>
-  [`rgm-${id}`, chassis, model, tons, NEWSGROUP_SITE, `https://www.sarna.net/files/docs/newsletters/rec.games.mecha/${volume}.zip`, by, remark, unused];
-/** Their torpedo launchers have no Alpha Strike figure in the app, so they have no complete card. */
-export const NEWSGROUP_WITHOUT_CARD: readonly string[] = ["rgm-ele-2l", "rgm-ele-3l"];
+const row = (id: string, chassis: string, model: string, tons: number, volume: string, by?: string, remark?: string, unused?: number, omni?: string): LiveMechRow =>
+  [`rgm-${id}`, chassis, model, tons, NEWSGROUP_SITE, `https://www.sarna.net/files/docs/newsletters/rec.games.mecha/${volume}.zip`, by, remark, unused, omni];
+/** Those with no complete card: the torpedo launchers have no Alpha Strike figure in the app, and it converts a Land-Air 'Mech only from the newest rules, which allow none of these. */
+export const NEWSGROUP_WITHOUT_CARD: readonly string[] = ["rgm-ele-2l", "rgm-ele-3l", "rgm-stg-lam-3050", "rgm-wsp-lam-3050", "rgm-wsp-lam-3055", "rgm-wsp-lam-3055-ecm", "rgm-phx-lam-3050", "rgm-phx-lam-3055", "rgm-stg-lam-iic", "rgm-tdf-1-lm"];
 export const NEWSGROUP_MECHS: readonly LiveMechRow[] = [
   row("whm-6x", "Heavy Hammer", "WHM-6X", 70, "93-01", "RedSwordTarga", "Its post offers it as a better Warhammer than the one of its day."),
   row("whm-6xh", "Heavy Hammer", "WHM-6XH", 70, "93-01", "RedSwordTarga", "Its maker lists it as a change to the WHM-6X: no lasers in the center torso, pulse lasers in the arms and triple-strength myomer."),
@@ -46,11 +46,23 @@ export const NEWSGROUP_MECHS: readonly LiveMechRow[] = [
   row("eq-50", "Equalizer", "EQ-50", 50, "93-04", undefined, "Its sheet calls the C3 computer in the head just that; ours is a slave unit, the one that fits. Its second ton of missiles is Thunder rounds, plain LRM ammunition here.", 1),
   row("pld-3r", "Plodder", "PLD-3R", 100, "93-04", "T.E.D.", "Its sheet gives no weights and names no ammunition. Ours has a ton for each launcher, which leaves 2.5 tons unused.", 2.5),
   row("plk-1a", "Polka", "PLK-1A", 60, "93-04", "T.E.D.", "Its sheet gives no weights and names no ammunition. Ours has a ton for each launcher, which leaves 3 tons unused.", 3),
+  row("stg-lam-3050", "Stinger LAM", "3050", 30, "93-04", "J.T.", "The newest rules do not let a Land-Air 'Mech have Ferro-Fibrous armor, so ours is built under the older book and has no Alpha Strike card."),
+  row("wsp-lam-3050", "Wasp LAM", "3050", 30, "93-04", "J.T.", "The newest rules do not let a Land-Air 'Mech have Ferro-Fibrous armor, so ours is built under the older book and has no Alpha Strike card. Its sheet gives the points of armor but not where they are; that is our choice."),
+  row("wsp-lam-3055", "Wasp LAM", "3055 (Beagle Probe)", 30, "93-04", "J.T.", "The newest rules do not let a Land-Air 'Mech have XL engine and endo steel, so ours is built under the older book and has no Alpha Strike card. Its sheet has a probe or an ECM suite; this is the one with the probe. Its sheet gives the points of armor but not where they are; that is our choice."),
+  row("wsp-lam-3055-ecm", "Wasp LAM", "3055 (ECM)", 30, "93-04", "J.T.", "The newest rules do not let a Land-Air 'Mech have XL engine and endo steel, so ours is built under the older book and has no Alpha Strike card. Its sheet has a probe or an ECM suite; this is the one with the ECM suite. Its sheet gives the points of armor but not where they are; that is our choice."),
+  row("phx-lam-3050", "Phoenix Hawk LAM", "3050", 50, "93-04", "J.T.", "The newest rules do not let a Land-Air 'Mech have Ferro-Fibrous armor, so ours is built under the older book and has no Alpha Strike card."),
+  row("phx-lam-3055", "Phoenix Hawk LAM", "3055", 50, "93-04", "J.T.", "The newest rules do not let a Land-Air 'Mech have Ferro-Fibrous armor and endo steel, so ours is built under the older book and has no Alpha Strike card."),
+  row("stg-lam-iic", "Stinger LAM IIC", "", 30, "93-04", "J.T.", "The newest rules do not let a Land-Air 'Mech have XL engine, endo steel and Ferro-Fibrous armor, so ours is built under the older book and has no Alpha Strike card. It was weighed to the quarter ton. Under the rules' half tons it is a quarter ton over, so ours has 96 points of armor where its sheet has 105.", 0.25),
+  row("cbx-4jd-prime", "Crossbow", "CBX-4JD Prime", 75, "93-04", undefined, "Its sheet gives the engine as 295 XL, which no 'Mech of 75 tons can use; ours has the 300. The base is then half a ton over, so it has 216 points of armor where its sheet has 224.", undefined, "rgm-cbx-4jd"),
+  row("cbx-4jd-a", "Crossbow", "CBX-4JD A", 75, "93-04", undefined, "Its sheet gives the engine as 295 XL, which no 'Mech of 75 tons can use; ours has the 300. The base is then half a ton over, so it has 216 points of armor where its sheet has 224.", undefined, "rgm-cbx-4jd"),
+  row("cbx-4jd-b", "Crossbow", "CBX-4JD B", 75, "93-04", undefined, "Its sheet gives the engine as 295 XL, which no 'Mech of 75 tons can use; ours has the 300. The base is then half a ton over, so it has 216 points of armor where its sheet has 224. Its sheet has MASC in this configuration, which no pod can hold, so ours goes without it; with that, 7.5 tons are unused.", 7.5, "rgm-cbx-4jd"),
+  row("cbx-4jd-c", "Crossbow", "CBX-4JD C", 75, "93-04", undefined, "Its sheet gives the engine as 295 XL, which no 'Mech of 75 tons can use; ours has the 300. The base is then half a ton over, so it has 216 points of armor where its sheet has 224.", undefined, "rgm-cbx-4jd"),
   row("otr-3l", "Ostraider", "OTR-3L", 60, "94-09", "D.W.", "Its list has both PPCs in the left torso, its slots one in each; ours follows the slots."),
   row("clnt-3-du", "Clint", "CLNT-3-DU", 40, "94-10", "J.D."),
   row("ctn-1b", "Cottonmouth", "CTN-1B", 30, "94-10", "A.S."),
   row("vdl-2c", "Vandal", "VDL-2C", 35, "94-10", "A.S."),
   row("rpr-1a", "Rapier", "RPR-1a", 25, "94-10", "M.T.", "It was weighed to the quarter ton. Under the rules' half tons it is half a ton over, so ours has 80 points of armor where its sheet has 88. The place of its MASC is our choice."),
+  row("tdf-1-lm", "Tomahawk LAM", "TDF-1-LM", 55, "94-10", undefined, "The newest rules do not let a Land-Air 'Mech have XL engine and endo steel, so ours is built under the older book and has no Alpha Strike card."),
   row("ach-2n", "Archon", "ACH-2N", 90, "94-11", "A.S."),
   row("cmr-5e", "Claymore", "CMR-5E", 85, "94-11", "A.S."),
   row("cru-13", "Cherub", "CRU-13", 45, "94-11", "A.S."),

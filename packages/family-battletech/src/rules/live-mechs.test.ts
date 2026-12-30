@@ -160,6 +160,7 @@ describe("the text-only 'Mechs of sites still online", () => {
       ["magistracy-3160-quark", 7],
       ["magistracy-3160-dengier", 11],
       ["magistracy-3160-megalodon", 8],
+      ["rgm-cbx-4jd", 4],
     ]);
     for (const [omni, ids] of omnis) {
       const whole = await fanOmniMechOf(omni, catalog, readOnce);
