@@ -14,6 +14,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-29",
     kind: "added",
+    title: "Sixteen designs from Future Wars",
+    text: "Four issues of the longest-running fan magazine of the 1990s, recovered from the copies at Sarna.net: Clan OmniMechs with their other configurations (the 45-ton ManSlayer and the 70-ton Ottawa), the flame-throwing Toast Master, the Berserker of the arenas, the Awesome Jager, the Marauder III, the Tempest and six more 'Mechs, and three support vehicles: the Montgomery, the Jericho and the Vengeance Long Tom Carrier.",
+  },
+  {
+    date: "2026-12-29",
+    kind: "added",
     title: "Ten designs from three e-zines and the Dropship Irregulars",
     text: "Recovered from sources that have ended: BattleTec's Head Hunter, a 60-ton hatchet 'Mech, with its stealth and targeting computer versions; Argent Fire's Hunchback HBK-5D with a rotary autocannon; Xolara's Jagerwolf, a sturdier JagerMech of 3032; and from the Dropship Irregulars a Zero and a Shadow Hawk Land-Air 'Mech, an Archer IIC, the Stingray F-94S fighter and the Defiler Keg Stand, which carries its own beer. If one is yours and you would like it taken down, let us know.",
   },

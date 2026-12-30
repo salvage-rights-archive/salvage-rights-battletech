@@ -1,5 +1,6 @@
 // The vehicles that the ComStar blog gives only as printed sheets, and those of the btbooks.ru workshop (data/btbooks-mechs.ts), which gives them as text, as does the DropShipCommand Tech Readout (data/tro42-vehicles.ts). Light index only; what each is made of is in the Dig Digests (rules/live-vehicles.ts).
 // The site is still online, so each links to its page. The blog's rules for them are linked in data/site-rules.ts. Its Heavy Tracked APC (MG) is an official design: not here.
+import { FUTURE_WARS_VEHICLES } from "./future-wars";
 import { GERMAN_MAGAZINE_VEHICLES } from "./german-magazines";
 import { BTBOOKS } from "./btbooks-mechs";
 import type { LiveMechSite } from "./live-mechs";
@@ -72,4 +73,5 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ["mordel-forum-priest-m17", "Priest", "M-17", 45, undefined, forum(10089), "Kraken", MORDEL_FORUM_SITE],
   ...MAGISTRACY_VEHICLES,
   ...GERMAN_MAGAZINE_VEHICLES,
+  ...FUTURE_WARS_VEHICLES,
 ];

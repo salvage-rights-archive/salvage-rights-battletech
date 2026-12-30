@@ -342,6 +342,8 @@ describe("the chassis rule", () => {
       ["Grasshopper IIC", "'Mech", 2],
       ["Raven", "'Mech", 3],
       ["Head Hunter", "'Mech", 3],
+      ["ManSlayer", "'Mech", 3],
+      ["Ottawa", "'Mech", 6],
       ["Mechanized Infantry Carrier (Hover)", "Vehicle", 2],
       ["Mechanized Infantry Carrier (Tracked)", "Vehicle", 7],
       ["Mechanized Infantry Carrier (VTOL)", "Vehicle", 2],

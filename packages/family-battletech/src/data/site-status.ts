@@ -81,6 +81,7 @@ export const SITE_STATUS: Readonly<Record<string, SiteStatus>> = {
   "flames_of_vengence": { state: "Dead", updated: "2002" },
   "flaming_devil_monkeys": { state: "Stale" },
   "fnoor_bos": { state: "Dead", updated: "2002" },
+  "future-wars": { state: "Stale" },
   "gaussbear": { state: "Dead", saved: "2007-05-22" },
   "geo-battlecalc": { state: "Dead", saved: "2009-08-29" },
   "geo-bofh_tk": { state: "Dead", saved: "2009-10-27" },
