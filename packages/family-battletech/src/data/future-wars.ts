@@ -1,7 +1,7 @@
-// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 26, 27, 28, 29, 31, 32, 34, 36, 39 and 40, built from the sheets it prints. It is recovered here for others and
+// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 26 to 32 and 34 to 40, built from the sheets it prints. It is recovered here for others and
 // asks its makers to tell us if the designs should go. Not here: the Rook RK-BU3, Toast Master BLR-1F, Sphinx SPN-9X, Cavalier CAV-5L, Blood Tiger, Rattler RT-L3R, Superhawk SHP-3P, Birdman BDM-1A, Ogre OGR-3E, Ice Man III ICMN-3, Grand Reaver GND-1R, Butterfly and
 // Stormbringer STB-3R, which mordel.net has; the Rafael C3 Command HQ, whose 25 items are far over what a vehicle of 75 tons may hold; issue 32's Equalizer, Fire Ant, Patrolman, Pulsar and Rifleman-II, issue 31's three fighters, which are in mex-aero.ts; issue 34's Aggressor, Ripper, Skull Hunter and three Hell Cats, which it has too; issue 32's Garrison, around two AC/30 of the
-// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; and the designs of issue 33, which
+// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 41's six, whose armor no copy at hand shows clearly; and the designs of issue 33, which
 // Sarna's Downloads have as files that can be imported.
 import type { LiveMechRow, LiveMechSite } from "./live-mechs";
 import type { LiveVehicleRow } from "./live-vehicles";
@@ -13,6 +13,8 @@ const pdf = (issue: number): string => `https://www.sarna.net/files/info/media/m
 const row = (id: string, issue: number, chassis: string, model: string, tons: number, by?: string, remark?: string, unused?: number, omni?: string, site = FUTURE_WARS_SITE): LiveMechRow =>
   [`fw-${id}`, chassis, model, tons, site, pdf(issue), by, `It is in issue ${String(issue)}.${remark === undefined ? "" : ` ${remark}`}`, unused, omni];
 const OTTAWA = "The magazine only describes this one: what each of its weapons is, their places and their ammunition are ours.";
+const GARRISON = "It is one of the magazine's older 'Mechs that a Clan garrison refitted with its own gear, sent in without a name.";
+const LABYRINTH = "Its table counts 192 points of armor but places only 177, and ours has what it places.";
 const FRACTIONS = "The magazine counts the tons of its engine and its frame in quarters, and the rules round them up, so ours has half a ton less armor.";
 const NO_ARTEMIS = "Its sheet gives its extended LRMs Artemis IV, which the rules do not allow, so ours has none.";
 const NEEDLER = "Its table counts its engine half a ton too light, so ours has half a ton less armor.";
@@ -37,7 +39,7 @@ export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("ottawa-c", 36, "Ottawa", "Charlie", 70, "T. M.", OTTAWA, 0.5, "fw-ottawa"),
   row("ottawa-d", 36, "Ottawa", "Delta", 70, "T. M.", OTTAWA, 0.5, "fw-ottawa"),
   row("swb-1b", 32, "Swashbuckler", "SWB-1B", 45, "V. E.", "It jumps with strap-on boosters of the magazine's own rules, which weigh nothing and are dropped after use; ours walks and runs only."),
-  row("clm-5r", 32, "Claymore", "CLM-5R", 60, "V. E.", "Two of its points of armor are on each leg instead of each side torso, which has no room for them. Its sheet leaves 3 tons unused.", 3),
+  row("clm-5r", 32, "Claymore", "CLM-5R", 60, "V. E.", "Two of its points of armor are on each leg instead of each side torso, which has no room for them. Its sheet leaves 3 tons unused by its own count; its parts leave 4.", 3),
   row("cmd-70", 32, "Commander", "CMD-70", 70, "V. E.", "Its cruise missile launcher is the magazine's own; the Arrow IV has the same weight, size and ammunition, so ours has that. Its table counts more tons than a 'Mech of its weight may have; ours has the ferro-fibrous armor of its sheet, 12 tons of it."),
   row("bl-8d", 32, "Blade", "BL-8D", 75, "J. W.", "Its article gives it the 375 engine that its speed needs, and its table a lighter one; with the right one its armor is a ton less. It has no room left for the triple-strength myomer of its article."),
   row("sting-a1", 32, "Bushmaster", "STING-A1", 100, "R. A.", "Its table calls its engine extra-light, but its sheet shows a standard one, and with that it weighs 100 tons exactly."),
@@ -81,6 +83,33 @@ export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("bl-101", 40, "Bloodhound", "BL-101", 55, "G. M.", FRACTIONS),
   row("drg-3n", 40, "Sea Dragon", "DRG-3N", 60, "G. D."),
   row("tj-3b", 40, "Trojan", "TJ-3B", 100, undefined, "It carries infantry in a bay on each arm, which the rules count as cargo. Its flare and smoke pods are the magazine's own and are left out.", 1, undefined, FUTURE_WARS_NOW),
+  row("dcmr-2", 37, "Decimator", "DCMR-2", 100, "W. C.", "Its sheet has a CASE in the right arm, which the rules allow only in a torso, so half a ton is unused here.", 0.5),
+  row("dvtr-3", 37, "Devestator", "DVTR-3", 100, "W. C.", "Its sheet leaves 3 tons unused by its own count; its parts leave 4. The spelling of its name is the magazine's. All of its heat sinks fit in its engine and side torsos, so none lies over a leg and the torso as on the sheet.", 4),
+  row("rifleman-c", 37, "Rifleman", "(c)", 60, undefined, GARRISON),
+  row("catapult-c", 37, "Catapult", "(c)", 65, undefined, GARRISON),
+  row("thunderbolt-c", 37, "Thunderbolt", "(c)", 65, undefined, GARRISON),
+  row("archer-c", 37, "Archer", "(c)", 70, undefined, GARRISON),
+  row("warhammer-c", 37, "Warhammer", "(c)", 70, undefined, GARRISON),
+  row("marauder-c", 37, "Marauder", "(c)", 75, undefined, `${GARRISON} Its table gives it half a ton more armor than its sheet does; ours follows the table.`),
+  row("atlas-c", 37, "Atlas", "(c)", 100, undefined, GARRISON),
+  row("black-gorilla-prime", 35, "Black Gorilla", "Prime", 75, "G. W. D.", "Its parts add up to 76 tons, so ours has a ton of LRM ammunition less. Its sheet has no place for its targeting computer; ours is in the right torso.", undefined, "fw-black-gorilla"),
+  row("black-gorilla-a", 35, "Black Gorilla", "A", 75, "G. W. D.", "The magazine gives every configuration the same 4-ton targeting computer; the rules set it by the weapons, so this one's weighs 2 tons.", 9, "fw-black-gorilla"),
+  row("black-gorilla-b", 35, "Black Gorilla", "B", 75, "G. W. D.", "By its weapons its targeting computer weighs 5 tons, not 4, so ours has a ton of ammunition less.", undefined, "fw-black-gorilla"),
+  row("it", 35, "IT", "", 65, "T. W.", "Its sheet and its table do not agree: ours has the 14 medium lasers and 19 heat sinks of the sheet, which fill its 65 tons. The places of its MASC and of three lasers are ours."),
+  row("lby-4d", 35, "Labyrinth", "LBY-4D", 60, "G. D.", "Its table counts 192 points of armor but places only 177, and half a ton for a flamer that weighs a ton, so ours has 176 points."),
+  row("lby-4d-mg", 35, "Labyrinth", "LBY-4D (machine gun)", 60, "G. D.", `Its article describes it: a machine gun and half a ton of ammunition in place of the flamers. ${LABYRINTH}`, 0.5),
+  row("lby-4d-lb", 35, "Labyrinth", "LBY-4D (LB 10-X)", 60, "G. D.", `Its article describes it as a rumor: ferro-fibrous armor, an LB 10-X and a large pulse laser. ${LABYRINTH}`),
+  row("vpr-iix", 35, "Viper", "VPR-IIx", 30, "J. K."),
+  row("bck-3b", 38, "Backstabber", "BCK-3B", 35, "C. M."),
+  row("bht-1", 38, "Bahamut", "BHT-1", 100, "T. M.", "It has half a ton more of Gauss ammunition on its sheet; the rules sell that by the ton.", 0.5),
+  row("be-531", 38, "Beli", "BE-531", 75, "E. N. J."),
+  row("devastator-clan", 38, "Devastator", "", 90, "J. V."),
+  row("hrs-2r", 38, "Hellraiser 2", "HRS-2R", 55, "F. Z."),
+  row("sbr-4", 38, "Saber", "SBR-4", 100, "T. N."),
+  row("slam-cat-prime", 38, "Slam Cat", "Prime", 85, "T. N.", undefined, undefined, "fw-slam-cat"),
+  row("slam-cat-alpha", 38, "Slam Cat", "Alpha", 85, "T. N.", undefined, undefined, "fw-slam-cat"),
+  row("slam-cat-beta", 38, "Slam Cat", "Beta", 85, "T. N.", undefined, undefined, "fw-slam-cat"),
+  row("t-br1k", 30, "Brick", "T-BR1K", 80, "J. B.", "It mixes Clan heat sinks into an Inner Sphere 'Mech, so it is under the current rules.", undefined, undefined, FUTURE_WARS_NOW),
 ];
 /** Torpedo racks have no Battle Value in the magazine's own rules, so this one has no complete card. */
 export const FUTURE_WARS_WITHOUT_CARD: readonly string[] = ["fw-drg-3n"];
@@ -93,4 +122,5 @@ export const FUTURE_WARS_VEHICLES: readonly LiveVehicleRow[] = [
   tank("hlf-1a", "Hellfire", "HLF-1A", 100, HELLFIRE.replace("#", "32 racks of two SRMs").replace("%", "440"), 26, "D. R."),
   tank("hlf-1b", "Hellfire", "HLF-1B", 100, HELLFIRE.replace("#", "30 racks of two SRMs").replace("%", "464"), 26, "D. R."),
   tank("tpw-1r", "TripWire", "TPW-1R", 50, "Its table counts its frame at half of its weight, but its total is right.", 26, "P. J. D."),
+  tank("gauss-platform", "Gauss Platform", "", 100, "Its table counts its frame at half of its weight and its engine 3 tons heavier than its speed needs, so ours has 2 tons of armor less, 280 points, placed by us.", 35, "K. N."),
 ];

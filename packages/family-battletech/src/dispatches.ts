@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "Twenty-eight more designs from Future Wars",
+    text: "Issues 30, 35, 37 and 38 of the old fan magazine: seven older 'Mechs refitted for a Clan garrison, from the Rifleman to the Atlas, the Decimator with three Gauss rifles, the Clan OmniMechs Slam Cat and Black Gorilla in three versions each, the city-fighting Labyrinth, the Backstabber with its 19 small lasers, the Bahamut, Beli, Saber, Brick and more, and the Gauss Platform, a tank with three Gauss rifles. Each page says what we had to change to make it legal.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "583 designs from twelve old sites, by way of Mordel",
     text: "The Fan units list now has the 'Mechs and vehicles that we entered on Mordel.net for the makers of old sites: DBX Industries, Dragon's Teeth, Henderson Armaments, Marauder's site, the newsgroup rec.games.mecha, meX's library and more. Each is under its maker and its site, with its page on Mordel and our import. Four sites are new here: Fianna Wolf BattleWorks, Mad Kow, BattleTech.org.uk and Quantum-Tech Industries. Forty-five newsgroup 'Mechs that we had built twice now come from Mordel alone. If one is yours and you would like it taken down, let us know.",
   },
