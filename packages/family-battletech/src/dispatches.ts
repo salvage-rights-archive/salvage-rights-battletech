@@ -7,6 +7,12 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "patched",
+    title: "28 more official units written from the books",
+    text: "22 vehicles and 6 'Mechs are now our own files, with the book and page: the Gulltoppr's three configurations, the gun trailers, both Kalki missile launchers, the Burke II, the Şoarece and the machines of Caveat Emptor among them. Three were wrong before: the Stronghold trailer weighs 20 tons, not 35, the Mjolnir trailer carries more armor and ammunition, and the Tenmaku has its turret and rear armor the right way round. Seven more units open from Mordel, five of which were listed twice under two names.",
+  },
+  {
+    date: "2026-12-30",
     kind: "added",
     title: "The big ships of Magistracy Monthly",
     text: "The magazine's four WarShips and its space station open in the Workshop with record sheets and Alpha Strike cards: the refitted Vincent Emma Centrella, the 2.5-million-ton Blessed Word dreadnought, the Chengsao destroyer, the Marian raider Brutus and Babylon, a station with 50 docking collars. The dreadnought and the station come to the Battle Value the magazine prints, to the point.",
