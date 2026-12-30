@@ -8,6 +8,12 @@ export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
     kind: "added",
+    title: "More of Future Wars: the Big Mac and its kin",
+    text: "Twenty-eight designs of issues 17 to 22. Eleven 'Mechs, among them the Stiletto, the Cerberus with its Gauss rifle, the Leviathan, a Stryker built for garrisons and the Achilles, and seventeen vehicles: the Big Mac and Mini Mac tanks, the Hammer and Anvil, the twin-barreled Thumper II, a howitzer of five Gauss rifles and another of six LRM 20s, and transports that fly and hover.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "added",
     title: "The early years of Future Wars",
     text: "Twenty-four designs of issues 11 to 16, from the time of the Succession Wars: the armless Hopper and Hornet, the Grabber, Blaster, Blower and Mauler that came from beyond the Inner Sphere, the Slicer Land-Air 'Mech, the Boomslang and the Crusher, the Armageddon fighter with thirteen lasers, and ten vehicles, from the 5-ton Savanah scout car to a truck that carries 40 tons.",
   },

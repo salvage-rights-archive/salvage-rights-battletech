@@ -1,7 +1,8 @@
-// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 11 to 16, 26 to 32 and 34 to 40, built from the sheets it prints. It is recovered here for others and
+// Fan designs of the magazine Future Wars (data/fanzines.ts), 41 issues that ended in the 1990s: here those of issues 11 to 22, 26 to 32 and 34 to 40, built from the sheets it prints. It is recovered here for others and
 // asks its makers to tell us if the designs should go. Not here: the Alliance ALI-1A, Screaming Hawk SCR-1A and Zulu Z4-6, the Rook RK-BU3, Toast Master BLR-1F, Sphinx SPN-9X, Cavalier CAV-5L, Blood Tiger, Rattler RT-L3R, Superhawk SHP-3P, Birdman BDM-1A, Ogre OGR-3E, Ice Man III ICMN-3, Grand Reaver GND-1R, Butterfly and
 // Stormbringer STB-3R, which mordel.net has; the Rafael C3 Command HQ, whose 25 items are far over what a vehicle of 75 tons may hold; issue 32's Equalizer, Fire Ant, Patrolman, Pulsar and Rifleman-II, issue 31's three fighters, which are in mex-aero.ts; issue 34's Aggressor, Ripper, Skull Hunter and three Hell Cats, which it has too; issue 32's Garrison, around two AC/30 of the
-// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 11's three Super Mechs of 125 and 150 tons and issue 12's Amhurst, whose frames weigh half of what the rules ask; its Catapult CPLT-CK, which is the official CPLT-K2 with a wrong weight; issue 12's Broad Jump and Velcro Fly, which wait for the magazine's Gatling laser; issue 14's Marauder 2, TPA-2 and 1-1-1, which have a sheet without readable armor; issue 41's six, whose armor no copy at hand shows clearly; and the designs of issue 33, which
+// magazine's own, and Charger CGR-1H, which jumps farther than it walks; the Cyclops CP-10-Z, which is official; the Thunder TDR-3R, whose Sniper lies over three locations; issue 36's DropShip; issue 30's Strider and Firecracker, issue 35's Gremlin GMN-1, issue 37's Catapult II CAT-3 and Awesome III AWS-10A and issue 38's Dark Phoenix and HellRaiser Mk-3, which it has; issue 11's three Super Mechs of 125 and 150 tons and issue 12's Amhurst, whose frames weigh half of what the rules ask; its Catapult CPLT-CK, which is the official CPLT-K2 with a wrong weight; issue 12's Broad Jump and Velcro Fly, which wait for the magazine's Gatling laser; issue 14's Marauder 2, TPA-2 and 1-1-1, which have a sheet without readable armor; issue 41's six, whose armor no copy at hand shows clearly.
+// Issue 17's Raven RVN-1A turns into a hovercraft; 18's Super Hawk is on mordel.net; 21's Stryker STH-1B and Wolf's Wolfhound have no readable armor and Natasha's Dashi is official; 22's Mech Pecker waits for the Penetrator missile. The designs of issue 33
 // Sarna's Downloads have as files that can be imported.
 import { DEFAULT_AERO_EDITION } from "./aero";
 import type { AeroPlace } from "./aero-ready-made";
@@ -126,6 +127,17 @@ export const FUTURE_WARS_MECHS: readonly LiveMechRow[] = [
   row("sl-3", 15, "Slicer", "SL-3", 55, "H. B.", "It is a Land-Air 'Mech, so it is under the current rules, the only ones that give it an Alpha Strike card. They round the weight of its conversion gear up, so it has half a ton of armor less.", undefined, undefined, FUTURE_WARS_NOW),
   row("bsg-a", 15, "Boomslang", "BSG-A", 80, "M. S.", "Its table counts its gyro half a ton too light, so ours has half a ton of armor less."),
   row("crh-6r", 16, "Crusher", "CRH-6R", 100, undefined, "Its sheet leaves a ton unused.", 1),
+  row("st-1l0", 17, "Stiletto", "ST-1L0", 20, "P. H."),
+  row("q-5", 18, "Conqueror", "Q-5", 50, "H. B."),
+  row("cbs-iv", 18, "Cerberus", "CBS-IV", 50, "D. H.", "Its side torsos have two points of armor less here, since a 'Mech of its weight cannot carry more."),
+  row("avr-2r", 19, "Avenger", "AVR-2R", 55, undefined, "Its table puts its Artemis IV in the right torso; it has to be beside its LRM 5, in the left."),
+  row("rfl-4nais", 20, "Rifleman", "RFL-4NAIS", 60, undefined, "Its sheet shows its parts and their places but its armor only as a drawing we cannot read. Its tonnage leaves 12.5 tons for that, one point short of all it may carry, and we placed it."),
+  row("sth-1a", 21, "Stryker", "STH-1A", 80, "B. H. and K. L."),
+  row("as7-d1", 21, "Atlas II", "AS7-D1", 100, undefined, "Its record sheet calls it the AS-7C."),
+  row("lr-100b", 21, "Leviathan", "LR-100B", 100, "D. M."),
+  row("dgr-1d", 21, "Dragonar", "DGR-1D", 35, "E. T.", "Its bulkier large laser and the shield it holds are the magazine's own; ours has an ordinary large laser and no shield."),
+  row("ach-1a", 22, "Achilles", "ACH-1A", 80, "B. D.", "Its sheet shows its parts and their places but its armor only as a drawing we cannot read. Its tonnage leaves 15.5 tons for that, all it may carry, and how much of it is at the back is ours."),
+  row("shd-3a", 22, "Shadow Hawk", "SHD-3A", 55, "W. C.", "Its article calls it the SHD-3H, variant A, and its record sheet the SHD-3A."),
 ];
 /** Torpedo racks have no Battle Value in the magazine's own rules, so this one has no complete card. */
 export const FUTURE_WARS_WITHOUT_CARD: readonly string[] = ["fw-drg-3n"];
@@ -149,6 +161,23 @@ export const FUTURE_WARS_VEHICLES: readonly LiveVehicleRow[] = [
   tank("wr-1a", "Blackfoot", "WR-1A", 30, "", 15, "H. B."),
   tank("rhinosore", "Rhinosore", "", 35, "It carries four tons, or 28 soldiers. Its ram is the magazine's own; its three tons are cargo space here.", 16),
   tank("landraker", "LandRaker", "", 65, "The rules round its engine and its controls up, so half of its ton of cargo is gone.", 16),
+  tank("cheetah-vl-1", "Cheetah Transport", "VL-1", 15, "Its quarter of a ton of electronics is left out. It carries two tons.", 17, "H. B."),
+  tank("gazelle-gz-5", "Gazelle Transport", "GZ-5", 18, "The rules round its controls and its rotor up, so it carries two and a half tons and not three.", 17, "H. B."),
+  tank("gazelle-gz-6", "Gazelle Transport", "GZ-6", 18, "Its article describes it: a ton of electronics and two tons of cargo. The rules round its controls and its rotor up, so half a ton of the cargo is gone. The magazine says only that it carries electronics; we made it communications equipment.", 17, "H. B."),
+  tank("gazelle-gz-8", "Gazelle Transport", "GZ-8", 18, "Its article describes it: three tons of electronics and no cargo. The rules round its controls and its rotor up, so ours has two, and half a ton of cargo. The magazine says only that it carries electronics; we made it communications equipment.", 17, "H. B."),
+  tank("field-flyer", "Field Flyer", "", 25, "The rules want a fifth of a hovercraft's weight in its engine, 2 tons more than its table has, so ours carries 4 tons and not 6.", 17, "H. B."),
+  tank("wild-willey", "Wild Willey APC", "", 35, "The rules have a lighter engine for its speed than its table, so it carries seven tons and not four.", 17, "H. B."),
+  tank("the-fly", "The Fly", "", 25, "The rules round its engine up and sell its missiles by the ton, so ours has 48 points of armor and not 64, placed by us.", 22, "H. B."),
+  tank("the-killer", "The Killer", "", 30, "", 22, "H. B."),
+  tank("katzchen-a", "Katzchen", "A", 35, "It is a variant of the Striker. The rules round its engine and its turret up, so ours has half a ton of armor less.", 22, "J. T."),
+  tank("katzchen-b", "Katzchen", "B", 35, "It is a variant of the Striker.", 22, "J. T."),
+  tank("pin-pricker", "Pin Pricker", "PP-1", 50, "", 22, "J. B."),
+  tank("mini-mac", "Mini Mac", "", 60, "Its table calls its engine a combustion one, but its tons only add up with a fusion engine, so ours has that, and half a ton of armor less.", 22, "H. B."),
+  tank("gauss-howitzer", "Gauss Howitzer", "", 100, "Its article gives it five Gauss rifles and its record sheet lists four; ours has the five. The rules round its engine up, so it has 72 points of armor and not 76.", 22, "K. L."),
+  tank("lrm-howitzer", "LRM Howitzer", "", 100, "The 2.5 tons that its table leaves over are cargo space here.", 22, "K. L."),
+  tank("thumper-ii", "Thumper II", "", 100, "Its two flamers are vehicle flamers with a ton of fuel here, since its engine cannot feed ordinary ones.", 22, "K. S."),
+  tank("hammer-anvil", "Hammer and Anvil", "", 100, "", 22, "K. S."),
+  tank("big-mac", "Big Mac", "", 100, "Its table counts its frame at half of its weight and its LRMs too light, and half a ton is left for cargo.", 22, "H. B."),
 ];
 
 const guns = (n: number, place: string): AeroPlace[] => Array.from({ length: n }, () => [place, "medium-laser-is"] as AeroPlace);
