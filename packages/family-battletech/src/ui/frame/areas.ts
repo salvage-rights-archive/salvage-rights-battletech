@@ -2,6 +2,8 @@
 export const BATTLETECH = "/battletech";
 export const FRONT_PAGE = `${BATTLETECH}/home`;
 export const WORKSHOP_PAGE = `${BATTLETECH}/workshop`;
+/** The canon units, by kind. */
+export const OFFICIAL_PAGE = `${BATTLETECH}/official`;
 export const ROLE_PLAYING_PAGE = `${BATTLETECH}/role-playing`;
 export const RULES_AREA_PAGE = `${BATTLETECH}/rules`;
 const FAN = `${BATTLETECH}/fan-tros`;
@@ -21,7 +23,7 @@ export const AREAS: readonly (NavItem & { readonly id: AreaId })[] = [
 
 /** The first match says the area: the pages of a game that are tools or rules come before the game itself. */
 const AREA_OF: readonly (readonly [RegExp, AreaId])[] = [
-  [/^workshop$|^classic\/(?!home$|shared-table$|map-board$)|^aerotech\/(?!home$)|^gothic\/(editor|sheet)$/, "workshop"],
+  [/^(workshop|official)$|^classic\/(?!home$|shared-table$|map-board$)|^aerotech\/(?!home$)|^gothic\/(editor|sheet)$/, "workshop"],
   [/^rules$|^alpha-strike\/(aids|battlefield)$|^gothic\/aids$|^fan-tros\/rules(\/|$)/, "rules"],
   [/^role-playing(\/|$)|^mechwarrior-rpg\/|^campaign-play\//, "role-playing"],
   [/^fan-tros\//, "fan-tros"],

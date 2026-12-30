@@ -183,16 +183,31 @@ for (const row of mordel) {
   for (const one of [name, other].filter(Boolean)) put(near, `${type}|${loose(`${one} ${model ?? ""}`, row.tons)}`, row);
 }
 const byRow = new Map();
-for (const unit of units) {
-  if (!["mech", "vehicle", "protomech"].includes(unit.type)) continue;
+const keyOf = (row) => row.id + row.unit_type_short;
+const tried = units.filter((unit) => ["mech", "vehicle", "protomech"].includes(unit.type)).map((unit) => {
   const names = [unit.chassis, unit.clan].filter(Boolean).flatMap((n) => [`${n} ${unit.model}`, `${n} ${unit.model.replace(/\bPrime\b/, "")}`]);
   const same = SAME[`${unit.chassis} ${unit.model}`.trim()];
   if (same !== undefined) names.unshift(same);
-  const tonsFit = (rows) => rows?.filter((row) => unit.tons === undefined || Math.abs(row.tons - unit.tons) < 0.6);
-  const found = names.map((n) => tonsFit(exact.get(`${unit.type}|${flat(n)}`))).find((rows) => rows?.length) ?? names.map((n) => near.get(`${unit.type}|${loose(n, unit.tons)}`)).find((rows) => rows?.length);
-  if (found === undefined) continue;
+  return { unit, names };
+});
+const claim = (unit, rows) => {
   unit.mordel = true;
-  for (const row of found) if (!byRow.has(row.id + row.unit_type_short)) byRow.set(row.id + row.unit_type_short, unit);
+  for (const row of rows) if (!byRow.has(keyOf(row))) byRow.set(keyOf(row), unit);
+};
+const tonsFit = (unit, rows) => rows?.filter((row) => unit.tons === undefined || Math.abs(row.tons - unit.tons) < 0.6);
+// The units of the very name first: a unit whose name is only alike takes no design that another unit has.
+for (const { unit, names } of tried) {
+  const found = names.map((n) => tonsFit(unit, exact.get(`${unit.type}|${flat(n)}`))).find((rows) => rows?.length);
+  if (found !== undefined) claim(unit, found);
+}
+report.shared = [];
+for (const { unit, names } of tried) {
+  if (unit.mordel === true) continue;
+  const found = names.map((n) => near.get(`${unit.type}|${loose(n, unit.tons)}`)).find((rows) => rows?.length);
+  if (found === undefined) continue;
+  const free = found.filter((row) => !byRow.has(keyOf(row)) || byRow.get(keyOf(row)).mul === unit.mul);
+  if (free.length > 0) claim(unit, free);
+  else report.shared.push(`${unit.chassis} ${unit.model} (${String(unit.mul)}) is not ${byRow.get(keyOf(found[0])).chassis} ${byRow.get(keyOf(found[0])).model} (${String(byRow.get(keyOf(found[0])).mul)}), ${found[0].name}`);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

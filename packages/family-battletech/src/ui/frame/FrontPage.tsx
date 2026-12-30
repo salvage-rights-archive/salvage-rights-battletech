@@ -8,8 +8,9 @@ import { AS_CAMPAIGNS } from "../campaign/routes";
 import { homeHref, mordelHref } from "../classicTypes";
 import { AERO_HOME } from "../aero/routes";
 import { PERSONNEL_PAGE, RULES_PAGE } from "../fan-tro/archaeology";
+import { OFFICIAL_UNITS } from "../ready-made/official-links";
 import { RPG_HOME } from "../rpg/routes";
-import { FAN_PARTS, ROLE_PLAYING_PAGE, RULES_AREA_PAGE, WORKSHOP_PAGE } from "./areas";
+import { FAN_PARTS, OFFICIAL_PAGE, ROLE_PLAYING_PAGE, RULES_AREA_PAGE, WORKSHOP_PAGE } from "./areas";
 import type { NavItem } from "./areas";
 
 const GAMES = [
@@ -32,7 +33,7 @@ interface Area {
 const AREAS: readonly Area[] = [
   {
     name: "Workshop",
-    line: "Build a unit, or bring one in from another tool.",
+    line: `Build a unit, or open one of the ${OFFICIAL_UNITS.toLocaleString("en-US")} official ones.`,
     picture: "battletech-workshop",
     games: ["classic", "aerotech"],
     links: [
@@ -41,6 +42,7 @@ const AREAS: readonly Area[] = [
       { name: "Aerospace", to: AERO_HOME },
       { name: "Import", to: mordelHref("mech") },
       { name: "All kinds", to: WORKSHOP_PAGE },
+      { name: "Official (canon) units", to: OFFICIAL_PAGE },
     ],
   },
   {

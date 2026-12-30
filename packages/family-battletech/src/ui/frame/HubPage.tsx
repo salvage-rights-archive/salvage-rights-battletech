@@ -1,5 +1,6 @@
 // An area's own page: a heading, one line, and a panel for each group of links.
 import { useId } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { battletechImage } from "../../artwork/images";
 import type { NavItem } from "./areas";
@@ -50,7 +51,7 @@ function Section({ name, line, picture, links }: HubSection) {
   );
 }
 
-export function HubPage({ title, line, sections }: { title: string; line: string; sections: readonly HubSection[] }) {
+export function HubPage({ title, line, sections }: { title: string; line: ReactNode; sections: readonly HubSection[] }) {
   return (
     <div className="sr-page bt-hub">
       <h1>{title}</h1>

@@ -9,10 +9,11 @@ import { ARCHAEOLOGY_SITES } from "../../data/archaeology-tro";
 import { SITE_RULES, rulePageOf } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
 import { SOLARIS7_AUTHOR_BAYS } from "../../data/solaris7-bays";
-import { bayHref, designWords, leadDigest, leadMeta, leadState, leadTotals, leadWorkCount, scenarioHref, siteHref, totalLine } from "./archaeology";
+import { bayHref, designWords, leadDigest, leadState, scenarioHref, siteHref } from "./archaeology";
 import ArchaeologySitePage from "./ArchaeologySitePage";
-import { NOT_BUILT } from "./fan-lists";
+import { GEAR, NOT_BUILT } from "./fan-lists";
 import { FAN_UNITS } from "./fan-units";
+import { FORUM_FICTION_TOPICS, leadMeta, leadTotals, leadWorkCount, playable, totalLine } from "./site-counts";
 import GearItemPage from "./GearItemPage";
 import RulePage from "./RulePage";
 import ScenarioPage from "./ScenarioPage";
@@ -52,9 +53,24 @@ describe("The sites found but not built yet", () => {
     }
     const lead = ARCHAEOLOGY_LEADS.find((one) => one.id === "kdbx2") as ArchaeologyLead;
     expect(designWords(lead)).toBe("163 layouts of 78 chassis");
-    expect(leadMeta(lead)).toBe("Dead · last update 2004 · 78 works · Units 78 (163 layouts)");
+    expect(leadMeta(lead)).toBe("Dead · last update 2004 · 82 works · Units 78 (163 layouts) · Fiction 4");
     show(ArchaeologySitePage, `/?id=${lead.id}`);
     expect(screen.getByText("Units: 78, 163 layouts of 78 chassis")).toBeTruthy();
+  });
+
+  it("never counts less on a site than the app has from it", () => {
+    for (const { id, counts, designs } of ARCHAEOLOGY_LEADS) {
+      const units = FAN_UNITS.filter((unit) => unit.base !== true && unit.about === siteHref(id)).length;
+      expect(Math.max(designs?.layouts ?? 0, counts.Units ?? 0), id).toBeGreaterThanOrEqual(units);
+      // A page can hold several items, and an item stands here once for each tech base, with its ammunition apart.
+      if (GEAR.some((one) => one.site === id)) expect(counts.Equipment, id).toBeGreaterThan(0);
+      expect((counts.Scenarios ?? 0) + (counts.Campaigns ?? 0), id).toBeGreaterThanOrEqual(SITE_SCENARIOS.filter((one) => one.site === id).length);
+    }
+  });
+
+  it("counts the forum's fiction topics as its list has them", async () => {
+    const people = await loadDigest<Readonly<Record<string, readonly (readonly unknown[])[]>>>("list/makers-battletech-forum");
+    expect(new Set(Object.values(people).flat().filter((work) => work[1] === "Fiction").map((work) => work[2])).size).toBe(FORUM_FICTION_TOPICS);
   });
 
   it("lists titles that add up to the counts, kind by kind, with no e-mail address", async () => {
@@ -75,7 +91,7 @@ describe("The sites found but not built yet", () => {
 
   it("states the scope in one line: sites, works and the kinds", () => {
     // The built sites and those whose files import are not among the "not built yet".
-    expect(NOT_BUILT.length).toBe(ARCHAEOLOGY_LEADS.filter((lead) => lead.builtIn === undefined && lead.importable === undefined).length);
+    expect(NOT_BUILT.length).toBe(ARCHAEOLOGY_LEADS.filter((lead) => lead.builtIn === undefined && lead.importable === undefined && !playable(lead.id)).length);
     const totals = leadTotals(NOT_BUILT);
     expect(totals.sites).toBe(NOT_BUILT.length);
     expect(totals.works).toBe(NOT_BUILT.reduce((sum, lead) => sum + leadWorkCount(lead), 0));
@@ -89,8 +105,8 @@ describe("The sites found but not built yet", () => {
     expect(screen.getByRole("status").textContent).toMatch(new RegExp(`^${String(NOT_BUILT.length)} sites\\.`));
     const rows = within(screen.getByRole("list", { name: "Recovered sites" })).getAllByRole("link");
     for (const row of rows) expect(within(row).getByRole("img", { name: /^Not in any game yet/ })).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "Borsuczy" } });
-    expect(screen.getByRole("link", { name: /^Borsuczy/ }).getAttribute("href")).toBe(siteHref("psbwar"));
+    fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "ISCS Map" } });
+    expect(screen.getByRole("link", { name: /^ISCS Map/ }).getAttribute("href")).toBe(siteHref("iscs"));
     fireEvent.change(screen.getByLabelText("Search by name, content or status"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Sites with"), { target: { value: "Maps" } });
     const withMaps = NOT_BUILT.filter((lead) => lead.counts.Maps !== undefined);

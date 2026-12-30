@@ -4,7 +4,8 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { AERO_EDITIONS } from "../../data/aero";
 import { ERAS, offeredEditions } from "../../data/editions";
 import { FAN_UNITS } from "../fan-tro/fan-units";
-import { MORDEL_TYPES, fanType, findReady, readyEntries, readyMadeId } from "./all-units";
+import { OFFICIAL_KINDS } from "./official-links";
+import { MORDEL_TYPES, chassisCount, officialModels, fanType, findReady, readyEntries, readyMadeId } from "./all-units";
 import type { ReadyEntry, ReadyMadeDigest } from "./all-units";
 import type { ClassicType } from "../classicTypes";
 
@@ -21,6 +22,18 @@ const listOf = (type: ClassicType): ReadyMadeDigest => {
 const names = (entries: readonly ReadyEntry[]) => entries.flatMap((entry) => entry.models.map(({ name }) => name));
 
 describe("the Ready-made lists", () => {
+  it("hold as many official units as the front page and the Workshop say", () => {
+    expect(OFFICIAL_KINDS.map(({ type }) => type).sort()).toEqual([...TYPES].sort());
+    for (const { type, units } of OFFICIAL_KINDS) expect(officialModels(listOf(type)).length, type).toBe(units);
+  });
+
+  it("count an official chassis and the fan-made versions of it as one", () => {
+    const atlas = readyEntries("mech", listOf("mech")).filter((entry) => /^atlas\|100 t/.test(entry.chassis));
+    expect(atlas.length).toBeGreaterThan(1);
+    expect(new Set(atlas.map((entry) => entry.official)).size).toBe(2);
+    expect(chassisCount(atlas)).toBe(1);
+  });
+
   it("name only editions the app has, so that a bit of a line means what it says", () => {
     const classic = offeredEditions().map(({ id }) => id);
     for (const type of TYPES) {

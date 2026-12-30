@@ -299,6 +299,7 @@ export const FANZINES: readonly Fanzine[] = [
     about: "The club magazine of MechForce Germany: club and convention reports, stories, scenarios, rules and painting. Still going.",
     home: { label: "MechForce Germany", url: "https://www.mechforce.de/", foreign: true },
     language: "German",
+    run: "47 issues, 4 specials, 2 yearbooks and a supplement",
     issues: [
       ...span(1, 39).map((n) => oldBt(`Issue ${String(n)}`, `TerraPost${two(n)}.${n < 3 ? "zip" : "pdf"}`)),
       { name: "Issue 40" },
@@ -325,6 +326,7 @@ export const FANZINES: readonly Fanzine[] = [
     about: "The longest run of any BattleTech fan magazine: 41 issues of designs, rules, scenarios and stories, and a best-of. The first two came out as Mech War Times.",
     home: { label: "Future Wars' contents, issue by issue, at Sarna.net", url: "https://www.sarna.net/wiki/Future_Wars" },
     language: "English",
+    run: "41 issues and a best-of",
     issues: [
       sarna("Mech War Times 1", "future_wars_01"),
       sarna("Mech War Times 2", "future_wars_02"),
@@ -514,6 +516,7 @@ export const FANZINES: readonly Fanzine[] = [
     about: "The club magazine of a German gaming club: battle reports, rules, 'Mechs, stories and conventions. We have not seen issues 1 to 23.",
     home: AT_OLD_BT,
     language: "German",
+    run: "13 issues and 3 supplements",
     issues: [
       ...span(24, 36).map((n) => oldBt(`Issue ${String(n)}`, `WG${String(n)}.${n === 26 || n === 34 ? "PDF" : "pdf"}`)),
       oldBt("Issue 30, supplement", "WG30_Beilage.pdf"),
@@ -555,6 +558,7 @@ export const FANZINES: readonly Fanzine[] = [
     about: "“The new Life Support”: a German fan magazine with scenarios, stories, translations and old FanPro articles.",
     home: AT_SARNA,
     language: "German",
+    run: "4 issues and 2 specials",
     issues: [
       sarna("First issue", "ubtn_0"),
       sarna("Issue 1", "ubtn_1", "August 2003"),
@@ -594,6 +598,7 @@ export const FANZINES: readonly Fanzine[] = [
     about: "The newsletter of the German club Sternenbund. Its site is gone; the Internet Archive kept these.",
     home: { label: "The club's download page, saved in 2003", url: "https://web.archive.org/web/20030619055045/http://www.sternenbund.de/Download.html" },
     language: "German",
+    run: "4 issues",
     issues: [
       { name: "No. 9", url: "https://web.archive.org/web/20010928170848/http://www.sternenbund.de/Download/InfoBriefe/Info-9Stb.html" },
       { name: "No. 10", url: "https://web.archive.org/web/20060305032817/http://www.sternenbund.de/Download/InfoBriefe/Infobrief10.zip" },

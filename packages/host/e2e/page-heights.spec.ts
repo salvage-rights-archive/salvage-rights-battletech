@@ -10,6 +10,7 @@ const FAN = "/battletech/fan-tros";
 const PAGES: Readonly<Record<string, number | typeof GAME | undefined>> = {
   "/battletech/home": LAUNCHER,
   "/battletech/workshop": LAUNCHER,
+  "/battletech/official": LAUNCHER,
   "/battletech/role-playing": LAUNCHER,
   "/battletech/rules": LAUNCHER,
   [`${FAN}/home`]: LAUNCHER,

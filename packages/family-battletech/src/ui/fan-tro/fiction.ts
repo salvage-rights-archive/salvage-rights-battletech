@@ -17,6 +17,7 @@ import { canRead, storiesOf } from "./chapters";
 import type { Story } from "./chapters";
 import { count } from "./fan-lists";
 import { copyOf } from "./forum";
+import { WIKI_TALES } from "./site-counts";
 import { SHARED_SITES, sharedWork } from "./shared-sites";
 import type { SharedWorks } from "./shared-sites";
 import { translated } from "./translate";
@@ -167,9 +168,8 @@ export const forumStories = (people: SharedWorks, wiki: SharedWorks): ListRow[] 
 };
 export const useWiki = () => useDigest<SharedWorks>(WIKI_DIGEST);
 
-/** The stories of the old Solaris7 that can be read, and those of the wiki, a story in chapters once (the test compares both with the digests). */
+/** The stories of the old Solaris7 that can be read, and those of the wiki (WIKI_TALES), a story in chapters once (the test compares both with the digests). */
 const SOLARIS7_TALES = 332;
-const WIKI_TALES = 364;
 /** The stories on the official forums that neither has. */
 export const FORUM_TALES = 219;
 /** How many works the page lists. */

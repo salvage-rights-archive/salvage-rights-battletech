@@ -160,6 +160,7 @@ const campaignRoutes: FamilyRoute[] = [
 const areaRoutes: FamilyRoute[] = [
   { path: "home", label: "BattleTech", section: "play", load: () => import("./ui/frame/FrontPage") },
   { path: "workshop", label: "BattleTech: Workshop", section: "workshop", load: () => import("./ui/frame/WorkshopPage") },
+  { path: "official", label: "BattleTech: Official units", section: "workshop", load: () => import("./ui/frame/OfficialPage") },
   { path: "role-playing", label: "BattleTech: Role-playing and campaigns", section: "workshop", load: () => import("./ui/frame/RolePlayingPage") },
   { path: "role-playing/gear", label: "BattleTech: Personnel gear", section: "archive", load: () => import("./ui/fan-tro/PersonnelGearPage") },
   { path: "role-playing/gear/item", label: "Personnel gear: one item", section: "archive", load: () => import("./ui/fan-tro/PersonnelItemPage") },

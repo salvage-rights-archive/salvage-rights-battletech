@@ -8,8 +8,8 @@ import { FAN_MAKERS, FAN_UNITS, choiceWord, entryName, groupFanUnits, optionLabe
 import type { FanUnit } from "../fan-tro/fan-units";
 import ModelPicker from "../fan-tro/ModelPicker";
 
-/** Each maker's designs that have a complete card, one row for each chassis. */
-const MAKERS = FAN_MAKERS.map((name) => ({ name, groups: groupFanUnits(FAN_UNITS.filter((unit) => unit.maker === name && unit.card !== undefined)) }));
+/** Each maker's designs that have a complete card, one row for each chassis. A maker whose designs all come from mordel.net, or have no card, is left out. */
+const MAKERS = FAN_MAKERS.map((name) => ({ name, groups: groupFanUnits(FAN_UNITS.filter((unit) => unit.maker === name && unit.card !== undefined)) })).filter(({ groups }) => groups.length > 0);
 
 function ChassisRow({ group }: { group: ChassisGroup<FanUnit> }) {
   const [picked, setPicked] = useState(group.models[0].id);

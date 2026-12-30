@@ -7,6 +7,18 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "added",
+    title: "A page for the official (canon) units",
+    text: "The front page and the Workshop now lead to the 8,290 official units: 4,234 'Mechs, 1,215 combat vehicles, 937 aerospace units, 1,185 battle armor units, 378 infantry units, 254 support vehicles and 87 ProtoMechs. Each list opens on the official ones, and the Ready-made tab shows it first.",
+  },
+  {
+    date: "2026-12-30",
+    kind: "patched",
+    title: "Counts put right",
+    text: "Two official vehicles were missing from the lists and are in: the Condor (Laser Upgrade) and the Vector (Scout). The Ready-made lists counted a chassis twice when it has both official and fan-made versions: the 'Mechs are of 2,907 chassis, not 3,096. Eight recovered sites had more than their entry said, the newsgroup rec.games.mecha 237 units instead of 108 among them. Stories now count among a site's works, sites whose scenarios or rules are in the app no longer say that nothing of theirs is, magazines count specials and yearbooks apart from issues, and Alpha Strike no longer lists makers with no cards.",
+  },
+  {
+    date: "2026-12-30",
     kind: "patched",
     title: "28 more official units written from the books",
     text: "22 vehicles and 6 'Mechs are now our own files, with the book and page: the Gulltoppr's three configurations, the gun trailers, both Kalki missile launchers, the Burke II, the Şoarece and the machines of Caveat Emptor among them. Three were wrong before: the Stronghold trailer weighs 20 tons, not 35, the Mjolnir trailer carries more armor and ammunition, and the Tenmaku has its turret and rear armor the right way round. Seven more units open from Mordel, five of which were listed twice under two names.",

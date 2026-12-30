@@ -11,6 +11,7 @@ import FrontPage from "./FrontPage";
 import RolePlayingPage from "./RolePlayingPage";
 import { SOLARIS7_TOOLS } from "../../data/solaris7-writings";
 import RulesAreaPage from "./RulesAreaPage";
+import OfficialPage from "./OfficialPage";
 import WorkshopPage from "./WorkshopPage";
 
 beforeEach(() => {
@@ -58,6 +59,7 @@ describe("the area pages", () => {
   it.each([
     ["the front page", FrontPage],
     ["Workshop", WorkshopPage],
+    ["Official units", OfficialPage],
     ["Role-playing", RolePlayingPage],
     ["Rules", RulesAreaPage],
   ])("%s: every link leads to a page there is", (_name, Page) => {

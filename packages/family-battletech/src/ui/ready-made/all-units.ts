@@ -45,6 +45,8 @@ export interface ReadyEntry {
   readonly name: string;
   readonly mass: string;
   readonly kind: string;
+  /** Its chassis and mass: the same for an official entry and a fan-made one of that chassis. */
+  readonly chassis: string;
   readonly official: boolean;
   readonly word: string;
   readonly text: string;
@@ -101,6 +103,10 @@ export const officialModels = (digest: ReadyMadeDigest): { readonly model: Ready
     return [{ model, tons: line[1], ...(mordel === undefined ? {} : { mordel }), mul }];
   });
 
+const chassisKey = (chassis: string, mass: string, own = ""): string => `${chassis.trim().toLowerCase()}|${mass}|${own}`;
+/** How many chassis the entries are of. An official chassis and the fan-made versions of it are two entries of one. */
+export const chassisCount = (entries: readonly ReadyEntry[]): number => new Set(entries.map((entry) => entry.chassis)).size;
+
 /** The entries of one kind of unit by name, an official chassis before a fan-made one that shares it. */
 export function readyEntries(type: ClassicType, digest: ReadyMadeDigest): ReadyEntry[] {
   const official = new Map<string, { chassis: string; tons: number | null; kind: string; models: ReadyModel[] }>();
@@ -120,6 +126,7 @@ export function readyEntries(type: ClassicType, digest: ReadyMadeDigest): ReadyE
       name: sorted.length === 1 && first !== undefined ? first.name : chassis,
       mass: tons === null ? "" : `${tons.toLocaleString("en-US")} t`,
       kind,
+      chassis: chassisKey(chassis, tons === null ? "" : `${tons.toLocaleString("en-US")} t`),
       official: true,
       word: first?.base === true ? "configuration" : "model",
       text: [kind, ...sorted.map((model) => (model.source.official ? `${model.name} ${model.source.book}` : model.name))].join(" ").toLowerCase(),
@@ -136,6 +143,7 @@ export function readyEntries(type: ClassicType, digest: ReadyMadeDigest): ReadyE
       name: entryName(group),
       mass: group.mass,
       kind: type === "aero" ? group.type : "",
+      chassis: chassisKey(group.chassis, group.mass, group.own),
       official: false,
       word: choiceWord(group),
       text: group.models.map((unit) => `${unit.name} ${unit.maker} ${unit.by ?? ""}`).join(" ").toLowerCase(),

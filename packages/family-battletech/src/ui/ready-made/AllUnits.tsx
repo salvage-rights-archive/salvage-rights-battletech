@@ -2,7 +2,7 @@
 // tech base, rules level and maker. An official unit opens from its file in the Dig Digests, or by the import page where mordel.net has it; a fan-made one opens on its own page.
 import { useId, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { clampPage, loadDigest, digestProblem, searchWords, useDigest } from "@salvage-rights/shared";
 import { RULES_LEVELS } from "../../data/chassis";
 import type { RulesLevel } from "../../data/chassis";
@@ -12,7 +12,7 @@ import type { ClassicType } from "../classicTypes";
 import ModelPicker from "../fan-tro/ModelPicker";
 import { designerOf } from "../fan-tro/fan-units";
 import { mordelImportHref, mordelUnitPage, mulPage } from "../fan-tro/mordel-list";
-import { TECH_NAMES, findReady, readyEntries, readyMadeId } from "./all-units";
+import { TECH_NAMES, chassisCount, findReady, readyEntries, readyMadeId } from "./all-units";
 import type { ReadyEntry, ReadyMadeDigest, ReadyModel } from "./all-units";
 
 export interface AllUnitsProps {
@@ -133,7 +133,9 @@ export default function AllUnits({ type, edition, editionName, levels, eras, onF
   const [era, setEra] = useState("");
   const [tech, setTech] = useState("");
   const [level, setLevel] = useState("");
-  const [made, setMade] = useState("");
+  // "made=official" in the address opens the list on the official units.
+  const [params] = useSearchParams();
+  const [made, setMade] = useState<string>(() => MADE.find(([one]) => one === params.get("made"))?.[0] ?? "");
   const [asked, setAsked] = useState(1);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState("");
@@ -150,6 +152,7 @@ export default function AllUnits({ type, edition, editionName, levels, eras, onF
     [entries, query, edition, era, eras, tech, level, levels, made],
   );
   const pages = Math.max(1, Math.ceil(found.length / SIZE));
+  const chassis = chassisCount(found);
   const page = clampPage(String(asked), pages);
   const from1 = (set: (value: string) => void) => (value: string) => {
     set(value);
@@ -174,7 +177,7 @@ export default function AllUnits({ type, edition, editionName, levels, eras, onF
 
   return (
     <section className="bt-section bt-every" aria-labelledby={`${id}-title`}>
-      <h3 id={`${id}-title`}>{`Every official and fan-made unit: ${lower}`}</h3>
+      <h2 id={`${id}-title`}>{`Every official and fan-made unit: ${lower}`}</h2>
       <p>{`These are the ${lower} that ${editionName} has the parts for.`}</p>
       {problem !== undefined ? (
         <>
@@ -207,7 +210,7 @@ export default function AllUnits({ type, edition, editionName, levels, eras, onF
           <p role="status">
             {found.length === 0
               ? `No unit fits all of that under ${editionName}.`
-              : `${models.toLocaleString("en-US")} ${models === 1 ? "unit" : "units"} of ${found.length.toLocaleString("en-US")} ${found.length === 1 ? "chassis" : "different chassis"}.${pages > 1 ? ` Page ${String(page)} of ${String(pages)}.` : ""}`}
+              : `${models.toLocaleString("en-US")} ${models === 1 ? "unit" : "units"} of ${chassis.toLocaleString("en-US")} ${chassis === 1 ? "chassis" : "different chassis"}.${pages > 1 ? ` Page ${String(page)} of ${String(pages)}.` : ""}`}
           </p>
           <ul className="bt-list" aria-label={`Every unit: ${lower}`}>
             {found.slice((page - 1) * SIZE, page * SIZE).map((entry) => (

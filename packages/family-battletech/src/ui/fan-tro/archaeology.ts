@@ -112,7 +112,6 @@ export const leadWiring = (lead: ArchaeologyLead): Wiring => {
 export const leadState = (lead: ArchaeologyLead): WiringState => wiringState(leadWiring(lead));
 /** The Dig Digest with the titles of a lead's works. */
 export const leadDigest = (lead: ArchaeologyLead): string => `lead/${lead.id.replaceAll("_", "-")}`;
-export const leadWorkCount = (lead: ArchaeologyLead): number => Object.values(lead.counts).reduce((sum, count) => sum + count, 0);
 /** The kinds a lead holds, most numerous first. */
 export const leadKinds = (lead: ArchaeologyLead): [LeadKind, number][] =>
   LEAD_KINDS.flatMap((kind): [LeadKind, number][] => (lead.counts[kind] === undefined ? [] : [[kind, lead.counts[kind]]])).sort((a, b) => b[1] - a[1]);
@@ -135,32 +134,3 @@ export function siteStanding(id: string): string {
   const { state, updated, saved } = SITE_STATUS[id] ?? { state: "Live" as const };
   return [state, ...(updated !== undefined ? [`last update ${partDate(updated)}`] : saved !== undefined ? [`last saved ${partDate(saved)}`] : [])].join(" · ");
 }
-
-/** "Dead · last update 2004 · 120 works · Units 80 (163 layouts) · Rules 12", or the pages saved where the works are not yet counted by kind. */
-export function leadMeta(lead: ArchaeologyLead): string {
-  const works = leadWorkCount(lead);
-  const where = siteStanding(lead.id);
-  if (works === 0) return `${where} · no works counted`;
-  const top = leadKinds(lead).slice(0, 3);
-  // The variants are named only where they are more than the titles already say.
-  const layouts = lead.designs?.layouts ?? 0;
-  const words = ([kind, count]: [LeadKind, number]): string =>
-    `${kind} ${String(count)}${kind === "Units" && layouts > count ? ` (${layouts.toLocaleString("en-US")} layouts)` : ""}`;
-  return `${where} · ${String(works)} ${works === 1 ? "work" : "works"} · ${top.map(words).join(" · ")}`;
-}
-
-/** What all the leads hold: sites, works by kind, and the sites not yet counted by kind. */
-export function leadTotals(leads: readonly ArchaeologyLead[]) {
-  const byKind = new Map<LeadKind, number>();
-  let uncounted = 0;
-  for (const lead of leads) {
-    if (leadWorkCount(lead) === 0) uncounted += 1;
-    for (const [kind, count] of leadKinds(lead)) byKind.set(kind, (byKind.get(kind) ?? 0) + count);
-  }
-  const kinds = LEAD_KINDS.flatMap((kind): [LeadKind, number][] => (byKind.has(kind) ? [[kind, byKind.get(kind) ?? 0]] : [])).sort((a, b) => b[1] - a[1]);
-  return { sites: leads.length, works: kinds.reduce((sum, [, count]) => sum + count, 0), kinds, uncounted };
-}
-
-export const totalLine = (totals: ReturnType<typeof leadTotals>): string =>
-  `${String(totals.sites)} sites found. ${totals.works.toLocaleString("en-US")} works counted: ${totals.kinds.map(([kind, count]) => `${kind} ${count.toLocaleString("en-US")}`).join(", ")}.` +
-  (totals.uncounted > 0 ? ` ${String(totals.uncounted)} more sites are saved but not yet counted by kind.` : "");

@@ -18,7 +18,6 @@ import { FROGGIE, FROGGIE_GEAR, FROGGIE_ID, froggiePage } from "../../data/frogg
 import { HEAVY_METAL_GEAR, HEAVY_METAL_MAKER, SSW_LIST_MAKER, isSswItem } from "../../data/heavy-metal-gear";
 import { DAMAGE_INC, DAMAGE_INC_GEAR, DAMAGE_INC_ID, DAMAGE_INC_PAGE, GAUSS_BEAR, GAUSS_BEAR_GEAR, GAUSS_BEAR_ID, GAUSS_BEAR_PAGE } from "../../data/old-site-gear";
 import { SITE_RULES, rulePageOf, siteRules } from "../../data/site-rules";
-import { SHARED_SITE_PEOPLE } from "../../data/shared-site-people";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
 import { SITE_STATES, SITE_STATUS } from "../../data/site-status";
 import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
@@ -39,7 +38,7 @@ import type { GearNote, TableGear } from "../../data/site-gear";
 import { SOLARIS7_WEAPONS_DIGEST, SOLARIS7_WEAPON_LOST, SOLARIS7_WEAPON_PAGES } from "../../data/solaris7-weapon-figures";
 import { expand } from "../../rules/catalog";
 import type { EquipmentRow } from "../../rules/catalog";
-import { SOLARIS7_HOME, SOLARIS7_WORK_COUNT, fanzineHref, gearHref, leadMeta, leadState, leadWorkCount, ruleHref, scenarioHref, rowWiring, siteHref, siteStanding, siteState, unitHref } from "./archaeology";
+import { SOLARIS7_HOME, SOLARIS7_WORK_COUNT, fanzineHref, gearHref, leadState, ruleHref, scenarioHref, rowWiring, siteHref, siteStanding, siteState, unitHref } from "./archaeology";
 import { amount, equipmentLine, slotsText } from "./ArchaeologyEntries";
 import type { BrowseRow } from "./browse";
 import type { ChassisGroup } from "./chassis-groups";
@@ -55,6 +54,7 @@ import type { GearKind } from "./gear-homes";
 import { SOLARIS7_AUTHORS, authorOfArmory, plainName, solaris7State } from "./solaris7-authors";
 import { POSTED_AGAIN, WEAPON_GROUPS } from "./Solaris7Weapons";
 import type { Solaris7WeaponPage } from "./Solaris7Weapons";
+import { leadMeta, leadWorkCount, playable, siteKinds } from "./site-counts";
 import { StateMark, WiringMark } from "./WiringMark";
 
 export const PLEIADES = "Pleiades Mechworks";
@@ -303,13 +303,12 @@ export const IN_APP = "In the app";
 export const FOUND = "Found, not built yet";
 export const IMPORTABLE = "Its files import";
 export const LINKED = "Linked only";
-const leadStanding = (lead: ArchaeologyLead): string => (lead.builtIn !== undefined ? IN_APP : lead.importable !== undefined ? IMPORTABLE : FOUND);
+const leadStanding = (lead: ArchaeologyLead): string => (lead.builtIn !== undefined || playable(lead.id) ? IN_APP : lead.importable !== undefined ? IMPORTABLE : FOUND);
 /** The leads with nothing to play yet. */
 export const NOT_BUILT = ARCHAEOLOGY_LEADS.filter((lead) => leadStanding(lead) === FOUND);
 const LEAD_IDS = new Set(ARCHAEOLOGY_LEADS.map((lead) => lead.id));
 const SITE_KINDS: Readonly<Record<OtherWork | "Fiction", string>> = { Fiction: "Fiction", Campaign: "Campaigns", Rules: "Rules", Article: "Articles", Gallery: "Articles", Index: "Articles", Magazine: "Magazines", Book: "Books" };
 const unique = (words: readonly string[]): string[] => [...new Set(words)];
-const FICTION_IDS = new Set(FICTION_SITES.map((site) => site.id));
 /** A row of the list, with whether the site is still there: a filter, and a word to search for as much as the kinds of work on it. */
 const siteRow = (site: string, row: ListRow & { readonly values: Readonly<Record<string, readonly string[]>> }): ListRow => {
   const status = [SITE_STATUS[site]?.state ?? "Live"];
@@ -327,7 +326,7 @@ export const SITE_ROWS: readonly ListRow[] = [
     mark: <StateMark state={siteState(site)} />,
     values: { state: [IN_APP], kind: [...((site.designIds ?? []).length > 0 ? ["Units"] : []), "Equipment"] },
   })),
-  ...ARCHAEOLOGY_LEADS.map((lead) => siteRow(lead.id, { id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable === undefined ? {} : { detail: "Its files can be imported" })} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: [...Object.keys(lead.counts), ...(FICTION_IDS.has(lead.id) || SHARED_SITE_PEOPLE[lead.id]?.kinds.includes("Fiction") === true ? ["Fiction"] : [])] } })),
+  ...ARCHAEOLOGY_LEADS.map((lead) => siteRow(lead.id, { id: lead.id, name: lead.title, meta: leadMeta(lead), to: siteHref(lead.id), mark: <StateMark state={leadState(lead)} {...(lead.importable !== undefined ? { detail: "Its files can be imported" } : lead.builtIn === undefined && playable(lead.id) ? { detail: "Its scenarios or rules are in the app" } : {})} />, search: lead.credit, values: { state: [leadStanding(lead)], kind: siteKinds(lead).map(([kind]) => kind) } })),
   ...FICTION_SITES.filter((site) => !LEAD_IDS.has(site.id)).map((site) => siteRow(site.id, {
     id: `live ${site.id}`,
     name: site.title,

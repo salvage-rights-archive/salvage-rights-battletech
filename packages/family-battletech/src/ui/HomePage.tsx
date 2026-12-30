@@ -1545,15 +1545,10 @@ function ClassicHome({ type }: { type: ClassicType }) {
         )}
         {allOffered && (
           <PagePart id="ready" name="Ready-made">
-            {readyMadeShown && catalog !== undefined && (
-              // Only the designs of the kind on show.
-              <ReadyMadeList ruleset={ruleset} editionId={edition} catalog={catalog} families={type === "mech" ? ["mech", "omni"] : ["vehicle"]} onAdd={(record) => void addReadyMade(record)} />
-            )}
-            {type === "battle-armor" && offersPleiadesDesigns(edition) && <ReadyMadeSuits />}
-            {type === "support-vehicle" && offersPleiadesDesigns(edition) && <ReadyMadeSupport />}
             {params.get("tab") === "ready" && (
               <Suspense fallback={<p role="status">Loading the list…</p>}>
                 <AllUnits
+                  key={type}
                   type={type}
                   edition={type === "aero" ? DEFAULT_AERO_EDITION : edition}
                   editionName={type === "aero" ? aeroEditionName(DEFAULT_AERO_EDITION) : editionName(edition)}
@@ -1563,6 +1558,12 @@ function ClassicHome({ type }: { type: ClassicType }) {
                 />
               </Suspense>
             )}
+            {readyMadeShown && catalog !== undefined && (
+              // Only the designs of the kind on show.
+              <ReadyMadeList ruleset={ruleset} editionId={edition} catalog={catalog} families={type === "mech" ? ["mech", "omni"] : ["vehicle"]} onAdd={(record) => void addReadyMade(record)} />
+            )}
+            {type === "battle-armor" && offersPleiadesDesigns(edition) && <ReadyMadeSuits />}
+            {type === "support-vehicle" && offersPleiadesDesigns(edition) && <ReadyMadeSupport />}
           </PagePart>
         )}
         <PagePart id="import" name="Import">

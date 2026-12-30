@@ -1,8 +1,11 @@
 // The Workshop: every kind of unit under its group, each to the page that starts, lists and opens units of that kind.
+import { Link } from "react-router";
 import { unitPicture } from "../../artwork/unit-pictures";
 import { AERO_FIGHTER, AERO_HOME } from "../aero/routes";
 import { homeHref, mordelHref } from "../classicTypes";
 import { MORDEL_UNITS_PAGE } from "../fan-tro/archaeology";
+import { OFFICIAL_UNITS } from "../ready-made/official-links";
+import { OFFICIAL_PAGE } from "./areas";
 import { HubPage } from "./HubPage";
 import type { HubLink, HubSection } from "./HubPage";
 
@@ -70,5 +73,5 @@ const SECTIONS: readonly HubSection[] = [
 ];
 
 export default function WorkshopPage() {
-  return <HubPage title="Workshop" line="Build a unit, or open the ones you have saved." sections={SECTIONS} />;
+  return <HubPage title="Workshop" line={<>Build a unit, open the ones you have saved, or pick one of the <Link to={OFFICIAL_PAGE}>{`${OFFICIAL_UNITS.toLocaleString("en-US")} official (canon) units`}</Link>.</>} sections={SECTIONS} />;
 }

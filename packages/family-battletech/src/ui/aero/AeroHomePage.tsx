@@ -610,12 +610,12 @@ export default function AeroHomePage() {
             <h2 id="aero-ready">Ready-made AeroTech units</h2>
           </section>
           <SelectField id="bt-ready-edition" label="Designs printed for" value={draft.editionId} options={AERO_EDITIONS.map((e) => ({ value: e.id, label: e.name }))} onChange={(editionId) => { setDraft(settle({ ...draft, editionId })); }} />
-          {catalog !== undefined && <AeroReadyMadeList editionId={draft.editionId} catalog={catalog} onAdd={(record) => void addReadyMade(record)} />}
           {params.get("tab") === "ready" && (
             <Suspense fallback={<p role="status">Loading the list…</p>}>
               <AllUnits type="aero" edition={draft.editionId} editionName={aeroEditionName(draft.editionId)} levels={draft.editionId === DEFAULT_AERO_EDITION} eras={draft.editionId === DEFAULT_AERO_EDITION} onFile={openOfficial} />
             </Suspense>
           )}
+          {catalog !== undefined && <AeroReadyMadeList editionId={draft.editionId} catalog={catalog} onAdd={(record) => void addReadyMade(record)} />}
         </PagePart>
         <PagePart id="editions" name="Editions">
           <section className="bt-section" aria-labelledby="aero-editions">
