@@ -124,6 +124,7 @@ export const SITE_MAKERS: Readonly<Record<string, readonly string[]>> = {
   damageinc: ["Col. Chuck"],
   fianna_wolf: ["Fianna Wolf BattleWorks", "Ace of Spades"],
   mad_kow: ["Mad Kow"],
+  mektek: ["Ashley Pollard (Paint it Pink)"],
   crater: ["Gremlin"],
   quantum_tech: ["Quantum-Tech Industries"],
   dbx: ["DBX Industries"],

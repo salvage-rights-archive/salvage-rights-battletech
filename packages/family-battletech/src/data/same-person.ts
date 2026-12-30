@@ -13,6 +13,7 @@ export interface SamePerson {
   readonly aka?: readonly string[];
 }
 export const SAME_PEOPLE: readonly SamePerson[] = [
+  { name: "Ashley Pollard (Paint it Pink)", on: { mektek: "Ashley Pollard (Paint it Pink)", paint_it_pink: "Ashley Pollard (Paint it Pink)" }, proof: "On the Paint-it-Pink blog, its writer says that they produced MekTek." },
   { name: "Sören Spieckermann", on: { mechstrategen: "Sören Spieckermann", battletech_forum: "mechstrategen" }, aka: ["mechstrategen"], proof: "On the forum, mechstrategen signs as the founder of MechStrategen, and the site's imprint names its owner." },
   { name: "Thunder", on: { [ON_SOLARIS7]: "Thunder", mordel: "Thunder" }, proof: "Eight designs of their Solaris7 lists are under the same name on Mordel." },
   { name: "Snowjeepney", on: { [ON_SOLARIS7]: "Snowjeepney", mordel: "Snowjeepney" }, proof: "The Francisca FRC-5A and the Marshall MSH-2L are the same layouts on Solaris7 and Mordel." },

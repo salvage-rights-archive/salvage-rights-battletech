@@ -7,6 +7,7 @@ import { SALVAGE_RIGHTS_PUBLISHER } from "../../data/fan-tro";
 import { FORUM_PLANET_MAKERS } from "../../data/fan-planets";
 import { FANZINES } from "../../data/fanzines";
 import { FICTION_SITES } from "../../data/fiction-sites";
+import { MEKTEK } from "../../data/mektek-gear";
 import { otherWork } from "../../data/not-stories";
 import type { OtherWork } from "../../data/not-stories";
 import { AND_OTHERS, GROUPS, SITE_MAKERS, peopleOf } from "../../data/people";
@@ -19,7 +20,7 @@ import { DIGEST_KINDS, DIGEST_PEOPLE, REPEATED_UNITS } from "../../data/solaris7
 import { creatorHref, fanzineHref, gearHref, makerHref, ruleHref, scenarioHref, siteHref } from "./archaeology";
 import { armoryBuilt } from "./armories";
 import { FAN_UNITS, designerOf } from "./fan-units";
-import { GEAR, PLEIADES, TEAM, UNIT_ROWS, byName, count, designersOf, tableMaker } from "./fan-lists";
+import { AMMO_WEAPONS, GEAR, PLEIADES, TEAM, UNIT_ROWS, byName, count, designersOf, tableMaker } from "./fan-lists";
 import { SOLARIS7_AUTHORS, authorHref, authorState, plainName } from "./solaris7-authors";
 import type { Solaris7Author } from "./solaris7-authors";
 import { SHARED_SITES, sharedHref } from "./shared-sites";
@@ -211,6 +212,8 @@ const creditedOr = (credit: string, site: string): readonly string[] => {
 };
 for (const site of SITE_RULES) for (const name of creditedOr(site.maker, site.id)) creatorOn(site.id, name).works.push({ title: site.name, kind: site.tool ? "Tools" : site.game === undefined ? "Rules" : "Scenarios", place: site.id, to: (site.game === undefined ? ruleHref : scenarioHref)(rulePageOf(site)) });
 for (const item of TABLE_GEAR) for (const name of creditedOr(item.by ?? tableMaker(item), item.site)) creatorOn(item.site, name).works.push({ title: item.name, kind: "Equipment", place: item.site, to: gearHref(tableGearId(item)) });
+// MekTek's weapons come from a page of the magazine, not from a recovered site's list, so they are named here. Each has its ammunition on its own page.
+for (const { row, maker } of GEAR) if (maker === MEKTEK && !AMMO_WEAPONS.has(row.id)) for (const name of peopleOf(maker)) creatorOn("mektek", name).works.push({ title: row.name, kind: "Equipment", place: "mektek", to: gearHref(row.id) });
 for (const type of SALVAGE_RIGHTS_PUBLISHER.classes) creator(TEAM).works.push({ title: type.name, kind: "Rules", place: HERE, to: ruleHref(type.id) });
 for (const one of SITE_SCENARIOS) for (const name of creditedOr(one.maker, one.site)) creatorOn(one.site, name).works.push({ title: one.name, kind: "Scenarios", place: one.site, to: scenarioHref(one.id) });
 const ANTHOLOGIES = new Set(FANZINES.filter((zine) => zine.anthology === true).map((zine) => zine.home?.url));

@@ -7,6 +7,12 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "patched",
+    title: "Ashley Pollard's page has all of their work",
+    text: "The maker of MekTek and the writer of the Paint-it-Pink blog stood in the list of creators as two people. They are one, and the page now has the magazine, the blog, the three 'Mechs and all twelve weapons.",
+  },
+  {
+    date: "2026-12-30",
     kind: "added",
     title: "A page for the official (canon) units",
     text: "The front page and the Workshop now lead to the 8,290 official units: 4,234 'Mechs, 1,215 combat vehicles, 937 aerospace units, 1,185 battle armor units, 378 infantry units, 254 support vehicles and 87 ProtoMechs. Each list opens on the official ones, and the Ready-made tab shows it first.",

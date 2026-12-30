@@ -155,6 +155,16 @@ describe("the creators", () => {
     expect(creatorByName("Original_Lucho")?.sites.map((site) => site.id)).toEqual(["mordel"]);
   });
 
+  it("have Ashley Pollard once, with the magazine, the blog, the 'Mechs and the weapons", () => {
+    const ashley = creatorByName("Ashley Pollard (Paint it Pink)");
+    expect(CREATORS.filter((who) => who.name.includes("Ashley Pollard")).map((who) => who.name)).toEqual(["Ashley Pollard (Paint it Pink)"]);
+    // The MekTek that the Fanon Wiki credits is not known to be the magazine.
+    expect(creatorByName("MekTek")?.sites.map((site) => site.id)).toEqual(["fanonwiki"]);
+    expect(ashley?.namesakes).toEqual([]);
+    expect(ashley?.sites.map((site) => site.id).sort()).toEqual(["mektek", "paint_it_pink"]);
+    expect(ashley?.works.filter((work) => work.kind === "Equipment" && work.to?.includes("id=mektek-") === true)).toHaveLength(12);
+    expect(ashley?.counts).toMatchObject({ Units: 3, Equipment: 12, Magazines: 1 });
+  });
   it("have each layout counted, and nothing twice", () => {
     const meta = (name: string) => creatorMeta(creatorByName(name) ?? expect.fail(name));
     const fuji = FAN_UNITS.filter((unit) => unit.by === "MT.fuji" && unit.base !== true).length;
