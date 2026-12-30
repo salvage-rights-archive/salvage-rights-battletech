@@ -7,6 +7,12 @@ import type { Dispatch } from "@salvage-rights/shared";
 export const BATTLETECH_DISPATCHES: Dispatch[] = [
   {
     date: "2026-12-30",
+    kind: "patched",
+    title: "Vehicles and more fighters checked against their books",
+    text: "We wrote 91 official combat vehicles and 54 more fighters ourselves, from the Technical Readouts and the record sheet books, and each names its book and page under Ready-made. A record sheet does not print the armor type; where we worked it out from the weight or the base model, the unit's note says so. Eight vehicles changed to what the book prints, most of them in their ammunition: the Hawk Moth II, for one, now carries two tons for its SRMs.",
+  },
+  {
+    date: "2026-12-30",
     kind: "added",
     title: "Future Wars: nine more weapons, and its fighters",
     text: "The magazine's Penetrator Launcher, Hell Borer, Rapid Fire Autocannons of four sizes, Long Range Flamer and two Vibra Swords are in the fan equipment. The Mech Pecker hovercraft, a Blaster, a Rifleman and an Atlas carry them. The Phantom II and Viper fighters are new too, with the Viper's PPC variant.",
