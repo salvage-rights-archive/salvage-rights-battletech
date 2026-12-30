@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { ARCHAEOLOGY_LEADS } from "../../data/archaeology-leads";
 import { siteRules } from "../../data/site-rules";
 import { SITE_SCENARIOS } from "../../data/site-scenarios";
-import { SCENARIOS_PAGE, SOLARIS7_HOME, siteHref } from "./archaeology";
+import { SCENARIOS_PAGE, SOLARIS7_HOME, siteHref, unitHref } from "./archaeology";
 import { RuleList } from "./HexapodRules";
 import { readWords } from "./forum";
 import { HOUSE_CAMPAIGNS } from "./house-rules";
@@ -39,7 +39,7 @@ export default function ScenarioPage() {
   }
   const scenario = SITE_SCENARIOS.find((one) => one.id === id);
   if (scenario === undefined) return <NotFound back={BACK} what="scenario" />;
-  const { site, maker, name, line, url, language, pages, parts, ours, readOn, force } = scenario;
+  const { site, maker, name, line, url, language, pages, units, parts, ours, readOn, force } = scenario;
   const gone = ARCHAEOLOGY_LEADS.find((lead) => lead.id === site)?.offline === true;
   const english = language === undefined ? undefined : translated(url);
   return (
@@ -76,6 +76,18 @@ export default function ScenarioPage() {
       <section className="ft-house-rule" aria-labelledby="ft-scenario">
         <h2 id="ft-scenario">{force === true ? "The force" : "The battle"}</h2>
         <RuleList rules={parts.map(([title, text]) => ({ letter: "", title, text }))} />
+        {units !== undefined && (
+          <p>
+            {"Its machines, ready to play: "}
+            {units.map(([title, unit], i) => (
+              <span key={unit}>
+                {i > 0 && ", "}
+                <Link to={unitHref(unit)}>{title}</Link>
+              </span>
+            ))}
+            .
+          </p>
+        )}
         {ours !== undefined && <p>{`Our note: ${ours}`}</p>}
       </section>
     </EntryPage>

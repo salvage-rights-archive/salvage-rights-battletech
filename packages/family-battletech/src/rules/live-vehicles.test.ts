@@ -16,6 +16,40 @@ const BLOCKS = ["no-table-row", "no-ammunition-row", "unknown-mount", "jump-equi
 // The two VTOLs' sheets say 54 and 82, a few points over TechManual's sum. The trailer's says 137, for a Cruising MP that a trailer does not have; that is also why it has no card.
 const BV: Readonly<Record<string, number>> = {
   // The four pages of Sorenson Dynamics print these same values.
+  // Of the machines of topics 79344, 79430 and 79436, the sheets say 689 for the engineers' Goblin, 641 for its minesweeper and 680 for the first urban tank; the sensor Ferret has none.
+  "forum-goblin-wieczorek": 617,
+  "forum-goblin-wieczorek-pulse": 621,
+  "forum-goblin-wieczorek-is": 566,
+  "forum-goblin-wieczorek-clan": 643,
+  "forum-goblin-engineer": 443,
+  "forum-goblin-isv-wieczorek": 948,
+  "forum-goblin-isv-wieczorek-snppc": 836,
+  "forum-goblin-isv-cerv": 690,
+  "forum-goblin-isv-cerv-mines": 642,
+  "forum-goblin-isv-arrow": 826,
+  "forum-goblin-isv-aa": 766,
+  "forum-goblin-isv-aa-upgrade": 964,
+  "forum-goblin-isv-urban-1": 678,
+  "forum-goblin-isv-urban-2": 899,
+  "forum-goblin-isv-urban-2-srm": 811,
+  "forum-goblin-isv-urban-3": 686,
+  "forum-goblin-isv-command": 790,
+  "forum-goblin-isv-plasma": 888,
+  "forum-goblin-isv-ltac": 785,
+  "forum-goblin-isv-clan": 1105,
+  "forum-goblin-isv-clan-er": 1086,
+  "forum-goblin-iic": 1188,
+  "forum-goblin-fusion-ppc": 806,
+  "forum-goblin-fusion-laser": 777,
+  "forum-goblin-fusion-blazer": 726,
+  "forum-goblin-casemate-ac20": 667,
+  "forum-goblin-casemate-thumper": 404,
+  "forum-goblin-casemate-field-base": 338,
+  "forum-goblin-recovery": 295,
+  "forum-goblin-recovery-ff": 322,
+  "forum-heavy-recovery-tracked": 193,
+  "forum-ferret-artillery-scout": 17,
+  "forum-ferret-artillery-scout-sensors": 17,
   "forum-sorenson-falcon": 752,
   "forum-sorenson-peregrine": 948,
   "forum-sorenson-kestrel": 918,
@@ -161,8 +195,8 @@ describe("the vehicles of sites still online", () => {
   it("have a build each and a name each", async () => {
     const { vehicles } = await readDigest<LiveVehiclesDigest>(LIVE_VEHICLES_DIGEST);
     expect(Object.keys(vehicles)).toEqual(LIVE_VEHICLES.map((row) => row[0]));
-    expect(LIVE_VEHICLES.length).toBe(172);
-    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(172);
+    expect(LIVE_VEHICLES.length).toBe(205);
+    expect(new Set(LIVE_VEHICLES.map(([, chassis, model]) => `${chassis} ${model}`)).size).toBe(205);
   });
 
   it("weigh what they should, break no rule, have a card, name their page and come to their Battle Value", async () => {

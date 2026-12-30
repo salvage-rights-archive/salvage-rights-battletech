@@ -3182,6 +3182,8 @@ argent-hbk-5d,i,3067,1,4,0,1284,1
 xolara-jwf-1d,i,3032,1,4,0,1369,1
 irregulars-arc-00k,m,3067,3,4,0,2568,5
 irregulars-keg-stand,c,3067,6,3,3,3289,3
+forum-arc-tac,i,3025,3,4,0,1153,1
+forum-arc-ltac,i,3025,3,4,0,1441,1
 fw-arc-6l,i,3050,1,3,0,1464,0
 fw-awesome-jager,i,3025,1,3,0,1396,6
 fw-whk-2a1,i,3053,1,4,4,1927,1

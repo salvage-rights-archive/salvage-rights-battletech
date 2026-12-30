@@ -23,6 +23,8 @@ export interface SiteScenario {
   readonly language?: string;
   /** Where several battles are on one of our pages: the maker's page for each. */
   readonly pages?: readonly (readonly [name: string, url: string])[];
+  /** Its machines among our Fan units, by unit id. */
+  readonly units?: readonly (readonly [name: string, id: string])[];
   readonly parts: readonly (readonly [title: string, text: string])[];
   /** The day the owner read the page by hand, where no program may read the site. */
   readonly readOn?: string;

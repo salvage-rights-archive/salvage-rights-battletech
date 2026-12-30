@@ -11,6 +11,7 @@ export const FORUM_FORCES: readonly SiteScenario[] = [
   {
     ...WIECZOREK, id: "forum-wieczoreks-archers", name: "Wieczorek's Archers", line: "A Lyran mercenary command of 3006 whose 'Mechs are all Archers, nine of them with twin Thumpers.",
     pages: [["Thumper Artillery Cannon Archer, by Daryk", topic(72633)], FERRET],
+    units: [["the cannon Archers of Daryk", "forum-arc-ltac"], ["the scout Ferret", "forum-ferret-artillery-scout"]],
     ours: "The maker rebuilt this command several times. These are the last rosters for 3006 and 3016 and the last history. The history dates Mirage's birth to 1 November 2980; the character sheet made her older, and the maker then moved it to 2977. The ARC-2ST2 and ARC-2S-LTC-A are designs from the forum, and the topic gives no full sheet for them.",
     parts: [
       ["Mirage Wieczorek", "Her parents, Julius and Irina, came from a noble family of Zoetermeer but served in the 12th Star Guards, he as a technician and she as a MechWarrior. Mirage joined the regiment in 2998. She has a gift for old records, designs her own 'Mech changes, and has a taste for tobacco."],
@@ -33,7 +34,8 @@ export const FORUM_FORCES: readonly SiteScenario[] = [
   {
     ...WIECZOREK, id: "forum-kampfgruppe-wieczorek", name: "Kampfgruppe Wieczorek", line: "Artillery Archers for hire to the Tamar Pact in 3151 to 3153, led by the founder's namesake.",
     pages: [GOBLIN, FERRET, ["Tracked Heavy 'Mech Recovery Vehicle", topic(79436)]],
-    ours: "This is the roster for the start of 3153, which the maker called about finished. The \"Wieczorek\" Archers and Goblins are the maker's own refits: the topic gives their weapons but no full sheets. Four of the platoons are among the Fan units: the two armed with the Largo, the Rangers and the jump infantry of an earlier roster.",
+    units: [["the Goblins", "forum-goblin-isv-wieczorek"], ["the scout Ferret", "forum-ferret-artillery-scout"], ["the tracked recovery vehicle", "forum-heavy-recovery-tracked"]],
+    ours: "This is the roster for the start of 3153, which the maker called about finished. The \"Wieczorek\" Archers and Goblins are the maker's own refits. The Goblins are among the Fan units; for these Archers the topic gives weapons but no full sheets. Four of the platoons are among the Fan units: the two armed with the Largo, the Rangers and the jump infantry of an earlier roster.",
     parts: [
       ["Mirage Wieczorek", "Born in 3124, heiress to the family's business on Carlisle, she was raised on a granduncle's stories of the old Archers and named for their founder. She was a cadet at the Nagelring when Clan Wolf and Clan Jade Falcon fought over Tharkad, and served there as a foot soldier; an inferno barrage left her with a fear of fire, and she saw what artillery does to Clan troops. She graduated in 3143 and served in the 15th and later the 26th Arcturan Guards, under Sarah Regis."],
       ["How it began", "A limousine explosion late in 3150 killed most of her family. In 3151 she sold much of what she inherited, had her artillery Archers built by Bowie Industries on Carlisle, and hired crews on Galatea. Regis now led a new Tamar Pact, and Mirage signed on as support for the 21st Centauri Lancers. The first battle, on Pandora against the Jade Falcons, was won, and the Kampfgruppe stayed as its garrison. It calls itself the Krazy Ws."],

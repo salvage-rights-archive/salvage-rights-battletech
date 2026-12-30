@@ -197,6 +197,8 @@ export const UNIT_KIND_IDS = {
     "solaris7-vehicle-844-lsv-5b",
     "solaris7-vehicle-844-lsv-5c",
     "mordel-forum-kickapoo",
+    "forum-ferret-artillery-scout",
+    "forum-ferret-artillery-scout-sensors",
   ],
   WiGEs: [
     "pleiades-dart-sct",

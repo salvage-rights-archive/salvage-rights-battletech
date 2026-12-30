@@ -5,6 +5,7 @@ import { DRAGONS_TEETH_MECHS } from "./dragons-teeth-mechs";
 import { DRAGONS_TEETH } from "./dragons-teeth-ships";
 import { HENDERSON, HENDERSON_MECHS, HENDERSON_WITHOUT_CARD } from "./henderson";
 import { MAGISTRACY, MAGISTRACY_MECHS, MAGISTRACY_WITHOUT_CARD } from "./magistracy-mechs";
+import { FORUM_MECHS } from "./forum-machines";
 import { FUTURE_WARS_MECHS, FUTURE_WARS_SITE } from "./future-wars";
 import { ARGENT_FIRE_SITE, BATTLETEC_SITE, IRREGULARS_SITE, SMALL_MAGAZINE_MECHS, SMALL_MAGAZINE_WITHOUT_CARD, XOLARA_SITE } from "./small-magazines";
 import { SENTINEL_MECHS, SENTINEL_SITE } from "./solaris-sentinel";
@@ -81,6 +82,7 @@ export const LIVE_MECHS: readonly LiveMechRow[] = [
   ...SENTINEL_MECHS,
   ...SMALL_MAGAZINE_MECHS,
   ...FUTURE_WARS_MECHS,
+  ...FORUM_MECHS,
 ];
 
 /** Those with an item or a body that the Alpha Strike conversion has no figure for: they have no complete card. */

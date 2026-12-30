@@ -1,5 +1,6 @@
 // The vehicles that the ComStar blog gives only as printed sheets, and those of the btbooks.ru workshop (data/btbooks-mechs.ts), which gives them as text, as does the DropShipCommand Tech Readout (data/tro42-vehicles.ts). Light index only; what each is made of is in the Dig Digests (rules/live-vehicles.ts).
 // The site is still online, so each links to its page. The blog's rules for them are linked in data/site-rules.ts. Its Heavy Tracked APC (MG) is an official design: not here.
+import { FORUM_VEHICLES } from "./forum-machines";
 import { FUTURE_WARS_VEHICLES } from "./future-wars";
 import { GERMAN_MAGAZINE_VEHICLES } from "./german-magazines";
 import { BTBOOKS } from "./btbooks-mechs";
@@ -13,11 +14,6 @@ export const LIVE_VEHICLES_SITE: LiveMechSite = { id: "comstar_home_blog", maker
 export const LIVE_VEHICLES_PAGE = "https://comstar.home.blog/2022/05/30/infantry-operations/";
 /** The topics of the Mordel's Bar & Grill forum that give these vehicles. */
 export const MORDEL_FORUM_SITE: LiveMechSite = { id: "mordel_forum", maker: "Mordel's Bar & Grill forum" };
-
-/** A topic of the official forum that the owner read by hand on 2026-12-29 and gave us: figures, titles and link only (AGENTS.md, "Before you take anything from a web site"). */
-const BATTLETECH_FORUM: LiveMechSite = { id: "battletech_forum", maker: "BattleTech forum", edition: "total-warfare" };
-const SORENSON = "https://www.battletech.com/forums/index.php/topic,87260.0.html";
-const GOLDEN_LION = "It is of its maker's own alternate universe, the Golden Lion, where Sorenson Dynamics of Torrence builds it; it is no official unit.";
 
 /** Those with no complete Alpha Strike card: a trailer that cannot move by itself, and a layout with mines, one with one-shot SRM 2s, and one with torpedoes. */
 export const LIVE_VEHICLES_WITHOUT_CARD: ReadonlySet<string> = new Set(["comstar-field-gun-trailer-ac10", "btbooks-lionheart-b", ...TRO42_VEHICLES_WITHOUT_CARD]);
@@ -79,8 +75,5 @@ export const LIVE_VEHICLES: readonly LiveVehicleRow[] = [
   ...MAGISTRACY_VEHICLES,
   ...GERMAN_MAGAZINE_VEHICLES,
   ...FUTURE_WARS_VEHICLES,
-  ["forum-sorenson-falcon", "Falcon Hover Tank", "", 41, `${GOLDEN_LION} The first of its line: a well-armored scout with a sensor dispenser at the rear.`, SORENSON, "AlphaMirage", BATTLETECH_FORUM],
-  ["forum-sorenson-peregrine", "Peregrine Hover Tank", "", 41, `${GOLDEN_LION} The Falcon's hull with a fusion engine and a PPC.`, SORENSON, "AlphaMirage", BATTLETECH_FORUM],
-  ["forum-sorenson-kestrel", "Kestrel Hover Tank", "", 41, `${GOLDEN_LION} The Peregrine with a large laser and a second launcher in place of its PPC.`, SORENSON, "AlphaMirage", BATTLETECH_FORUM],
-  ["forum-sorenson-pelican", "Pelican GEV Transport", "", 41, `${GOLDEN_LION} A fast carrier for one jump platoon.`, SORENSON, "AlphaMirage", BATTLETECH_FORUM],
+  ...FORUM_VEHICLES,
 ];
