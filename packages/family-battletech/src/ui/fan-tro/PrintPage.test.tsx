@@ -53,8 +53,8 @@ describe("the list of print files", () => {
   });
 
   it("says that a version of an official ship comes as parts for that ship's miniature", () => {
-    const row = PRINT_ROWS.find(({ kit }) => kit !== undefined);
-    expect(row).toMatchObject({ file: "solaris7-ship-533", kit: "Leopard" });
+    const row = PRINT_ROWS.find(({ file }) => file === "solaris7-ship-533");
+    expect(row).toMatchObject({ kit: "Leopard" });
     expect(printNotes(row === undefined ? [] : [row], "both")).toMatch(/solaris7-ship-533-mini\.zip: .* 10 parts for an official Leopard 22 mm long\..*\r\nsolaris7-ship-533-battlemech\.zip: .* 10 parts for an official Leopard 232 mm long\./);
   });
 
