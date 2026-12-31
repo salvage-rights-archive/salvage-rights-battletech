@@ -3553,6 +3553,8 @@ export const PRINT_SIZES: Readonly<Record<string, number>> = {
   "solaris7-ship-527-mini.zip": 134498,
   "solaris7-ship-528-battlemech.zip": 314828,
   "solaris7-ship-528-mini.zip": 219856,
+  "solaris7-ship-529-battlemech.zip": 671199,
+  "solaris7-ship-529-mini.zip": 428290,
   "solaris7-ship-530-battlemech.zip": 565127,
   "solaris7-ship-530-mini.zip": 485183,
   "solaris7-ship-531-battlemech.zip": 329155,
