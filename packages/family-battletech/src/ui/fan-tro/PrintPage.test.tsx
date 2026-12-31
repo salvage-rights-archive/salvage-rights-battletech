@@ -60,7 +60,7 @@ describe("the list of print files", () => {
 
   it("gives a ship that can't land the AeroTech size only", async () => {
     const row = PRINT_ROWS.find(({ file }) => file === "solaris7-ship-1376");
-    expect(row).toMatchObject({ kit: "Behemoth", heights: { mini: 32 } });
+    expect(row).toMatchObject({ kit: "Behemoth", heights: { mini: 48 } });
     expect(printNotes(row === undefined ? [] : [row], "both")).not.toContain("battlemech.zip");
     site();
     open("/?q=behemoth&size=display");
