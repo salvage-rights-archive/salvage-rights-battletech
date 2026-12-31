@@ -65,7 +65,7 @@ export default function StarSystemPage() {
   }
   const system = data.find((one) => one.id === params.get("id"));
   if (system === undefined) return <NotFound back={BACK} what="star system" />;
-  const { id, name, at, guess, star, facts = [], text = [], bodies = [], read, live } = system;
+  const { id, name, at, guess, star, sources = [], facts = [], text = [], bodies = [], read, live } = system;
   const fields = [
     ...(star === undefined ? [] : [{ label: "Star", value: star }]),
     ...facts.map(([label, value]) => ({ label, value })),
@@ -112,6 +112,16 @@ export default function StarSystemPage() {
             <p key={paragraph}>{paragraph}</p>
           ))}
           {fields.length > 0 && <Fields fields={fields} />}
+        </section>
+      )}
+      {sources.length > 0 && (
+        <section className="ft-panel" aria-labelledby="ft-sources">
+          <h2 id="ft-sources">In the books</h2>
+          <ul>
+            {sources.map(([book, page]) => (
+              <li key={`${book} ${String(page)}`}>{`${book}, p. ${String(page)}`}</li>
+            ))}
+          </ul>
         </section>
       )}
       {bodies.length > 0 && (

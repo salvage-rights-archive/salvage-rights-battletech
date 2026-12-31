@@ -45,6 +45,8 @@ export interface FanSystem {
   /** The year its first world was settled. */
   readonly since?: number;
   readonly star?: string;
+  /** The published books that tell of this system, or of its worlds, with the printed page: [book, page]. */
+  readonly sources?: readonly (readonly [book: string, page: number])[];
   readonly facts?: Facts;
   readonly text?: readonly string[];
   /** Whose words the text is in. */
