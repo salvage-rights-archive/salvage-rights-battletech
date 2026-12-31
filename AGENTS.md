@@ -174,6 +174,11 @@ The owner's rule, for every agent, script and scraper, and for a link you follow
   idea it was, what we kept and what is ours.
 - Credit designers by handle. Leave out real names of private people.
 - Never give players a source file (PDF, zip, scan), and never commit one.
+- **No full model of an official unit in public** (31 December 2026). A version of an official chassis gets a print file only of the parts that differ, to put on the official miniature, and
+  only after they were checked on our own model of the base unit. The one exception is a design changed so much that nothing of the official unit is recognizable. Our full models of official
+  units stay in a private repository. No kitbash guide for now. Our own drawings of official units are fine, in our own pose.
+- **Never the "Unseen" looks** (31 December 2026): no drawing, model or print file follows the original art that came from anime (Warhammer, Marauder, Rifleman, Archer and the others), or
+  any other anime design.
 
 ## Omni units: one entry (19 December 2026)
 

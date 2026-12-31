@@ -50,7 +50,11 @@ describe("the list of print files", () => {
         expect(PRINT_SIZES[name], row.file).toBeGreaterThan(0);
       }
     }
-    expect(PRINT_ROWS.find((row) => row.file === "crockett2c")?.credit).toBe("Unit designer: unknown. Original design art: Paul Pounds.");
+  });
+
+  it("offers no full model of an official chassis: a version of one comes as parts or not at all", () => {
+    const full = PRINT_ROWS.filter(({ kit, file }) => kit === undefined && /^(urban2|urbaniic|urbielite|uberurbie|racoflam|crockett)/.test(file));
+    expect(full).toEqual([]);
   });
 
   it("names the designer of each file in the notes that go with them", () => {

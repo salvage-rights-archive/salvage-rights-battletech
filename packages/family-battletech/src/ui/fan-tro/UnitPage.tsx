@@ -258,6 +258,7 @@ export default function UnitPage() {
         </ul>
       )}
       <p className="ft-entry__meta">
+        {models[0]?.kit !== undefined && `These are only the parts that differ, to put on an official ${models[0].kit} miniature. Scale them if yours has another length. `}
         {models.length > 1 && (byShape ? "One file for each shape of the same unit. " : "The second one changes only the look, so it has no sheet of its own. ")}
         {idea !== undefined && `From an idea by ${sentence(idea.designer)} `}
         {designer !== undefined && designer !== UNKNOWN_DESIGNER && `Idea and original design: ${sentence(designer)} `}

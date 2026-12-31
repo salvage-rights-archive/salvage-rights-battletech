@@ -27,3 +27,7 @@ The BattleTech name for electronic games is a trademark of Microsoft Corporation
 
 This is an unofficial, non-commercial fan project. It is not affiliated with, endorsed by, or licensed by Microsoft
 Corporation, The Topps Company, Inc., Catalyst Game Labs, Harebrained Schemes or Piranha Games.
+
+The fan design Space Ball One is a joke on the ship of the 1987 film Spaceballs, a production of Metro-Goldwyn-Mayer and
+Brooksfilms. SPACEBALLS is a trademark of Metro-Goldwyn-Mayer Studios Inc., part of Amazon MGM Studios. The film, its
+names and its ship belong to their owners, who have no part in this project and have not endorsed or licensed it.

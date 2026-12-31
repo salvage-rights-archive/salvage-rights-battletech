@@ -216,6 +216,7 @@ const manifest: FamilyManifest = {
       "Microsoft Corporation, The Topps Company, Inc., Catalyst Game Labs, Harebrained Schemes or Piranha Games.",
     license: "GPL-3.0-or-later",
     notes: [
+      "The fan design Space Ball One is a joke on the ship of the 1987 film Spaceballs, a production of Metro-Goldwyn-Mayer and Brooksfilms. SPACEBALLS is a trademark of Metro-Goldwyn-Mayer Studios Inc., part of Amazon MGM Studios. The film, its names and its ship belong to their owners, who have no part in this project and have not endorsed or licensed it.",
       "The import from mordel.net uses the API built by MordelBlacknight.",
       "Each imported design is credited to the mordel.net member who created it. The Alpha Strike values we read from mordel.net are shown as Mordel gives them, with the same credit.",
       "The Classic BattleTech section (the import, the editor and the rules checks) was made by the Salvage Rights team.",

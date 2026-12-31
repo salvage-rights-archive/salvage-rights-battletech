@@ -16,6 +16,8 @@ export interface PrintRow extends ListRow {
   readonly heights: Readonly<Record<PrintSize, number>>;
   /** For a DropShip: how many parts its BattleMech size comes in. */
   readonly parts?: number;
+  /** The official ship that these files are only the changed parts for. */
+  readonly kit?: string;
 }
 
 const KINDS: Readonly<Record<string, string>> = { "'Mech": "'Mechs", Vehicle: "Vehicles", "Support vehicle": "Vehicles", "Aerospace fighter": "Fighters", "Conventional fighter": "Fighters", "Small craft": "Ships", DropShip: "Ships", JumpShip: "Ships", WarShip: "Ships", "Space station": "Ships", "Battle armor": "Battle armor", ProtoMech: "ProtoMechs", "Transforming unit": "Transforming units" };
@@ -25,7 +27,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
   ...new Map(
     UNIT_ROWS.flatMap((row) =>
       row.group.models.flatMap((unit) =>
-        printModels(unit.id).map(({ file, mini, display, variant, parts }): [string, PrintRow] => {
+        printModels(unit.id).map(({ file, mini, display, variant, parts, kit }): [string, PrintRow] => {
           // A unit of the team's own has no designer beside its maker.
           const designer = designerOf(unit) ?? unit.maker;
           const idea = teamIdeaOf(unit.id);
@@ -41,6 +43,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
               credit: `Unit designer: ${designer}.${art === undefined ? "" : ` Original design art: ${art}.`}${idea === undefined ? "" : ` From an idea by ${idea.designer}.`}`,
               heights: { mini, display },
               ...(parts !== undefined && { parts }),
+              ...(kit !== undefined && { kit }),
               values: { kind: [KINDS[row.group.type] ?? row.group.type] },
             },
           ];
@@ -68,7 +71,7 @@ export function bytesOf(rows: readonly PrintRow[], choice: SizeChoice, sizes: Re
 }
 
 /** Whether this file is a zip of many parts, which goes in as it is. */
-const inParts = (row: PrintRow, size: PrintSize): boolean => row.parts !== undefined && size === "display";
+const inParts = (row: PrintRow, size: PrintSize): boolean => row.kit !== undefined || (row.parts !== undefined && size === "display");
 /** The name of the model itself, which is published in a zip of its own. */
 const nameIn = (row: PrintRow, size: PrintSize): string => {
   const { name } = printFile(row.file, size, row.parts);
@@ -84,7 +87,7 @@ export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): strin
     "Nobody has test-printed the models yet. Print the minis in resin, and add supports under the parts that hang free.",
     "This is an unofficial fan project. BattleTech, BattleMech and 'Mech are trademarks of The Topps Company, Inc.",
     "",
-    ...rows.flatMap((row) => sizesOf(choice).map((size) => `${nameIn(row, size)}: ${row.name}, ${measure(row.heights[size], size, row.parts)}. ${row.credit}`)),
+    ...rows.flatMap((row) => sizesOf(choice).map((size) => `${nameIn(row, size)}: ${row.name}, ${measure(row.heights[size], size, row.parts, row.kit)}. ${row.credit}`)),
     "",
   ].join("\r\n");
 }

@@ -309,11 +309,13 @@ export interface PrintModel {
   variant?: string;
   /** Only for a DropShip: `mini` is AeroTech size, and `display` is BattleMech size (1:285), a zip of this many parts to put together; its height is then the longest side. */
   parts?: number;
+  /** For a version of an official ship: that ship. Both files are then zips of only the parts that differ, and the sizes are the length of the ship they fit. */
+  kit?: string;
   /** The variant is another shape of the same unit (a fighter mode, an emplacement), not another version. */
   shape?: true;
 }
 
-/** The fan units we have printable models of, by unit id, the unit as listed first. The files are in a repository of their own, salvage-rights-print-files: too large to go offline with the app. */
+/** The fan units we have printable models of, by unit id, the unit as listed first. Never a full model of an official chassis, a version of one included (owner, 2026-12-31): only the parts that differ, as a `kit`. The files are in a repository of their own, salvage-rights-print-files: too large to go offline with the app. */
 const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-l2is-gremlin1", [{ file: "gremlin-gr1", mini: 44, display: 157 }]],
   ["tro42-l2is-gremlin1-a", [{ file: "gremlin-gr1a", mini: 41, display: 145 }]],
@@ -532,26 +534,10 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["tro42-l2is-zealot1", [{ file: "zealot", mini: 33, display: 118 }]],
   ["tro42-l2is-zealot1-6v", [{ file: "zealot6v", mini: 33, display: 118 }]],
   ["tro42-l2is-zealot1-6w", [{ file: "zealot6w", mini: 33, display: 118 }]],
-  ["tro42-l2c-crockett2c", [{ file: "crockett2c", mini: 38, display: 136 }]],
-  ["tro42-l2c-crockett2c-tag", [{ file: "crockett2ctag", mini: 38, display: 136 }]],
-  ["tro42-pub-uberurbie", [{ file: "uberurbie", mini: 25, display: 88 }, { file: "uberurbief", mini: 20, display: 70, variant: "Fighter mode", shape: true }, { file: "uberurbiea", mini: 21, display: 74, variant: "AirMech mode", shape: true }]],
-  ["tro42-pub-rac-of-lam1", [{ file: "racoflam", mini: 25, display: 88 }, { file: "racoflamf", mini: 20, display: 70, variant: "Fighter mode", shape: true }, { file: "racoflama", mini: 21, display: 74, variant: "AirMech mode", shape: true }]],
-  ["tro42-pub-urb-lite", [{ file: "urbielite", mini: 19, display: 67 }]],
   ["tro42-l2is-wolverine1-prime", [{ file: "wolverineomni", mini: 32, display: 114 }]],
   ["tro42-l2is-wolverine1-a", [{ file: "wolverineomnia", mini: 32, display: 114 }]],
   ["tro42-l2is-wolverine1-b", [{ file: "wolverineomnib", mini: 32, display: 114 }]],
   ["tro42-l2is-wolverine1-c", [{ file: "wolverineomnic", mini: 32, display: 114 }]],
-  ["tro42-pub-umr2-omni-prime", [{ file: "urban2", mini: 24, display: 84 }]],
-  ["tro42-pub-umr2-omni-a", [{ file: "urban2a", mini: 24, display: 84 }]],
-  ["tro42-pub-umr2-omni-b", [{ file: "urban2b", mini: 24, display: 84 }]],
-  ["tro42-pub-umr2-omni-c", [{ file: "urban2c", mini: 24, display: 84 }]],
-  ["tro42-pub-umr2-omni-d", [{ file: "urban2d", mini: 24, display: 84 }]],
-  ["tro42-pub-u2c-omni-prime", [{ file: "urbaniic", mini: 24, display: 86 }]],
-  ["tro42-pub-u2c-omni-a", [{ file: "urbaniica", mini: 24, display: 86 }]],
-  ["tro42-pub-u2c-omni-b", [{ file: "urbaniicb", mini: 24, display: 86 }]],
-  ["tro42-pub-u2c-omni-c", [{ file: "urbaniicc", mini: 24, display: 86 }]],
-  ["tro42-pub-u2c-omni-d", [{ file: "urbaniicd", mini: 24, display: 86 }]],
-  ["tro42-l2c-crockett2c-ecm", [{ file: "crockett2cecm", mini: 38, display: 136 }]],
   // Our own designs. A mode with a card of its own is a unit in the list, so its model is under its own id.
   ["team-gabion-gbn-2s", [{ file: "gabion", mini: 22, display: 78 }, { file: "gabiond", mini: 28, display: 99, variant: "Dug in, gun raised", shape: true }]],
   ["team-duke-duk-1sr", [{ file: "duke", mini: 20, display: 71 }]],
@@ -580,17 +566,18 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["team-redoubt-rdt-1-mech", [{ file: "redoubt", mini: 44, display: 159 }]],
   ["team-redoubt-rdt-1-shuttle", [{ file: "redoubts", mini: 26, display: 90 }]],
   ["team-perigrine-falcon-pgfl-1sr", [{ file: "perigrine", mini: 38, display: 135 }, { file: "perigrinef", mini: 19, display: 66, variant: "Fighter mode", shape: true }, { file: "perigrinea", mini: 26, display: 92, variant: "AirMech mode", shape: true }]],
-  ...LOOKS.flatMap(({ id, mini, display, parts }): [string, readonly PrintModel[]][] => (mini === undefined || display === undefined ? [] : [[id, [{ file: id, mini, display, ...(parts !== undefined && { parts }) }]]])),
+  ...LOOKS.flatMap(({ id, mini, display, parts, kit }): [string, readonly PrintModel[]][] => (mini === undefined || display === undefined ? [] : [[id, [{ file: id, mini, display, ...(parts !== undefined && { parts }), ...(kit !== undefined && { kit }) }]]])),
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */
-export function unitModels(id: string): readonly { variant?: string; shape?: true; files: readonly { size: string; url: string }[] }[] {
-  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant, shape, parts }) => ({
+export function unitModels(id: string): readonly { variant?: string; shape?: true; kit?: string; files: readonly { size: string; url: string }[] }[] {
+  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant, shape, parts, kit }) => ({
     ...(variant !== undefined && { variant }),
     ...(shape !== undefined && { shape }),
+    ...(kit !== undefined && { kit }),
     files: [
-      { size: `${sizeName("mini", parts)}, ${String(mini)} mm tall`, url: printFile(file, "mini").url },
-      { size: `${sizeName("display", parts)}, ${measure(display, "display", parts)}`, url: printFile(file, "display", parts).url },
+      { size: `${sizeName("mini", parts)}, ${measure(mini, "mini", parts, kit)}`, url: printFile(file, "mini").url },
+      { size: `${sizeName("display", parts)}, ${measure(display, "display", parts, kit)}`, url: printFile(file, "display", parts).url },
     ],
   }));
 }
@@ -598,8 +585,8 @@ export function unitModels(id: string): readonly { variant?: string; shape?: tru
 /** What a size is called; a DropShip (`parts` given) has sizes of its own. */
 export const sizeName = (size: PrintSize, parts?: number): string => (parts === undefined ? (size === "mini" ? "Mini" : "Display") : size === "mini" ? "AeroTech size" : "BattleMech size");
 /** How large a file's model is, in words. */
-export const measure = (mm: number, size: PrintSize, parts?: number): string =>
-  parts === undefined || size === "mini" ? `${String(mm)} mm tall` : `${String(mm)} mm at its longest, in ${String(parts)} ${parts === 1 ? "part" : "parts"}`;
+export const measure = (mm: number, size: PrintSize, parts?: number, kit?: string): string =>
+  kit !== undefined ? `${String(parts)} parts for an official ${kit} ${String(mm)} mm long` : parts === undefined || size === "mini" ? `${String(mm)} mm tall` : `${String(mm)} mm at its longest, in ${String(parts)} ${parts === 1 ? "part" : "parts"}`;
 
 /** Where the print files are published. GitHub sends them to any page that asks, so the app can pack several into one zip. */
 const PRINT_FILES_URL = "https://raw.githubusercontent.com/salvage-rights-archive/salvage-rights-print-files/main/stl/";

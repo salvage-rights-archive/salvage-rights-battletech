@@ -20,6 +20,8 @@ export interface Look {
   readonly display?: number;
   /** For a DropShip: `display` is then its longest side at BattleMech scale, and this is how many parts it comes in. */
   readonly parts?: number;
+  /** For a version of an official ship: that ship. The print files are then only the parts that differ, to put on an official miniature, `parts` of them in each size, and `mini` and `display` are the ship's length they are made for. */
+  readonly kit?: string;
   readonly made: string;
 }
 

@@ -27,7 +27,7 @@ try {
       const files = ["mini", "display"].map((size) => {
         const { name } = printFile(row.file, size, row.parts);
         if (!sizes[name]) missing.push(name);
-        return `[${sizeName(size, row.parts)}, ${measure(row.heights[size], size, row.parts)}](stl/${name})`;
+        return `[${sizeName(size, row.parts)}, ${measure(row.heights[size], size, row.parts, row.kit)}](stl/${name})`;
       });
       lines.push(`| ${cell(row.name)} | ${cell(row.credit.replaceAll("..", "."))} | ${files.join("<br>")} |`);
     }

@@ -165,8 +165,8 @@ export default function PrintPage() {
               {(["mini", "display"] as const).map((size) => {
                 const { name, url } = printFile(row.file, size, row.parts);
                 return (
-                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(row.heights[size], size, row.parts)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
-                    {sizeName(size, row.parts)} <span>{`${String(row.heights[size])} mm`}</span>
+                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(row.heights[size], size, row.parts, row.kit)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
+                    {sizeName(size, row.parts)} <span>{row.kit === undefined ? `${String(row.heights[size])} mm` : `${String(row.parts)} parts`}</span>
                   </a>
                 );
               })}
@@ -191,6 +191,10 @@ export default function PrintPage() {
           <p>
             A DropShip comes in AeroTech size, on the 32 mm base, and in BattleMech size (1:285), to stand beside the &apos;Mechs. The large one is cut into parts for a 220 x 220 mm printer
             bed, with dowels to join them and a guide in its zip. Most designs give no size, so we worked it out from the ship&apos;s tonnage.
+          </p>
+          <p>
+            There is no full model of an official unit here. For a fan version of one we give only the parts that differ, where we have made them, to put on the official miniature. The size
+            named is the length of the miniature they fit: scale them if yours is longer or shorter.
           </p>
           <p>The front edge of the base has the make and model, and the underside names the team and the unit&apos;s designer.</p>
           <p>Nobody has test-printed them yet. Print the minis in resin, and add supports under the arms, the guns and other parts that hang free.</p>

@@ -10,6 +10,11 @@ import type { DigestReader } from "./solaris7-sheets";
 import { SOLARIS7_FIGHTERS } from "../data/solaris7-units";
 import type { Solaris7UnitRow } from "../data/solaris7-units";
 
+/** What else a sheet has to say of one design. The book this one opens under has no rules levels, so the words say where it stands. */
+const ALSO: Readonly<Record<string, string>> = {
+  "solaris7-ship-1166": "Unlimited: a joke on the film Spaceballs, which we place at our highest rules level. SPACEBALLS is a trademark of Metro-Goldwyn-Mayer Studios Inc., which has no part in this.",
+};
+
 const BY_ID = new Map(SOLARIS7_FIGHTERS.map((row) => [row[0], row]));
 export const solaris7FighterRow = (id: string): Solaris7UnitRow | undefined => BY_ID.get(id);
 
@@ -22,6 +27,6 @@ export async function solaris7FighterOf(id: string, read: DigestReader): Promise
   const file = (await loadSheets(row, read, (sheets) => sheets.fighters?.[id] !== undefined)).fighters?.[id];
   if (file === undefined) return undefined;
   const record = structuredClone(file[6]);
-  record.notes = { ...record.notes, notes: [solaris7Credit(row), solaris7Edition(file[5], record.editionId), solaris7Notes(file, FIGHTER_REMARKS, { over: record.asDesigned?.overTons ?? 0 })].join(" ") };
+  record.notes = { ...record.notes, notes: [solaris7Credit(row), solaris7Edition(file[5], record.editionId), solaris7Notes(file, FIGHTER_REMARKS, { over: record.asDesigned?.overTons ?? 0 }), ...(ALSO[id] === undefined ? [] : [ALSO[id]])].join(" ") };
   return record;
 }
