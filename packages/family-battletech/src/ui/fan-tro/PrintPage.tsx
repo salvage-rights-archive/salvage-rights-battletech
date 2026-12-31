@@ -5,7 +5,7 @@ import { Link, useLocation } from "react-router";
 import { useWide } from "../frame/useWide";
 import { downloadBlob } from "../storage";
 import { FAN_TRO_HOME } from "./archaeology";
-import { PRINT_ROWS, bytesOf, filesOf, zipPrintFiles } from "./print-files";
+import { PRINT_ROWS, bytesOf, filesOf, partsOf, zipPrintFiles } from "./print-files";
 import type { SizeChoice } from "./print-files";
 import { measure, printFile, sizeName } from "./unit-drawings";
 import "../classic.scss";
@@ -165,8 +165,8 @@ export default function PrintPage() {
               {filesOf(row, "both").map(({ size, mm }) => {
                 const { name, url } = printFile(row.file, size, row.parts);
                 return (
-                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(mm, size, row.parts, row.kit)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
-                    {sizeName(size, row.parts)} <span>{row.kit === undefined ? `${String(mm)} mm` : `${String(row.parts)} parts`}</span>
+                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(mm, size, partsOf(row, size), row.kit)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
+                    {sizeName(size, row.parts)} <span>{row.kit === undefined ? `${String(mm)} mm` : `${String(partsOf(row, size))} parts`}</span>
                   </a>
                 );
               })}

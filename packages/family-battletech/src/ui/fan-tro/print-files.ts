@@ -19,7 +19,12 @@ export interface PrintRow extends ListRow {
   readonly parts?: number;
   /** The official ship that these files are only the changed parts for. */
   readonly kit?: string;
+  /** How many parts its AeroTech size has, where that is not `parts`. */
+  readonly miniParts?: number;
 }
+
+/** How many parts this size of a row comes in. */
+export const partsOf = (row: PrintRow, size: PrintSize): number | undefined => (size === "mini" ? (row.miniParts ?? row.parts) : row.parts);
 
 const KINDS: Readonly<Record<string, string>> = { "'Mech": "'Mechs", Vehicle: "Vehicles", "Support vehicle": "Vehicles", "Aerospace fighter": "Fighters", "Conventional fighter": "Fighters", "Small craft": "Ships", DropShip: "Ships", JumpShip: "Ships", WarShip: "Ships", "Space station": "Ships", "Battle armor": "Battle armor", ProtoMech: "ProtoMechs", "Transforming unit": "Transforming units" };
 
@@ -28,7 +33,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
   ...new Map(
     UNIT_ROWS.flatMap((row) =>
       row.group.models.flatMap((unit) =>
-        printModels(unit.id).map(({ file, mini, display, variant, parts, kit }): [string, PrintRow] => {
+        printModels(unit.id).map(({ file, mini, display, variant, parts, kit, miniParts }): [string, PrintRow] => {
           // A unit of the team's own has no designer beside its maker.
           const designer = designerOf(unit) ?? unit.maker;
           const idea = teamIdeaOf(unit.id);
@@ -45,6 +50,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
               heights: { mini, ...(display !== undefined && { display }) },
               ...(parts !== undefined && { parts }),
               ...(kit !== undefined && { kit }),
+              ...(miniParts !== undefined && { miniParts }),
               values: { kind: [KINDS[row.group.type] ?? row.group.type] },
             },
           ];
@@ -94,7 +100,7 @@ export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): strin
     "Nobody has test-printed the models yet. Print the minis in resin, and add supports under the parts that hang free.",
     "This is an unofficial fan project. BattleTech, BattleMech and 'Mech are trademarks of The Topps Company, Inc.",
     "",
-    ...rows.flatMap((row) => filesOf(row, choice).map(({ size, mm }) => `${nameIn(row, size)}: ${row.name}, ${measure(mm, size, row.parts, row.kit)}. ${row.credit}`)),
+    ...rows.flatMap((row) => filesOf(row, choice).map(({ size, mm }) => `${nameIn(row, size)}: ${row.name}, ${measure(mm, size, partsOf(row, size), row.kit)}. ${row.credit}`)),
     "",
   ].join("\r\n");
 }
