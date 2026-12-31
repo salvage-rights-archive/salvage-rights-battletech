@@ -8,7 +8,7 @@ import { FAN_SYSTEM_COUNT } from "../../data/fan-planets";
 import { CREATOR_ROWS } from "./creators";
 import { FANZINE_ROWS, GEAR_COUNT, SCENARIO_ROWS, SITE_ROWS, UNIT_ROWS } from "./fan-lists";
 import { FICTION_COUNT } from "./fiction";
-import { PRINT_ROWS } from "./print-files";
+import { PRINT_ROWS, filesOf } from "./print-files";
 import { MarkKey } from "./WiringMark";
 import "../classic.scss";
 import "./fan-tro.scss";
@@ -16,7 +16,7 @@ import "./fan-tro.scss";
 const tile = (id: string, to: string, name: string, picture: string, n: number, noun: string): LauncherTile => ({ id, to, name, picture: battletechImage(picture).src, note: `${n.toLocaleString("en-US")} ${noun}` });
 const TILES: readonly LauncherTile[] = [
   tile("units", FAN_UNITS_PAGE, "Units", "fan-units", UNIT_ROWS.length, "chassis"),
-  tile("print", PRINT_PAGE, "3D print files", "fan-print", PRINT_ROWS.length, `models, ${(PRINT_ROWS.length * 2).toLocaleString("en-US")} files`), // each comes in two sizes
+  tile("print", PRINT_PAGE, "3D print files", "fan-print", PRINT_ROWS.length, `models, ${PRINT_ROWS.reduce((sum, row) => sum + filesOf(row, "both").length, 0).toLocaleString("en-US")} files`),
   tile("gear", GEAR_PAGE, "Equipment", "fan-gear", GEAR_COUNT, "items"),
   tile("scenarios", SCENARIOS_PAGE, "Scenarios", "fan-scenarios", SCENARIO_ROWS.length, "to play"),
   tile("planets", PLANETS_PAGE, "Planets", "fan-planets", FAN_SYSTEM_COUNT, "fan systems"),

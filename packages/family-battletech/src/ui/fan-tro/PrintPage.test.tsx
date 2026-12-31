@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PRINT_SIZES } from "../../artwork/print-sizes";
-import { PRINT_ROWS, printNotes, sizesOf } from "./print-files";
+import { PRINT_ROWS, filesOf, printNotes } from "./print-files";
 import PrintPage from "./PrintPage";
 import { MODEL_IDS, printFile, printModels } from "./unit-drawings";
 import { packEntry, zipOf } from "./zip";
@@ -45,7 +45,7 @@ describe("the list of print files", () => {
     expect(PRINT_ROWS).toHaveLength(files.size);
     for (const row of PRINT_ROWS) {
       expect(row.values?.["kind"]?.[0], row.file).toMatch(/^('Mechs|Vehicles|Fighters|Transforming units|Ships|Battle armor|ProtoMechs)$/);
-      for (const size of sizesOf("both")) {
+      for (const { size } of filesOf(row, "both")) {
         const { name } = printFile(row.file, size, row.parts);
         expect(PRINT_SIZES[name], row.file).toBeGreaterThan(0);
       }
@@ -56,6 +56,17 @@ describe("the list of print files", () => {
     const row = PRINT_ROWS.find(({ file }) => file === "solaris7-ship-533");
     expect(row).toMatchObject({ kit: "Leopard" });
     expect(printNotes(row === undefined ? [] : [row], "both")).toMatch(/solaris7-ship-533-mini\.zip: .* 10 parts for an official Leopard 22 mm long\..*\r\nsolaris7-ship-533-battlemech\.zip: .* 10 parts for an official Leopard 232 mm long\./);
+  });
+
+  it("gives a ship that can't land the AeroTech size only", async () => {
+    const row = PRINT_ROWS.find(({ file }) => file === "solaris7-ship-1376");
+    expect(row).toMatchObject({ kit: "Behemoth", heights: { mini: 32 } });
+    expect(printNotes(row === undefined ? [] : [row], "both")).not.toContain("battlemech.zip");
+    site();
+    open("/?q=behemoth&size=display");
+    expect(screen.queryByRole("link", { name: /BattleMech size/ })).toBeNull();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Behemoth CV" }));
+    expect(says()).toBe("What you ticked has no file in this size.");
   });
 
   it("offers no full model of an official chassis: a version of one comes as parts or not at all", () => {

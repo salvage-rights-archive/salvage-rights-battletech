@@ -305,7 +305,8 @@ export type PrintSize = "mini" | "display";
 export interface PrintModel {
   file: string;
   mini: number;
-  display: number;
+  /** Left out for a ship that can't land: it is never on the ground beside the 'Mechs, so it has the AeroTech size only (owner, 2026-12-31). */
+  display?: number;
   variant?: string;
   /** Only for a DropShip: `mini` is AeroTech size, and `display` is BattleMech size (1:285), a zip of this many parts to put together; its height is then the longest side. */
   parts?: number;
@@ -566,7 +567,7 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["team-redoubt-rdt-1-mech", [{ file: "redoubt", mini: 44, display: 159 }]],
   ["team-redoubt-rdt-1-shuttle", [{ file: "redoubts", mini: 26, display: 90 }]],
   ["team-perigrine-falcon-pgfl-1sr", [{ file: "perigrine", mini: 38, display: 135 }, { file: "perigrinef", mini: 19, display: 66, variant: "Fighter mode", shape: true }, { file: "perigrinea", mini: 26, display: 92, variant: "AirMech mode", shape: true }]],
-  ...LOOKS.flatMap(({ id, mini, display, parts, kit }): [string, readonly PrintModel[]][] => (mini === undefined || display === undefined ? [] : [[id, [{ file: id, mini, display, ...(parts !== undefined && { parts }), ...(kit !== undefined && { kit }) }]]])),
+  ...LOOKS.flatMap(({ id, mini, display, parts, kit }): [string, readonly PrintModel[]][] => (mini === undefined || (display === undefined && kit === undefined) ? [] : [[id, [{ file: id, mini, ...(display !== undefined && { display }), ...(parts !== undefined && { parts }), ...(kit !== undefined && { kit }) }]]])),
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */
@@ -577,7 +578,7 @@ export function unitModels(id: string): readonly { variant?: string; shape?: tru
     ...(kit !== undefined && { kit }),
     files: [
       { size: `${sizeName("mini", parts)}, ${measure(mini, "mini", parts, kit)}`, url: printFile(file, "mini").url },
-      { size: `${sizeName("display", parts)}, ${measure(display, "display", parts, kit)}`, url: printFile(file, "display", parts).url },
+      ...(display === undefined ? [] : [{ size: `${sizeName("display", parts)}, ${measure(display, "display", parts, kit)}`, url: printFile(file, "display", parts).url }]),
     ],
   }));
 }

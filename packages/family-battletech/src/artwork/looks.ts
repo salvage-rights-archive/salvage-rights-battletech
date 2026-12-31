@@ -15,7 +15,7 @@ export interface Look {
   readonly shows: string;
   /** The sentence of the prompt that says what the machine is. */
   readonly machine: string;
-  /** How tall the two print files stand, in millimetres; left out where there are none yet. */
+  /** How tall the two print files stand, in millimetres; left out where there are none yet, and `display` alone for a ship that can't land. */
   readonly mini?: number;
   readonly display?: number;
   /** For a DropShip: `display` is then its longest side at BattleMech scale, and this is how many parts it comes in. */

@@ -5,7 +5,7 @@ import { Link, useLocation } from "react-router";
 import { useWide } from "../frame/useWide";
 import { downloadBlob } from "../storage";
 import { FAN_TRO_HOME } from "./archaeology";
-import { PRINT_ROWS, bytesOf, sizesOf, zipPrintFiles } from "./print-files";
+import { PRINT_ROWS, bytesOf, filesOf, zipPrintFiles } from "./print-files";
 import type { SizeChoice } from "./print-files";
 import { measure, printFile, sizeName } from "./unit-drawings";
 import "../classic.scss";
@@ -60,7 +60,7 @@ export default function PrintPage() {
   const pages = Math.max(1, Math.ceil(found.length / perPage));
   const page = clampPage(params.get("p"), pages);
   const chosen = PRINT_ROWS.filter((row) => ticked.has(row.id));
-  const count = chosen.length * sizesOf(choice).length;
+  const count = chosen.reduce((sum, row) => sum + filesOf(row, choice).length, 0);
   const bytes = bytesOf(chosen, choice, sizes);
   const allTicked = found.length > 0 && found.every((row) => ticked.has(row.id));
 
@@ -104,7 +104,7 @@ export default function PrintPage() {
         : job?.state === "saved"
           ? `The zip is made, with ${files(job.of)} in it. Look in your downloads.`
           : count === 0
-            ? "Tick the models you want."
+            ? chosen.length === 0 ? "Tick the models you want." : "What you ticked has no file in this size."
             : `${files(count)} ticked${bytes === undefined ? "" : `, ${megabytes(bytes)} to fetch`}.`;
 
   return (
@@ -162,11 +162,11 @@ export default function PrintPage() {
               <span className="ft-print__what">
                 <Link to={row.to} state={{ from: `${pathname}${search}`, label: "3D print files" }}>{row.name}</Link> <span>{row.meta}</span>
               </span>
-              {(["mini", "display"] as const).map((size) => {
+              {filesOf(row, "both").map(({ size, mm }) => {
                 const { name, url } = printFile(row.file, size, row.parts);
                 return (
-                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(row.heights[size], size, row.parts, row.kit)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
-                    {sizeName(size, row.parts)} <span>{row.kit === undefined ? `${String(row.heights[size])} mm` : `${String(row.parts)} parts`}</span>
+                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(mm, size, row.parts, row.kit)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
+                    {sizeName(size, row.parts)} <span>{row.kit === undefined ? `${String(mm)} mm` : `${String(row.parts)} parts`}</span>
                   </a>
                 );
               })}
@@ -194,7 +194,7 @@ export default function PrintPage() {
           </p>
           <p>
             There is no full model of an official unit here. For a fan version of one we give only the parts that differ, where we have made them, to put on the official miniature. The size
-            named is the length of the miniature they fit: scale them if yours is longer or shorter.
+            named is the length of the miniature they fit: scale them if yours is longer or shorter. A ship that cannot land has no BattleMech size.
           </p>
           <p>The front edge of the base has the make and model, and the underside names the team and the unit&apos;s designer.</p>
           <p>Nobody has test-printed them yet. Print the minis in resin, and add supports under the arms, the guns and other parts that hang free.</p>

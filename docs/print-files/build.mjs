@@ -24,7 +24,7 @@ try {
   for (const kind of kinds) {
     lines.push(`## ${kind}`, "", "| Unit | Credit | Files |", "| --- | --- | --- |");
     for (const row of PRINT_ROWS.filter(({ values }) => values.kind[0] === kind)) {
-      const files = ["mini", "display"].map((size) => {
+      const files = ["mini", "display"].filter((size) => row.heights[size] !== undefined).map((size) => {
         const { name } = printFile(row.file, size, row.parts);
         if (!sizes[name]) missing.push(name);
         return `[${sizeName(size, row.parts)}, ${measure(row.heights[size], size, row.parts, row.kit)}](stl/${name})`;

@@ -13,7 +13,8 @@ export interface PrintRow extends ListRow {
   readonly to: string;
   /** Who the unit is credited to, in words. */
   readonly credit: string;
-  readonly heights: Readonly<Record<PrintSize, number>>;
+  /** The files there are, with their size in millimetres. A ship that can't land has no BattleMech size. */
+  readonly heights: { readonly mini: number; readonly display?: number };
   /** For a DropShip: how many parts its BattleMech size comes in. */
   readonly parts?: number;
   /** The official ship that these files are only the changed parts for. */
@@ -41,7 +42,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
               name: variant === undefined ? unit.name : `${unit.name}: ${variant.charAt(0).toLowerCase()}${variant.slice(1)}`,
               meta: designer !== UNKNOWN_DESIGNER ? `By ${designer}` : art === undefined ? "Designer unknown" : `Original design art: ${art}`,
               credit: `Unit designer: ${designer}.${art === undefined ? "" : ` Original design art: ${art}.`}${idea === undefined ? "" : ` From an idea by ${idea.designer}.`}`,
-              heights: { mini, display },
+              heights: { mini, ...(display !== undefined && { display }) },
               ...(parts !== undefined && { parts }),
               ...(kit !== undefined && { kit }),
               values: { kind: [KINDS[row.group.type] ?? row.group.type] },
@@ -56,12 +57,18 @@ export const PRINT_ROWS: readonly PrintRow[] = [
 /** Which files of a model to take. */
 export type SizeChoice = PrintSize | "both";
 export const sizesOf = (choice: SizeChoice): readonly PrintSize[] => (choice === "both" ? ["mini", "display"] : [choice]);
+/** The files of one model at this choice, each with its size in millimetres. */
+export const filesOf = (row: PrintRow, choice: SizeChoice): readonly { readonly size: PrintSize; readonly mm: number }[] =>
+  sizesOf(choice).flatMap((size) => {
+    const mm = row.heights[size];
+    return mm === undefined ? [] : [{ size, mm }];
+  });
 
 /** The bytes of these rows' files; undefined where the list of sizes is not here, or misses one. */
 export function bytesOf(rows: readonly PrintRow[], choice: SizeChoice, sizes: Readonly<Record<string, number>> | undefined): number | undefined {
   let sum = 0;
   for (const row of rows) {
-    for (const size of sizesOf(choice)) {
+    for (const { size } of filesOf(row, choice)) {
       const bytes = sizes?.[printFile(row.file, size, row.parts).name];
       if (bytes === undefined) return undefined;
       sum += bytes;
@@ -87,7 +94,7 @@ export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): strin
     "Nobody has test-printed the models yet. Print the minis in resin, and add supports under the parts that hang free.",
     "This is an unofficial fan project. BattleTech, BattleMech and 'Mech are trademarks of The Topps Company, Inc.",
     "",
-    ...rows.flatMap((row) => sizesOf(choice).map((size) => `${nameIn(row, size)}: ${row.name}, ${measure(row.heights[size], size, row.parts, row.kit)}. ${row.credit}`)),
+    ...rows.flatMap((row) => filesOf(row, choice).map(({ size, mm }) => `${nameIn(row, size)}: ${row.name}, ${measure(mm, size, row.parts, row.kit)}. ${row.credit}`)),
     "",
   ].join("\r\n");
 }
@@ -96,7 +103,7 @@ const AT_ONCE = 4;
 /** Fetches the files, a few at a time, and packs them. `stop` ends it, and the first file that fails ends the rest: a zip with a file missing would look whole. */
 export async function zipPrintFiles(rows: readonly PrintRow[], choice: SizeChoice, stop: AbortController, onDone: (files: number) => void): Promise<Blob> {
   const { packEntry, unpackOne, zipOf } = await import("./zip");
-  const wanted = rows.flatMap((row) => sizesOf(choice).map((size) => ({ url: printFile(row.file, size, row.parts).url, name: nameIn(row, size), whole: inParts(row, size) })));
+  const wanted = rows.flatMap((row) => filesOf(row, choice).map(({ size }) => ({ url: printFile(row.file, size, row.parts).url, name: nameIn(row, size), whole: inParts(row, size) })));
   const packed: Awaited<ReturnType<typeof packEntry>>[] = [];
   let next = 0;
   let done = 0;
