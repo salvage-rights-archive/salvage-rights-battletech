@@ -12,7 +12,9 @@ const server = await createServer({ mode: "dev", configFile: join(ROOT, "package
 try {
   const { BATTLETECH_IMAGES } = await server.ssrLoadModule(join(ART, "images.ts"));
   const drawings = new Map(BATTLETECH_IMAGES.filter(({ file }) => file.endsWith(".webp")).map((image) => [basename(image.file, ".webp"), image]));
-  const names = readdirSync(join(REPOSITORY, "full")).map((name) => basename(name, ".png"));
+  // Drawings the app no longer shows; their files stay, because older copies of the app still read them.
+  const withdrawn = new Set(JSON.parse(readFileSync(join(import.meta.dirname, "withdrawn.json"), "utf8")));
+  const names = readdirSync(join(REPOSITORY, "full")).map((name) => basename(name, ".png")).filter((name) => drawings.has(name) || !withdrawn.has(name));
   const wrong = [
     ...names.filter((name) => !drawings.has(name)).map((name) => `${name}: not in the app's list`),
     ...[...drawings.keys()].filter((name) => !names.includes(name)).map((name) => `${name}: no full-size drawing`),

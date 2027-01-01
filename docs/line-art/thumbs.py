@@ -1,7 +1,7 @@
 """python3 docs/line-art/thumbs.py [folder of salvage-rights-line-art]
 Makes the small picture of every new or changed drawing in that repository's full/, in its thumb/ and in the app, which keeps only the small ones.
 Small means 400 pixels, four greys, lossless WebP: about 8 KB. At 320 pixels, or with three greys, the fine lines break up."""
-import io, os, sys
+import io, json, os, sys
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
@@ -26,12 +26,16 @@ def write(path, data):
 
 def main():
     looks = set(line.split('"id": "')[1].split('"')[0] for line in open(os.path.join(ART, "looks-list.ts"), encoding="utf8") if line.startswith('  {"id": "'))
+    # Withdrawn drawings stay in the repository, but no longer go into the app.
+    withdrawn = set(json.load(open(os.path.join(ROOT, "docs/line-art/withdrawn.json"), encoding="utf8"))) - looks
     made = 0
     names = sorted(name[:-4] for name in os.listdir(os.path.join(REPOSITORY, "full")) if name.endswith(".png"))
     for name in names:
         full, small = os.path.join(REPOSITORY, "full", f"{name}.png"), os.path.join(REPOSITORY, "thumb", f"{name}.webp")
         if not os.path.exists(small) or os.path.getmtime(full) > os.path.getmtime(small):
             write(small, thumb(full))
+        if name in withdrawn:
+            continue
         made += write(os.path.join(ART, "looks" if name in looks else "", f"{name}.webp"), open(small, "rb").read())
     print(len(names), "drawings,", made, "new or changed in the app")
 
