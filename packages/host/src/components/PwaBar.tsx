@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { addToDevice, applyUpdate, useAppSize, usePwa } from "../pwa";
+import { DownloadBar } from "./DownloadBar";
 import { addProblem, spaceWords, useFreeSpace } from "../space";
 
 /**
@@ -58,8 +59,15 @@ export function PwaBar() {
   ].filter(Boolean);
 
   return (
-    <div className="sr-pwa-bar" aria-live="polite">
-      {messages}
+    <div className="sr-pwa-bar">
+      <div aria-live="polite">
+        {messages}
+      </div>
+      {pwa.progress !== undefined && (
+        <p className="sr-pwa-bar__item">
+          <DownloadBar label={pwa.copy === "kept" ? "Downloading a new version" : "Downloading BattleTech"} {...pwa.progress} />
+        </p>
+      )}
     </div>
   );
 }

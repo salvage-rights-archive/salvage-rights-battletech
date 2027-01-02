@@ -12,11 +12,18 @@ const CHECK_EVERY_MS = 60 * 60 * 1000;
 /** How long the worker may take to fetch the app's files again. */
 const REFILL_MS = 120_000;
 
+/** How far the download that is going on has come, in files. */
+export interface Progress {
+  done: number;
+  total: number;
+}
+
 export interface PwaState {
   /** Is the app kept on this device? "unknown" until the browser has said. */
   copy: "unknown" | "unavailable" | "none" | "adding" | "kept";
   /** A new version is installed and waiting. */
   updateReady: boolean;
+  progress?: Progress;
   /** The app was added while this page was open, and that has not been announced for long. */
   offlineReady: boolean;
   online: boolean;
@@ -80,13 +87,19 @@ export function watchRegistration(registration: ServiceWorkerRegistration): void
   const follow = (worker: ServiceWorker) => {
     const firstInstall = registration.active === null;
     const check = () => {
-      if (worker.state === "installed" && !firstInstall) set({ updateReady: true });
+      if (worker.state !== "installing") set({ progress: undefined });
+      if (worker.state === "installed") {
+        if (!firstInstall) set({ updateReady: true });
+        // Nothing older runs, so there is nothing to wait for. A version that was waiting when the browser was closed does not always start by itself.
+        else worker.postMessage("SKIP_WAITING");
+      }
       if (worker.state === "activated" && firstInstall) announceOfflineReady();
     };
     worker.addEventListener("statechange", check);
     check();
   };
   if (registration.waiting && registration.active !== null) set({ updateReady: true });
+  if (registration.waiting && registration.active === null) follow(registration.waiting);
   if (registration.installing) follow(registration.installing);
   registration.addEventListener("updatefound", () => {
     if (registration.installing) follow(registration.installing);
@@ -160,7 +173,7 @@ export async function addToDevice(): Promise<boolean> {
   } catch (error) {
     console.warn("BattleTech could not be set up for offline use.", error);
     await clearCopy().catch(() => undefined);
-    set({ copy: "none" });
+    set({ copy: "none", progress: undefined });
     return false;
   }
 }
@@ -302,6 +315,12 @@ export function startPwa(): void {
   if (!("serviceWorker" in navigator)) {
     set({ copy: "unavailable" });
     return;
+  }
+  // The worker tells how far its download is (vite/service-worker.ts).
+  if (typeof BroadcastChannel !== "undefined") {
+    new BroadcastChannel(`${CACHE_PREFIX}progress`).onmessage = (event: MessageEvent<Progress | null>) => {
+      set({ progress: event.data ?? undefined });
+    };
   }
   // Reload only after the person asked for the update; a worker taking over at first install changes nothing.
   navigator.serviceWorker.addEventListener("controllerchange", () => {

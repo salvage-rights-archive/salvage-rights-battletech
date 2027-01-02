@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { addToDevice, removeFromDevice, useAppSize, usePwa } from "../pwa";
+import { DownloadBar } from "./DownloadBar";
 import { addProblem, spaceWords, useFreeSpace } from "../space";
 
 /** The part of Settings that keeps BattleTech on this device for use without a connection, or takes it off again. */
 export function OnThisDevice() {
-  const { copy, online } = usePwa();
+  const { copy, online, progress } = usePwa();
   const size = useAppSize(copy);
   const free = useFreeSpace(copy);
   const [failed, setFailed] = useState<"add" | "remove">();
@@ -25,6 +26,7 @@ export function OnThisDevice() {
         {copy === "adding" && <p>Adding BattleTech to this device…</p>}
         {copy === "kept" && <p>BattleTech is on this device and works without a connection.</p>}
       </div>
+      {copy === "adding" && progress !== undefined && <p><DownloadBar label="Downloading BattleTech" {...progress} /></p>}
       {(copy === "none" || copy === "adding") && (
         <button type="button" className="sr-settings__button" disabled={copy === "adding"} onClick={() => { run("add"); }}>
           Add BattleTech

@@ -17,6 +17,7 @@ describe("hasUnsavedEdits", () => {
 
 interface FakeWorker extends EventTarget {
   state: string;
+  postMessage: (message: string) => void;
 }
 interface FakeRegistration extends EventTarget {
   installing: FakeWorker | null;
@@ -28,7 +29,7 @@ interface FakeRegistration extends EventTarget {
 function install(running: boolean, finish: string[]): void {
   const registration = Object.assign(new EventTarget(), { installing: null, waiting: null, active: running ? Object.assign(new EventTarget(), { state: "activated" }) : null }) as FakeRegistration;
   watchRegistration(registration as unknown as ServiceWorkerRegistration);
-  const worker = Object.assign(new EventTarget(), { state: "installing" }) as FakeWorker;
+  const worker = Object.assign(new EventTarget(), { state: "installing", postMessage: () => undefined }) as FakeWorker;
   registration.installing = worker;
   registration.dispatchEvent(new Event("updatefound"));
   for (const state of finish) {
@@ -49,6 +50,15 @@ describe("watchRegistration", () => {
   it("a worker installed while another one runs is an update", () => {
     install(true, ["installed"]);
     expect(renderHook(() => usePwa()).result.current.updateReady).toBe(true);
+  });
+});
+
+describe("a version that was still waiting when the browser closed", () => {
+  it("is told to start, for no older one runs", () => {
+    const postMessage = vi.fn();
+    const waiting = Object.assign(new EventTarget(), { state: "installed", postMessage });
+    watchRegistration(Object.assign(new EventTarget(), { installing: null, waiting, active: null }) as unknown as ServiceWorkerRegistration);
+    expect(postMessage).toHaveBeenCalledWith("SKIP_WAITING");
   });
 });
 

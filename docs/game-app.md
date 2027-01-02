@@ -23,6 +23,10 @@ What a game must have and what it must leave alone is written down in the main r
   version already on the device (`packages/host/vite/service-worker.ts`). The build writes an import map into `index.html` (`build.chunkImportMap`, an
   experimental option of Vite), so that one changed script does not rename the scripts that import it. The page's security policy names the map by
   its hash (`packages/host/vite/csp-plugin.ts`). A web worker's script cannot use the map: one that imports shared scripts would need another way.
+- **Progress.** While the worker downloads, it tells `{ done, total }` in files, and `null` when it is over, on the `BroadcastChannel`
+  `sr-app:battletech:progress`; this app and Salvage Rights show a bar with it. A download that sends nothing for 30 seconds is asked for again.
+- **A version that was still waiting when the browser closed** is the only one the browser has the next time. It is sent `SKIP_WAITING` at once, because by
+  itself it starts no sooner than a page of this folder is opened (`watchRegistration` in `packages/host/src/pwa.ts`).
 - **Devices that had the old app**, from when BattleTech was part of Salvage Rights, get BattleTech added once without asking, unless the player had
   hidden it. Whichever app is opened first does it and sets `sr-moved:battletech` (`localStorage`).
 - **Saved work** stays where it always was, in the database `salvage-rights:battletech`. The kept Dig Digests are in `salvage-rights:digests`.
