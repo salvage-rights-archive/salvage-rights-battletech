@@ -271,6 +271,9 @@ const LOOK_IDS: ReadonlySet<string> = new Set(LOOKS.map(({ id }) => id));
 /** The earlier picture that our look of the unit follows, where there was one. */
 export const lookAfter = (id: string): string | undefined => LOOKS.find((look) => look.id === id)?.after;
 
+/** The official unit that this fan unit is a version of, where our drawing shows it on our model of that one. */
+export const versionOf = (id: string): string | undefined => LOOKS.find((look) => look.id === id)?.official;
+
 export const isOurLook = (id: string): boolean => LOOK_IDS.has(id);
 
 /** The drawing of a fan unit, from the image list; undefined when we have drawn none. */
@@ -312,6 +315,8 @@ export interface PrintModel {
   parts?: number;
   /** For a version of an official ship: that ship. Both files are then zips of only the parts that differ, and the sizes are the length of the ship they fit. */
   kit?: string;
+  /** A kit for a 'Mech, a suit or a vehicle, not a ship: whether `mini` is how tall or how long the official miniature stands. */
+  stands?: "tall" | "long";
   /** How many parts the AeroTech size has, where the large one has more because some are cut for the printer. */
   miniParts?: number;
   /** The variant is another shape of the same unit (a fighter mode, an emplacement), not another version. */
@@ -569,27 +574,27 @@ const MODELS: ReadonlyMap<string, readonly PrintModel[]> = new Map([
   ["team-redoubt-rdt-1-mech", [{ file: "redoubt", mini: 44, display: 159 }]],
   ["team-redoubt-rdt-1-shuttle", [{ file: "redoubts", mini: 26, display: 90 }]],
   ["team-perigrine-falcon-pgfl-1sr", [{ file: "perigrine", mini: 38, display: 135 }, { file: "perigrinef", mini: 19, display: 66, variant: "Fighter mode", shape: true }, { file: "perigrinea", mini: 26, display: 92, variant: "AirMech mode", shape: true }]],
-  ...LOOKS.flatMap(({ id, mini, display, parts, kit, miniParts }): [string, readonly PrintModel[]][] => (mini === undefined || (display === undefined && kit === undefined) ? [] : [[id, [{ file: id, mini, ...(display !== undefined && { display }), ...(parts !== undefined && { parts }), ...(kit !== undefined && { kit }), ...(miniParts !== undefined && { miniParts }) }]]])),
+  ...LOOKS.flatMap(({ id, mini, display, parts, kit, miniParts, stands }): [string, readonly PrintModel[]][] => (mini === undefined ? [] : [[id, [{ file: id, mini, ...(display !== undefined && { display }), ...(parts !== undefined && { parts }), ...(kit !== undefined && { kit }), ...(miniParts !== undefined && { miniParts }), ...(stands !== undefined && { stands }) }]]])),
 ]);
 
 /** The printable models of a fan unit with both STL files of each, small first; empty when we have none. */
 export function unitModels(id: string): readonly { variant?: string; shape?: true; kit?: string; files: readonly { size: string; url: string }[] }[] {
-  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant, shape, parts, kit, miniParts }) => ({
+  return (MODELS.get(id) ?? []).map(({ file, mini, display, variant, shape, parts, kit, miniParts, stands }) => ({
     ...(variant !== undefined && { variant }),
     ...(shape !== undefined && { shape }),
     ...(kit !== undefined && { kit }),
     files: [
-      { size: `${sizeName("mini", parts)}, ${measure(mini, "mini", miniParts ?? parts, kit)}`, url: printFile(file, "mini").url },
+      { size: `${sizeName("mini", parts, stands)}, ${measure(mini, "mini", miniParts ?? parts, kit, stands)}`, url: printFile(file, "mini").url },
       ...(display === undefined ? [] : [{ size: `${sizeName("display", parts)}, ${measure(display, "display", parts, kit)}`, url: printFile(file, "display", parts).url }]),
     ],
   }));
 }
 
 /** What a size is called; a DropShip (`parts` given) has sizes of its own. */
-export const sizeName = (size: PrintSize, parts?: number): string => (parts === undefined ? (size === "mini" ? "Mini" : "Display") : size === "mini" ? "AeroTech size" : "BattleMech size");
+export const sizeName = (size: PrintSize, parts?: number, stands?: "tall" | "long"): string => (parts === undefined || stands !== undefined ? (size === "mini" ? "Mini" : "Display") : size === "mini" ? "AeroTech size" : "BattleMech size");
 /** How large a file's model is, in words. */
-export const measure = (mm: number, size: PrintSize, parts?: number, kit?: string): string =>
-  kit !== undefined ? `${String(parts)} parts for an official ${kit} ${String(mm)} mm from nose to tail` : parts === undefined || size === "mini" ? `${String(mm)} mm tall` : `${String(mm)} mm at its longest, in ${String(parts)} ${parts === 1 ? "part" : "parts"}`;
+export const measure = (mm: number, size: PrintSize, parts?: number, kit?: string, stands?: "tall" | "long"): string =>
+  kit !== undefined ? `${String(parts)} ${parts === 1 ? "part" : "parts"} for an official ${kit} ${String(mm)} mm ${stands ?? "from nose to tail"}` : parts === undefined || size === "mini" ? `${String(mm)} mm tall` : `${String(mm)} mm at its longest, in ${String(parts)} ${parts === 1 ? "part" : "parts"}`;
 
 /** Where the print files are published. GitHub sends them to any page that asks, so the app can pack several into one zip. */
 const PRINT_FILES_URL = "https://raw.githubusercontent.com/salvage-rights-archive/salvage-rights-print-files/main/stl/";

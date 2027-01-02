@@ -19,6 +19,8 @@ export interface PrintRow extends ListRow {
   readonly parts?: number;
   /** The official ship that these files are only the changed parts for. */
   readonly kit?: string;
+  /** For the changed parts of a 'Mech, a suit or a vehicle: whether the miniature's size is how tall or how long it is. */
+  readonly stands?: "tall" | "long";
   /** How many parts its AeroTech size has, where that is not `parts`. */
   readonly miniParts?: number;
 }
@@ -33,7 +35,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
   ...new Map(
     UNIT_ROWS.flatMap((row) =>
       row.group.models.flatMap((unit) =>
-        printModels(unit.id).map(({ file, mini, display, variant, parts, kit, miniParts }): [string, PrintRow] => {
+        printModels(unit.id).map(({ file, mini, display, variant, parts, kit, miniParts, stands }): [string, PrintRow] => {
           // A unit of the team's own has no designer beside its maker.
           const designer = designerOf(unit) ?? unit.maker;
           const idea = teamIdeaOf(unit.id);
@@ -51,6 +53,7 @@ export const PRINT_ROWS: readonly PrintRow[] = [
               ...(parts !== undefined && { parts }),
               ...(kit !== undefined && { kit }),
               ...(miniParts !== undefined && { miniParts }),
+              ...(stands !== undefined && { stands }),
               values: { kind: [KINDS[row.group.type] ?? row.group.type] },
             },
           ];
@@ -100,7 +103,7 @@ export function printNotes(rows: readonly PrintRow[], choice: SizeChoice): strin
     "Nobody has test-printed the models yet. Print the minis in resin, and add supports under the parts that hang free.",
     "This is an unofficial fan project. BattleTech, BattleMech and 'Mech are trademarks of The Topps Company, Inc.",
     "",
-    ...rows.flatMap((row) => filesOf(row, choice).map(({ size, mm }) => `${nameIn(row, size)}: ${row.name}, ${measure(mm, size, partsOf(row, size), row.kit)}. ${row.credit}`)),
+    ...rows.flatMap((row) => filesOf(row, choice).map(({ size, mm }) => `${nameIn(row, size)}: ${row.name}, ${measure(mm, size, partsOf(row, size), row.kit, row.stands)}. ${row.credit}`)),
     "",
   ].join("\r\n");
 }

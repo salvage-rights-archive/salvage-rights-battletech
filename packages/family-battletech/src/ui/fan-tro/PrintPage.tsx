@@ -165,8 +165,8 @@ export default function PrintPage() {
               {filesOf(row, "both").map(({ size, mm }) => {
                 const { name, url } = printFile(row.file, size, row.parts);
                 return (
-                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts)}, ${measure(mm, size, partsOf(row, size), row.kit)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
-                    {sizeName(size, row.parts)} <span>{row.kit === undefined ? `${String(mm)} mm` : `${String(partsOf(row, size))} parts`}</span>
+                  <a key={size} href={url} download aria-label={`${row.name}: ${sizeName(size, row.parts, row.stands)}, ${measure(mm, size, partsOf(row, size), row.kit, row.stands)}, zipped STL${sizes?.[name] === undefined ? "" : `, ${megabytes(sizes[name])}`}`}>
+                    {sizeName(size, row.parts, row.stands)} <span>{row.kit === undefined ? `${String(mm)} mm` : `${String(partsOf(row, size))} ${partsOf(row, size) === 1 ? "part" : "parts"}`}</span>
                   </a>
                 );
               })}
